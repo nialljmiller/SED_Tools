@@ -301,6 +301,30 @@
    "band": "NB990_filter",
    "file": "source_evidence/held-1130/Paranal__VISTA/NB990_filter.dat",
    "note": "ESO's filter-only curve for NB990 (VISTA_Filters_forETC_NB990.dat in ESO's Filters_QE_Atm_curves.tar.gz; the same curve as the set's NB990 filter component), served as SVO's ID Paranal/VISTA.NB990_filter (Nill, 30 Nov 2026: 'Check the publisher'). SVO's record of that ID, described 'VISTA NB990 filter (filter only)', holds the same curve as its full-system record Paranal/VISTA.NB990 ('Includes mirror, ccd QE and atmosphere model'), which is ESO's filter curve times 0.82-0.89 across the band; SVO's filter-only label on it is therefore wrong, and NJM serves ESO's filter curve under the ID instead."
+  },
+  {
+   "set": "AlSat1/SLIM6",
+   "band": "NIR1",
+   "file": "source_evidence/held-1130/AlSat1__SLIM6/NIR1.dat",
+   "note": "SVO's record AlSat1/SLIM6.NIR1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.NIR1__fps_votable__20261027200501.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's NIR1 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8)."
+  },
+  {
+   "set": "AlSat1/SLIM6",
+   "band": "NIR2",
+   "file": "source_evidence/held-1130/AlSat1__SLIM6/NIR2.dat",
+   "note": "SVO's record AlSat1/SLIM6.NIR2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.NIR2__fps_votable__20261027200503.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's NIR2 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8)."
+  },
+  {
+   "set": "AlSat1/SLIM6",
+   "band": "Red1",
+   "file": "source_evidence/held-1130/AlSat1__SLIM6/Red1.dat",
+   "note": "SVO's record AlSat1/SLIM6.Red1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.Red1__fps_votable__20261027200506.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's Red1 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8)."
+  },
+  {
+   "set": "AlSat1/SLIM6",
+   "band": "Red2",
+   "file": "source_evidence/held-1130/AlSat1__SLIM6/Red2.dat",
+   "note": "SVO's record AlSat1/SLIM6.Red2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.Red2__fps_votable__20261027200508.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's Red2 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8)."
   }
  ],
  "instruments": {

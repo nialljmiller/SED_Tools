@@ -6,16 +6,20 @@
    "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
   },
   "NIR1": {
-   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+   "cleaning": "SVO's record AlSat1/SLIM6.NIR1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.NIR1__fps_votable__20261027200501.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's NIR1 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8).",
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=AlSat1/SLIM6.NIR1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record AlSat1/SLIM6.NIR1 as archived on 2026-10-27 | https://earth.esa.int/documents/10174/1987716/DMC-Data-Product-Manual.pdf"
   },
   "NIR2": {
-   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+   "cleaning": "SVO's record AlSat1/SLIM6.NIR2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.NIR2__fps_votable__20261027200503.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's NIR2 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8).",
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=AlSat1/SLIM6.NIR2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record AlSat1/SLIM6.NIR2 as archived on 2026-10-27 | https://earth.esa.int/documents/10174/1987716/DMC-Data-Product-Manual.pdf"
   },
   "Red1": {
-   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+   "cleaning": "SVO's record AlSat1/SLIM6.Red1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.Red1__fps_votable__20261027200506.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's Red1 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8).",
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=AlSat1/SLIM6.Red1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record AlSat1/SLIM6.Red1 as archived on 2026-10-27 | https://earth.esa.int/documents/10174/1987716/DMC-Data-Product-Manual.pdf"
   },
   "Red2": {
-   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+   "cleaning": "SVO's record AlSat1/SLIM6.Red2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/AlSat1_SLIM6.Red2__fps_votable__20261027200508.xml), AlSat1's own curve, replacing the curve NJM served until 30 Nov 2026, which was identical to Beijing1/SLIM6's Red2 (the AlSat1 folder had been filled from the Beijing1 records); the old file is in the backup (Nill, 30 Nov 2026, item 8).",
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=AlSat1/SLIM6.Red2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record AlSat1/SLIM6.Red2 as archived on 2026-10-27 | https://earth.esa.int/documents/10174/1987716/DMC-Data-Product-Manual.pdf"
   }
  }
 }

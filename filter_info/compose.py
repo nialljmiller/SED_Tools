@@ -310,6 +310,8 @@ def compose_info(sources, instrument_dir, curves, properties=None):
         cited = [r["ref"] for name in ("CalibrationReference", "ProfileReference") for r in entry.get(name, [])]
         cited += [k for k in curve_sources if not k.startswith("url:")]
         cited += [sources.key(k) for k in entry.get("references", [])]
+        if not cited:  # a curve known only by URLs (NWP-SAF and others) cites them (Nill, 30 Nov 2026)
+            cited = [k for k in curve_sources if k.startswith("url:")]
         entry["references"] = list(dict.fromkeys(cited))
         bands[band] = entry
     # Instrument level: SVO's descriptions, then provenance, then curated. SVO describes its own
