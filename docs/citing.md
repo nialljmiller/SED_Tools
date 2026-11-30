@@ -2,28 +2,29 @@
 
 ## SED_Tools
 
-Please cite the archived software through Zenodo. The concept DOI covers all
-versions and resolves to the latest release:
+If SED_Tools is used in your work, we ask that you cite the archived software
+through Zenodo. The concept DOI covers all versions and always resolves to the
+latest release:
 
 - all versions: [10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943)
 
 Each release also has its own DOI, listed on the Zenodo record under
-"Versions"; cite that one to name the exact version you used (0.6.0:
+‘Versions’. Cite that one to name the exact version used (e.g. 0.6.0:
 [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)).
-Machine-readable metadata is in
+Machine-readable metadata are given in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff),
-which GitHub turns into a "Cite this repository" entry.
+which GitHub turns into a ‘Cite this repository’ entry.
 
-SED_Tools is the data-preparation pipeline for MESA's `colors` module; see
+SED_Tools is the data-preparation pipeline for MESA's `colors` module (see
 [colors/README.rst](https://github.com/MESAHub/mesa/blob/main/colors/README.rst)
-in the MESA repository.
+in the MESA repository).
 
 ## The data
 
-Filter curves and spectral grids belong to the teams that published them.
-Please cite them as well, and give the acknowledgements they ask for. For
-filters, NJM's catalogue holds the references, the acknowledgement texts and
-the licence of each instrument:
+The filter curves and spectral grids belong to the teams that published them.
+We ask that these are cited as well, with the acknowledgements each team
+requests. For filters, NJM's catalogue holds the references, the
+acknowledgement texts and the licence of each instrument:
 
 ```python
 from sed_tools.api import Filters
@@ -37,7 +38,7 @@ refs = Filters.citations("Generic/Johnson")                     # the same as a 
 sed-tools filters-info GAIA/GAIA        # licence and the number of references
 ```
 
-For the services and grids SED_Tools reads, cite:
+For the services and grids that SED_Tools reads, please cite:
 
 - the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
   (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO;

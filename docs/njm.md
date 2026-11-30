@@ -1,7 +1,7 @@
 # The NJM mirror
 
 The NJM mirror, [data.nialljmiller.com/sed_tools](https://data.nialljmiller.com/sed_tools/),
-serves data SED_Tools has already prepared:
+serves data that SED_Tools has already prepared:
 
 - spectral grids, standardised and built (flux cubes, lookup tables, HDF5
   bundles), with cuts made on the server;
@@ -17,15 +17,15 @@ band properties, references and licence. It is a data archive; these pages are
 the manual.
 
 The mirror is optional. Everything works without it, from installed copies
-and the other sources, as described below. It is a single server; please do
-not script large repeated downloads from it.
+and the other sources, as described below. However, it is a single server, and
+we ask that large repeated downloads from it are not scripted.
 
 ## Order of sources
 
 - **Filters:** an installed copy, then NJM, then the instrument team's original
   files (the original-source builders), then the SVO Filter Profile Service.
   NJM and the builders are asked under their own spelling of a name, matched
-  without regard to case or punctuation, so `CTIO/S-PLUS` fetches NJM's
+  without regard to case or punctuation. Hence, `CTIO/S-PLUS` fetches NJM's
   `CTIO/S_PLUS`.
 - **Spectral grids:** NJM, then SVO, MSG and MAST.
 - **Atmospheres:** installed grids, then NJM, then the team's original files or
@@ -35,14 +35,14 @@ Facility and instrument names, their one-line descriptions, and which SVO
 entries are the same product as an NJM instrument come from a catalogue shipped
 with the package
 ([`sed_tools/instrument_catalogue.json`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/instrument_catalogue.json)).
-A reachable NJM adds to it, so the pickers show the same names with or without
-NJM.
+A reachable NJM adds to it. Thus, the pickers show the same names with or
+without NJM.
 
 ## The catalogue cache
 
 Catalogue files are cached in `~/.sed_tools/data/cache/njm/`. `index.json` is
-checked again daily; the other files are revalidated, by ETag, only when
-`index.json` changes. Without the mirror the cached copies are used.
+checked again daily, whereas the other files are revalidated (by ETag) only
+when `index.json` changes. Without the mirror, the cached copies are used.
 `filters-info --offline` and `offline=True` in Python never contact it, and
 `refresh=True` asks again.
 
@@ -57,8 +57,8 @@ print(Filters.properties("GAIA", "GAIA", refresh=True)["bands"]["G"]["Wavelength
 ```
 
 A downloaded instrument keeps its own `properties.json` and `info.json`
-beside the curves. These copies are preferred, because they describe exactly
-those curves.
+beside the curves. These copies are preferred, as they describe exactly those
+curves.
 
 ## When NJM does not answer
 
@@ -68,13 +68,13 @@ those curves.
 - Filter sets come from SVO or the original-source builders. An NJM set that
   SVO holds under other names (NJM's `GAIA/GAIA` is SVO's `GAIA/GAIA3`) is
   installed from SVO under NJM's names. If SVO has only some of its bands,
-  those are installed and a warning names the missing ones; `filters-info` and the picker
-  summary mark the set "Incomplete", and `Filters.available()` gives the
-  installed `bands` and all `expected_bands`. Fetch it again when NJM is back
-  to complete it.
-- `sed-tools grids` says that NJM's grids are not offered and lists the
-  others. A grid from SVO is downloaded whole: `sed-tools grids` builds it;
-  after `SED.fetch`, run `sed-tools rebuild --grids NAME`.
+  those are installed and a warning names the missing ones. `filters-info` and
+  the picker summary then mark the set ‘Incomplete’, and `Filters.available()`
+  gives the installed `bands` and all `expected_bands`. The set is completed
+  by fetching it again once NJM is back.
+- `sed-tools grids` states that NJM's grids are not offered and lists the
+  others. A grid from SVO is downloaded whole; `sed-tools grids` builds it,
+  whereas after `SED.fetch` one must run `sed-tools rebuild --grids NAME`.
 - `filters-info` says there is no catalogue description and uses the cached
   catalogue.
 - Atmospheres: team sites are rebuilt from their original files, and SkyCalc
@@ -86,9 +86,10 @@ If downloads from any source fail or time out, see [Install](install.md).
 ## Building components from the original sources
 
 The NJM mirror runs the original-source builders ahead of time
-(`sed-tools filters-build-components all`). Anyone can run them. They write
-into the filter root: an instrument's components into its installed folder
-(fetch the instrument first), an atmosphere into `atmospheres/<site>/`:
+(`sed-tools filters-build-components all`), but anyone can run them. They
+write into the filter root: an instrument's components into its installed
+folder (the instrument must be fetched first) and an atmosphere into
+`atmospheres/<site>/`:
 
 ```bash
 sed-tools filters-build-components team_atmospheres --sites apo_sdss --archive ~/evidence
@@ -100,8 +101,8 @@ sed-tools filters-build-components team_atmospheres --sites apo_sdss --archive ~
 - `--raw DIR` reads saved official files when a source is unavailable.
 - For the table-based sets, `--instrument` names the instrument: `sed-tools
   filters-build-components tabular --instrument PANIC` (or `INGRID`, `NSFCam`,
-  `IOO`, `HAWKI`, `NACO`, `SPHERE`, `GSAOI`, `NIFS`). Their root curves are
-  measured filters, not full system throughput.
+  `IOO`, `HAWKI`, `NACO`, `SPHERE`, `GSAOI`, `NIFS`). We caution that their
+  root curves are measured filters, not the full system throughput.
 - Builders marked as large downloads need `--allow-heavy` (`allow_heavy=True`
   in Python); none is marked at present.
 

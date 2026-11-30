@@ -1,7 +1,7 @@
 # Command line
 
 `sed-tools` is installed with the package. `sed-tools --help` lists the
-commands, and `sed-tools <command> --help` gives each one's options.
+commands and `sed-tools <command> --help` gives the options of each.
 
 ```bash
 sed-tools --help
@@ -40,10 +40,12 @@ sed-tools grids --help
 ```
 
 Option 3 shows what `sed-tools filters-info` shows, for an instrument picked
-from the lists; option 4 asks the composition questions that follow a
-download. In 0.4.1 the filter options were 1 and 2 only, so 0.4.1's options
-3–12 are now 5–14. The menu shows itself again after a workflow ends or fails;
-Ctrl-C during a workflow returns to it.
+from the lists. Option 4 asks the composition questions that follow a
+download. In 0.4.1 the filter options were 1 and 2 only; hence 0.4.1's options
+3–12 are now 5–14.
+
+The menu is shown again once a workflow ends or fails, and Ctrl-C during a
+workflow returns to it.
 
 ## Commands
 
@@ -70,15 +72,15 @@ Ctrl-C during a workflow returns to it.
 | `config` | Show or set the data directory | [Install](install.md) |
 
 Two modules also run as commands: `python -m sed_tools.filters.label_check`
-([Filters](filters.md)) and `python -m sed_tools.cube.tool --flux-cube PATH`,
-which evaluates a spectrum from a flux cube, its bolometric magnitude and its
-magnitudes in the installed filters, asks for anything not given, and saves a
-plot to `plots/`.
+([Filters](filters.md)) and `python -m sed_tools.cube.tool --flux-cube PATH`.
+The latter evaluates a spectrum from a flux cube, together with its bolometric
+magnitude and its magnitudes in the installed filters. It asks for anything
+not given and saves a plot to `plots/`.
 
 Commands that ask questions (the pickers, `combine`, `rebuild` without
-`--grids`, `mesa_prepare` without options, the flux-unit prompt) ask only in
-a terminal. Without one, give the options; `grids` then needs `--grids` and
-takes the whole grid unless a cut is given.
+`--grids`, `mesa_prepare` without options and the flux-unit prompt) ask
+only in a terminal. Without one, the options must be given. We note that `grids`
+then needs `--grids`, and takes the whole grid unless a cut is given.
 
 ```bash
 sed-tools filters-inventory --facility Generic
@@ -112,8 +114,8 @@ SED_TOOLS_DEBUG=1 sed-tools config
 
 ## Environment variables
 
-They are read when `sed_tools` is imported, so set them before starting
-Python or the command.
+These are read when `sed_tools` is imported. Hence, they must be set before
+starting Python or the command.
 
 | Variable | Effect |
 |---|---|
@@ -124,8 +126,8 @@ Python or the command.
 | `SED_TOOLS_DEBUG=1` | Show tracebacks |
 
 SVO filter requests give up after a 10 s connect timeout. If the service is
-unreachable, use the NJM mirror or the original-source builders, or point
-SED_Tools at another endpoint:
+unreachable, either the NJM mirror or the original-source builders can be used
+instead, or SED_Tools can be pointed at another endpoint:
 
 ```bash
 export SED_SVO_FPS_URL=https://svo2.cab.inta-csic.es/theory/fps/fps.php
