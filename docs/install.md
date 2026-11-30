@@ -6,9 +6,9 @@
 pip install sed-tools
 ```
 
-SED_Tools needs Python 3.10 or newer. The required packages are numpy, pandas,
-tqdm, requests, beautifulsoup4, h5py, astropy and matplotlib (`tomli` as well
-on Python 3.10).
+SED_Tools requires Python 3.10 or newer. The required packages are numpy,
+pandas, tqdm, requests, beautifulsoup4, h5py, astropy and matplotlib (with
+`tomli` as well on Python 3.10).
 
 ## Optional extras
 
@@ -24,8 +24,7 @@ pip install "sed-tools[extinction]"
 pip install "sed-tools[full,ml-tune]"
 ```
 
-The ML tools need torch and scikit-learn from `full`. `pyproject.toml` lists
-every dependency.
+Every dependency is listed in `pyproject.toml`.
 
 ## From source
 
@@ -35,12 +34,12 @@ cd SED_Tools
 pip install .          # or: pip install -e . for a development install
 ```
 
-[Developing](developing.md) describes the test suite.
+The test suite is described in [Developing](developing.md).
 
 ## The data directory
 
-Everything SED_Tools downloads or builds is stored under one data directory,
-`~/.sed_tools/data` by default:
+Everything SED_Tools downloads or builds is stored under a single data
+directory, `~/.sed_tools/data` by default:
 
 ```text
 ~/.sed_tools/data/
@@ -57,20 +56,22 @@ sed-tools config --set ~/sed_data --move           # move it, with everything in
 ```
 
 `sed-tools config` also names the configuration file
-(`~/.sed_tools/config.toml`). The environment variable `SED_DATA_DIR`, when
-set, overrides the configured data directory, and `sed-tools config` says so;
-`SED_STELLAR_DIR` and `SED_FILTER_DIR` move only the grids' or the filters'
-folder ([Command line](cli.md)). In these pages, `~/.sed_tools/data` stands
-for the data directory; replace it if you have moved yours.
+(`~/.sed_tools/config.toml`). When the environment variable `SED_DATA_DIR` is
+set, it overrides the configured data directory, and `sed-tools config` says
+so. `SED_STELLAR_DIR` and `SED_FILTER_DIR` move only the grids' or only the
+filters' folder ([Command line](cli.md)).
+
+Throughout these pages, `~/.sed_tools/data` stands for the data directory;
+replace it if yours has been moved.
 
 ## Network access
 
 SED_Tools reads from the NJM mirror, SVO, MSG, MAST and the instrument teams'
-own sites. None of them is required for working with data that is already
-installed. [NJM mirror](njm.md) says what happens when a source does not
+own sites. None of them is required to work with data that are already
+installed. [NJM mirror](njm.md) sets out what happens when a source does not
 answer.
 
-If downloads fail or time out, lower the number of parallel workers, or name
+If downloads fail or time out, lower the number of parallel workers or name
 the source:
 
 ```bash
