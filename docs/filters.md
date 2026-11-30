@@ -1,7 +1,7 @@
 # Filters
 
-A filter set is one instrument's photometric transmission curves: one `.dat`
-file per band, plus an index file that tells MESA which curves to load.
+A filter set holds one instrument's photometric transmission curves: one
+`.dat` file per band, plus an index file that tells MESA which curves to load.
 
 ## Downloading
 
@@ -19,24 +19,25 @@ path = Filters.fetch(facility="SLOAN", instrument="SDSS")
 print(Filters.query(facility="HST")[:5])          # installed and remote filter sets, as dicts
 ```
 
-`sed-tools filters` with no argument, in a terminal, opens the pickers. They
-merge the instruments installed locally, on the NJM mirror, from the
+Run in a terminal with no argument, `sed-tools filters` opens the pickers.
+These merge the instruments installed locally, on the NJM mirror, from the
 original-source builders and on the SVO Filter Profile Service, and show each
 one once, by name, in numbered columns. Pick one facility number to browse its
-instruments, with their one-line descriptions; enter several numbers or
-ranges, such as `1,3,5-7`, to download every instrument of those facilities
-without further questions. Picking an instrument shows a summary before the
-download question: its description, where the download will come from, its
-bands, what each curve contains, its separate components, its atmosphere
-sites and its licence. Names follow NJM's spelling where NJM has the
-instrument; old spellings (`PLANCK/HFI`, `Gemini/GMOS-N`, `CTIO/S-PLUS`, ...)
-still work as input.
+instruments, with their one-line descriptions. Alternatively, enter several
+numbers or ranges, such as `1,3,5-7`, to download every instrument of those
+facilities without further questions.
+
+Picking an instrument shows a summary before the download question: its
+description, where the download will come from, its bands, what each curve
+contains, its separate components, its atmosphere sites and its licence.
+Names follow NJM's spelling where NJM has the instrument; old spellings
+(`PLANCK/HFI`, `Gemini/GMOS-N`, `CTIO/S-PLUS`, ...) still work as input.
 
 A set is taken from the first of these sources that has it complete: an
 installed copy, the NJM mirror, the instrument team's original files (the
 original-source builders, for the instruments registered in
-[`sed_tools/component_sources/catalog.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/component_sources/catalog.py)),
-and SVO. [NJM mirror](njm.md) describes what happens without NJM.
+[`sed_tools/component_sources/catalog.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/component_sources/catalog.py))
+and SVO. What happens without NJM is described in [NJM mirror](njm.md).
 
 Every download prints the MESA `instrument` line; see [MESA](mesa.md).
 
@@ -60,10 +61,10 @@ cache/njm/              beside filters/: NJM's index.json, properties.json and i
 
 - **Curves.** Each `<band>.dat` starts with a column row,
   `Wavelength,Transmission,Key=value;...`, whose third field holds the
-  metadata; then one `wavelength,transmission` sample per line.
-- **MESA index file.** Named after the instrument folder. MESA loads only the
-  curves it lists, so files beside it that it does not list (such as NJM's
-  superseded `<band>_svo` copies) are not loaded.
+  metadata. One `wavelength,transmission` sample per line then follows.
+- **MESA index file.** This is named after the instrument folder. MESA loads
+  only the curves it lists; hence files beside it that it does not list (such
+  as NJM's superseded `<band>_svo` copies) are not loaded.
 - **`manifest.json`.** `bands`; `published` and `published_bands` (what each
   published curve contains, e.g. `filter+qe`); `components` (role, then band
   or `*`, then a file under `components/`); `detector_type`, `detector_types`
@@ -73,12 +74,12 @@ cache/njm/              beside filters/: NJM's index.json, properties.json and i
   `outside_range`; and `archived_bands` (superseded copies kept beside the set,
   never part of `bands` or the MESA index). `variants`, `atmosphere_sites` and
   `archived_bands` are written only when set.
-- **Products.** A product folder's name records what was selected:
+- **Products.** The name of a product folder records what was selected:
   `+<role>_<variant>` for a variant, `+atm_<label>` for an atmosphere,
   `+detector_<type>` for a detector override (e.g.
   `products/filter+qe+qe_single_layer/`).
 - **`properties.json` and `info.json`** beside the curves describe exactly
-  those curves, so SED_Tools prefers them to NJM's current files.
+  those curves. SED_Tools therefore prefers them to NJM's current files.
 
 ### The header row
 
@@ -88,26 +89,27 @@ Wavelength,Transmission,FilterID=GAIA/GAIA3.G;DetectorType=photon;DetectorTypeSo
 ...
 ```
 
-The metadata is a third CSV field with no whitespace (`%`, spaces, tabs, line
+The metadata are a third CSV field with no whitespace (`%`, spaces, tabs, line
 breaks, `,`, `;`, `"` and `#` in values are percent-escaped, e.g.
 `Atmosphere=site=ctio_des%20airmass=1.2`). Released MESA, pandas, `csv`,
 `np.loadtxt(skiprows=1)` and astropy's csv reader therefore see the same
-`Wavelength` and `Transmission` columns and samples as without it; MESA's
-photon-counting branch reads its `DetectorType`. A curve without metadata keeps
-the bare `Wavelength,Transmission` row. Readers that require exactly two header
-names, such as `np.genfromtxt(names=True)`, see the extra field.
+`Wavelength` and `Transmission` columns and samples as they would without it,
+while MESA's photon-counting branch reads its `DetectorType`. A curve without
+metadata keeps the bare `Wavelength,Transmission` row. We note that readers
+that require exactly two header names, such as `np.genfromtxt(names=True)`,
+see the extra field.
 
-SED_Tools 0.3.0 wrote these fields as `#` lines above the column row instead,
+SED_Tools 0.3.0 instead wrote these fields as `#` lines above the column row,
 which released MESA (25.12.1, 26.4.1) misreads as extra samples. SED_Tools
 still reads such files, and moves their fields onto the column row whenever it
 fetches a cached set, downloads, tags or combines them. A curve with no
-column-name row (its first line is a sample) is left as it is, with no
+column-name row (i.e. whose first line is a sample) is left as it is, with no
 metadata.
 
 `WavelengthUnit` is read from the same row. A file without it is taken to be
 in Å unless its reddest point is below 1000 (then nm, µm or m), with a logged
-warning; pass `load_filter_curve(path, wavelength_unit="nm")` from
-`sed_tools.photometry` when a file is ambiguous.
+warning. When a file is ambiguous, pass
+`load_filter_curve(path, wavelength_unit="nm")` from `sed_tools.photometry`.
 
 ## Describing a filter set
 
@@ -119,7 +121,7 @@ sed-tools filters-info LSST/LSST --offline --json
 `filters-info` prints what the published curves contain, which components and
 atmosphere sites exist, the detector type, the description, licence and
 references, and a table of the bands. `--offline` uses only installed files
-and the cached catalogue. Part of the output for LSST:
+and the cached catalogue. Part of the output for LSST is shown below:
 
 ```text
 LSST/LSST  (12 bands)
@@ -132,13 +134,13 @@ LSST/LSST  (12 bands)
   Detector                 : photon-counting
 ```
 
-In Python, `Filters.available`, `Filters.info` and `Filters.properties` give
-the same information (see [Python API](python-api.md)).
+In Python, the same information is given by `Filters.available`, `Filters.info`
+and `Filters.properties` (see [Python API](python-api.md)).
 
 ## Search and citation
 
-NJM serves a catalogue beside the curves, so finding a band, reading its
-properties and citing it do not need SVO:
+NJM serves a catalogue beside the curves. Hence finding a band, reading its
+properties and citing it do not require SVO:
 
 ```python
 from sed_tools.api import Filters
@@ -156,30 +158,30 @@ ax = Filters.plot(Filters.search(facility="2MASS"))             # a search resul
 ax.figure.savefig("2mass.png")
 ```
 
-- **Search.** Name criteria are matched in NJM's `index.json` first; each
+- **Search.** Name criteria are matched in NJM's `index.json` first. Each
   instrument's `properties.json` is then fetched only if it can still match,
-  at most six requests at a time, retrying when NJM briefly blocks a burst.
-  A single `wavelength` keeps bands whose span (`WavelengthMin` to
-  `WavelengthMax`, where T is at least 1 % of its peak) covers it; a range
-  keeps bands overlapping it. Astropy quantities are accepted. A band with a
-  missing value never matches a criterion on that value.
+  with at most six requests at a time, retrying when NJM briefly blocks a
+  burst. A single `wavelength` keeps the bands whose span (`WavelengthMin` to
+  `WavelengthMax`, where T is at least 1 % of its peak) covers it, whereas a
+  range keeps the bands that overlap it. Astropy quantities are accepted. A
+  band with a missing value never matches a criterion on that value.
 - **Citations.** References are merged across instruments, one per work. For
-  chosen bands, the instrument-wide references plus those bands' own are
-  given. Acknowledgement texts are quoted as the providers ask. References for
+  chosen bands, the instrument-wide references are given, plus those bands'
+  own. Acknowledgement texts are quoted as the providers ask. References for
   which NJM has no BibTeX appear in the `.bib` output as `%` comments; nothing
-  is made up.
+  is fabricated.
 - **Plots.** Curves are coloured as described in
-  [Photometry](photometry.md); instruments not yet installed are downloaded
-  first. `normalize` is `"peak"` or `"area"`; `vega=True` overlays NJM's Vega
-  spectrum, scaled to the curves.
+  [Photometry](photometry.md), and instruments not yet installed are
+  downloaded first. `normalize` is `"peak"` or `"area"`; `vega=True` overlays
+  NJM's Vega spectrum, scaled to the curves.
 
-[Photometry and zero points](photometry.md) defines the properties.
+The properties are defined in [Photometry and zero points](photometry.md).
 
 ## Combining filter sets
 
 A filter set is only a folder of `.dat` curves and the index file that lists
-them, so sets can be combined without rebuilding any spectra or cubes.
-`filters-combine` copies the selected curves into a new instrument folder and
+them. Thus sets can be combined without rebuilding any spectra or cubes.
+`filters-combine` copies the selected curves into a new instrument folder, and
 writes its index file:
 
 ```bash
@@ -199,12 +201,13 @@ print(combined)
 ```
 
 `--on-conflict` decides what happens when two inputs have a band file of the
-same name: `rename` (the default) gives the later copy a new name built from
+same name. `rename` (the default) gives the later copy a new name built from
 its facility and instrument (such as `SLOAN_SDSS_i.dat`), `overwrite` lets the
-later copy replace the earlier, and `error` stops. Run again, the command adds
-nothing that is already there. Generic/Johnson and
+later copy replace the earlier one, and `error` stops. When run again, the
+command adds nothing that is already there. For example, Generic/Johnson and
 2MASS/2MASS both have `J.dat`, so combining them with `--on-conflict error`
-stops on that file. Composed products can be inputs too, by their folder.
+stops on that file. Composed products can also be inputs, given by their
+folder.
 
 ## Photon- and energy-counting curves
 
@@ -213,13 +216,15 @@ Bessell's Johnson–Cousins curves) or for a photon-counting one (CCDs, e.g.
 Gaia DR3, JWST). Synthetic photometry weights the integrand by `T(λ)` in the
 first case and by `T(λ)·λ` in the second
 ([Bessell & Murphy 2012](https://ui.adsabs.harvard.edu/abs/2012PASP..124..140B/abstract),
-eq. A9); using the wrong one shifts Gaia G by about 0.035 mag. The detector
-and the curve are different things: the 2MASS detectors count photons, but the
-published 2MASS curves include a λ factor and are energy-counting curves.
+eq. A9). Using the wrong one shifts Gaia G by about 0.035 mag.
+
+We highlight that the detector and the curve are different things. The 2MASS
+detectors count photons, but the published 2MASS curves include a λ factor and
+are therefore energy-counting curves.
 
 Each file records the convention in `DetectorType` (`energy` or `photon`), and
-`DetectorTypeSource` says how it was established, from the strongest evidence
-to the weakest:
+`DetectorTypeSource` records how it was established. In order from the
+strongest evidence to the weakest:
 
 1. `original`: stated by the curve's publisher (paper, instrument page or data file).
 2. `inferred`: not stated by the publisher, but established from documented
@@ -236,16 +241,16 @@ to the weakest:
 Types set by SED_Tools' own tools (`user` overrides, `composed` products and
 `component` files) are outside this order and are never replaced.
 `load_filter_curve` reads the type (`FilterCurve.detector_type`), and every
-band average uses it (weight `T`, or `T·λ` for photon counting); an untagged file is
-treated as energy-counting.
+band average uses it (weight `T`, or `T·λ` for photon counting). An untagged
+file is treated as energy-counting.
 
 ### Tagging existing files
 
-Downloads write the header. Files installed by older versions, or your own
-files, can be tagged in place. `filters-detector` takes an installed set's
-name (`Facility/Instrument`, under the filter root) or a path: the filter
-root, an instrument folder or a single `.dat` file. A target that does not
-exist is an error.
+Downloads write the header. Files installed by older versions, and your own
+files, can be tagged in place. `filters-detector` takes either an installed
+set's name (`Facility/Instrument`, under the filter root) or a path, which may
+be the filter root, an instrument folder or a single `.dat` file. A target
+that does not exist is an error.
 
 ```bash
 sed-tools filters-detector --dry-run                                         # whole filter root
@@ -259,20 +264,20 @@ from sed_tools.api import Filters
 rows = Filters.tag_detector_types(dry_run=True)    # one row per file
 ```
 
-By default `filters-detector` resolves untagged files, retries `assumed` ones
+By default, `filters-detector` resolves untagged files, retries `assumed` ones
 (except curves built from original sources) and completes tags that lack
 `WavelengthUnit` or `Components`; `--force` re-resolves every file. An existing
-type is replaced only by a resolution of equal or higher precedence, so SVO's
-label never overrides an `original` or `inferred` type. A weaker resolution is
-not written: the run lists the file as kept, with the SVO answer and the
-reason (`kept photon [original]: original outranks svo; svo gives energy
+type is replaced only by a resolution of equal or higher precedence. Thus
+SVO's label never overrides an `original` or `inferred` type. A weaker
+resolution is not written; instead, the run lists the file as kept, with the
+SVO answer and the reason (`kept photon [original]: original outranks svo; svo gives energy
 (Generic/Bessell.B)`). The returned rows carry `kept`, `resolved_type` and
 `resolved_source`.
 
-To update an older collection: run `sed-tools filters-detector --dry-run`,
-then `sed-tools filters-detector`, and review the entries marked `assumed`.
-Existing flux cubes do not need rebuilding after tagging or composing; only
-photometry needs recomputing.
+To update an older collection: (i) run `sed-tools filters-detector --dry-run`;
+(ii) then run `sed-tools filters-detector`; and (iii) review the entries marked
+`assumed`. Existing flux cubes do not need rebuilding after tagging or
+composing; only the photometry needs recomputing.
 
 ### Correcting or converting a set's type
 
@@ -288,41 +293,42 @@ Filters.correct_detector_type("SLOAN/SDSS", "photon", bands=["g"])   # relabel o
 Filters.convert_detector_type("SLOAN/SDSS", "photon", bands=["r"])   # relabel and convert the numbers
 ```
 
-A **correction** says the curves were always of that convention, for example
-a set used with a different detector. It writes `DetectorType`,
+A **correction** states that the curves were always of that convention (e.g.
+a set used with a different detector). It writes `DetectorType`,
 `DetectorTypeSource: user` and `DetectorTypeOriginal` (the type before the
-first edit), and the manifest records it, so products composed later use it.
+first edit). The manifest records it, so products composed later use it.
 
-A **conversion** also converts the numbers: T_E(λ) = T_P(λ)·λ to energy
-counting, or T_P(λ) = T_E(λ)/λ to photon counting, rescaled to the same peak.
-MESA divides an energy-counting curve by λ and restores its peak, so the
+A **conversion** also converts the numbers, T_E(λ) = T_P(λ)·λ to energy
+counting or T_P(λ) = T_E(λ)/λ to photon counting, rescaled to the same peak.
+MESA divides an energy-counting curve by λ and restores its peak; hence the
 converted curve gives the same MESA photometry. The header records
 `DetectorTypeConversion` (`lambda` or `1/lambda`; none after converting back).
-The detector itself is unchanged, so the manifest is too, and composition
+The detector itself is unchanged, and so is the manifest; composition
 starts from the unconverted numbers.
 
 Both update the `info.json` and `properties.json` beside the curves for the
-edited bands: a conversion changes only their detector fields; a correction
-recomputes every property as NJM does, with NJM's Vega and Sun spectra (cached;
-if NJM cannot be reached and they are not cached, the Vega- and Sun-based
-values are left unknown and the reason is printed). Both take `filter_root=`
-like the other `Filters` methods. The interactive menu reports each downloaded
-set's and each new product's detector type and asks whether to correct or
-convert it (default no).
+edited bands. A conversion changes only their detector fields. A correction
+recomputes every property as NJM does, with NJM's Vega and Sun spectra
+(cached; if NJM cannot be reached and they are not cached, the Vega- and
+Sun-based values are left unknown and the reason is printed). Both take
+`filter_root=`, as the other `Filters` methods do. The interactive menu
+reports the detector type of each downloaded set and each new product, and
+asks whether to correct or convert it (default no).
 
-A loaded `SED` reads the curves from disk at each `photometry` call, so it
+A loaded `SED` reads the curves from disk at each `photometry` call, and so
 uses the edited curves at once.
 
 ## Components and atmospheres
 
 A published passband is usually the product of several throughputs, and which
-ones varies: Gaia DR3 is filter + CCD + instrument, SDSS, 2MASS and PS1
-include the atmosphere, Johnson is the filter alone. Every file records what
+ones varies. Gaia DR3 is filter + CCD + instrument; SDSS, 2MASS and PS1
+include the atmosphere; Johnson is the filter alone. Every file records what
 its curve contains (`Components=filter+qe+instrument`). Where an instrument's
 team publishes the factors separately, SED_Tools stores them in `components/`
 and composes the instrument's throughput with and without each one.
-Components are never mixed between instruments or sites: an instrument is only
-composed from its own filter, optics and QE, and only its own site's
+
+Components are never mixed between instruments or sites. An instrument is only
+composed from its own filter, optics and QE, and only with its own site's
 atmosphere.
 
 | Metadata | What it tells you |
@@ -330,11 +336,11 @@ atmosphere.
 | `Components` | Which throughput factors are multiplied into the curve: `filter`, `optics`, `qe`, `atmosphere`, or a source's unresolved `instrument` contribution |
 | `DetectorType` | Whether integration uses the energy-counting weight `T(λ)` or the photon-counting weight `T(λ)·λ` |
 
-QE is the detector's wavelength-dependent efficiency; the detector type is
-how the response is weighted in integration. Tracking both prevents counting
-a factor twice or applying the wrong weighting. What can be separated depends
-on what the source publishes: a total throughput does not imply that all its
-factors can be recovered.
+QE is the detector's wavelength-dependent efficiency, whereas the detector
+type is how the response is weighted in integration. Tracking both prevents a
+factor being counted twice, or the wrong weighting being applied. What can be
+separated depends on what the source publishes. We caution that a total
+throughput does not imply that all its factors can be recovered.
 
 ### Composing
 
@@ -357,16 +363,16 @@ product = Filters.fetch("LSST", "LSST", components="filter+optics+qe", bands=["g
 ```
 
 Each product is a MESA instrument folder under `products/<recipe>/`, with its
-own index file; give that folder to MESA to use the recipe. Published curves
+own index file; to use the recipe, give that folder to MESA. Published curves
 remain the default, and photometry lookups by name skip `components/` and
 `products/`.
 
-- Requests that cannot be met are refused with an explanation, not
-  approximated: components the team never published (e.g. Gaia's bare
-  filters), an atmosphere from another site, adding an atmosphere to a curve
-  that already includes one, or to a space or airborne instrument.
+- Requests that cannot be met are refused with an explanation, rather than
+  approximated. Namely: components the team never published (e.g. Gaia's bare
+  filters); an atmosphere from another site; or adding an atmosphere to a
+  curve that already includes one, or to a space or airborne instrument.
 - A published curve that is the bare filter counts as the `filter` component.
-- Products containing QE are photon-counting; otherwise they inherit the
+- Products containing QE are photon-counting; all others inherit the
   instrument's detector type. A band whose manifest records a `user` detector
   type (Argus, whose team states its sensors are energy counting) keeps it in
   every product.
@@ -375,11 +381,11 @@ remain the default, and photometry lookups by name skip `components/` and
   user` and `DetectorTypeOriginal`; it does not convert the curves. Replacing a
   physical detector's QE needs its actual QE component.
 - `Filters.available` separates installed component files from registered
-  source support; `recipes_by_band` shows recipes available for only part of
-  the bands. Instruments whose components have not been reviewed are marked
+  source support, and `recipes_by_band` shows the recipes that are available
+  for only part of the bands. Instruments whose components have not been reviewed are marked
   `unreviewed` and remain available as published curves.
-- A product is replaced only after every selected band is built, so a failed
-  composition keeps the previous result.
+- A product is replaced only after every selected band is built. Hence a
+  failed composition keeps the previous result.
 - Source failures remain visible in inventory and availability results.
   Published downloads are checked against the bands expected from the
   manifests and index files; older installations without a catalogue
@@ -389,21 +395,22 @@ remain the default, and photometry lookups by name skip `components/` and
 
 ### Atmospheres
 
-An instrument's atmosphere is one at its own location; you choose only the
-airmass and PWV. Each site folder `atmospheres/<site>/` has a `manifest.json`
-recording its kind, observing conditions, model, model version, parameters,
-citation and any usage terms; `Filters.atmospheres()` lists them.
+An instrument's atmosphere is always one at its own location; only the
+airmass and PWV are yours to choose. Each site folder `atmospheres/<site>/` has
+a `manifest.json` recording its kind, observing conditions, model, model
+version, parameters, citation and any usage terms. `Filters.atmospheres()`
+lists them.
 
 - **Team** sites (`kind: team`) hold the standard atmosphere an instrument
   team published, as published (wavelengths converted to Å) unless the entry
   records a `derivation`; such curves carry `ComponentsSource=derived`.
 - **Derived** sites (`kind: derived`) are grids SED_Tools computes with the
   [ESO SkyCalc](https://www.eso.org/observing/etc/skycalc/) sky model
-  (`lasilla`, `paranal`, `armazones`, `highanddry`), fetched at R = 200000 and
-  bin-averaged to R = 20000 so that unresolved lines are integrated correctly.
-  SkyCalc models Cerro Paranal, so it is used only for ESO facilities there and
-  at La Silla. Other observatories are offered only their team's own
-  atmospheres.
+  (`lasilla`, `paranal`, `armazones`, `highanddry`). These are fetched at
+  R = 200000 and bin-averaged to R = 20000, so that unresolved lines are
+  integrated correctly. SkyCalc models Cerro Paranal; it is therefore used
+  only for ESO facilities there and at La Silla. Other observatories are
+  offered only their team's own atmospheres.
 
 ```bash
 sed-tools filters-compose Paranal/VISTA --components filter,optics,qe --airmass 1.2 --pwv 2.5   # SkyCalc paranal
@@ -411,24 +418,25 @@ sed-tools filters-compose Paranal/VISTA --components filter,optics,qe --bands J 
   --atmosphere-site paranal_vircam --airmass 1.0                                            # ESO's own model, 0.9-5.6 µm
 ```
 
-The default site is the manifest's `default_site`; other sites at the same
+The default site is the manifest's `default_site`. Other sites at the same
 location are listed in `atmosphere_sites` or registered in
 [`sed_tools/filters/sites.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/filters/sites.py),
 and are chosen by name (`--atmosphere-site`). Some sources do not state their
-airmass (2MASS's PLEXUS models); those atmospheres are kept as published and
-selected with `airmass=None`, or `--airmass unstated`, and are never relabelled
-with an assumed airmass. A site may set its own `outside_range` and
-`coverage_tolerance`. Most team sites use `error` with a tolerance of 0.1 %:
-composition is refused when more than 0.1 % of a band's throughput lies beyond
-the atmosphere's table, and the edge values are held only over fainter leak
-wings.
+airmass (2MASS's PLEXUS models). Those atmospheres are kept as published and
+selected with `airmass=None` or `--airmass unstated`, and are never relabelled
+with an assumed airmass.
+
+A site may set its own `outside_range` and `coverage_tolerance`. Most team
+sites use `error` with a tolerance of 0.1 %. That is, composition is refused
+when more than 0.1 % of a band's throughput lies beyond the atmosphere's
+table, and the edge values are held only over fainter leak wings.
 
 Installed atmosphere grids are used first, then NJM. During an NJM outage,
-team sites are rebuilt from their original files and SkyCalc sites generate
+team sites are rebuilt from their original files, and SkyCalc sites generate
 the requested point (through ESO's API, or its web form when the API host does
-not answer); SkyCalc generation requires PWV, and an existing grid with
+not answer). SkyCalc generation requires PWV, and an existing grid with
 several PWV values requires an explicit choice. SED_Tools never substitutes
-another site's atmosphere or interpolates between grid points.
+another site's atmosphere, nor interpolates between grid points.
 
 | Site | Kind | Conditions | Model and source | Instruments |
 |---|---|---|---|---|
@@ -477,21 +485,21 @@ another site's atmosphere or interpolates between grid points.
 | Gaia, WISE, Spitzer, GALEX, TESS, Kepler, Hipparcos/Tycho | none: only totals are published (`filters-info` says so) |
 
 The NJM mirror runs these builders ahead of time. A component request reuses
-installed files, then tries NJM, then runs the instrument's original-source
-builder. [NJM mirror](njm.md) describes running the builders yourself
-(`sed-tools filters-build-components`).
+installed files, then tries NJM, and then runs the instrument's
+original-source builder. Running the builders yourself
+(`sed-tools filters-build-components`) is described in [NJM mirror](njm.md).
 
 ## Checking a filter tree: `label_check`
 
-`python -m sed_tools.filters.label_check` checks the rules a filter tree's
-labels must keep. Among them: `DetectorType` is `energy` or `photon`, and each
-label names a source SED_Tools can rank; `Components` names known roles only;
-a band's filter-only sibling (`<band>_filter`) is labelled `filter`; curves
-with the same samples carry the same `DetectorType` and say the same about
-their components, across the whole tree; and every curve declares its
-`WavelengthUnit`. With `--against OLD_TREE` it also requires that a changed
-`DetectorType` comes from a source that outranks the old one. NJM runs it on
-every refresh. The module docstring
+`python -m sed_tools.filters.label_check` checks the rules that a filter
+tree's labels must keep. Among them: (i) `DetectorType` is `energy` or `photon`,
+and each label names a source SED_Tools can rank; (ii) `Components` names known
+roles only; (iii) a band's filter-only sibling (`<band>_filter`) is labelled
+`filter`; (iv) curves with the same samples carry the same `DetectorType` and
+say the same about their components, across the whole tree; and (v) every
+curve declares its `WavelengthUnit`. With `--against OLD_TREE`, it also
+requires that a changed `DetectorType` comes from a source that outranks the
+old one. NJM runs it on every refresh. The module docstring
 ([`label_check.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/filters/label_check.py))
 lists all nine rules.
 
@@ -500,4 +508,4 @@ python -m sed_tools.filters.label_check ~/.sed_tools/data/filters
 ```
 
 It exits 0 when the tree is clean, 1 when a rule is broken (each violation is
-named), and 2 on a usage error.
+named) and 2 on a usage error.
