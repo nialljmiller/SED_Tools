@@ -202,6 +202,8 @@ class Filters:
         dry_run : bool
             Report what would be written without modifying files.
 
+        Notes
+        -----
         Each file is reported as it is tagged.  Files that cannot be tagged are
         left unchanged and listed in a RuntimeError once the others are done;
         an unreachable SVO raises
@@ -530,13 +532,21 @@ class Filters:
             ``False`` matches names only, from ``index.json``, without fetching
             any ``properties.json``.
 
+        Returns
+        -------
+        pandas.DataFrame
+            Sorted by facility, instrument and pivot, with ``facility``,
+            ``instrument``, ``band`` and the property columns;
+            ``.attrs["units"]`` gives units, ``.attrs["errors"]`` lists
+            instruments whose properties could not be read, and
+            ``.attrs["gaps"]`` lists instruments NJM serves no
+            ``properties.json`` for.
+
+        Notes
+        -----
         Names are matched in ``index.json`` first, so ``properties.json`` is
         fetched only for instruments that can still match (at most six requests
-        at a time; cached).  Returns a DataFrame sorted by facility, instrument and
-        pivot, with ``facility``, ``instrument``, ``band`` and the property
-        columns; ``.attrs["units"]`` gives units, ``.attrs["errors"]`` lists
-        instruments whose properties could not be read, and ``.attrs["gaps"]``
-        lists instruments NJM serves no ``properties.json`` for.
+        at a time; cached).
         """
         return cls._catalogue(filter_root, offline=offline).search(
             text, facility=facility, instrument=instrument, band=band, wavelength=wavelength,

@@ -237,7 +237,7 @@ def clean_model_dir(
     KEY: Detects units from a random sample first (default 10%), then applies uniformly.
     
     Args:
-        model_dir: Directory containing *.txt spectrum files
+        model_dir: Directory containing ``*.txt`` spectrum files
         try_h5_recovery: Attempt HDF5 wavelength recovery for index grids
         rebuild_lookup: Rebuild lookup_table.csv after cleaning
         sample_fraction: Fraction of files to sample for unit detection (default 10%)

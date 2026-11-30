@@ -36,7 +36,7 @@ def recover_wavelengths_from_hdf5(model_dir: str, spec_group: str, expected_len:
     """
     Attempt to recover wavelength array from HDF5 file for index grids.
 
-    Searches every *.h5 in model_dir, in priority order:
+    Searches every ``*.h5`` in model_dir, in priority order:
       1. Direct wavelength dataset within spec_group
       2. range/x structure within spec_group
       3. Top-level wavelength arrays in the HDF5 root

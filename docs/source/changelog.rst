@@ -1108,7 +1108,7 @@ Fixed
   ``SVOSpectraGrabber.expand_window`` no longer has any effect.
 
 Version 0.5.0 (November 2026)
-----------------------------
+-----------------------------
 
 This release holds everything since 0.4.1, including the changes prepared for
 0.4.2, which was not released. Several results change (see "Wrong results

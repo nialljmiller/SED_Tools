@@ -724,16 +724,24 @@ class SED:
 
         Parameters
         ----------
-        catalog : grid name (resolved under model_root) or a model directory.
-        model_root : base stellar_models dir for resolving a bare name.
-        plot : whether to write the coverage figure.
-        out_path : plot output path.
-        filters : filter curves or instrument folders (paths, or Facility/Instrument under
+        catalog : str or Path
+            Grid name (resolved under model_root) or a model directory.
+        model_root : str or Path, optional
+            Base stellar_models dir for resolving a bare name.
+        plot : bool
+            Whether to write the coverage figure.
+        out_path : str or Path, optional
+            Plot output path.
+        filters : sequence of str or Path, optional
+            Filter curves or instrument folders (paths, or Facility/Instrument under
             the filter directory); the bands among them the grid's wavelengths do not sample
             (sed_tools.photometry.band_sampling) are listed, and returned under
             'bands_not_sampled'.
 
-        Returns the summary dict.
+        Returns
+        -------
+        dict
+            The summary dict.
         """
         from ..grids.coverage import grid_coverage
 
@@ -762,18 +770,33 @@ class SED:
 
         Parameters
         ----------
-        src : a directory of .txt spectra, or a single .txt file.
-        name : model name (defaults to the source folder name).
-        model_root : base stellar_models dir (defaults to the configured one).
-        move : move files instead of copying.
-        build_cube : build flux_cube.bin.
-        build_h5 : build the HDF5 bundle.
-        dry_run : only report how many files have parseable headers; do not copy.
-        flux_unit : the spectra's flux unit for cleaning (see
+        src : str or Path
+            A directory of .txt spectra, or a single .txt file.
+        name : str, optional
+            Model name (defaults to the source folder name).
+        model_root : str or Path, optional
+            Base stellar_models dir (defaults to the configured one).
+        move : bool
+            Move files instead of copying.
+        build_cube : bool
+            Build flux_cube.bin.
+        build_h5 : bool
+            Build the HDF5 bundle.
+        dry_run : bool
+            Only report how many files have parseable headers; do not copy.
+        flux_unit : str, optional
+            The spectra's flux unit for cleaning (see
             grids.clean.clean_model_dir); required when their headers do
             not declare one, and never used in place of a declared unit.
 
-        Returns a summary dict.  A spectrum that cleaning leaves unusable
+        Returns
+        -------
+        dict
+            A summary dict.
+
+        Notes
+        -----
+        A spectrum that cleaning leaves unusable
         stops the import (clean_model_dir's RuntimeError), and so does a Teff,
         logg or [M/H] that only some headers state (regenerate_lookup_table's
         ValueError); one that no header states (log g of a blackbody grid) gets

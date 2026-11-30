@@ -1,7 +1,7 @@
 """NJM's descriptive files about the curves it serves (index.json, properties.json, info.json): search and citations.
 
 Cached under ``<filter root>/../cache/njm/``, revalidated by ETag when ``index.json`` (rechecked daily) changes,
-and used as cached without NJM.  No curve is downloaded here: :mod:`.library` chooses sources, :mod:`.njm` fetches.
+and used as cached without NJM.  No curve is downloaded here: :mod:`.library` chooses sources, :mod:`sed_tools.filters.njm` fetches.
 """
 
 from __future__ import annotations

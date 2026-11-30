@@ -29,11 +29,11 @@ htmlcov/
 # What SED_Tools writes when run from a checkout
 # the 0.4.1 data folder (the default is now ~/.sed_tools/data)
 /data/
-# the flux cube tool's plots, trained ML models (--models-dir) and notebook 08's generated SEDs
+# the flux cube tool's plots, trained ML models (--models-dir) and output/, which no current code writes to
 plots/
 models/
 output/
-# scripts/audit_pipeline.py, and notebook 12 which runs it, write to the working directory
+# scripts/audit_pipeline.py writes these to the working directory
 audit_report.txt
 audit_summary.png
 wl_coverage.png
