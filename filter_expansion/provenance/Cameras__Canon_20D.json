@@ -1,0 +1,18 @@
+{
+ "facility": "Cameras",
+ "instrument": "Canon_20D",
+ "bands": {
+  "20D_B": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "20D_Block": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "20D_G": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "20D_R": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

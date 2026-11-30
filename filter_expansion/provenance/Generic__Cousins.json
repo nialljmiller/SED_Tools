@@ -4,7 +4,7 @@
  "bands": {
   "I": {
    "sources": "",
-   "cleaning": "The same curve as NJM's GCPD/Cousins/I_ADPS (peak-normalised overlap 0.9998, pivot 0.0 % from SVO's record Generic/Cousins.I), served here as SVO's Generic/Cousins (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+   "cleaning": "The same curve as NJM's GCPD/Cousins/I_ADPS (peak-normalised overlap 0.9998, pivot 0.0 % from SVO's record Generic/Cousins.I), served here as SVO's Generic/Cousins (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
   },
   "R": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GCPD/Cousins.R_ADPS",

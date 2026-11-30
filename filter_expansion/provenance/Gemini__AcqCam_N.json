@@ -1,0 +1,9 @@
+{
+ "facility": "Gemini",
+ "instrument": "AcqCam_N",
+ "bands": {
+  "V": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

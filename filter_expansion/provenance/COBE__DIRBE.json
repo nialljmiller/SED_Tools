@@ -1,0 +1,15 @@
+{
+ "facility": "COBE",
+ "instrument": "DIRBE",
+ "bands": {
+  "12m": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "140m": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "60m": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

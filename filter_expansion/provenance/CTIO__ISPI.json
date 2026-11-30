@@ -1,0 +1,33 @@
+{
+ "facility": "CTIO",
+ "instrument": "ISPI",
+ "bands": {
+  "Brg_id132": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "FeII_id111": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2_id125": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H_id184": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H_id44": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "I_id81": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "J_id40": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "K_id50": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Pa_id110": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

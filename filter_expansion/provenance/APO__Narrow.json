@@ -1,0 +1,27 @@
+{
+ "facility": "APO",
+ "instrument": "Narrow",
+ "bands": {
+  "Halpha_655nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_657nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_658nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_659nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_660nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_661nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Semrock_857nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "facility": "Cameras",
+ "instrument": "Canon_1DMarkII",
+ "bands": {
+  "1DMarkII_B": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "1DMarkII_R": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

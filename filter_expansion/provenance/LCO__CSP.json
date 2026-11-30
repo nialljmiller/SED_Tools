@@ -1,0 +1,12 @@
+{
+ "facility": "LCO",
+ "instrument": "CSP",
+ "bands": {
+  "Jrc1": {
+   "cleaning": "Line 1: FilterID LCO/CSP.Jrc1 -> LCO/CSP.J_old, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "V_LC9844": {
+   "cleaning": "Line 1: FilterID LCO/CSP.V_LC9844 -> LCO/CSP.V, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "facility": "Liverpool",
+ "instrument": "IOO",
+ "bands": {
+  "B": {
+   "cleaning": "Line 1: FilterID none -> Liverpool/IOO.B_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "V": {
+   "cleaning": "Line 1: FilterID none -> Liverpool/IOO.V_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "g": {
+   "cleaning": "Line 1: FilterID Liverpool/IOO.g -> Liverpool/IOO.SDSS-g_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "i": {
+   "cleaning": "Line 1: FilterID Liverpool/IOO.i -> Liverpool/IOO.SDSS-i_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "r": {
+   "cleaning": "Line 1: FilterID Liverpool/IOO.r -> Liverpool/IOO.SDSS-r_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "u": {
+   "cleaning": "Line 1: FilterID Liverpool/IOO.u -> Liverpool/IOO.SDSS-u_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "z": {
+   "cleaning": "Line 1: FilterID Liverpool/IOO.z -> Liverpool/IOO.SDSS-z_filter, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

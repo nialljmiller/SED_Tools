@@ -153,6 +153,24 @@
   "PAB_inband": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Pab | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Pab as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
    "cleaning": "SVO's record IRTF/NSFCam.Pab as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Pab__fps_votable__20261027233412.xml): the in-band part (12820.5-13133.7 A) of the filter NJM serves in full (12820.5-60000 A) as PAB from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "HMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.HMK -> IRTF/NSFCam.H, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "JMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.JMK -> IRTF/NSFCam.J, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KPMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.KPMK -> IRTF/NSFCam.Kp, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KSMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.KSMK -> IRTF/NSFCam.Ks, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "LPMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.LPMK -> IRTF/NSFCam.Lp, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "MPMK": {
+   "cleaning": "Line 1: FilterID IRTF/NSFCam.MPMK -> IRTF/NSFCam.Mp, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
   }
  }
 }

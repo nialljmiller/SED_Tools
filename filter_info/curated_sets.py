@@ -65,7 +65,8 @@ def _manifest(set_dir, added, archived, roles):
             continue
         if band not in data["bands"]:
             data["bands"].append(band)
-        data.setdefault("published_bands", {})[band] = recipe
+        if recipe:
+            data.setdefault("published_bands", {})[band] = recipe
         data.setdefault("detector_types", {})[band] = h.get("DetectorType")
         data.setdefault("detector_type_sources", {})[band] = h.get("DetectorTypeSource")
         if recipe == FILTER:

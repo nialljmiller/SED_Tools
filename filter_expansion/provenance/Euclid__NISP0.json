@@ -4,15 +4,21 @@
  "bands": {
   "H": {
    "sources": "",
-   "cleaning": "The same curve as NJM's Euclid/NISP/H_2016, served as SVO's Euclid/NISP0.H: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/H_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply')."
+   "cleaning": "The same curve as NJM's Euclid/NISP/H_2016, served as SVO's Euclid/NISP0.H: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/H_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply'). Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
   },
   "J": {
    "sources": "",
-   "cleaning": "The same curve as NJM's Euclid/NISP/J_2016, served as SVO's Euclid/NISP0.J: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/J_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply')."
+   "cleaning": "The same curve as NJM's Euclid/NISP/J_2016, served as SVO's Euclid/NISP0.J: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/J_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply'). Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
   },
   "Y": {
    "sources": "",
-   "cleaning": "The same curve as NJM's Euclid/NISP/Y_2016, served as SVO's Euclid/NISP0.Y: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/Y_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply')."
+   "cleaning": "The same curve as NJM's Euclid/NISP/Y_2016, served as SVO's Euclid/NISP0.Y: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter+optics+qe (was filter+optics+qe in the manifest, filter+optics+qe in the header): the same curve as Euclid/NISP/Y_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument' (Nill, 30 Nov 2026: 'Yes, apply'). Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Blue": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Red": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
   }
  }
 }

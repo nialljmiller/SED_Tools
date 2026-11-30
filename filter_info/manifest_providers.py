@@ -46,7 +46,7 @@ def additions(set_dir, manifest):
     out = {"published_bands": {}, "filter": {}}
     for band in manifest.get("bands") or []:
         recipe = published.get(band) or _header_recipe(set_dir / f"{band}.dat")
-        if band not in published and recipe:
+        if not published.get(band) and recipe:  # absent, or written empty before the header named its components
             out["published_bands"][band] = recipe
         if manifest.get("components") and recipe == FILTER and not _covers_filter(manifest, band):
             out["filter"][band] = f"{band}.dat"

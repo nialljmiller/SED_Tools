@@ -13,6 +13,21 @@
   "NB990_filter": {
    "cleaning": "ESO's filter-only curve for NB990 (VISTA_Filters_forETC_NB990.dat in ESO's Filters_QE_Atm_curves.tar.gz; the same curve as the set's NB990 filter component), served as SVO's ID Paranal/VISTA.NB990_filter (Nill, 30 Nov 2026: 'Check the publisher'). SVO's record of that ID, described 'VISTA NB990 filter (filter only)', holds the same curve as its full-system record Paranal/VISTA.NB990 ('Includes mirror, ccd QE and atmosphere model'), which is ESO's filter curve times 0.82-0.89 across the band; SVO's filter-only label on it is therefore wrong, and NJM serves ESO's filter curve under the ID instead.",
    "sources": "https://www.eso.org/sci/facilities/paranal/decommissioned/vircam/inst/Filters_QE_Atm_curves.tar.gz (VISTA_Filters_forETC_NB990.dat)"
+  },
+  "J": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Ks": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "NB990": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Y": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Z": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
   }
  }
 }

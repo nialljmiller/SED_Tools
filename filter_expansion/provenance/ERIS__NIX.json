@@ -1,0 +1,24 @@
+{
+ "facility": "ERIS",
+ "instrument": "NIX",
+ "bands": {
+  "Br-a-cont": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.Br-a-cont -> Paranal/ERIS.Br-a-cont, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Br-a": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.Br-a -> Paranal/ERIS.Br-a, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Br-g": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.Br-g -> Paranal/ERIS.Br-g, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2-cont": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.H2-cont -> Paranal/ERIS.H2_cont, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "IB-2p42": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.IB-2p42 -> Paranal/ERIS.IB242, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "IB-2p48": {
+   "cleaning": "Line 1: FilterID ERIS/NIX.IB-2p48 -> Paranal/ERIS.IB248, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

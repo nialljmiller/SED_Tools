@@ -1,0 +1,9 @@
+{
+ "facility": "Cameras",
+ "instrument": "Nikon_D3000",
+ "bands": {
+  "D3000_Block": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

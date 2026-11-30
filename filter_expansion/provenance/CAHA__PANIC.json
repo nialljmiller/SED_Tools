@@ -1,0 +1,27 @@
+{
+ "facility": "CAHA",
+ "instrument": "PANIC",
+ "bands": {
+  "Brgamma": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "J": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Ks": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Y": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Z": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

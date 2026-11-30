@@ -1,0 +1,66 @@
+{
+ "facility": "WHT",
+ "instrument": "INGRID",
+ "bands": {
+  "BRG_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.BRG_COLD -> WHT/INGRID.Brg, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "BRG_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.BRG_WARM -> WHT/INGRID.Brg_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "FEII_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.FEII_COLD -> WHT/INGRID.FeII, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "FEII_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.FEII_WARM -> WHT/INGRID.FeII_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2V10_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.H2V10_COLD -> WHT/INGRID.H2-1, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2V10_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.H2V10_WARM -> WHT/INGRID.H2-1_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2V21_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.H2V21_COLD -> WHT/INGRID.H2-2, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H2V21_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.H2V21_WARM -> WHT/INGRID.H2-2_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "HCONT_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.HCONT_COLD -> WHT/INGRID.Hcont, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "HCONT_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.HCONT_WARM -> WHT/INGRID.Hcont_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "H_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.H_WARM -> WHT/INGRID.H, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "JCONT_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.JCONT_WARM -> WHT/INGRID.Jcont_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "J_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.J_WARM -> WHT/INGRID.J, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KCONT_COLD": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.KCONT_COLD -> WHT/INGRID.Kcont, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KCONT_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.KCONT_WARM -> WHT/INGRID.Kcont_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KSBARR_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.KSBARR_WARM -> WHT/INGRID.Ksbarr, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "KS_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.KS_WARM -> WHT/INGRID.Ks, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "K_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.K_WARM -> WHT/INGRID.K, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "PAB_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.PAB_WARM -> WHT/INGRID.Pab_w, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Z_WARM": {
+   "cleaning": "Line 1: FilterID WHT/INGRID.Z_WARM -> WHT/INGRID.Z, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "facility": "SPHERE",
+ "instrument": "IRDIS",
+ "bands": {
+  "D_ND_H23_H2": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "D_ND_H23_H3": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "ND0p0": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "ND1p0": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "ND2p0": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "ND3p5": {
+   "cleaning": "Line 1: FilterID from the set and band name (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

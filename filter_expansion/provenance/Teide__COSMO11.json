@@ -1,0 +1,12 @@
+{
+ "facility": "Teide",
+ "instrument": "COSMO11",
+ "bands": {
+  "Ch1": {
+   "cleaning": "Line 1: FilterID Teide/COSMO11.Ch1 -> COSMOSOMAS/COSMO11.Ch1, SVO's ID of the same curve; Sources from SVO's archived record of its FilterID; Components from SVO's record (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Ch2": {
+   "cleaning": "Line 1: FilterID Teide/COSMO11.Ch2 -> COSMOSOMAS/COSMO11.Ch2, SVO's ID of the same curve; Sources from SVO's archived record of its FilterID; Components from SVO's record (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

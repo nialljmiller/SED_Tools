@@ -3,7 +3,106 @@
  "instrument": "Megaprime",
  "bands": {
   "Halpha_off_old": {
-   "cleaning": "Components filter+optics+qe+instrument (was none in the manifest, none in the header): the curve divided by Halpha_off_old_fil equals NJM's optics times QE components (0.560-0.563), as for its siblings; SVO's sibling records say Filter + CCD + Instrument + Other optical components (Nill, 25 Nov 2026, Q33)."
+   "cleaning": "Components filter+optics+qe+instrument (was none in the manifest, none in the header): the curve divided by Halpha_off_old_fil equals NJM's optics times QE components (0.560-0.563), as for its siblings; SVO's sibling records say Filter + CCD + Instrument + Other optical components (Nill, 25 Nov 2026, Q33). Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "CN_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "CaHK": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_off_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_off_old_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_on": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "Halpha_on_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "NB920": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "NB920_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "OIII": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "OIII_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "OIII_off": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "OIII_off_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "TiO": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "TiO_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "g": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "gS": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "gS_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "g_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "gri": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "i": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "iS": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "iS2": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "iS2_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "iS_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "i_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "r": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "rS": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "rS_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "r_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "uS_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "u_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "zS_fil": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
   }
  }
 }

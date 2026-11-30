@@ -1,0 +1,15 @@
+{
+ "facility": "Palomar",
+ "instrument": "ZTF",
+ "bands": {
+  "g": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "i": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  },
+  "r": {
+   "cleaning": "Line 1: Sources from its info.json (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

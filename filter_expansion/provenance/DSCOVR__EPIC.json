@@ -1,0 +1,9 @@
+{
+ "facility": "DSCOVR",
+ "instrument": "EPIC",
+ "bands": {
+  "340nm": {
+   "cleaning": "Line 1: Sources from SVO's archived record of its FilterID (Nill, 30 Nov 2026: line 1 complete)."
+  }
+ }
+}

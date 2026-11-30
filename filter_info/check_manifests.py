@@ -34,6 +34,7 @@ from sed_tools.filters.manifest import set_problems
 
 from .components_corrections import problems as components_problems
 from .manifest_providers import problems as provider_problems
+from .line1_fill import problems as line1_problems
 from .negative_transmissions import problems as negative_problems
 from .numeric_duplicates import problems as duplicate_problems
 from .set_manifests import problems as manifest_missing
@@ -92,6 +93,8 @@ def main(argv):
     found = list(problems(filters_dir, claims))
     # Two band names holding one curve at different decimal precision (Nill, 25 Nov 2026): reported, not yet fatal,
     # while the cases found are with Nill. Byte-identical copies are the 29 Oct dedupe's class.
+    for message in line1_problems(filters_dir):  # line 1 complete (Nill, 30 Nov 2026): reported while cases are with Nill
+        print(f"WARNING {message}", file=sys.stderr)
     for set_dir in sorted(p for p in filters_dir.glob("*/*") if p.is_dir()):
         manifest = set_dir / "manifest.json"
         doc = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
