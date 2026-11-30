@@ -41,8 +41,7 @@ sed-tools grids --help
 
 Option 3 shows what `sed-tools filters-info` shows, for an instrument picked
 from the lists. Option 4 asks the composition questions that follow a
-download. In 0.4.1 the filter options were 1 and 2 only; hence 0.4.1's options
-3–12 are now 5–14.
+download.
 
 The menu is shown again once a workflow ends or fails, and Ctrl-C during a
 workflow returns to it.

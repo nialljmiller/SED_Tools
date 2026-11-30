@@ -13,8 +13,7 @@ serves data that SED_Tools has already prepared:
   file as MESA's) and `sun/sun_flam.csv`.
 
 Its website lists the served grids and filter sets, with each instrument's
-band properties, references and licence. It is a data archive; these pages are
-the manual.
+band properties, references and licence; these pages are the manual.
 
 The mirror is optional. Everything works without it, from installed copies
 and the other sources, as described below. However, it is a single server, and

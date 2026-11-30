@@ -37,7 +37,7 @@ GitHub Actions runs the suite on Python 3.10, 3.12 and 3.14 for every push to
 
 ## Line coverage
 
-Every line of `sed_tools/` is run by the suite (Nill, 24 Nov 2026). Code that
+Every line of `sed_tools/` is run by the suite. Code that
 no input can reach is removed, not exempted. A new line gets a row in an
 existing table, not a new test function.
 
@@ -69,9 +69,6 @@ still match byte for byte, except the files listed in `TOLERANT` in
 `tests/test_golden.py` (the flux cubes, the interpolated spectra and the band
 quantities), whose last bits differ between platforms. Their headers and text
 must be identical, and their numbers equal to within a relative 1e-9 (`RTOL`).
-Linux differs from the recording by at most 1.7e-14, whereas the smallest error
-golden must catch (the AB zero point 3631 Jy read as 3630 Jy) moves a
-magnitude by 8e-6.
 
 The `public_interface` case records Python's own text (argparse help and
 `inspect` signatures), which differs between Python versions. Hence, it runs
@@ -82,7 +79,7 @@ A failure means that the code now gives a different answer. The cause must be
 found, and `expected/` must not be edited. Re-recording is the maintainer's
 decision.
 [tests/golden/README.md](https://github.com/nialljmiller/SED_Tools/blob/main/tests/golden/README.md)
-has the details.
+has the details, including why that tolerance is safe.
 
 ## Filter labels
 

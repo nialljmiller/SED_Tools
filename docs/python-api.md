@@ -93,7 +93,7 @@ combined = SED.combine(["bbody", "Husfeld"], output="bb_husfeld_api")
 
 `import_grid(src, name=None, model_root=None, move=False, build_cube=True,
 build_h5=True, dry_run=False, flux_unit=None)` and `combine(catalogs,
-output="combined_models", model_root=None)` do what
+output="combined_models", model_root=None, visualization=True)` do what
 `sed-tools import` and `sed-tools combine` do ([Spectral grids](grids.md)).
 `SED.ml_completer()` and `SED.ml_generator()` return the machine-learning
 tools ([Machine learning](ml.md)).
@@ -165,8 +165,8 @@ than `~/.sed_tools/data/filters`.
 | `compose(instrument, components, atmosphere=None, bands=None, detector_type=None, ...)` | Compose components of an installed set |
 | `combine(output, *inputs, facility=None, instrument=None, on_conflict="rename")` | Combine sets into one MESA instrument folder |
 | `tag_detector_types(path=None, force=False, dry_run=False)` | Tag `DetectorType` in place |
-| `correct_detector_type(target, detector_type, bands=None)` | Relabel curves |
-| `convert_detector_type(target, detector_type, bands=None)` | Relabel and convert curves |
+| `correct_detector_type(path, detector_type, bands=None)` | Relabel curves |
+| `convert_detector_type(path, detector_type, bands=None)` | Relabel and convert curves |
 | `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set |
 | `search(...)`, `cite(...)`, `citations(...)`, `plot(...)` | Search the catalogue, cite, plot |
 | `fetch_vega()` | NJM's Vega spectrum; returns its path |
