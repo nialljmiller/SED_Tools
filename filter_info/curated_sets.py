@@ -84,14 +84,22 @@ def main(argv=None):
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--apply", type=Path, metavar="BACKUP_DIR")
+    ap.add_argument("--set", nargs="+", default=(), help="apply only the entries of these sets")
     args = ap.parse_args(argv)
     spec = json.loads(SPEC.read_text())
+    if args.set:
+        spec = {"bands": [e for e in spec["bands"] if e["set"] in args.set],
+                "instruments": {k: v for k, v in spec.get("instruments", {}).items() if k in args.set},
+                "notes": {k: v for k, v in spec.get("notes", {}).items() if k in args.set}}
     filters = args.data_dir.resolve() / "filters"
     touched = {}
     for e in spec["bands"]:
         set_dir = filters / e["set"]
         target = set_dir / ("components/" + e["role"] if e.get("role") else "") / f"{e['band']}.dat"
         source = set_dir / f"{e['from_band']}.dat" if e.get("from_band") else ROOT / e["file"]
+        if e.get("from_band") and target.exists():
+            print(f"{e['set']}/{e['band']}: kept, already served")  # the old curve was kept before; never overwrite it
+            continue
         print(f"{e['set']}/{e['band']}{' (' + e['role'] + ')' if e.get('role') else ''}: "
               f"{'replaces' if target.exists() else 'new'}, from {source.relative_to(ROOT) if source.is_relative_to(ROOT) else source}"
               f"{'' if e.get('index', True) else ', not in the MESA index'}")
@@ -140,6 +148,8 @@ def main(argv=None):
         record = json.loads(raw)
         ind = next(i for i in (2, 1) if json.dumps(record, indent=i, ensure_ascii=False) + "\n" == raw)
         for key, value in (text.items() if isinstance(text, dict) else [("notes", text)]):
+            if key == "notes" and value in (record.get("notes") or ""):
+                continue
             if key == "notes":
                 record["notes"] = (record.get("notes") or "").rstrip() + (" " if record.get("notes") else "") + value
             else:

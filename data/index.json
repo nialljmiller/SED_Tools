@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T19:29:06.395005",
+  "generated": "2026-11-30T21:05:58.730530",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -8,7 +8,7 @@
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
     "total_facilities": 228,
-    "total_filters": 12702
+    "total_filters": 12705
   },
   "models": [
     "Husfeld",
@@ -25829,7 +25829,7 @@
           },
           "VISTA": {
             "name": "VISTA",
-            "filter_count": 13,
+            "filter_count": 16,
             "filters": [
               "H",
               "H_filter",
@@ -25838,32 +25838,35 @@
               "Ks",
               "Ks_filter",
               "NB118",
+              "NB118_filter",
               "NB980",
+              "NB980_filter",
               "NB990",
+              "NB990_filter",
               "Y",
               "Y_filter",
               "Z",
               "Z_filter"
             ],
             "published_paths": {
-              "filter": 5,
+              "filter": 8,
               "filter+instrument+atmosphere": 1,
               "filter+optics+instrument+atmosphere": 6,
               "filter+optics+qe+atmosphere": 1
             },
             "detector_types": {
-              "photon": 13
+              "photon": 16
             },
             "separate_components": {
-              "filter": 13,
-              "optics": 13,
-              "qe": 13
+              "filter": 16,
+              "optics": 16,
+              "qe": 16
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 594373,
-            "size_human": "580.44 KB",
+            "size_bytes": 620859,
+            "size_human": "606.31 KB",
             "description": "VISTA VIRCAM ZYJHKs and narrow-band filters, full and filter-only",
             "svo_instruments": [
               "Paranal/VISTA"
@@ -33134,7 +33137,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T19:25:44Z",
+        "generated": "2026-11-30T21:04:34Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,
