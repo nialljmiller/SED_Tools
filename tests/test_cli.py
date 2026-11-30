@@ -1069,6 +1069,8 @@ def downloads_use_the_fetch_key(t):
     answer(t.mp, "1", "1", "y", "n", "q")
     assert cli.run_filters_flow(str(t.tmp)) == 0
     assert fetched == ["Gaia/DR2"]
+    out = t.capsys.readouterr().out  # an SVO-only set: From names SVO, and NJM's 'does not serve' is not shown
+    assert "  From       : SVO\n" in out and "Licence" not in out
 
 
 @menu_row

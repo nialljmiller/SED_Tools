@@ -341,11 +341,16 @@ def bibtex_citations_raise_when_a_target_failed(t):
     assert "[filters] A/B: not cached" in filters.cite("A/B", format="text")
 
 
-@row
-def plot_warns_when_njm_cannot_resolve_an_instrument_name(t):
+PLOT_NOTICE = {"plot_warns_when_njm_cannot_resolve_an_instrument_name": True,  # whether NJM's catalogue lists it
+               "plot_fetches_a_set_njm_never_listed_without_a_notice": False}
+
+
+def _plot_notice(t, njms):
+    from sed_tools.filters.library import FilterLibrary
     from sed_tools.filters.njm_catalogue import CatalogueError
 
     filters = filters_api(t)
+    t.mp.setattr(FilterLibrary, "_bundled", {"Fac": {"instruments": {"Cam": {"bands": ["g"]}}}} if njms else {})
     fetched = t.tmp / "fetched" / "Fac" / "Cam"
     fetched.mkdir(parents=True)
     (fetched / "g.dat").write_text("Wavelength,Transmission\n4000,0\n4500,1\n5000,0\n")
@@ -355,7 +360,8 @@ def plot_warns_when_njm_cannot_resolve_an_instrument_name(t):
     with _api_warnings(t):
         chosen = filters._plot_bands(("Fac/Cam",), None, catalogue, fetch=True)
     assert chosen == [("Fac", "Cam", "g", fetched)]
-    assert "NJM does not serve Fac/Cam; fetching Fac/Cam under the name given" in t.caplog.text
+    # A set NJM never listed was shown with its other source, so NJM not serving it is no news.
+    assert ("NJM does not serve Fac/Cam; fetching Fac/Cam under the name given" in t.caplog.text) == njms
 
 
 @row
@@ -1002,5 +1008,6 @@ def config_menu_takes_any_other_answer_as_a_path(t):
 
 def test_api(rows):
     rows(UNKNOWN_SOURCE, _unknown_source)
+    rows(PLOT_NOTICE, _plot_notice)
     rows(SCENARIOS)
     rows(CONFIG_KEEPS, _config_menu_keeps)

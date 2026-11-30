@@ -205,7 +205,7 @@ class FilterLibrary:
         # An NJM outage is announced once per process by the NJM client, not again for each instrument; an
         # instrument NJM's catalogue does not list was never NJM's, so trying the next source is no news.
         expected = njm_directory is None and (_njm_outage(reason) or (
-            reason == _NJM_NOT_SERVED and self._njm_spelling(facility, instrument) is None))
+            reason == _NJM_NOT_SERVED and self._never_njms(facility, instrument)))
         if next_source and (beside or not expected):
             logger.warning("NJM cannot provide %s/%s (%s); trying %s", facility, instrument, reason, next_source)
         if builder is not None:
@@ -697,6 +697,10 @@ class FilterLibrary:
         fac = match_name(facility, self._bundled)
         inst = match_name(instrument, self._bundled[fac]["instruments"]) if fac else None
         return (fac, inst) if inst else None
+
+    def _never_njms(self, facility, instrument):
+        """Whether NJM's catalogue does not list the instrument, so that NJM not serving it is no news to report."""
+        return self._njm_spelling(facility, instrument) is None
 
     def _bundled_record(self, facility, instrument):
         """The bundled catalogue's record of an instrument (names matched as :meth:`_njm_spelling` does), or None."""

@@ -730,6 +730,8 @@ class Filters:
     @classmethod
     def _installed_or_fetched(cls, fac, inst, filter_root, catalogue, fetch) -> Tuple[str, str, Path]:
         """``(facility, instrument, directory)`` of an installed instrument (names ignore case), else fetched."""
+        from ..filters.library import FilterLibrary
+
         root = Path(filter_root or cls._filter_root)
         for d in (root / fac / inst, *root.glob("*/*")):
             if (d.is_dir() and (d.parent.name.casefold(), d.name.casefold()) == (fac.casefold(), inst.casefold())
@@ -740,7 +742,8 @@ class Filters:
         try:
             served = catalogue.resolve(fac, inst)
         except CatalogueError as exc:
-            logger.warning("%s; fetching %s/%s under the name given", exc, fac, inst)
+            if not FilterLibrary(root)._never_njms(fac, inst):  # else the listing named its other source
+                logger.warning("%s; fetching %s/%s under the name given", exc, fac, inst)
         else:
             fac, inst = served["facility"], served["instrument"]
         return fac, inst, cls._fetch_published(fac, inst, filter_root=filter_root)
