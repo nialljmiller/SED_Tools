@@ -4,8 +4,8 @@
 from sed_tools.api import SED, Filters
 ```
 
-The API does everything the command line does, and furthermore provides the
-building blocks for your own pipelines. Every name in `sed_tools.__all__` is
+The API does what the command line does, and also provides the building
+blocks for your own pipelines. Every name in `sed_tools.__all__` is
 documented by its docstring (`help(SED.fetch)`), and the
 [Sphinx sources](https://github.com/nialljmiller/SED_Tools/tree/main/docs/source)
 build a reference from these.
@@ -41,12 +41,12 @@ sed = SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, log
 `fetch(catalog, source=None, teff_min=None, ..., metallicity_max=None,
 workers=5, clean=True, model_root=None, flux_unit=None)` downloads, converts
 and builds the grid, prints the MESA lines and returns a `SED`. However, a grid
-taken from SVO is downloaded whole and not built; hence `sed-tools rebuild
---grids NAME` must be run before `SED.local`.
+taken from SVO is downloaded whole and not built; hence `sed-tools rebuild --grids
+NAME` must be run before `SED.local`.
 
 The rules for partial downloads are given in [Spectral grids](grids.md). For a
-grid split into variants, the variant or the all-axes cube is loaded with
-`SED.local` afterwards. `flux_unit` gives the unit of spectra that do not
+grid split into variants, the variant or the all-axes cube must then be loaded
+with `SED.local`. `flux_unit` gives the unit of spectra that do not
 declare one (the `--flux-unit` choices).
 
 ### Loading and interpolating
