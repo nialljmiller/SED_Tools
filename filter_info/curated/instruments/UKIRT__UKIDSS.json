@@ -1,0 +1,71 @@
+{
+  "short_description": "UKIRT/UKIDSS as SVO lists it: 5 bands, the same curves as NJM's UKIRT/WFCAM",
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry.",
+  "description": "WFCAM is the wide-field near-infrared camera on UKIRT and the camera used for UKIDSS. These bands are the Z, Y, J, H and K passbands of the WFCAM photometric system published by Hewett et al.",
+  "facility_description": "The United Kingdom Infrared Telescope (UKIRT) is a 3.8 m infrared telescope on Mauna Kea, and WFCAM is its wide-field camera.",
+  "links": [
+    {
+      "url": "http://casu.ast.cam.ac.uk/surveys-projects/wfcam/",
+      "label": "WFCAM at CASU",
+      "source": "CASU"
+    },
+    {
+      "url": "http://casu.ast.cam.ac.uk/surveys-projects/wfcam/technical/filter-set",
+      "label": "WFCAM filter set",
+      "source": "CASU"
+    },
+    {
+      "url": "http://www.ukidss.org/technical/photom/photom.html",
+      "label": "WFCAM ZYJHK transmission tables",
+      "source": "UKIDSS"
+    },
+    {
+      "url": "http://www.ukidss.org/archive/archive.html",
+      "label": "Citing UKIDSS",
+      "source": "UKIDSS"
+    },
+    {
+      "url": "http://wsa.roe.ac.uk/pubs.html",
+      "label": "WSA citation wording",
+      "source": "WFAU"
+    },
+    {
+      "url": "http://wsa.roe.ac.uk/policy.html",
+      "label": "WSA data policy",
+      "source": "WFAU"
+    },
+    {
+      "url": "https://arxiv.org/abs/astro-ph/0601592",
+      "label": "Hewett et al. 2006 passbands",
+      "source": "arXiv"
+    }
+  ],
+  "references": [
+    "bibcode:2006MNRAS.367..454H",
+    "doi:10.1111/j.1365-2966.2005.09969.x",
+    "doi:10.1051/0004-6361:20066514",
+    "bibcode:2007MNRAS.379.1599L",
+    "bibcode:2008MNRAS.384..637H",
+    "bibcode:2009MNRAS.394..675H"
+  ],
+  "acknowledgements": [
+    {
+      "for": "UKIDSS (UKIRT Infrared Deep Sky Survey)",
+      "text": "The UKIDSS project is defined in Lawrence et al (2007). UKIDSS uses the UKIRT Wide Field Camera (WFCAM; Casali et al, 2007). The photometric system is described in Hewett et al (2006), and the calibration is described in Hodgkin et al. (2009). The pipeline processing and science archive are described in Irwin et al (2009, in prep) and Hambly et al (2008).",
+      "url": "http://www.ukidss.org/archive/archive.html",
+      "references": [
+        "bibcode:2007MNRAS.379.1599L",
+        "doi:10.1051/0004-6361:20066514",
+        "bibcode:2006MNRAS.367..454H",
+        "bibcode:2008MNRAS.384..637H",
+        "bibcode:2009MNRAS.394..675H"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"The overwhelming majority of e-prints are submitted using the arXiv perpetual non-exclusive license, which does not grant further reuse permissions directly. In these cases you will need to contact the author directly with your request.\"",
+    "url": "https://info.arxiv.org/help/license/reuse.html"
+  }
+}

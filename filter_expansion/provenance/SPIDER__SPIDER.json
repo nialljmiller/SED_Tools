@@ -1,0 +1,18 @@
+{
+ "facility": "SPIDER",
+ "instrument": "SPIDER",
+ "bands": {
+  "150GHz": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=SPIDER/SPIDER.150GHz | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record SPIDER/SPIDER.150GHz as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/2020SPIE11453E..2FS/abstract",
+   "cleaning": "SVO's record SPIDER/SPIDER.150GHz as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/SPIDER_SPIDER.150GHz__fps_votable__20261027194412.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Its rows are written in increasing wavelength (SVO lists them in decreasing wavelength); MESA's integrals need increasing wavelength."
+  },
+  "280GHz": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=SPIDER/SPIDER.280GHz | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record SPIDER/SPIDER.280GHz as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/2020SPIE11453E..2FS/abstract",
+   "cleaning": "SVO's record SPIDER/SPIDER.280GHz as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/SPIDER_SPIDER.280GHz__fps_votable__20261027194414.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Its rows are written in increasing wavelength (SVO lists them in decreasing wavelength); MESA's integrals need increasing wavelength."
+  },
+  "90GHz": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=SPIDER/SPIDER.90GHz | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record SPIDER/SPIDER.90GHz as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/2020SPIE11453E..2FS/abstract",
+   "cleaning": "SVO's record SPIDER/SPIDER.90GHz as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/SPIDER_SPIDER.90GHz__fps_votable__20261027194416.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Its rows are written in increasing wavelength (SVO lists them in decreasing wavelength); MESA's integrals need increasing wavelength."
+  }
+ }
+}

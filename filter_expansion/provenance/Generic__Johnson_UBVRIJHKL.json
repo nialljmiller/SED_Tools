@@ -1,0 +1,54 @@
+{
+ "facility": "Generic",
+ "instrument": "Johnson_UBVRIJHKL",
+ "bands": {
+  "B": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.B | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.B as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.B as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_UBVRIJHKL.B__fps_votable__20261027190918.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "H": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.H | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.H as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/1988PASP..100.1134B",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.H as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_UBVRIJHKL.H__fps_votable__20261027190920.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "I": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/I (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.I), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "J": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/J (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.J), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "K": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.K as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.K as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_UBVRIJHKL.K__fps_votable__20261027190922.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "LI": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.LI | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.LI as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.LI as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/Generic_Johnson_UBVRIJHKL.LI__fps_votable__20261027224324.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "LII": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.LII | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.LII as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.LII as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_UBVRIJHKL.LII__fps_votable__20261027190925.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "M": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/M (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.M), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_UBVRIJHKL.N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_UBVRIJHKL.N as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+   "cleaning": "SVO's record Generic/Johnson_UBVRIJHKL.N as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/Generic_Johnson_UBVRIJHKL.N__fps_votable__20261027224328.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "R": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/R (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.R), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "U": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/U (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.U), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "V": {
+   "sources": "MESA colors_data r26.04.1 Generic/Johnson; originally the SVO Filter Profile Service",
+   "cleaning": "The same curve as NJM's Generic/Johnson/V (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Generic/Johnson_UBVRIJHKL.V), served here as SVO's Generic/Johnson_UBVRIJHKL (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

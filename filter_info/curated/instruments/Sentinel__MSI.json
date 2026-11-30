@@ -1,0 +1,4 @@
+{
+  "short_description": "Sentinel/MSI as SVO lists it: 26 bands",
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+}

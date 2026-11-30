@@ -1,0 +1,82 @@
+{
+ "facility": "Special",
+ "instrument": "Meteor",
+ "bands": {
+  "A1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.A1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.A1 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.A1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.A1__fps_votable__20261027194500.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "BFeO": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.BFeO | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.BFeO as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.BFeO as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.BFeO__fps_votable__20261027194502.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Bb": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Bb | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.Bb as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.Bb as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.Bb__fps_votable__20261027194504.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Bm": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Bm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.Bm as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.Bm as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.Bm__fps_votable__20261027194507.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Br": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Br | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.Br as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.Br as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.Br__fps_votable__20261027194509.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "C1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.C1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.C1 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.C1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.C1__fps_votable__20261027194511.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "C2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.C2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.C2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.C2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.C2__fps_votable__20261027194513.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "D1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.D1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.D1 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.D1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.D1__fps_votable__20261027194516.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F1a": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F1a | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.F1a as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.F1a as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.F1a__fps_votable__20261027194518.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F1b": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F1b | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.F1b as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.F1b as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.F1b__fps_votable__20261027194520.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.F2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.F2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.F2__fps_votable__20261027194523.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "H2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.H2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.H2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.H2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.H2__fps_votable__20261027194525.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "M1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.M1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.M1 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.M1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.M1__fps_votable__20261027194527.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "M2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.M2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.M2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.M2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.M2__fps_votable__20261027194529.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "N2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.N2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.N2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.N2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.N2__fps_votable__20261027194532.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "O2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.O2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.O2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.O2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.O2__fps_votable__20261027194534.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "R1a": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.R1a | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.R1a as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.R1a as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.R1a__fps_votable__20261027194536.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "R1b": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.R1b | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.R1b as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.R1b as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.R1b__fps_votable__20261027194538.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "S2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.S2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Special/Meteor.S2 as archived on 2026-10-27",
+   "cleaning": "SVO's record Special/Meteor.S2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Special_Meteor.S2__fps_votable__20261027194541.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

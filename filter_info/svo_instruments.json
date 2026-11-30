@@ -1,11 +1,11 @@
 {
  "counts": {
-  "held": 535,
-  "not held": 14,
-  "partial": 85,
-  "split": 16
+  "held": 543,
+  "not held": 8,
+  "partial": 84,
+  "split": 15
  },
- "generated": "2026-11-28T00:29:21Z",
+ "generated": "2026-11-30T18:17:17Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -857,8 +857,17 @@
   "Generic/Bessell_JHKLM": [
    "Generic/Bessell_JHKLM"
   ],
+  "Generic/Cousins": [
+   "Generic/Cousins"
+  ],
   "Generic/Johnson": [
    "Generic/Johnson"
+  ],
+  "Generic/Johnson_13col": [
+   "Generic/Johnson_13col"
+  ],
+  "Generic/Johnson_UBVRIJHKL": [
+   "Generic/Johnson_UBVRIJHKL"
   ],
   "Generic/MKO": [],
   "Generic/Stromgren": [
@@ -868,6 +877,9 @@
    "Generic/UCM"
   ],
   "Generic/USNO": [],
+  "Geneva/Geneva": [
+   "Geneva/Geneva"
+  ],
   "GeoEye/GIS": [
    "GeoEye/GIS"
   ],
@@ -1121,6 +1133,9 @@
   ],
   "JWST/NIRCam": [
    "JWST/NIRCam"
+  ],
+  "JWST/NIRCam2025": [
+   "JWST/NIRCam2025"
   ],
   "JWST/NIRISS": [
    "JWST/NIRISS"
@@ -1771,6 +1786,9 @@
   "QUIET/QUIET": [
    "QUIET/QUIET"
   ],
+  "QUIJOTE/MFI": [
+   "QUIJOTE/MFI"
+  ],
   "QuickBird/BGIS2": [
    "QuickBird/BGIS2"
   ],
@@ -1858,6 +1876,9 @@
   ],
   "SPHERE/IRDIS": [],
   "SPHERE/ZIMPOL": [],
+  "SPIDER/SPIDER": [
+   "SPIDER/SPIDER"
+  ],
   "SPOT/NAOMI6": [
    "SPOT/NAOMI6"
   ],
@@ -1904,6 +1925,9 @@
   ],
   "Selene/MI": [
    "Selene/MI"
+  ],
+  "Sentinel/MSI": [
+   "Sentinel/MSI"
   ],
   "Sentinel/MSI-2A": [],
   "Sentinel/MSI-2B": [],
@@ -1965,6 +1989,9 @@
   ],
   "SolarOrbiter/SoloHI": [
    "SolarOrbiter/SoloHI"
+  ],
+  "Special/Meteor": [
+   "Special/Meteor"
   ],
   "Spitzer/IRAC": [
    "Spitzer/IRAC"
@@ -2104,6 +2131,9 @@
   "UKIRT/UFTI": [
    "UKIRT/UFTI"
   ],
+  "UKIRT/UKIDSS": [
+   "UKIRT/UKIDSS"
+  ],
   "UKIRT/WFCAM": [
    "UKIRT/WFCAM"
   ],
@@ -2133,6 +2163,9 @@
   ],
   "WASP/SuperWASP": [
    "WASP/SuperWASP"
+  ],
+  "WFIRST/WFI": [
+   "WFIRST/WFI"
   ],
   "WHT/INGRID": [
    "WHT/INGRID"
@@ -58505,15 +58538,22 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Generic/Cousins/I": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "Generic/Cousins.R": {
      "capture": "20261027190844",
      "njm": {
-      "GCPD/Cousins/R_ADPS": {
+      "Generic/Cousins/R": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58524,7 +58564,7 @@
    "held_ids": 2,
    "ids": 2,
    "njm": [
-    "GCPD/Cousins"
+    "Generic/Cousins"
    ],
    "status": "held"
   },
@@ -58623,27 +58663,215 @@
    "status": "held"
   },
   "Generic/Johnson_13col": {
-   "held_ids": 0,
+   "bands": {
+    "Generic/Johnson_13col.110": {
+     "capture": "20261027190846",
+     "njm": {
+      "Generic/Johnson_13col/110": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.33": {
+     "capture": "20261027190848",
+     "njm": {
+      "Generic/Johnson_13col/33": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.35": {
+     "capture": "20261027190851",
+     "njm": {
+      "Generic/Johnson_13col/35": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.37": {
+     "capture": "20261027190853",
+     "njm": {
+      "Generic/Johnson_13col/37": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.40": {
+     "capture": "20261027190855",
+     "njm": {
+      "Generic/Johnson_13col/40": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.45": {
+     "capture": "20261027190858",
+     "njm": {
+      "Generic/Johnson_13col/45": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.52": {
+     "capture": "20261027190900",
+     "njm": {
+      "Generic/Johnson_13col/52": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.58": {
+     "capture": "20261027190902",
+     "njm": {
+      "Generic/Johnson_13col/58": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.58p": {
+     "capture": "20261027190904",
+     "njm": {
+      "Generic/Johnson_13col/58p": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.63": {
+     "capture": "20261027190907",
+     "njm": {
+      "Generic/Johnson_13col/63": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.72": {
+     "capture": "20261027190909",
+     "njm": {
+      "Generic/Johnson_13col/72": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.80": {
+     "capture": "20261027190911",
+     "njm": {
+      "Generic/Johnson_13col/80": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.86": {
+     "capture": "20261027190913",
+     "njm": {
+      "Generic/Johnson_13col/86": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Generic/Johnson_13col.99": {
+     "capture": "20261027190916",
+     "njm": {
+      "Generic/Johnson_13col/99": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 14,
    "ids": 14,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "Generic/Johnson_13col"
+   ],
+   "status": "held"
   },
   "Generic/Johnson_UBVRIJHKL": {
    "bands": {
     "Generic/Johnson_UBVRIJHKL.B": {
      "capture": "20261027190918",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/B": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.H": {
      "capture": "20261027190920",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/H": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.I": {
      "capture": "20261027224319",
      "njm": {
-      "Generic/Johnson/I": {
+      "Generic/Johnson_UBVRIJHKL/I": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58659,27 +58887,58 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Generic/Johnson_UBVRIJHKL/J": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "Generic/Johnson_UBVRIJHKL.K": {
      "capture": "20261027190922",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/K": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.LI": {
      "capture": "20261027224324",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/LI": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.LII": {
      "capture": "20261027190925",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/LII": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.M": {
      "capture": "20261027224326",
      "njm": {
-      "Generic/Johnson/M": {
+      "Generic/Johnson_UBVRIJHKL/M": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58688,7 +58947,15 @@
     },
     "Generic/Johnson_UBVRIJHKL.N": {
      "capture": "20261027224328",
-     "njm": {}
+     "njm": {
+      "Generic/Johnson_UBVRIJHKL/N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Generic/Johnson_UBVRIJHKL.R": {
      "capture": "20261027224330",
@@ -58699,15 +58966,22 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Generic/Johnson_UBVRIJHKL/R": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "Generic/Johnson_UBVRIJHKL.U": {
      "capture": "20261027224333",
      "njm": {
-      "Generic/Johnson/U": {
+      "Generic/Johnson_UBVRIJHKL/U": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58717,9 +58991,9 @@
     "Generic/Johnson_UBVRIJHKL.V": {
      "capture": "20261027224335",
      "njm": {
-      "Generic/Johnson/V": {
+      "Generic/Johnson_UBVRIJHKL/V": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58727,10 +59001,12 @@
      }
     }
    },
-   "held_ids": 6,
+   "held_ids": 12,
    "ids": 12,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Generic/Johnson_UBVRIJHKL"
+   ],
+   "status": "held"
   },
   "Generic/Stromgren": {
    "bands": {
@@ -58847,6 +59123,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Geneva/Geneva/B": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -58856,6 +59139,13 @@
       "GCPD/Geneva/B1_ADPS": {
        "compared": "as published",
        "how": "svo_aliases.json (curve)",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Geneva/Geneva/B1": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58871,6 +59161,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Geneva/Geneva/B2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -58880,6 +59177,13 @@
       "GCPD/Geneva/G_ADPS": {
        "compared": "as published",
        "how": "svo_aliases.json (curve)",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Geneva/Geneva/G": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58895,6 +59199,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Geneva/Geneva/U": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -58907,15 +59218,22 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Geneva/Geneva/V": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "Geneva/Geneva.V1": {
      "capture": "20261027224407",
      "njm": {
-      "GCPD/Geneva/V1_ADPS": {
+      "Geneva/Geneva/V1": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58926,7 +59244,7 @@
    "held_ids": 7,
    "ids": 7,
    "njm": [
-    "GCPD/Geneva"
+    "Geneva/Geneva"
    ],
    "status": "held"
   },
@@ -85280,10 +85598,362 @@
    "status": "held"
   },
   "JWST/NIRCam2025": {
-   "held_ids": 0,
+   "bands": {
+    "JWST/NIRCam2025.F070W": {
+     "capture": "20261028000150",
+     "njm": {
+      "JWST/NIRCam2025/F070W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F090W": {
+     "capture": "20261028000152",
+     "njm": {
+      "JWST/NIRCam2025/F090W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F115W": {
+     "capture": "20261028000155",
+     "njm": {
+      "JWST/NIRCam2025/F115W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F140M": {
+     "capture": "20261028000157",
+     "njm": {
+      "JWST/NIRCam2025/F140M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F150W": {
+     "capture": "20261028000159",
+     "njm": {
+      "JWST/NIRCam2025/F150W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F150W2": {
+     "capture": "20261028000202",
+     "njm": {
+      "JWST/NIRCam2025/F150W2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F162M": {
+     "capture": "20261028000204",
+     "njm": {
+      "JWST/NIRCam2025/F162M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F164N": {
+     "capture": "20261028000207",
+     "njm": {
+      "JWST/NIRCam2025/F164N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F182M": {
+     "capture": "20261028000209",
+     "njm": {
+      "JWST/NIRCam2025/F182M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F187N": {
+     "capture": "20261028000211",
+     "njm": {
+      "JWST/NIRCam2025/F187N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F200W": {
+     "capture": "20261028000213",
+     "njm": {
+      "JWST/NIRCam2025/F200W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F210M": {
+     "capture": "20261028000216",
+     "njm": {
+      "JWST/NIRCam2025/F210M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F212N": {
+     "capture": "20261028000218",
+     "njm": {
+      "JWST/NIRCam2025/F212N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F250M": {
+     "capture": "20261028000220",
+     "njm": {
+      "JWST/NIRCam2025/F250M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F277W": {
+     "capture": "20261028000223",
+     "njm": {
+      "JWST/NIRCam2025/F277W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F300M": {
+     "capture": "20261028000225",
+     "njm": {
+      "JWST/NIRCam2025/F300M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F322W2": {
+     "capture": "20261028000227",
+     "njm": {
+      "JWST/NIRCam2025/F322W2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F323N": {
+     "capture": "20261028000230",
+     "njm": {
+      "JWST/NIRCam2025/F323N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F335M": {
+     "capture": "20261028000232",
+     "njm": {
+      "JWST/NIRCam2025/F335M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F356W": {
+     "capture": "20261028000234",
+     "njm": {
+      "JWST/NIRCam2025/F356W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F360M": {
+     "capture": "20261028000237",
+     "njm": {
+      "JWST/NIRCam2025/F360M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F405N": {
+     "capture": "20261028000239",
+     "njm": {
+      "JWST/NIRCam2025/F405N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F410M": {
+     "capture": "20261028000241",
+     "njm": {
+      "JWST/NIRCam2025/F410M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F430M": {
+     "capture": "20261028000243",
+     "njm": {
+      "JWST/NIRCam2025/F430M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F444W": {
+     "capture": "20261028000246",
+     "njm": {
+      "JWST/NIRCam2025/F444W": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F460M": {
+     "capture": "20261028000248",
+     "njm": {
+      "JWST/NIRCam2025/F460M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F466N": {
+     "capture": "20261028000250",
+     "njm": {
+      "JWST/NIRCam2025/F466N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F470N": {
+     "capture": "20261028000253",
+     "njm": {
+      "JWST/NIRCam2025/F470N": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "JWST/NIRCam2025.F480M": {
+     "capture": "20261028000255",
+     "njm": {
+      "JWST/NIRCam2025/F480M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 29,
    "ids": 29,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "JWST/NIRCam2025"
+   ],
+   "status": "held"
   },
   "JWST/NIRISS": {
    "bands": {
@@ -119465,10 +120135,86 @@
    "status": "partial"
   },
   "QUIJOTE/MFI": {
-   "held_ids": 0,
+   "bands": {
+    "QUIJOTE/MFI.11GHz_H1": {
+     "capture": "20261027193921",
+     "njm": {
+      "QUIJOTE/MFI/11GHz_H1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "QUIJOTE/MFI.11GHz_H3": {
+     "capture": "20261027193924",
+     "njm": {
+      "QUIJOTE/MFI/11GHz_H3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "QUIJOTE/MFI.13GHz_H1": {
+     "capture": "20261027193926",
+     "njm": {
+      "QUIJOTE/MFI/13GHz_H1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "QUIJOTE/MFI.13GHz_H3": {
+     "capture": "20261027193928",
+     "njm": {
+      "QUIJOTE/MFI/13GHz_H3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "QUIJOTE/MFI.17GHz_H2": {
+     "capture": "20261027193930",
+     "njm": {
+      "QUIJOTE/MFI/17GHz_H2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "QUIJOTE/MFI.19GHz_H2": {
+     "capture": "20261027193933",
+     "njm": {
+      "QUIJOTE/MFI/19GHz_H2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 6,
    "ids": 6,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "QUIJOTE/MFI"
+   ],
+   "status": "held"
   },
   "QuickBird/BGIS2": {
    "bands": {
@@ -124679,10 +125425,50 @@
    "status": "held"
   },
   "SPIDER/SPIDER": {
-   "held_ids": 0,
+   "bands": {
+    "SPIDER/SPIDER.150GHz": {
+     "capture": "20261027194412",
+     "njm": {
+      "SPIDER/SPIDER/150GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "SPIDER/SPIDER.280GHz": {
+     "capture": "20261027194414",
+     "njm": {
+      "SPIDER/SPIDER/280GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "SPIDER/SPIDER.90GHz": {
+     "capture": "20261027194416",
+     "njm": {
+      "SPIDER/SPIDER/90GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 3,
    "ids": 3,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "SPIDER/SPIDER"
+   ],
+   "status": "held"
   },
   "SPOT/NAOMI6": {
    "bands": {
@@ -125770,6 +126556,13 @@
        "overlap": 0.9995,
        "pivot_diff_pct": 0.003,
        "same": true
+      },
+      "Sentinel/MSI/B01_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.003,
+       "same": true
       }
      }
     },
@@ -125779,6 +126572,13 @@
       "Sentinel/MSI-2B/B01": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9975,
+       "pivot_diff_pct": 0.024,
+       "same": true
+      },
+      "Sentinel/MSI/B01_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9975,
        "pivot_diff_pct": 0.024,
        "same": true
@@ -125794,6 +126594,13 @@
        "overlap": 0.9968,
        "pivot_diff_pct": 0.056,
        "same": true
+      },
+      "Sentinel/MSI/B02_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9968,
+       "pivot_diff_pct": 0.056,
+       "same": true
       }
      }
     },
@@ -125803,6 +126610,13 @@
       "Sentinel/MSI-2B/B02": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9977,
+       "pivot_diff_pct": 0.04,
+       "same": true
+      },
+      "Sentinel/MSI/B02_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9977,
        "pivot_diff_pct": 0.04,
        "same": true
@@ -125818,6 +126632,13 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B03_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125827,6 +126648,13 @@
       "Sentinel/MSI-2B/B03": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
+      "Sentinel/MSI/B03_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -125842,6 +126670,13 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B04_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125851,6 +126686,13 @@
       "Sentinel/MSI-2B/B04": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B04_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125866,6 +126708,13 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "Sentinel/MSI/B05_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     },
@@ -125875,6 +126724,13 @@
       "Sentinel/MSI-2B/B05": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B05_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125890,6 +126746,13 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
+      },
+      "Sentinel/MSI/B06_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
       }
      }
     },
@@ -125899,6 +126762,13 @@
       "Sentinel/MSI-2B/B06": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
+      "Sentinel/MSI/B06_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -125914,6 +126784,13 @@
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B07_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125923,6 +126800,13 @@
       "Sentinel/MSI-2B/B07": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B07_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125938,6 +126822,13 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B08_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125947,6 +126838,13 @@
       "Sentinel/MSI-2B/B08": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
+      "Sentinel/MSI/B08_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -125962,6 +126860,13 @@
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B08a_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125971,6 +126876,13 @@
       "Sentinel/MSI-2B/B8A": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B08a_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125986,6 +126898,13 @@
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B09_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -125995,6 +126914,13 @@
       "Sentinel/MSI-2B/B09": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B09_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126010,6 +126936,13 @@
        "overlap": 0.9993,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B10_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9993,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -126019,6 +126952,13 @@
       "Sentinel/MSI-2B/B10": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9994,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B10_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126034,6 +126974,13 @@
        "overlap": 0.9996,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Sentinel/MSI/B11_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -126043,6 +126990,13 @@
       "Sentinel/MSI-2B/B11": {
        "compared": "as published",
        "how": "svo_aliases.json (verified)",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Sentinel/MSI/B11_B": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126058,6 +127012,13 @@
        "overlap": 0.9997,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "Sentinel/MSI/B12_A": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     },
@@ -126070,14 +127031,23 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "Sentinel/MSI/B12_B": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     }
    },
    "held_ids": 26,
    "ids": 26,
-   "njm": [],
-   "status": "split"
+   "njm": [
+    "Sentinel/MSI"
+   ],
+   "status": "held"
   },
   "Sentinel/OLCI-A": {
    "bands": {
@@ -127854,10 +128824,242 @@
    "status": "held"
   },
   "Special/Meteor": {
-   "held_ids": 0,
+   "bands": {
+    "Special/Meteor.A1": {
+     "capture": "20261027194500",
+     "njm": {
+      "Special/Meteor/A1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.BFeO": {
+     "capture": "20261027194502",
+     "njm": {
+      "Special/Meteor/BFeO": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.Bb": {
+     "capture": "20261027194504",
+     "njm": {
+      "Special/Meteor/Bb": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.Bm": {
+     "capture": "20261027194507",
+     "njm": {
+      "Special/Meteor/Bm": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.Br": {
+     "capture": "20261027194509",
+     "njm": {
+      "Special/Meteor/Br": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.C1": {
+     "capture": "20261027194511",
+     "njm": {
+      "Special/Meteor/C1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.C2": {
+     "capture": "20261027194513",
+     "njm": {
+      "Special/Meteor/C2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.D1": {
+     "capture": "20261027194516",
+     "njm": {
+      "Special/Meteor/D1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.F1a": {
+     "capture": "20261027194518",
+     "njm": {
+      "Special/Meteor/F1a": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.F1b": {
+     "capture": "20261027194520",
+     "njm": {
+      "Special/Meteor/F1b": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.F2": {
+     "capture": "20261027194523",
+     "njm": {
+      "Special/Meteor/F2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.H2": {
+     "capture": "20261027194525",
+     "njm": {
+      "Special/Meteor/H2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.M1": {
+     "capture": "20261027194527",
+     "njm": {
+      "Special/Meteor/M1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.M2": {
+     "capture": "20261027194529",
+     "njm": {
+      "Special/Meteor/M2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.N2": {
+     "capture": "20261027194532",
+     "njm": {
+      "Special/Meteor/N2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.O2": {
+     "capture": "20261027194534",
+     "njm": {
+      "Special/Meteor/O2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.R1a": {
+     "capture": "20261027194536",
+     "njm": {
+      "Special/Meteor/R1a": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.R1b": {
+     "capture": "20261027194538",
+     "njm": {
+      "Special/Meteor/R1b": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "Special/Meteor.S2": {
+     "capture": "20261027194541",
+     "njm": {
+      "Special/Meteor/S2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 19,
    "ids": 19,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "Special/Meteor"
+   ],
+   "status": "held"
   },
   "Spitzer/IRAC": {
    "bands": {
@@ -134797,6 +135999,13 @@
     "UKIRT/UKIDSS.H": {
      "capture": "20261028015053",
      "njm": {
+      "UKIRT/UKIDSS/H": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.998,
+       "pivot_diff_pct": 0.033,
+       "same": true
+      },
       "UKIRT/WFCAM/H": {
        "compared": "as published",
        "how": "svo_aliases.json (info)",
@@ -134809,6 +136018,13 @@
     "UKIRT/UKIDSS.J": {
      "capture": "20261028015055",
      "njm": {
+      "UKIRT/UKIDSS/J": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9989,
+       "pivot_diff_pct": 0.003,
+       "same": true
+      },
       "UKIRT/WFCAM/J": {
        "compared": "as published",
        "how": "svo_aliases.json (info)",
@@ -134821,6 +136037,13 @@
     "UKIRT/UKIDSS.K": {
      "capture": "20261028015058",
      "njm": {
+      "UKIRT/UKIDSS/K": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9986,
+       "pivot_diff_pct": 0.007,
+       "same": true
+      },
       "UKIRT/WFCAM/K": {
        "compared": "as published",
        "how": "svo_aliases.json (info)",
@@ -134833,6 +136056,13 @@
     "UKIRT/UKIDSS.Y": {
      "capture": "20261028015100",
      "njm": {
+      "UKIRT/UKIDSS/Y": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9985,
+       "pivot_diff_pct": 0.005,
+       "same": true
+      },
       "UKIRT/WFCAM/Y": {
        "compared": "as published",
        "how": "svo_aliases.json (info)",
@@ -134845,6 +136075,13 @@
     "UKIRT/UKIDSS.Z": {
      "capture": "20261028015102",
      "njm": {
+      "UKIRT/UKIDSS/Z": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9985,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "UKIRT/WFCAM/Z": {
        "compared": "as published",
        "how": "svo_aliases.json (name)",
@@ -134858,6 +136095,7 @@
    "held_ids": 5,
    "ids": 5,
    "njm": [
+    "UKIRT/UKIDSS",
     "UKIRT/WFCAM"
    ],
    "status": "held"
@@ -136581,6 +137819,13 @@
        "overlap": 0.9548,
        "pivot_diff_pct": 0.119,
        "same": false
+      },
+      "WFIRST/WFI/F184": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136593,6 +137838,13 @@
        "overlap": 0.9535,
        "pivot_diff_pct": 0.47,
        "same": false
+      },
+      "WFIRST/WFI/Grism": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136605,6 +137857,13 @@
        "overlap": 0.9684,
        "pivot_diff_pct": 0.286,
        "same": false
+      },
+      "WFIRST/WFI/H158": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136617,6 +137876,13 @@
        "overlap": 0.9664,
        "pivot_diff_pct": 0.386,
        "same": false
+      },
+      "WFIRST/WFI/J129": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136629,6 +137895,13 @@
        "overlap": 0.9815,
        "pivot_diff_pct": 1.097,
        "same": false
+      },
+      "WFIRST/WFI/Prism": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136641,6 +137914,13 @@
        "overlap": 0.9576,
        "pivot_diff_pct": 0.533,
        "same": false
+      },
+      "WFIRST/WFI/R062": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136653,6 +137933,13 @@
        "overlap": 0.9817,
        "pivot_diff_pct": 0.142,
        "same": false
+      },
+      "WFIRST/WFI/W146": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136665,6 +137952,13 @@
        "overlap": 0.963,
        "pivot_diff_pct": 0.544,
        "same": false
+      },
+      "WFIRST/WFI/Y106": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -136677,14 +137971,23 @@
        "overlap": 0.95,
        "pivot_diff_pct": 0.439,
        "same": false
+      },
+      "WFIRST/WFI/Z087": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     }
    },
-   "held_ids": 0,
+   "held_ids": 9,
    "ids": 9,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "WFIRST/WFI"
+   ],
+   "status": "held"
   },
   "WHT/INGRID": {
    "bands": {

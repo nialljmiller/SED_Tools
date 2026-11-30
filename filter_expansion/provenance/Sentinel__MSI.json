@@ -1,0 +1,110 @@
+{
+ "facility": "Sentinel",
+ "instrument": "MSI",
+ "bands": {
+  "B01_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B1) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B01 (peak-normalised overlap 0.9995, pivot 0.003 % from SVO's record Sentinel/MSI.B01-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B01_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B1) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B01 (peak-normalised overlap 0.9975, pivot 0.024 % from SVO's record Sentinel/MSI.B01-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B02_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B2) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B02 (peak-normalised overlap 0.9968, pivot 0.056 % from SVO's record Sentinel/MSI.B02-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B02_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B2) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B02 (peak-normalised overlap 0.9977, pivot 0.04 % from SVO's record Sentinel/MSI.B02-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B03_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B3) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B03 (peak-normalised overlap 0.9998, pivot 0.0 % from SVO's record Sentinel/MSI.B03-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B03_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B3) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B03 (peak-normalised overlap 0.9998, pivot 0.001 % from SVO's record Sentinel/MSI.B03-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B04_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B4) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B04 (peak-normalised overlap 0.9999, pivot 0.0 % from SVO's record Sentinel/MSI.B04-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B04_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B4) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B04 (peak-normalised overlap 0.9998, pivot 0.0 % from SVO's record Sentinel/MSI.B04-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B05_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B5) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B05 (peak-normalised overlap 0.9998, pivot 0.002 % from SVO's record Sentinel/MSI.B05-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B05_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B5) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B05 (peak-normalised overlap 0.9995, pivot 0.0 % from SVO's record Sentinel/MSI.B05-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B06_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B6) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B06 (peak-normalised overlap 0.9999, pivot 0.001 % from SVO's record Sentinel/MSI.B06-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B06_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B6) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B06 (peak-normalised overlap 0.9995, pivot 0.001 % from SVO's record Sentinel/MSI.B06-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B07_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B7) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B07 (peak-normalised overlap 0.9997, pivot 0.0 % from SVO's record Sentinel/MSI.B07-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B07_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B7) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B07 (peak-normalised overlap 0.9995, pivot 0.0 % from SVO's record Sentinel/MSI.B07-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B08_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B8) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B08 (peak-normalised overlap 0.9999, pivot 0.0 % from SVO's record Sentinel/MSI.B08-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B08_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B8) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B08 (peak-normalised overlap 0.9999, pivot 0.001 % from SVO's record Sentinel/MSI.B08-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B08a_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B8A) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B8A (peak-normalised overlap 0.9995, pivot 0.0 % from SVO's record Sentinel/MSI.B08a-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B08a_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B8A) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B8A (peak-normalised overlap 0.9997, pivot 0.0 % from SVO's record Sentinel/MSI.B08a-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B09_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B9) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B09 (peak-normalised overlap 0.9997, pivot 0.0 % from SVO's record Sentinel/MSI.B09-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B09_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B9) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B09 (peak-normalised overlap 0.9997, pivot 0.0 % from SVO's record Sentinel/MSI.B09-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B10_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B10) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B10 (peak-normalised overlap 0.9993, pivot 0.0 % from SVO's record Sentinel/MSI.B10-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B10_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B10) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B10 (peak-normalised overlap 0.9994, pivot 0.0 % from SVO's record Sentinel/MSI.B10-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B11_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B11) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B11 (peak-normalised overlap 0.9996, pivot 0.0 % from SVO's record Sentinel/MSI.B11-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B11_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B11) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B11 (peak-normalised overlap 0.9995, pivot 0.0 % from SVO's record Sentinel/MSI.B11-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B12_A": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2A)', column S2A_SR_AV_B12) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2A/B12 (peak-normalised overlap 0.9997, pivot 0.002 % from SVO's record Sentinel/MSI.B12-A), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B12_B": {
+   "sources": "https://sentiwiki.copernicus.eu/__attachments/a_ad595cc9fa0018a4e9eb28e1e234124a751149b5933b0b8b1f6b80612eaab586/sentinel-2-spectral-response-functions-v5.xlsx (sheet 'Spectral Responses (S2B)', column S2B_SR_AV_B12) | https://sentiwiki.copernicus.eu/web/s2-documents",
+   "cleaning": "The same curve as NJM's Sentinel/MSI-2B/B12 (peak-normalised overlap 0.9998, pivot 0.002 % from SVO's record Sentinel/MSI.B12-B), served here as SVO's Sentinel/MSI (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

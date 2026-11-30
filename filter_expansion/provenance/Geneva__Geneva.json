@@ -1,0 +1,34 @@
+{
+ "facility": "Geneva",
+ "instrument": "Geneva",
+ "bands": {
+  "B": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GCPD/Geneva.B_ADPS",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/B_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.B), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B1": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/B1_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.B1), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "B2": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/B2_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.B2), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "G": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/G_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.G), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "U": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GCPD/Geneva.U_ADPS",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/U_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.U), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "V": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/V_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.V), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "V1": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's GCPD/Geneva/V1_ADPS (peak-normalised overlap 1.0, pivot 0.0 % from SVO's record Geneva/Geneva.V1), served here as SVO's Geneva/Geneva (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

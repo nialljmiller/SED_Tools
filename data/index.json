@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "generated": "2026-11-28T00:30:47.888749",
+  "generated": "2026-11-30T18:20:20.384867",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
     "total_spectra": 24625,
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
-    "total_facilities": 221,
-    "total_filters": 12234
+    "total_facilities": 226,
+    "total_filters": 12366
   },
   "models": [
     "Husfeld",
@@ -188,6 +188,7 @@
       "Galileo",
       "Gemini",
       "Generic",
+      "Geneva",
       "GeoEye",
       "Giotto",
       "HAWK-I",
@@ -282,6 +283,7 @@
       "Planck",
       "Pleiades",
       "QUIET",
+      "QUIJOTE",
       "QuickBird",
       "QuickSounder",
       "RapidEye",
@@ -296,6 +298,7 @@
       "SOHO",
       "SPECULOOS",
       "SPHERE",
+      "SPIDER",
       "SPOT",
       "SPT",
       "SSOT",
@@ -307,6 +310,7 @@
       "SkyMapper",
       "SkySat",
       "SolarOrbiter",
+      "Special",
       "Spitzer",
       "Stardust",
       "Subaru",
@@ -335,6 +339,7 @@
       "Viking",
       "Voyager",
       "WASP",
+      "WFIRST",
       "WHT",
       "WISE",
       "WIYN",
@@ -12137,6 +12142,30 @@
               "Generic/Bessell_JHKLM"
             ]
           },
+          "Cousins": {
+            "name": "Cousins",
+            "filter_count": 2,
+            "filters": [
+              "I",
+              "R"
+            ],
+            "published_paths": {
+              "filter+instrument": 2
+            },
+            "detector_types": {
+              "energy": 2
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 21318,
+            "size_human": "20.82 KB",
+            "description": "Generic/Cousins as SVO lists it: 2 bands, the same curves as NJM's GCPD/Cousins",
+            "svo_instruments": [
+              "Generic/Cousins"
+            ]
+          },
           "Johnson": {
             "name": "Johnson",
             "filter_count": 7,
@@ -12166,6 +12195,84 @@
             "description": "Generic Johnson UBVRIJM passbands (SVO Generic/Johnson group)",
             "svo_instruments": [
               "Generic/Johnson"
+            ]
+          },
+          "Johnson_13col": {
+            "name": "Johnson_13col",
+            "filter_count": 14,
+            "filters": [
+              "110",
+              "33",
+              "35",
+              "37",
+              "40",
+              "45",
+              "52",
+              "58",
+              "58p",
+              "63",
+              "72",
+              "80",
+              "86",
+              "99"
+            ],
+            "published_paths": {
+              "filter": 14
+            },
+            "detector_types": {
+              "energy": 14
+            },
+            "separate_components": {
+              "filter": 14
+            },
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 58759,
+            "size_human": "57.38 KB",
+            "description": "Generic/Johnson_13col as SVO lists it: 14 bands",
+            "svo_instruments": [
+              "Generic/Johnson_13col"
+            ]
+          },
+          "Johnson_UBVRIJHKL": {
+            "name": "Johnson_UBVRIJHKL",
+            "filter_count": 12,
+            "filters": [
+              "B",
+              "H",
+              "I",
+              "J",
+              "K",
+              "LI",
+              "LII",
+              "M",
+              "N",
+              "R",
+              "U",
+              "V"
+            ],
+            "published_paths": {
+              "filter": 5,
+              "filter+atmosphere": 1,
+              "filter+optics+qe": 2,
+              "filter+qe": 3,
+              "filter+qe+atmosphere": 1
+            },
+            "detector_types": {
+              "energy": 12
+            },
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 51054,
+            "size_human": "49.86 KB",
+            "description": "Generic/Johnson_UBVRIJHKL as SVO lists it: 12 bands",
+            "svo_instruments": [
+              "Generic/Johnson_UBVRIJHKL"
             ]
           },
           "MKO": {
@@ -12274,7 +12381,42 @@
             "svo_instruments": []
           }
         },
-        "instrument_count": 7
+        "instrument_count": 10
+      },
+      "Geneva": {
+        "name": "Geneva",
+        "instruments": {
+          "Geneva": {
+            "name": "Geneva",
+            "filter_count": 7,
+            "filters": [
+              "B",
+              "B1",
+              "B2",
+              "G",
+              "U",
+              "V",
+              "V1"
+            ],
+            "published_paths": {
+              "filter+instrument": 7
+            },
+            "detector_types": {
+              "energy": 7
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 34528,
+            "size_human": "33.72 KB",
+            "description": "Geneva/Geneva as SVO lists it: 7 bands, the same curves as NJM's GCPD/Geneva",
+            "svo_instruments": [
+              "Geneva/Geneva"
+            ]
+          }
+        },
+        "instrument_count": 1
       },
       "GeoEye": {
         "name": "GeoEye",
@@ -16733,6 +16875,58 @@
               "JWST/NIRCam"
             ]
           },
+          "NIRCam2025": {
+            "name": "NIRCam2025",
+            "filter_count": 29,
+            "filters": [
+              "F070W",
+              "F090W",
+              "F115W",
+              "F140M",
+              "F150W",
+              "F150W2",
+              "F162M",
+              "F164N",
+              "F182M",
+              "F187N",
+              "F200W",
+              "F210M",
+              "F212N",
+              "F250M",
+              "F277W",
+              "F300M",
+              "F322W2",
+              "F323N",
+              "F335M",
+              "F356W",
+              "F360M",
+              "F405N",
+              "F410M",
+              "F430M",
+              "F444W",
+              "F460M",
+              "F466N",
+              "F470N",
+              "F480M"
+            ],
+            "published_paths": {
+              "filter+optics+qe+instrument": 27,
+              "filter+qe+instrument": 2
+            },
+            "detector_types": {
+              "photon": 29
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 546884,
+            "size_human": "534.07 KB",
+            "description": "JWST/NIRCam2025 as SVO lists it: 29 bands",
+            "svo_instruments": [
+              "JWST/NIRCam2025"
+            ]
+          },
           "NIRISS": {
             "name": "NIRISS",
             "filter_count": 12,
@@ -16799,7 +16993,7 @@
             ]
           }
         },
-        "instrument_count": 4
+        "instrument_count": 5
       },
       "Jiheng": {
         "name": "Jiheng",
@@ -25521,6 +25715,40 @@
         },
         "instrument_count": 1
       },
+      "QUIJOTE": {
+        "name": "QUIJOTE",
+        "instruments": {
+          "MFI": {
+            "name": "MFI",
+            "filter_count": 6,
+            "filters": [
+              "11GHz_H1",
+              "11GHz_H3",
+              "13GHz_H1",
+              "13GHz_H3",
+              "17GHz_H2",
+              "19GHz_H2"
+            ],
+            "published_paths": {
+              "filter+instrument": 6
+            },
+            "detector_types": {
+              "energy": 6
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 56775,
+            "size_human": "55.44 KB",
+            "description": "QUIJOTE/MFI as SVO lists it: 6 bands",
+            "svo_instruments": [
+              "QUIJOTE/MFI"
+            ]
+          }
+        },
+        "instrument_count": 1
+      },
       "QuickBird": {
         "name": "QuickBird",
         "instruments": {
@@ -27154,6 +27382,37 @@
         },
         "instrument_count": 2
       },
+      "SPIDER": {
+        "name": "SPIDER",
+        "instruments": {
+          "SPIDER": {
+            "name": "SPIDER",
+            "filter_count": 3,
+            "filters": [
+              "150GHz",
+              "280GHz",
+              "90GHz"
+            ],
+            "published_paths": {
+              "filter+qe+instrument": 3
+            },
+            "detector_types": {
+              "energy": 3
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 36411,
+            "size_human": "35.56 KB",
+            "description": "SPIDER/SPIDER as SVO lists it: 3 bands",
+            "svo_instruments": [
+              "SPIDER/SPIDER"
+            ]
+          }
+        },
+        "instrument_count": 1
+      },
       "SPOT": {
         "name": "SPOT",
         "instruments": {
@@ -27821,6 +28080,54 @@
       "Sentinel": {
         "name": "Sentinel",
         "instruments": {
+          "MSI": {
+            "name": "MSI",
+            "filter_count": 26,
+            "filters": [
+              "B01_A",
+              "B01_B",
+              "B02_A",
+              "B02_B",
+              "B03_A",
+              "B03_B",
+              "B04_A",
+              "B04_B",
+              "B05_A",
+              "B05_B",
+              "B06_A",
+              "B06_B",
+              "B07_A",
+              "B07_B",
+              "B08_A",
+              "B08_B",
+              "B08a_A",
+              "B08a_B",
+              "B09_A",
+              "B09_B",
+              "B10_A",
+              "B10_B",
+              "B11_A",
+              "B11_B",
+              "B12_A",
+              "B12_B"
+            ],
+            "published_paths": {
+              "filter+optics+qe": 26
+            },
+            "detector_types": {
+              "energy": 26
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 810854,
+            "size_human": "791.85 KB",
+            "description": "Sentinel/MSI as SVO lists it: 26 bands",
+            "svo_instruments": [
+              "Sentinel/MSI"
+            ]
+          },
           "MSI-2A": {
             "name": "MSI-2A",
             "filter_count": 13,
@@ -28069,7 +28376,7 @@
             ]
           }
         },
-        "instrument_count": 7
+        "instrument_count": 8
       },
       "SkyMapper": {
         "name": "SkyMapper",
@@ -28511,6 +28818,55 @@
             "description": "Solar Orbiter SoloHI heliospheric imager, flight lens SN03 bandpass",
             "svo_instruments": [
               "SolarOrbiter/SoloHI"
+            ]
+          }
+        },
+        "instrument_count": 1
+      },
+      "Special": {
+        "name": "Special",
+        "instruments": {
+          "Meteor": {
+            "name": "Meteor",
+            "filter_count": 19,
+            "filters": [
+              "A1",
+              "BFeO",
+              "Bb",
+              "Bm",
+              "Br",
+              "C1",
+              "C2",
+              "D1",
+              "F1a",
+              "F1b",
+              "F2",
+              "H2",
+              "M1",
+              "M2",
+              "N2",
+              "O2",
+              "R1a",
+              "R1b",
+              "S2"
+            ],
+            "published_paths": {
+              "filter": 19
+            },
+            "detector_types": {
+              "energy": 19
+            },
+            "separate_components": {
+              "filter": 19
+            },
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 85674,
+            "size_human": "83.67 KB",
+            "description": "Special/Meteor as SVO lists it: 19 bands",
+            "svo_instruments": [
+              "Special/Meteor"
             ]
           }
         },
@@ -30785,6 +31141,33 @@
               "UKIRT/UFTI"
             ]
           },
+          "UKIDSS": {
+            "name": "UKIDSS",
+            "filter_count": 5,
+            "filters": [
+              "H",
+              "J",
+              "K",
+              "Y",
+              "Z"
+            ],
+            "published_paths": {
+              "filter+optics+qe+atmosphere": 5
+            },
+            "detector_types": {
+              "photon": 5
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 103785,
+            "size_human": "101.35 KB",
+            "description": "UKIRT/UKIDSS as SVO lists it: 5 bands, the same curves as NJM's UKIRT/WFCAM",
+            "svo_instruments": [
+              "UKIRT/UKIDSS"
+            ]
+          },
           "WFCAM": {
             "name": "WFCAM",
             "filter_count": 12,
@@ -30824,7 +31207,7 @@
             ]
           }
         },
-        "instrument_count": 2
+        "instrument_count": 3
       },
       "VATT": {
         "name": "VATT",
@@ -31185,6 +31568,43 @@
             "description": "SuperWASP wide-field camera filter (SW)",
             "svo_instruments": [
               "WASP/SuperWASP"
+            ]
+          }
+        },
+        "instrument_count": 1
+      },
+      "WFIRST": {
+        "name": "WFIRST",
+        "instruments": {
+          "WFI": {
+            "name": "WFI",
+            "filter_count": 9,
+            "filters": [
+              "F184",
+              "Grism",
+              "H158",
+              "J129",
+              "Prism",
+              "R062",
+              "W146",
+              "Y106",
+              "Z087"
+            ],
+            "published_paths": {
+              "filter+instrument": 9
+            },
+            "detector_types": {
+              "photon": 9
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 53967,
+            "size_human": "52.70 KB",
+            "description": "WFIRST/WFI as SVO lists it: 9 bands",
+            "svo_instruments": [
+              "WFIRST/WFI"
             ]
           }
         },
@@ -32274,7 +32694,7 @@
         "ids": 11066,
         "sha256": "52a5f1c2475b77157e2ec8762b0ccf123f3aab65ee465b768a0edc02bba5dfe6"
       },
-      "references": 419,
+      "references": 422,
       "unresolved_references": 0,
       "svo_fields": {
         "Fsun": {
@@ -32291,7 +32711,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-28T00:29:21Z",
+        "generated": "2026-11-30T18:17:17Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

@@ -1,0 +1,122 @@
+{
+ "facility": "JWST",
+ "instrument": "NIRCam2025",
+ "bands": {
+  "F070W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F070W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F070W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F070W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F070W__fps_votable__20261028000150.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F090W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F090W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F090W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F090W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F090W__fps_votable__20261028000152.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F115W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F115W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F115W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F115W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F115W__fps_votable__20261028000155.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F140M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F140M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F140M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F140M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F140M__fps_votable__20261028000157.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F150W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F150W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F150W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F150W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F150W__fps_votable__20261028000159.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F150W2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F150W2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F150W2 as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F150W2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F150W2__fps_votable__20261028000202.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F162M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F162M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F162M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F162M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F162M__fps_votable__20261028000204.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F164N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F164N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F164N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F164N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F164N__fps_votable__20261028000207.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F182M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F182M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F182M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F182M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F182M__fps_votable__20261028000209.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F187N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F187N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F187N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F187N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F187N__fps_votable__20261028000211.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F200W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F200W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F200W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F200W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F200W__fps_votable__20261028000213.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F210M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F210M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F210M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F210M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F210M__fps_votable__20261028000216.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F212N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F212N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F212N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F212N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F212N__fps_votable__20261028000218.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F250M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F250M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F250M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F250M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F250M__fps_votable__20261028000220.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F277W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F277W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F277W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F277W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F277W__fps_votable__20261028000223.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F300M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F300M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F300M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F300M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F300M__fps_votable__20261028000225.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F322W2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F322W2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F322W2 as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F322W2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F322W2__fps_votable__20261028000227.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F323N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F323N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F323N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F323N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F323N__fps_votable__20261028000230.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F335M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F335M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F335M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F335M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F335M__fps_votable__20261028000232.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F356W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F356W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F356W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F356W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F356W__fps_votable__20261028000234.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F360M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F360M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F360M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F360M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F360M__fps_votable__20261028000237.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F405N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F405N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F405N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F405N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F405N__fps_votable__20261028000239.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F410M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F410M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F410M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F410M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F410M__fps_votable__20261028000241.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F430M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F430M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F430M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F430M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F430M__fps_votable__20261028000243.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F444W": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F444W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F444W as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F444W as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F444W__fps_votable__20261028000246.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F460M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F460M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F460M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F460M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F460M__fps_votable__20261028000248.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F466N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F466N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F466N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F466N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F466N__fps_votable__20261028000250.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F470N": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F470N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F470N as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F470N as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F470N__fps_votable__20261028000253.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F480M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JWST/NIRCam2025.F480M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JWST/NIRCam2025.F480M as archived on 2026-10-28 | https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters#gsc.tab=0",
+   "cleaning": "SVO's record JWST/NIRCam2025.F480M as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JWST_NIRCam2025.F480M__fps_votable__20261028000255.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

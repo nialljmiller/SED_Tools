@@ -1,0 +1,62 @@
+{
+ "facility": "Generic",
+ "instrument": "Johnson_13col",
+ "bands": {
+  "110": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.110 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.110 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.110 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.110__fps_votable__20261027190846.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "33": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.33 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.33 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.33 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.33__fps_votable__20261027190848.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "35": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.35 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.35 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.35 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.35__fps_votable__20261027190851.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "37": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.37 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.37 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.37 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.37__fps_votable__20261027190853.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "40": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.40 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.40 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.40 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.40__fps_votable__20261027190855.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "45": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.45 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.45 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.45 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.45__fps_votable__20261027190858.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "52": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.52 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.52 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.52 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.52__fps_votable__20261027190900.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "58": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.58 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.58 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.58 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.58__fps_votable__20261027190902.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "58p": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.58p | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.58p as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.58p as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.58p__fps_votable__20261027190904.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "63": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.63 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.63 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.63 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.63__fps_votable__20261027190907.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "72": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.72 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.72 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.72 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.72__fps_votable__20261027190909.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "80": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.80 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.80 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.80 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.80__fps_votable__20261027190911.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "86": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.86 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.86 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.86 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.86__fps_votable__20261027190913.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "99": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic/Johnson_13col.99 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Generic/Johnson_13col.99 as archived on 2026-10-27 | http://adsabs.harvard.edu/abs/1969CoLPL...8....1M",
+   "cleaning": "SVO's record Generic/Johnson_13col.99 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Generic_Johnson_13col.99__fps_votable__20261027190916.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

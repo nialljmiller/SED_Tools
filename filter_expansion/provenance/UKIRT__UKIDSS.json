@@ -1,0 +1,26 @@
+{
+ "facility": "UKIRT",
+ "instrument": "UKIDSS",
+ "bands": {
+  "H": {
+   "sources": "http://www.ukidss.org/technical/photom/hewett-ukidss-tables.tar#Table05_online.dat | https://ui.adsabs.harvard.edu/abs/2006MNRAS.367..454H",
+   "cleaning": "The same curve as NJM's UKIRT/WFCAM/H (peak-normalised overlap 0.998, pivot 0.033 % from SVO's record UKIRT/UKIDSS.H), served here as SVO's UKIRT/UKIDSS (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "J": {
+   "sources": "http://www.ukidss.org/technical/photom/hewett-ukidss-tables.tar#Table04_online.dat | https://ui.adsabs.harvard.edu/abs/2006MNRAS.367..454H",
+   "cleaning": "The same curve as NJM's UKIRT/WFCAM/J (peak-normalised overlap 0.9989, pivot 0.003 % from SVO's record UKIRT/UKIDSS.J), served here as SVO's UKIRT/UKIDSS (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "K": {
+   "sources": "http://www.ukidss.org/technical/photom/hewett-ukidss-tables.tar#Table06_online.dat | https://ui.adsabs.harvard.edu/abs/2006MNRAS.367..454H",
+   "cleaning": "The same curve as NJM's UKIRT/WFCAM/K (peak-normalised overlap 0.9986, pivot 0.007 % from SVO's record UKIRT/UKIDSS.K), served here as SVO's UKIRT/UKIDSS (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Y": {
+   "sources": "http://www.ukidss.org/technical/photom/hewett-ukidss-tables.tar#Table03_online.dat | https://ui.adsabs.harvard.edu/abs/2006MNRAS.367..454H",
+   "cleaning": "The same curve as NJM's UKIRT/WFCAM/Y (peak-normalised overlap 0.9985, pivot 0.005 % from SVO's record UKIRT/UKIDSS.Y), served here as SVO's UKIRT/UKIDSS (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Z": {
+   "sources": "http://www.ukidss.org/technical/photom/hewett-ukidss-tables.tar#Table02_online.dat | https://ui.adsabs.harvard.edu/abs/2006MNRAS.367..454H",
+   "cleaning": "The same curve as NJM's UKIRT/WFCAM/Z (peak-normalised overlap 0.9985, pivot 0.001 % from SVO's record UKIRT/UKIDSS.Z), served here as SVO's UKIRT/UKIDSS (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

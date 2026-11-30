@@ -1,0 +1,42 @@
+{
+ "facility": "WFIRST",
+ "instrument": "WFI",
+ "bands": {
+  "F184": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.F184 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.F184 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.F184 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.F184__fps_votable__20261028015409.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Grism": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.Grism | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.Grism as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.Grism as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.Grism__fps_votable__20261028015412.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "H158": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.H158 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.H158 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.H158 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.H158__fps_votable__20261028015414.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "J129": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.J129 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.J129 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.J129 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.J129__fps_votable__20261028015416.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Prism": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.Prism | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.Prism as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.Prism as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.Prism__fps_votable__20261028015419.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "R062": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.R062 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.R062 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.R062 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.R062__fps_votable__20261028015421.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "W146": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.W146 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.W146 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.W146 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.W146__fps_votable__20261028015423.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Y106": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.Y106 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.Y106 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.Y106 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.Y106__fps_votable__20261028015425.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Z087": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WFIRST/WFI.Z087 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WFIRST/WFI.Z087 as archived on 2026-10-28 | https://wfirst.gsfc.nasa.gov/science/WFIRST_Reference_Information.html",
+   "cleaning": "SVO's record WFIRST/WFI.Z087 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WFIRST_WFI.Z087__fps_votable__20261028015428.xml); NJM holds no curve the same as it (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}
