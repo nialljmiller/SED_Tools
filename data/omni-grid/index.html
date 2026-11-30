@@ -135,10 +135,11 @@
 
     <div class="section">
         <div class="section-title">ABOUT THESE NOTES</div>
-        <p>These are the study's public working notes. They started on 6 November 2026 and grow as the work does;
+        <p>These are the study's public working notes. They began on 6 November 2026 and grow with the work, and
         the <a href="#changelog">changelog</a> at the bottom dates every change. Every number on this page is
-        dated and says where it comes from. Numbers marked <b>benchmark</b> come from a first run on 22 instruments
-        (801 bands); they will be replaced by the run on all 12,259 NJM bands.</p>
+        dated and states its source. Numbers marked <b>benchmark</b> come from a first run on 22 instruments
+        (801 bands). The photometry NJM now serves covers all 809 instruments for seven grids (computed
+        27 November 2026); the comparisons below have not yet been rerun on it.</p>
     </div>
 
     <div class="section">
@@ -152,7 +153,8 @@
             <li>neighbouring grids are blended where, and only where, they agree;</li>
             <li>every node can be traced back to the source spectra it came from.</li>
         </ul>
-        <p>It should be simple to justify and good enough for most uses, so it can ship as MESA's default.</p>
+        <p>The aim is a grid that is simple to justify and good enough for most uses, so that it can ship as MESA's
+        default.</p>
     </div>
 
     <div class="section">
@@ -160,10 +162,10 @@
         <h3>1. GUARD</h3>
         <p>Every grid first goes through SED_Tools' grid guard, a set of eight automatic, read-only checks. One of
         them is flux conservation: each spectrum's integral should equal &sigma;T<sub>eff</sub><sup>4</sup>. Only
-        grids that pass are served on NJM and used here.</p>
+        grids that pass are served on NJM with a flux cube and used here.</p>
         <h3>2. PHOTOMETRY</h3>
-        <p>Every spectrum of every passing grid is put through every NJM filter, using SED_Tools'
-        <code>band_average_flux_lambda</code> unchanged. The stored number is the ST magnitude of the band-averaged
+        <p>Every spectrum of every passing grid is passed through every NJM filter with SED_Tools' unmodified
+        <code>band_average_flux_lambda</code>. The stored number is the ST magnitude of the band-averaged
         surface flux. AB and Vega magnitudes, and bolometric corrections, follow from it by adding constants:</p>
         <ul>
             <li>m<sub>X</sub> = m<sub>ST</sub> + (X &minus; ST), with the offset per band;</li>
@@ -194,20 +196,23 @@
 
     <div class="section">
         <div class="section-title">GRIDS AND THEIR GUARD STATUS</div>
-        <p class="muted">As of 6 November 2026.</p>
+        <p class="muted">As of 30 November 2026, from NJM's <a href="../index.json">index.json</a> (generated
+        28 November 2026) and its photometry index (computed 27 November 2026).</p>
         <div class="table-scroll"><table>
             <thead><tr><th>GRID</th><th>SPECTRA</th><th>GUARD</th><th>IN THE PHOTOMETRY</th><th>NOTE</th></tr></thead>
             <tbody>
-                <tr><td>Kurucz2003all</td><td class="num">8,092</td><td>pass</td><td>benchmark (22 instruments)</td><td>Castelli &amp; Kurucz (2003) ATLAS9, two &alpha; variants (0 and +0.4)</td></tr>
-                <tr><td>Kurucz</td><td class="num">3,808</td><td>pass</td><td>benchmark (22 instruments)</td><td>Identical to Kurucz2003all (&alpha; = 0) above 4500 K; see the null test below</td></tr>
-                <tr><td>NextGen2</td><td class="num">2,712</td><td>pass</td><td>benchmark (22 instruments)</td><td>NextGen (Hauschildt et al. 1999)</td></tr>
-                <tr><td>bbody</td><td class="num">588</td><td>pass</td><td>benchmark (22 instruments)</td><td>Blackbodies, used as a control</td></tr>
-                <tr><td>Husfeld</td><td class="num">448</td><td>pass</td><td>in the all-band run (pending)</td><td>Variants in helium abundance, Y(He)</td></tr>
-                <tr><td>bt-cond</td><td class="num">6,028</td><td>fails flux conservation at log g &minus;0.5</td><td>not yet</td><td>The failure is in SVO's own data. Could be added later with the failing points flagged</td></tr>
+                <tr><td>Kurucz2003all</td><td class="num">8,092</td><td>pass</td><td>all 809 instruments; study figures from the benchmark</td><td>Castelli &amp; Kurucz (2003) ATLAS9, two &alpha; variants (0 and +0.4)</td></tr>
+                <tr><td>Kurucz</td><td class="num">3,808</td><td>pass</td><td>all 809 instruments; study figures from the benchmark</td><td>Identical to Kurucz2003all (&alpha; = 0) above 4500 K; see the null test below</td></tr>
+                <tr><td>NextGen2</td><td class="num">2,712</td><td>pass</td><td>all 809 instruments; study figures from the benchmark</td><td>NextGen (Hauschildt et al. 1999)</td></tr>
+                <tr><td>bbody</td><td class="num">588</td><td>pass</td><td>all 809 instruments; study figures from the benchmark</td><td>Blackbodies, used as a control</td></tr>
+                <tr><td>Husfeld</td><td class="num">448</td><td>pass</td><td>all 809 instruments</td><td>Variants in helium abundance, Y(He)</td></tr>
+                <tr><td>hres</td><td class="num">1,650</td><td>pass</td><td>all 809 instruments</td><td>Granada HRES library (Martins et al. 2005); covers only about 3000&ndash;7000 &Aring;. Served since 6 November 2026</td></tr>
+                <tr><td>tlusty_mergedbin</td><td class="num">1,299</td><td>pass</td><td>all 809 instruments</td><td>TLUSTY OSTAR2002 and BSTAR2006 NLTE O- and B-star grids, binned (Lanz &amp; Hubeny 2003, 2007). Served since 6 November 2026</td></tr>
+                <tr><td>bt-cond</td><td class="num">6,028</td><td>fails flux conservation at log g &minus;0.5</td><td>no</td><td>Listed on NJM without a flux cube; 6,028 of SVO's 13,648 spectra. The failure is in SVO's own data. Could be added later with the failing points flagged</td></tr>
             </tbody>
         </table></div>
-        <p>Being checked now: bt-settl, bt-nextgen (AGSS2009), hres, koester2, the TLUSTY O-star and B-star grids,
-        cond00 and dusty00. Still to be gathered: coelho, morley12, tmap2 and huss, among others.</p>
+        <p>Not yet served on NJM: bt-settl, bt-nextgen (AGSS2009), koester2, cond00, dusty00, coelho, morley12,
+        tmap2 and huss, among others.</p>
     </div>
 
     <div class="section">
@@ -225,7 +230,7 @@
             <li><b>Below 5000 K:</b> the difference is 0.15&ndash;0.9 mag, where the molecules are.</li>
             <li><b>In U and u:</b> they differ by 0.1&ndash;0.6 mag almost everywhere.</li>
         </ul>
-        <p>So a blend between these two grids would sit at about 5000&ndash;7000 K, and it would have to absorb a
+        <p>Hence, a blend between these two grids would sit at about 5000&ndash;7000 K and would have to absorb a
         colour step of 0.03&ndash;0.06 mag.</p>
         <p>The map shows the worst |&Delta;BC| at each NextGen2 point over the bands named below the map (U and u
         left out). Choose a metallicity. A &#9679; marks a point where Kurucz2003all has its own node; the others are
@@ -249,7 +254,7 @@
             <li><b>Smaller differences in metal-rich models:</b> up to 0.04 mag at 4750&ndash;5500 K ([M/H] &ge;
                 &minus;0.5, mostly +0.5), and up to 0.015 mag at 9250&ndash;11,500 K ([M/H] +0.2 and +0.5).</li>
         </ul>
-        <p>So the two cannot simply be treated as copies of each other. This needs a line on both grids' pages.</p>
+        <p>Hence, the two cannot be treated as copies of each other, and both grids' pages need a note saying so.</p>
         <div class="plot" id="null-plot"></div>
         <p class="muted">Each dot is one Kurucz point: its worst |&Delta;BC| over U, B, V, R, I, J, H, K<sub>s</sub>,
         G, G<sub>BP</sub>, G<sub>RP</sub>, u, g, r, i and z, against T<sub>eff</sub>, coloured by the classes of the map above.</p>
@@ -304,6 +309,9 @@
                 bbody. First comparisons: NextGen2 vs Kurucz2003all, the Kurucz vs Kurucz2003all null test,
                 Kurucz2003all vs bbody (control: every point differs by more than 0.1 mag, as it should), and the
                 solar BC<sub>V</sub> check. This page started.</li>
+            <li><b>2026-11-30</b>: Grid table brought up to what NJM serves (index.json of 28 November 2026): hres
+                and tlusty_mergedbin added, and the served photometry now covers all 809 instruments for seven grids.
+                The comparison figures are unchanged and still from the benchmark.</li>
         </ul>
     </div>
 

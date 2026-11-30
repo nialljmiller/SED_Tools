@@ -5,9 +5,10 @@ Service URL: **https://data.nialljmiller.com/sed_tools/svo_fps/fps.php**
 
 This service answers the query interface of the SVO Filter Profile Service
 (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) from the NJM SED_Tools
-filter collection (`https://data.nialljmiller.com/sed_tools/filters/`). It is not
-the SVO service. SVO-derived curves are credited to SVO in each record's
-`Comments` and in the `ACKNOWLEDGEMENT` INFO elements of every response.
+filter collection (`https://data.nialljmiller.com/sed_tools/filters/`). We note
+that it is not the SVO service itself. Curves derived from SVO are credited to SVO
+in each record's `Comments` and in the `ACKNOWLEDGEMENT` INFO elements of every
+response.
 
 ## Queries (as SVO FPS)
 
@@ -28,16 +29,16 @@ the SVO service. SVO-derived curves are credited to SVO in each record's
    (for example `Paranal/NACO.H` -> `Paranal/NACO/H_CONICA`, `WFIRST/WFI.R062` ->
    `Roman/WFI/F062`, `Herschel/SPIRE.PSW` -> `Herschel/SPIRE/250`,
    `Spitzer/MIPS.24mu` -> `Spitzer/MIPS/24`, `GAIA/GAIA2r.Grp` -> `GAIA/DR2r/RP`).
-   The response then carries `<INFO name="ALIAS" value="<requested ID>">` naming the
-   NJM filter, and `filterID` is NJM's own ID for that curve.
+   The response then carries `<INFO name="ALIAS" value="<requested ID>">`, and its
+   `filterID` is NJM's own ID for that curve.
 
 Matching is exact first, then a unique case-insensitive match.
 
 ## Copies: `_old`
 
-Every published curve is in the service under its own `filterID`, copies included;
-none is left out. `<band>_old` is a superseded curve kept after a newer official curve
-took the plain band name. The rule:
+Every published curve, copies included, is in the service under its own `filterID`.
+`<band>_old` is a superseded curve, kept after a newer official curve took the plain
+band name. The rule is as follows:
 
 1. A copy's `filterID` is its NJM path ID, `Facility/Instrument.<band>_old` (for
    example `JWST/NIRCam.F444W_old`). It never takes the `FilterID` header it shares
@@ -51,13 +52,13 @@ took the plain band name. The rule:
    `BOK/90prime/g` carries the header `BOK/BASS.g`, the path ID of `BOK/BASS/g`, so it
    is served as `BOK/90prime.g` with `Comments` `Same curve as BOK/BASS.g`. Both stay.
 
-Filter lists (`Facility=`, wavelength ranges) include the copies. If you want one curve
-per passband, drop the `filterID`s that end in `_old`.
+Filter lists (`Facility=`, wavelength ranges) include the copies. For one curve per
+passband, drop the `filterID`s that end in `_old`.
 
 ## astroquery
 
 astroquery 0.4.11 does not accept a non-SVO `conf.base_url` (its option validator
-rejects it), so set the class attribute instead:
+rejects it). Hence, set the class attribute instead:
 
 ```python
 from astroquery.svo_fps import SvoFps
@@ -86,8 +87,8 @@ NJM extras after the SVO fields: `Components`, `ComponentsSource`,
 ## Maintenance
 
 The service reads one file, `catalog.json`, built from the published curves.
-`filter_info/refresh.sh` rebuilds it as its last step, so every refresh leaves it
-current. To rebuild it on its own (after new curves are deployed and
+`filter_info/refresh.sh` rebuilds it as its last step, so it is current after every
+refresh. To rebuild it on its own (after new curves are deployed and
 `generate_index.py` has rewritten `properties.json`), run on Cirrus:
 
 ```sh
@@ -96,6 +97,6 @@ cd /media/data3/MESA/SED_Tools && flock /tmp/sed-filter-info.lock python3 filter
 
 (defaults: `--data data --out data/svo_fps --aliases filter_expansion/svo_aliases.json`;
 the swap of `catalog.json` is atomic, so the live service never sees a partial file).
-The alias map is frozen. Its builder, `build_svo_aliases.py`, needs inputs that are
-gone; it is kept at tag `filter-expansion-record-2026-10`. Source of the PHP and build
+The alias map is frozen: its builder, `build_svo_aliases.py`, needs inputs that no
+longer exist, and is kept at the tag `filter-expansion-record-2026-10`. Source of the PHP and build
 script: `filter_expansion/svc/` on the `server` branch.
