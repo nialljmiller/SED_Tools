@@ -678,7 +678,7 @@ def _pick_summary(target: str, entry: dict, info: dict, catalogue: dict, origin:
                        + _site_names(sites, _default_site(info, sites)) if sites else _atmosphere_summary(info)))
     if njm.get("licence"):
         lines.append(field("Licence", _licence_summary(njm["licence"])))
-    elif catalogue["errors"]:
+    elif catalogue["errors"] and "njm" in (entry.get("sources") or []):  # else From names the source
         lines.append(field("Licence", f"not known ({catalogue['errors'][0]})"))
     if njm.get("references"):
         lines.append(field("Cite", _cite_hint(target, njm["references"])))

@@ -783,6 +783,11 @@ Fixed
 - MSG downloads take the newest version of each grid. MSG's index links a
   grid's old versions beside its current one, and the last link won, so
   seven grids came as an older version (CAP18 v1, Goettingen v2).
+- A filter set that NJM's catalogue does not list (``UKIRT/UKIDSS``, say) is
+  downloaded from SVO with no "NJM cannot provide" warning, and the picker's
+  summary, which already names SVO as its source, no longer adds "Licence: not
+  known (NJM does not serve ...)". An NJM failure on a set NJM lists is still
+  reported once.
 
 Checks and guards
 ~~~~~~~~~~~~~~~~~

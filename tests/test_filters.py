@@ -3012,20 +3012,24 @@ def a_manifest_answer_without_a_body_is_unreadable_not_absent(t):
         grabber.fetch_manifest("Fac", "Cam")
 
 
-OUTAGE_ANNOUNCED_ONCE = {"an_njm_outage_is_not_announced_again_for_each_fetch_njm_down": False,
-                         "an_njm_outage_is_not_announced_again_for_each_fetch_njm_up": True}
+OUTAGE_ANNOUNCED_ONCE = {  # (NJM up, NJM's catalogue lists Fac/Cam): whether the fetch warns of NJM
+    "an_njm_outage_is_not_announced_again_for_each_fetch_njm_down": (False, False, False),
+    "an_instrument_njm_does_not_list_is_fetched_from_svo_without_a_notice": (True, False, False),
+    "an_instrument_njm_lists_but_does_not_serve_is_announced_before_svo": (True, True, True)}
 
 
-def _outage_announced_once(t, up):
+def _outage_announced_once(t, up, listed, warned):
     root = t.tmp / "filters"
     library = library_with(root, SimpleNamespace(is_available=lambda: up,
                                                  _download_set=lambda f, i: SetDownload(listed=[])),
                            svo_browser(root, {("Fac", "Cam"): ["g", "r"]}))
+    library._bundled = {"Fac": {"instruments": {"Cam": {"bands": ["g", "r"], "svo_bands": {}}}}} if listed else {}
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.filters.library"):
         assert library.published("Fac", "Cam") == root / "Fac" / "Cam"
-    # Down: the NJM client said so once for the process.  Up but without the set: this fetch says so.
-    assert ("NJM cannot provide Fac/Cam (it does not serve this instrument); trying SVO" in t.caplog.text) == up
-    assert ("NJM cannot provide" in t.caplog.text) == up
+    # Down: the NJM client said so once for the process.  Up: only an instrument of NJM's is news when it comes
+    # from SVO; the picker already shows SVO as the source of the others.
+    assert ("NJM cannot provide Fac/Cam (it does not serve this instrument); trying SVO" in t.caplog.text) == warned
+    assert ("NJM cannot provide" in t.caplog.text) == warned
 
 
 @row

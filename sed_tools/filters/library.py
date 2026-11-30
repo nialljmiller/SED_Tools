@@ -42,6 +42,7 @@ ATMOSPHERE_CHECK_AGE = 24 * 3600
 #: Why NJM gave nothing while it is down (the NJM client announces each outage once per process).
 NJM_UNAVAILABLE = "the mirror is unavailable"
 _NJM_HAS_NO_COMPONENTS = "the mirror does not have them"
+_NJM_NOT_SERVED = "it does not serve this instrument"
 _COMPONENTS_ONLY = "its builder makes only the separate components, not the published curves"
 
 
@@ -170,8 +171,9 @@ class FilterLibrary:
         under another spelling is completed in that folder.  A product of
         NJM's that SVO holds under other names is taken from those SVO
         instruments, under NJM's names.  Each source that cannot give a
-        complete set is reported with a warning naming the next one tried;
-        when none can, ComponentError carries every source's reason.  When SVO
+        complete set is reported with a warning naming the next one tried
+        (NJM is not, for an instrument its catalogue does not list); when
+        none can, ComponentError carries every source's reason.  When SVO
         holds only some of the bands of NJM's product, those are installed
         and returned, with one warning naming the bands missing; the manifest
         still declares every band, so the next fetch asks NJM again
@@ -200,8 +202,11 @@ class FilterLibrary:
             next_source = None if njm_filled else self._svo_next()
             if next_source and beside:
                 next_source += f" (the original source is not used: {beside})"
-        # An NJM outage is announced once per process by the NJM client, not again for each instrument.
-        if next_source and (beside or not (njm_directory is None and _njm_outage(reason))):
+        # An NJM outage is announced once per process by the NJM client, not again for each instrument; an
+        # instrument NJM's catalogue does not list was never NJM's, so trying the next source is no news.
+        expected = njm_directory is None and (_njm_outage(reason) or (
+            reason == _NJM_NOT_SERVED and self._njm_spelling(facility, instrument) is None))
+        if next_source and (beside or not expected):
             logger.warning("NJM cannot provide %s/%s (%s); trying %s", facility, instrument, reason, next_source)
         if builder is not None:
             reason = self._published_from_builder(builder, built)
@@ -272,7 +277,7 @@ class FilterLibrary:
                     _describe_completed_set(directory)
                 filled = reason is None or result.downloaded + result.verified > 0  # NJM's curves are there now
                 return (directory if filled else None), reason
-        return None, "it does not serve this instrument"
+        return None, _NJM_NOT_SERVED
 
     def _njm_shortfall(self, facility, instrument, directory, result):
         """Why an NJM download left the set incomplete, or None when it is complete."""
