@@ -36,7 +36,7 @@ from .curated_sets import _backup, _manifest
 from .compose import _samples
 from .svo_archive import curve_digest, decode, parse_votable
 from .svo_instruments import _key, newest_votables, read_svo_lists
-from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, svo_fields
+from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, clean_rows, svo_fields
 
 CORRECTIONS = Path(__file__).with_name("curated") / "components_corrections.json"
 
@@ -146,12 +146,11 @@ def write(group, fid, dest, kind, info):
         note = f"The same curve as NJM's {info['njm']}, served as SVO's {fid}: {why} ({DECISION})."
     else:
         record = info["record"]
-        rows = record["samples"]
-        order = all(a[0] < b[0] for a, b in zip(rows, rows[1:]))
-        dest.write_text("Wavelength,Transmission\n" + "".join(f"{w!r},{t!r}\n" for w, t in (rows if order else sorted(rows))))
+        rows, cleaned = clean_rows(record["samples"])
+        dest.write_text("Wavelength,Transmission\n" + "".join(f"{w!r},{t!r}\n" for w, t in rows))
         write_filter_header(dest, svo_fields(fid, record, info["stamp"]))
         note = (f"SVO's record {fid} as archived on {info['stamp'][:8]} ({Path(info['file']).relative_to(ROOT)}); NJM "
-                f"held no curve for it (N1, {DECISION})." + ("" if order else " Rows written in increasing wavelength."))
+                f"held no curve for it (N1, {DECISION})." + (f" {cleaned}" if cleaned else ""))
     return note
 
 

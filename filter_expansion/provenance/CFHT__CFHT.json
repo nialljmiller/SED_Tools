@@ -5,6 +5,42 @@
   "cfh5333_inband": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh5333 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh5333 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
    "cleaning": "SVO's record CFHT/CFHT.cfh5333 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh5333__fps_votable__20261027203930.xml): the in-band part (20920-21895 A) of the filter NJM serves in full (20920-22200 A) as cfh5333 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. 1 of 196 transmission values below 0 (the lowest -0.00204 of the peak), which a filter cannot have, set to 0 as measurement noise (Nill, 30 Nov 2026: \"Negatives -> 0\")."
+  },
+  "cfh1627_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1627 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1627 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1627 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1627__fps_votable__20261027203258.xml): the in-band part (6566-6589 A) of the filter NJM serves in full (6550.5-6604 A) as cfh1627 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 14 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1628_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1628 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1628 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1628 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1628__fps_votable__20261027203300.xml): the in-band part (6595-6618 A) of the filter NJM serves in full (6580-6633.5 A) as cfh1628 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 15 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1629_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1629 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1629 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1629 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1629__fps_votable__20261027203302.xml): the in-band part (6578-6601 A) of the filter NJM serves in full (6562.5-6618.5 A) as cfh1629 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 13 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1630_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1630 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1630 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1630 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1630__fps_votable__20261027203304.xml): the in-band part (6570-6593 A) of the filter NJM serves in full (6555-6608.5 A) as cfh1630 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 15 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1631_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1631 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1631 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1631 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1631__fps_votable__20261027203307.xml): the in-band part (6585-6607 A) of the filter NJM serves in full (6568-6624 A) as cfh1631 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 14 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1632_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1632 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1632 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1632 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1632__fps_votable__20261027203309.xml): the in-band part (6557-6579 A) of the filter NJM serves in full (6550-6594 A) as cfh1632 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 13 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1633_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1633 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1633 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1633 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1633__fps_votable__20261027203311.xml): the in-band part (6514-6628 A) of the filter NJM serves in full (6487.5-6650 A) as cfh1633 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 69 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh1634_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh1634 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh1634 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh1634 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh1634__fps_votable__20261027203313.xml): the in-band part (6674-6799 A) of the filter NJM serves in full (6650-6820.5 A) as cfh1634 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 75 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
+  },
+  "cfh4617_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CFHT/CFHT.cfh4617 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CFHT/CFHT.cfh4617 as archived on 2026-10-27 | http://www.cfht.hawaii.edu/Instruments/Filters/",
+   "cleaning": "SVO's record CFHT/CFHT.cfh4617 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CFHT_CFHT.cfh4617__fps_votable__20261027203544.xml): the in-band part (6545-6598 A) of the filter NJM serves in full (6530.5-6612 A) as cfh4617 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index. Cleaned: the different transmissions SVO gives at 33 wavelengths averaged (Nill, 30 Nov 2026: 'Clean and serve')."
   }
  }
 }

@@ -5,7 +5,7 @@
   "partial": 25,
   "split": 11
  },
- "generated": "2026-11-30T21:36:08Z",
+ "generated": "2026-11-30T22:53:06Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -6389,7 +6389,7 @@
       },
       "Aqua/MODIS/band1240_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6408,7 +6408,7 @@
       },
       "Aqua/MODIS/band1640_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6427,7 +6427,7 @@
       },
       "Aqua/MODIS/band2130_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6446,7 +6446,7 @@
       },
       "Aqua/MODIS/band412_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6585,7 +6585,7 @@
       },
       "Aqua/MODIS/band443_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6724,7 +6724,7 @@
       },
       "Aqua/MODIS/band469_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6743,7 +6743,7 @@
       },
       "Aqua/MODIS/band488_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -6882,7 +6882,7 @@
       },
       "Aqua/MODIS/band531_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -7021,7 +7021,7 @@
       },
       "Aqua/MODIS/band551_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -7184,7 +7184,7 @@
       },
       "Aqua/MODIS/band667_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -7323,7 +7323,7 @@
       },
       "Aqua/MODIS/band678_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -7462,7 +7462,7 @@
       },
       "Aqua/MODIS/band748_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -7613,7 +7613,7 @@
       },
       "Aqua/MODIS/band869_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -15552,6 +15552,13 @@
        "overlap": 0.9726,
        "pivot_diff_pct": 0.001,
        "same": false
+      },
+      "CFHT/CFHT/cfh1627_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9742,
+       "pivot_diff_pct": 0.0,
+       "same": false
       }
      }
     },
@@ -15564,6 +15571,13 @@
        "overlap": 0.9725,
        "pivot_diff_pct": 0.001,
        "same": false
+      },
+      "CFHT/CFHT/cfh1628_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9747,
+       "pivot_diff_pct": 0.0,
+       "same": false
       }
      }
     },
@@ -15574,6 +15588,13 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 0.9724,
+       "pivot_diff_pct": 0.0,
+       "same": false
+      },
+      "CFHT/CFHT/cfh1629_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.976,
        "pivot_diff_pct": 0.0,
        "same": false
       }
@@ -15588,6 +15609,13 @@
        "overlap": 0.9737,
        "pivot_diff_pct": 0.001,
        "same": false
+      },
+      "CFHT/CFHT/cfh1630_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.976,
+       "pivot_diff_pct": 0.0,
+       "same": false
       }
      }
     },
@@ -15598,6 +15626,13 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 0.9718,
+       "pivot_diff_pct": 0.0,
+       "same": false
+      },
+      "CFHT/CFHT/cfh1631_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9739,
        "pivot_diff_pct": 0.0,
        "same": false
       }
@@ -15612,6 +15647,13 @@
        "overlap": 0.9747,
        "pivot_diff_pct": 0.001,
        "same": false
+      },
+      "CFHT/CFHT/cfh1632_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9752,
+       "pivot_diff_pct": 0.0,
+       "same": false
       }
      }
     },
@@ -15622,6 +15664,13 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 0.9934,
+       "pivot_diff_pct": 0.0,
+       "same": false
+      },
+      "CFHT/CFHT/cfh1633_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9946,
        "pivot_diff_pct": 0.0,
        "same": false
       }
@@ -15636,6 +15685,13 @@
        "overlap": 0.994,
        "pivot_diff_pct": 0.0,
        "same": false
+      },
+      "CFHT/CFHT/cfh1634_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.995,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -16426,6 +16482,13 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 0.9773,
+       "pivot_diff_pct": 0.0,
+       "same": false
+      },
+      "CFHT/CFHT/cfh4617_inband": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9816,
        "pivot_diff_pct": 0.0,
        "same": false
       }
@@ -17619,7 +17682,7 @@
       },
       "CFHT/CFHT/cfh5333_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -18901,7 +18964,7 @@
      }
     }
    },
-   "held_ids": 345,
+   "held_ids": 346,
    "ids": 354,
    "njm": [],
    "status": "partial"
@@ -38282,7 +38345,7 @@
       },
       "Euclid/NISP0/H": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -38301,7 +38364,7 @@
       },
       "Euclid/NISP0/J": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -38332,7 +38395,7 @@
       },
       "Euclid/NISP0/Y": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62057,7 +62120,7 @@
       },
       "HST/FOC_F48/F130LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62112,7 +62175,7 @@
       },
       "HST/FOC_F48/F180LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62167,7 +62230,7 @@
       },
       "HST/FOC_F48/F305LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62186,7 +62249,7 @@
       },
       "HST/FOC_F48/F342W_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62217,7 +62280,7 @@
       },
       "HST/FOC_F48/PRISM1_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62236,7 +62299,7 @@
       },
       "HST/FOC_F48/PRISM2_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62255,7 +62318,7 @@
       },
       "HST/FOC_F48/PRISM3_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62284,7 +62347,7 @@
       },
       "HST/FOC_F96/F120M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62303,7 +62366,7 @@
       },
       "HST/FOC_F96/F130LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62322,7 +62385,7 @@
       },
       "HST/FOC_F96/F130M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62389,7 +62452,7 @@
       },
       "HST/FOC_F96/F170M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62432,7 +62495,7 @@
       },
       "HST/FOC_F96/F195W_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62451,7 +62514,7 @@
       },
       "HST/FOC_F96/F1ND_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62542,7 +62605,7 @@
       },
       "HST/FOC_F96/F2ND_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62609,7 +62672,7 @@
       },
       "HST/FOC_F96/F370LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62664,7 +62727,7 @@
       },
       "HST/FOC_F96/F437M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62695,7 +62758,7 @@
       },
       "HST/FOC_F96/F480LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62726,7 +62789,7 @@
       },
       "HST/FOC_F96/F4ND_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62781,7 +62844,7 @@
       },
       "HST/FOC_F96/F600M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62800,7 +62863,7 @@
       },
       "HST/FOC_F96/F630M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62819,7 +62882,7 @@
       },
       "HST/FOC_F96/F6ND_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62838,7 +62901,7 @@
       },
       "HST/FOC_F96/F8ND_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62857,7 +62920,7 @@
       },
       "HST/FOC_F96/POL0_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62876,7 +62939,7 @@
       },
       "HST/FOC_F96/POL120_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62895,7 +62958,7 @@
       },
       "HST/FOC_F96/POL60_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62914,7 +62977,7 @@
       },
       "HST/FOC_F96/PRISM1_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62933,7 +62996,7 @@
       },
       "HST/FOC_F96/PRISM2_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62962,7 +63025,7 @@
       },
       "HST/FOS_BLUE/G130H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -62981,7 +63044,7 @@
       },
       "HST/FOS_BLUE/G160L_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63000,7 +63063,7 @@
       },
       "HST/FOS_BLUE/G190H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63019,7 +63082,7 @@
       },
       "HST/FOS_BLUE/G270H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63038,7 +63101,7 @@
       },
       "HST/FOS_BLUE/G400H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63069,7 +63132,7 @@
       },
       "HST/FOS_BLUE/PRISM_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63098,7 +63161,7 @@
       },
       "HST/FOS_RED/G160L_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63117,7 +63180,7 @@
       },
       "HST/FOS_RED/G190H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63136,7 +63199,7 @@
       },
       "HST/FOS_RED/G270H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63155,7 +63218,7 @@
       },
       "HST/FOS_RED/G400H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63174,7 +63237,7 @@
       },
       "HST/FOS_RED/G570H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63193,7 +63256,7 @@
       },
       "HST/FOS_RED/G650L_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63212,7 +63275,7 @@
       },
       "HST/FOS_RED/G780H_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63243,7 +63306,7 @@
       },
       "HST/FOS_RED/PRISM_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63354,7 +63417,7 @@
       },
       "HST/HSP_UV1/F122M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63373,7 +63436,7 @@
       },
       "HST/HSP_UV1/F122M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63392,7 +63455,7 @@
       },
       "HST/HSP_UV1/F135W_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63411,7 +63474,7 @@
       },
       "HST/HSP_UV1/F135W_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63430,7 +63493,7 @@
       },
       "HST/HSP_UV1/F140LP_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63461,7 +63524,7 @@
       },
       "HST/HSP_UV1/F145M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63480,7 +63543,7 @@
       },
       "HST/HSP_UV1/F145M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63499,7 +63562,7 @@
       },
       "HST/HSP_UV1/F152M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63518,7 +63581,7 @@
       },
       "HST/HSP_UV1/F152M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63681,7 +63744,7 @@
       },
       "HST/HSP_UV1/PRISM_BLUE_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63722,7 +63785,7 @@
       },
       "HST/HSP_UV2/F122M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63741,7 +63804,7 @@
       },
       "HST/HSP_UV2/F122M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63760,7 +63823,7 @@
       },
       "HST/HSP_UV2/F140LP_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63791,7 +63854,7 @@
       },
       "HST/HSP_UV2/F145M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63810,7 +63873,7 @@
       },
       "HST/HSP_UV2/F145M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63829,7 +63892,7 @@
       },
       "HST/HSP_UV2/F152M_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -63848,7 +63911,7 @@
       },
       "HST/HSP_UV2/F152M_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64059,7 +64122,7 @@
       },
       "HST/HSP_UV2/PRISM_BLUE_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64100,7 +64163,7 @@
       },
       "HST/HSP_VIS/F160LP_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64119,7 +64182,7 @@
       },
       "HST/HSP_VIS/F160LP_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64234,7 +64297,7 @@
       },
       "HST/HSP_VIS/F400LP_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64253,7 +64316,7 @@
       },
       "HST/HSP_VIS/F400LP_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64344,7 +64407,7 @@
       },
       "HST/HSP_VIS/F620W_A_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -64363,7 +64426,7 @@
       },
       "HST/HSP_VIS/F620W_B_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -68634,7 +68697,7 @@
       },
       "HST/WFPC1-PC/F785LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69237,7 +69300,7 @@
       },
       "HST/WFPC1-WF/F785LP_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69432,7 +69495,7 @@
       },
       "HST/WFPC2-PC/F122M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69463,7 +69526,7 @@
       },
       "HST/WFPC2-PC/F157W_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69482,7 +69545,7 @@
       },
       "HST/WFPC2-PC/F160BW_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69921,7 +69984,7 @@
       },
       "HST/WFPC2-PC/F953N_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -69998,7 +70061,7 @@
       },
       "HST/WFPC2-WF/F122M_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -70029,7 +70092,7 @@
       },
       "HST/WFPC2-WF/F157W_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -70048,7 +70111,7 @@
       },
       "HST/WFPC2-WF/F160BW_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -70487,7 +70550,7 @@
       },
       "HST/WFPC2-WF/F953N_2019": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -71047,7 +71110,7 @@
       },
       "Himawari/AHI8/Band01_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73569,7 +73632,7 @@
       },
       "ING/ING/066_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73589,7 +73652,7 @@
       },
       "ING/ING/067_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73609,7 +73672,7 @@
       },
       "ING/ING/068_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73629,7 +73692,7 @@
       },
       "ING/ING/069_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73728,7 +73791,7 @@
       },
       "ING/ING/076_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73801,7 +73864,7 @@
       },
       "ING/ING/080_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73860,7 +73923,7 @@
       },
       "ING/ING/084_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -73893,7 +73956,7 @@
       },
       "ING/ING/086_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -77982,7 +78045,7 @@
      "njm": {
       "IRTF/NSFCam/CONT_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78013,7 +78076,7 @@
       },
       "IRTF/NSFCam/FE_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78128,7 +78191,7 @@
      "njm": {
       "IRTF/NSFCam/HeI_blk": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78178,7 +78241,7 @@
       },
       "IRTF/NSFCam/J_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78197,7 +78260,7 @@
       },
       "IRTF/NSFCam/K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78252,7 +78315,7 @@
       },
       "IRTF/NSFCam/KP_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78295,7 +78358,7 @@
       },
       "IRTF/NSFCam/KS_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -78379,7 +78442,7 @@
      "njm": {
       "IRTF/NSFCam/PAB_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -86295,7 +86358,7 @@
       },
       "JPSS/VIIRS/M16B_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -94151,7 +94214,7 @@
       },
       "LCO/MagAOX/Sci1-ip_atm_2021": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -94206,7 +94269,7 @@
       },
       "LCO/MagAOX/Sci1-ip_ri_atm_2021": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -94309,7 +94372,7 @@
       },
       "LCO/MagAOX/Sci1-zp_open_atm_2021": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -94340,7 +94403,7 @@
       },
       "LCO/MagAOX/Sci1-zp_ri_atm_2021": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -94563,7 +94626,7 @@
       },
       "LCO/MagAOX/WFS_6535_atm_2021": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -101985,7 +102048,7 @@
       },
       "Landsat/MSS-4/band3_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102033,7 +102096,7 @@
       },
       "Landsat/MSS-5/band1_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107388,7 +107451,7 @@
       },
       "Meteosat/MVIRI07/WV1_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107407,7 +107470,7 @@
       },
       "Meteosat/MVIRI07/WV2_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107455,7 +107518,7 @@
       },
       "Meteosat/SEVIRI08/IR108_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107486,7 +107549,7 @@
       },
       "Meteosat/SEVIRI08/IR120_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107517,7 +107580,7 @@
       },
       "Meteosat/SEVIRI08/IR134_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107572,7 +107635,7 @@
       },
       "Meteosat/SEVIRI08/IR62_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107603,7 +107666,7 @@
       },
       "Meteosat/SEVIRI08/IR73_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107634,7 +107697,7 @@
       },
       "Meteosat/SEVIRI08/IR87_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107665,7 +107728,7 @@
       },
       "Meteosat/SEVIRI08/IR97_85K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107780,7 +107843,7 @@
       },
       "Meteosat/SEVIRI09/IR108_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107818,7 +107881,7 @@
       },
       "Meteosat/SEVIRI09/IR120_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107856,7 +107919,7 @@
       },
       "Meteosat/SEVIRI09/IR134_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107894,7 +107957,7 @@
       },
       "Meteosat/SEVIRI09/IR39_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107932,7 +107995,7 @@
       },
       "Meteosat/SEVIRI09/IR62_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -107970,7 +108033,7 @@
       },
       "Meteosat/SEVIRI09/IR73_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108008,7 +108071,7 @@
       },
       "Meteosat/SEVIRI09/IR87_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108046,7 +108109,7 @@
       },
       "Meteosat/SEVIRI09/IR97_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108142,7 +108205,7 @@
       },
       "Meteosat/SEVIRI10/IR108_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108180,7 +108243,7 @@
       },
       "Meteosat/SEVIRI10/IR120_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108218,7 +108281,7 @@
       },
       "Meteosat/SEVIRI10/IR134_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108256,7 +108319,7 @@
       },
       "Meteosat/SEVIRI10/IR39_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108294,7 +108357,7 @@
       },
       "Meteosat/SEVIRI10/IR62_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108332,7 +108395,7 @@
       },
       "Meteosat/SEVIRI10/IR73_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108370,7 +108433,7 @@
       },
       "Meteosat/SEVIRI10/IR87_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108408,7 +108471,7 @@
       },
       "Meteosat/SEVIRI10/IR97_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108511,7 +108574,7 @@
       },
       "Meteosat/SEVIRI11/IR108_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108549,7 +108612,7 @@
       },
       "Meteosat/SEVIRI11/IR120_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108587,7 +108650,7 @@
       },
       "Meteosat/SEVIRI11/IR134_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108625,7 +108688,7 @@
       },
       "Meteosat/SEVIRI11/IR39_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108663,7 +108726,7 @@
       },
       "Meteosat/SEVIRI11/IR62_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108701,7 +108764,7 @@
       },
       "Meteosat/SEVIRI11/IR73_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108739,7 +108802,7 @@
       },
       "Meteosat/SEVIRI11/IR87_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -108777,7 +108840,7 @@
       },
       "Meteosat/SEVIRI11/IR97_95K_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -115222,7 +115285,7 @@
       },
       "OAJ/JPLUS/gSDSS_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120176,7 +120239,7 @@
       },
       "Paranal/HAWKI/NB1060_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120222,7 +120285,7 @@
       },
       "Paranal/HAWKI/Y_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129614,7 +129677,7 @@
       },
       "SeaStar/SeaWiFS/band555_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129671,7 +129734,7 @@
       },
       "SeaStar/SeaWiFS/band865_inband": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138570,7 +138633,7 @@
       },
       "Terra/MODIS/Band01_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138590,7 +138653,7 @@
       },
       "Terra/MODIS/Band02_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138636,7 +138699,7 @@
       },
       "Terra/MODIS/Band05_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138656,7 +138719,7 @@
       },
       "Terra/MODIS/Band06_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138676,7 +138739,7 @@
       },
       "Terra/MODIS/Band07_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138696,7 +138759,7 @@
       },
       "Terra/MODIS/Band08_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138775,7 +138838,7 @@
       },
       "Terra/MODIS/Band13_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138873,7 +138936,7 @@
       },
       "Terra/MODIS/Band20_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138893,7 +138956,7 @@
       },
       "Terra/MODIS/Band21_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138913,7 +138976,7 @@
       },
       "Terra/MODIS/Band22_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138972,7 +139035,7 @@
       },
       "Terra/MODIS/Band26_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -138992,7 +139055,7 @@
       },
       "Terra/MODIS/Band27_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -139012,7 +139075,7 @@
       },
       "Terra/MODIS/Band28_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -139084,7 +139147,7 @@
       },
       "Terra/MODIS/Band33_2020": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true

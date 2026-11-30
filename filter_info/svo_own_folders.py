@@ -63,6 +63,25 @@ def column_names(groups):
     return out
 
 
+def clean_rows(samples):
+    """SVO's rows in increasing wavelength, cleaned by one rule (Nill, 30 Nov 2026: "Clean and serve"): an exact duplicate
+    row is dropped, and different transmissions at one wavelength are averaged. Returns (rows, note)."""
+    by_w = {}
+    for w, t in samples:
+        by_w.setdefault(w, []).append(t)
+    dropped = sum(len(ts) - len(set(ts)) for ts in by_w.values())
+    averaged = sum(1 for ts in by_w.values() if len(set(ts)) > 1)
+    rows = [(w, sum(set(ts)) / len(set(ts))) for w, ts in sorted(by_w.items())]
+    notes = []
+    if any(a[0] > b[0] for a, b in zip(samples, samples[1:])):
+        notes.append("rows written in increasing wavelength (SVO lists them otherwise)")
+    if dropped:
+        notes.append(f"{dropped} exact duplicate rows dropped")
+    if averaged:
+        notes.append(f"the different transmissions SVO gives at {averaged} wavelengths averaged")
+    return rows, ("Cleaned: " + "; ".join(notes) + " (Nill, 30 Nov 2026: 'Clean and serve').") if notes else ""
+
+
 def plan(data_dir):
     """[(group, folder, [(svo id, band, source, detail)], problems)] for every SVO instrument without a folder."""
     doc = json.loads(CLAIMS.read_text())
@@ -143,11 +162,8 @@ def build(group, folder, bands, record_dir):
             src = read_filter_header(curve).get("Sources") or ""
         else:
             record = info["record"]
-            rows = record["samples"]
-            order = "" if all(a[0] < b[0] for a, b in zip(rows, rows[1:])) else (
-                " Its rows are written in increasing wavelength (SVO lists them in decreasing wavelength); MESA's "
-                "integrals need increasing wavelength.")
-            rows = sorted(rows) if order else rows
+            rows, cleaned = clean_rows(record["samples"])
+            order = f" {cleaned}" if cleaned else ""
             curve.write_text("Wavelength,Transmission\n" + "".join(f"{w!r},{t!r}\n" for w, t in rows))
             fields = svo_fields(fid, record, info["stamp"])
             write_filter_header(curve, fields)

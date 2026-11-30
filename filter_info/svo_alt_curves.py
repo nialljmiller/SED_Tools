@@ -9,7 +9,8 @@ holds a different curve from SVO's newest archived record, the record is classed
   <band>_inband (the 29 Oct naming), outside the MESA index (manifest archived_bands);
 - any other difference: served beside the band as <band>_<year SVO added the record> (from the band's SVO record in
   info.json), outside the MESA index;
-- a record listing a wavelength twice, or one filter_info/curated/svo_rejected.json names as shown wrong: not served.
+- one filter_info/curated/svo_rejected.json names as shown wrong: not served.
+SVO's rows are cleaned first (svo_own_folders.clean_rows: duplicate rows dropped, repeated wavelengths averaged).
 
 The file is SVO's record as SED_Tools writes an SVO curve (filter_info.svo_own_folders.svo_fields), rows in
 increasing wavelength; its band note says what it is beside.
@@ -32,7 +33,7 @@ from .compose import _samples
 from .curated_sets import _backup, _manifest
 from .svo_archive import decode, parse_votable
 from .svo_instruments import _key, newest_votables, read_svo_lists
-from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, svo_fields
+from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, clean_rows, svo_fields
 
 REJECTED = Path(__file__).with_name("curated") / "svo_rejected.json"  # SVO records shown wrong, with the reason
 
@@ -73,7 +74,7 @@ def plan(data_dir):
             if njm is None:
                 continue
             record = parse_votable(decode(Path(votables[fid][1]).read_bytes()))
-            svo, mine = record["samples"], np.asarray(_samples(njm), float)
+            svo, mine = clean_rows(record["samples"])[0], np.asarray(_samples(njm), float)
             if not svo or len(mine) < 2:
                 continue
             ratio = _pivot(svo) / _pivot(mine)
@@ -83,8 +84,6 @@ def plan(data_dir):
             on = np.interp(sv[:, 0], mine[:, 0], mine[:, 1])
             if np.max(np.abs(on - sv[:, 1])) <= 1e-3 * max(sv[:, 1].max(), mine[:, 1].max()):
                 kind = "same curve"  # SVO's record is NJM's curve, sampled within it: nothing different to serve
-            elif len({r[0] for r in svo}) < len(svo):
-                kind = "repeated wavelengths"  # SVO's record lists a wavelength twice: not a usable curve
             elif abs(ratio - 10) < 0.3 or abs(ratio - 0.1) < 0.003:
                 kind = "x10"
             elif sw[0] >= nw[0] - 1 and sw[1] <= nw[1] + 1 and sw[1] - sw[0] < 0.8 * (nw[1] - nw[0]):
@@ -139,7 +138,7 @@ def main(argv=None):
         _backup(prov, args.apply, args.data_dir)
         doc = json.loads(prov.read_text()) if prov.is_file() else {"facility": folder.parent.name, "instrument": folder.name, "bands": {}}
         for group, fid, njm, dest, kind, record, (stamp, path), ratio, sw, nw in items:
-            rows_ = sorted(record["samples"])
+            rows_, cleaned = clean_rows(record["samples"])
             dest.write_text("Wavelength,Transmission\n" + "".join(f"{w!r},{t!r}\n" for w, t in rows_))
             write_filter_header(dest, svo_fields(fid, record, stamp))
             if kind == "inband":
@@ -150,7 +149,7 @@ def main(argv=None):
                         f"{sw[0]:g}-{sw[1]:g} A against {nw[0]:g}-{nw[1]:g} A, and its pivot is {ratio:.4f} times NJM's; the "
                         f"name gives the year SVO added the record")
             note = (f"SVO's record {fid} as archived on {stamp[:8]} ({Path(path).relative_to(ROOT)}): {what}; served "
-                    f"beside it ({N3}). Not in the MESA index.")
+                    f"beside it ({N3}). Not in the MESA index." + (f" {cleaned}" if cleaned else ""))
             doc.setdefault("bands", {})[dest.stem] = {"sources": read_filter_header(dest).get("Sources", ""), "cleaning": note}
             with open(args.apply / "created.txt", "a") as fh:
                 fh.write(f"{dest.relative_to(ROOT)}\n")

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T21:37:44.019496",
+  "generated": "2026-11-30T22:54:35.554563",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -8,7 +8,7 @@
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
     "total_facilities": 228,
-    "total_filters": 12874
+    "total_filters": 12883
   },
   "models": [
     "Husfeld",
@@ -449,12 +449,14 @@
               "energy": 44,
               "photon": 2
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 46
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 229510,
-            "size_human": "224.13 KB",
+            "size_bytes": 234804,
+            "size_human": "229.30 KB",
             "description": "Anglo-Australian Telescope broad- and narrow-band filters (AAO)",
             "svo_instruments": [
               "AAO/AAO"
@@ -474,12 +476,14 @@
             "detector_types": {
               "energy": 3
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 3
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 32038,
-            "size_human": "31.29 KB",
+            "size_bytes": 32722,
+            "size_human": "31.96 KB",
             "description": "GSC-II southern photographic passbands Bj, Rf, In (UK Schmidt)",
             "svo_instruments": [
               "AAO/GSC2"
@@ -539,11 +543,11 @@
               "energy": 36
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 676515,
-            "size_human": "660.66 KB",
+            "size_bytes": 679981,
+            "size_human": "664.04 KB",
             "description": "ADEOS-II Global Imager (GLI) channels, near-UV to thermal infrared",
             "svo_instruments": [
               "ADEOS/GLI"
@@ -569,11 +573,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47254,
-            "size_human": "46.15 KB",
+            "size_bytes": 48445,
+            "size_human": "47.31 KB",
             "description": "ADEOS Ocean Color and Temperature Scanner (OCTS) visible/NIR bands",
             "svo_instruments": [
               "ADEOS/OCTS"
@@ -606,11 +610,11 @@
               "energy": 15
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 74202,
-            "size_human": "72.46 KB",
+            "size_bytes": 76141,
+            "size_human": "74.36 KB",
             "description": "POLDER-1 and POLDER-2 radiometer bands (ADEOS and ADEOS-II)",
             "svo_instruments": [
               "ADEOS/POLDER-1"
@@ -637,11 +641,11 @@
               "energy": 9
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 49062,
-            "size_human": "47.91 KB",
+            "size_bytes": 50331,
+            "size_human": "49.15 KB",
             "description": "POLDER-2 passive optical imaging radiometer (CNES): 443 to 910 nm bands",
             "svo_instruments": [
               "ADEOS/POLDER-2"
@@ -669,11 +673,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 36566,
-            "size_human": "35.71 KB",
+            "size_bytes": 37352,
+            "size_human": "36.48 KB",
             "description": "AKARI Far-Infrared Surveyor (FIS) photometric bands",
             "svo_instruments": [
               "AKARI/FIS"
@@ -700,11 +704,11 @@
               "energy": 9
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 213550,
-            "size_human": "208.54 KB",
+            "size_bytes": 214682,
+            "size_human": "209.65 KB",
             "description": "AKARI Infrared Camera (IRC) near- and mid-infrared imaging filters",
             "svo_instruments": [
               "AKARI/IRC"
@@ -729,11 +733,11 @@
               "energy": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17241,
-            "size_human": "16.84 KB",
+            "size_bytes": 17742,
+            "size_human": "17.33 KB",
             "description": "APEX LABOCA bolometer camera passband at 345 GHz (870 \u03bcm)",
             "svo_instruments": [
               "APEX/LABOCA"
@@ -752,11 +756,11 @@
               "energy": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19992,
-            "size_human": "19.52 KB",
+            "size_bytes": 20493,
+            "size_human": "20.01 KB",
             "description": "APEX SABOCA submillimetre bolometer camera passband near 350 \u03bcm",
             "svo_instruments": [
               "APEX/SABOCA"
@@ -783,12 +787,14 @@
             "detector_types": {
               "photon": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 4
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 38790,
-            "size_human": "37.88 KB",
+            "size_bytes": 39619,
+            "size_human": "38.69 KB",
             "description": "ARCTIC CCD imager filters, ARC 3.5-m telescope at Apache Point",
             "svo_instruments": [
               "APO/ARCTIC"
@@ -817,12 +823,14 @@
             "detector_types": {
               "photon": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 197365,
-            "size_human": "192.74 KB",
+            "size_bytes": 198943,
+            "size_human": "194.28 KB",
             "description": "Balzers neutral density filters ND1-ND12 at Apache Point (ARC 3.5-m)",
             "svo_instruments": [
               "APO/Balzers"
@@ -846,12 +854,14 @@
             "detector_types": {
               "photon": 7
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 7
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 94682,
-            "size_human": "92.46 KB",
+            "size_bytes": 95840,
+            "size_human": "93.59 KB",
             "description": "Apache Point long-pass blocking filters (GG, OG, RG coloured glass)",
             "svo_instruments": [
               "APO/Blocking"
@@ -873,12 +883,14 @@
             "detector_types": {
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 44403,
-            "size_human": "43.36 KB",
+            "size_bytes": 45254,
+            "size_human": "44.19 KB",
             "description": "Apache Point broad-band B, V, R, I and BG40 filters (ARC 3.5-m)",
             "svo_instruments": [
               "APO/Broad"
@@ -897,12 +909,14 @@
             "detector_types": {
               "photon": 2
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 2
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 26137,
-            "size_human": "25.52 KB",
+            "size_bytes": 26750,
+            "size_human": "26.12 KB",
             "description": "FNAL Harris V and R filters at Apache Point (ARCTIC and Agile)",
             "svo_instruments": [
               "APO/FNAL"
@@ -923,12 +937,14 @@
             "detector_types": {
               "photon": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 4
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45101,
-            "size_human": "44.04 KB",
+            "size_bytes": 45850,
+            "size_human": "44.78 KB",
             "description": "Gunn-Thuan g, r, i, z filters at Apache Point (ARC 3.5-m)",
             "svo_instruments": [
               "APO/Gunn"
@@ -949,12 +965,14 @@
             "detector_types": {
               "photon": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 4
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27857,
-            "size_human": "27.20 KB",
+            "size_bytes": 28727,
+            "size_human": "28.05 KB",
             "description": "Hodge H-alpha on/off narrow-band filters in the Apache Point list",
             "svo_instruments": [
               "APO/Hodge"
@@ -976,12 +994,14 @@
             "detector_types": {
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43077,
-            "size_human": "42.07 KB",
+            "size_bytes": 43910,
+            "size_human": "42.88 KB",
             "description": "MSSSO Bessell UBVRI filters at Apache Point (ARCTIC and Agile)",
             "svo_instruments": [
               "APO/MSSSO"
@@ -1013,12 +1033,14 @@
             "detector_types": {
               "photon": 15
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 15
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 168567,
-            "size_human": "164.62 KB",
+            "size_bytes": 170699,
+            "size_human": "166.70 KB",
             "description": "NICFPS near-infrared camera filters, ARC 3.5-m at Apache Point",
             "svo_instruments": [
               "APO/NICFPS"
@@ -1058,12 +1080,14 @@
             "detector_types": {
               "photon": 23
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 23
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 153375,
-            "size_human": "149.78 KB",
+            "size_bytes": 156187,
+            "size_human": "152.53 KB",
             "description": "NMSU filters at Apache Point: UBVRI, Washington, DDO51, H-alpha, [SII]",
             "svo_instruments": [
               "APO/NMSU"
@@ -1087,12 +1111,14 @@
             "detector_types": {
               "photon": 7
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 7
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 54159,
-            "size_human": "52.89 KB",
+            "size_bytes": 55627,
+            "size_human": "54.32 KB",
             "description": "Apache Point narrow-band filters: H-alpha set and Semrock 857 nm",
             "svo_instruments": [
               "APO/Narrow"
@@ -1114,12 +1140,14 @@
             "detector_types": {
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 242662,
-            "size_human": "236.97 KB",
+            "size_bytes": 243494,
+            "size_human": "237.79 KB",
             "description": "SDSS u'g'r'i'z' filters at Apache Point (ARCTIC and Agile)",
             "svo_instruments": [
               "APO/SDSS"
@@ -1177,12 +1205,14 @@
             "detector_types": {
               "photon": 41
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 41
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 266240,
-            "size_human": "260.00 KB",
+            "size_bytes": 271535,
+            "size_human": "265.17 KB",
             "description": "U. Colorado tilt-tuned narrow-band planetary filters at Apache Point",
             "svo_instruments": [
               "APO/UCO"
@@ -1215,12 +1245,14 @@
             "detector_types": {
               "photon": 16
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 16
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 66501,
-            "size_human": "64.94 KB",
+            "size_bytes": 68534,
+            "size_human": "66.93 KB",
             "description": "York narrow-band interference filters at Apache Point (ARC 3.5-m)",
             "svo_instruments": [
               "APO/York"
@@ -1247,12 +1279,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 4
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 44211,
-            "size_human": "43.17 KB",
+            "size_bytes": 45174,
+            "size_human": "44.12 KB",
             "description": "Archeops balloon bolometer bands, incl. KS3 (2002 Kiruna flight) set",
             "svo_instruments": [
               "ARCHEOPS/KS3"
@@ -1273,11 +1307,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 31999,
-            "size_human": "31.25 KB",
+            "size_bytes": 32730,
+            "size_human": "31.96 KB",
             "description": "Archeops 143, 217 and 353 GHz bands from the July 1999 Trapani test flight",
             "svo_instruments": [
               "ARCHEOPS/Trapani"
@@ -1305,11 +1339,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 39046,
-            "size_human": "38.13 KB",
+            "size_bytes": 39748,
+            "size_human": "38.82 KB",
             "description": "ARGO balloon-borne CMB anisotropy telescope bands A-D",
             "svo_instruments": [
               "ARGO/ARGO"
@@ -1410,11 +1444,11 @@
               "photon": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 58088,
-            "size_human": "56.73 KB",
+            "size_bytes": 58901,
+            "size_human": "57.52 KB",
             "description": "Akatsuki IR1 1-\u03bcm Venus camera filters (0.90 day/night, 0.97, 1.01)",
             "svo_instruments": [
               "Akatsuki/IR1"
@@ -1437,11 +1471,11 @@
               "photon": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 61010,
-            "size_human": "59.58 KB",
+            "size_bytes": 61889,
+            "size_human": "60.44 KB",
             "description": "Akatsuki IR2 2-\u03bcm Venus camera filters",
             "svo_instruments": [
               "Akatsuki/IR2"
@@ -1461,12 +1495,14 @@
             "detector_types": {
               "photon": 3
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 3
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45757,
-            "size_human": "44.68 KB",
+            "size_bytes": 46584,
+            "size_human": "45.49 KB",
             "description": "Akatsuki LIR 8-12 \u03bcm Venus camera filter at three incidence angles",
             "svo_instruments": [
               "Akatsuki/LIR"
@@ -1486,12 +1522,14 @@
             "detector_types": {
               "photon": 3
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 3
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 39733,
-            "size_human": "38.80 KB",
+            "size_bytes": 40470,
+            "size_human": "39.52 KB",
             "description": "Akatsuki UVI ultraviolet imager 283 and 365 nm filters, diffuser",
             "svo_instruments": [
               "Akatsuki/UVI"
@@ -1520,12 +1558,14 @@
             "detector_types": {
               "energy": 6
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 6
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 50401,
-            "size_human": "49.22 KB",
+            "size_bytes": 51453,
+            "size_human": "50.25 KB",
             "description": "SSTL SLIM6 multispectral imager on AlSat-1 (one band from Beijing-1)",
             "svo_instruments": [
               "AlSat1/SLIM6"
@@ -1808,12 +1848,14 @@
             "detector_types": {
               "photon": 24
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 109346,
-            "size_human": "106.78 KB",
+            "size_bytes": 112228,
+            "size_human": "109.60 KB",
             "description": "AstroSat UVIT far-UV, near-UV and visible filters, plus older curves",
             "svo_instruments": [
               "Astrosat/UVIT"
@@ -1843,11 +1885,11 @@
               "energy": 6
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43068,
-            "size_human": "42.06 KB",
+            "size_bytes": 44139,
+            "size_human": "43.10 KB",
             "description": "BICEP1 and BICEP2/Keck CMB polarimeter bands, South Pole",
             "svo_instruments": [
               "BICEP/BICEP2"
@@ -1891,11 +1933,11 @@
               "energy": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22745,
-            "size_human": "22.21 KB",
+            "size_bytes": 23243,
+            "size_human": "22.70 KB",
             "description": "BICEP3 South Pole CMB polarimeter band at 95 GHz",
             "svo_instruments": [
               "BICEP/BICEP3"
@@ -1946,11 +1988,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 30966,
-            "size_human": "30.24 KB",
+            "size_bytes": 31692,
+            "size_human": "30.95 KB",
             "description": "BLAST balloon submillimetre telescope bands at 250, 350, 500 \u03bcm",
             "svo_instruments": [
               "BLAST/BLAST06"
@@ -1971,11 +2013,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 30937,
-            "size_human": "30.21 KB",
+            "size_bytes": 31634,
+            "size_human": "30.89 KB",
             "description": "BLASTPol polarimetric balloon telescope bands (250, 350, 500 \u03bcm)",
             "svo_instruments": [
               "BLAST/BLASTPol"
@@ -1996,11 +2038,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 33521,
-            "size_human": "32.74 KB",
+            "size_bytes": 34251,
+            "size_human": "33.45 KB",
             "description": "BLAST-TNG next-generation balloon telescope bands, 250-500 \u03bcm",
             "svo_instruments": [
               "BLAST/BLAST-TNG"
@@ -2035,12 +2077,14 @@
             "detector_types": {
               "energy": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 62806,
-            "size_human": "61.33 KB",
+            "size_bytes": 64576,
+            "size_human": "63.06 KB",
             "description": "90Prime wide-field imager filters, Bok 2.3-m telescope at Kitt Peak",
             "svo_instruments": [
               "BOK/90prime"
@@ -2091,11 +2135,11 @@
               "photon": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20822,
-            "size_human": "20.33 KB",
+            "size_bytes": 21432,
+            "size_human": "20.93 KB",
             "description": "SCUSS u-band survey filter, with and without atmosphere (Bok 90Prime)",
             "svo_instruments": [
               "BOK/SCUSS"
@@ -2147,11 +2191,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 37927,
-            "size_human": "37.04 KB",
+            "size_bytes": 38763,
+            "size_human": "37.85 KB",
             "description": "BOOMERANG long-duration balloon CMB telescope bands, 90-410 GHz",
             "svo_instruments": [
               "BOOMERANG/LDB"
@@ -2214,11 +2258,11 @@
               "photon": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 44247,
-            "size_human": "43.21 KB",
+            "size_bytes": 45068,
+            "size_human": "44.01 KB",
             "description": "BepiColombo SIMBIO-SYS HRIC camera: panchromatic and 3 bandpasses",
             "svo_instruments": [
               "Bepi-Colombo/HRIC"
@@ -2242,11 +2286,11 @@
               "photon": 6
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 57258,
-            "size_human": "55.92 KB",
+            "size_bytes": 58296,
+            "size_human": "56.93 KB",
             "description": "BepiColombo SIMBIO-SYS STC stereo camera filters",
             "svo_instruments": [
               "Bepi-Colombo/STC"
@@ -2499,12 +2543,14 @@
             "detector_types": {
               "photon": 39
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 26
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 526805,
-            "size_human": "514.46 KB",
+            "size_bytes": 532061,
+            "size_human": "519.59 KB",
             "description": "AstraLux lucky-imaging camera filters, Calar Alto 2.2 m",
             "svo_instruments": [
               "CAHA/Astralux"
@@ -2533,12 +2579,14 @@
             "detector_types": {
               "energy": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 53223,
-            "size_human": "51.98 KB",
+            "size_bytes": 54734,
+            "size_human": "53.45 KB",
             "description": "BUSCA four-channel simultaneous CCD camera filters, Calar Alto 2.2 m",
             "svo_instruments": [
               "CAHA/BUSCA"
@@ -2733,12 +2781,14 @@
             "detector_types": {
               "energy": 178
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 178
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2647676,
-            "size_human": "2.53 MB",
+            "size_bytes": 2668202,
+            "size_human": "2.54 MB",
             "description": "Calar Alto observatory filter database, broad- and narrow-band",
             "svo_instruments": [
               "CAHA/CAHA"
@@ -2766,12 +2816,14 @@
             "detector_types": {
               "energy": 11
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 11
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43178,
-            "size_human": "42.17 KB",
+            "size_bytes": 44954,
+            "size_human": "43.90 KB",
             "description": "LAICA camera filters incl. ALHAMBRA medium bands, Calar Alto 3.5 m",
             "svo_instruments": [
               "CAHA/LAICA"
@@ -2794,11 +2846,11 @@
               "photon": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 44438,
-            "size_human": "43.40 KB",
+            "size_bytes": 45171,
+            "size_human": "44.11 KB",
             "description": "Munich Near-Infrared Cluster Survey (MUNICS) V, R, I, J, K' filters",
             "svo_instruments": [
               "CAHA/MUNICS"
@@ -2842,12 +2894,14 @@
             "detector_types": {
               "energy": 27
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 27
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 258213,
-            "size_human": "252.16 KB",
+            "size_bytes": 261465,
+            "size_human": "255.34 KB",
             "description": "Omega2000 near-infrared wide-field camera filters, Calar Alto 3.5 m",
             "svo_instruments": [
               "CAHA/Omega2000"
@@ -2946,12 +3000,14 @@
             "detector_types": {
               "photon": 50
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 50
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 527112,
-            "size_human": "514.76 KB",
+            "size_bytes": 534605,
+            "size_human": "522.08 KB",
             "description": "PlanetCam UPV/EHU lucky-imaging camera visible and SWIR filters",
             "svo_instruments": [
               "CAHA/PlanetCam2"
@@ -2978,11 +3034,11 @@
               "photon": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 30924,
-            "size_human": "30.20 KB",
+            "size_bytes": 31608,
+            "size_human": "30.87 KB",
             "description": "CASTOR proposed UV-optical survey telescope uv, u, g pre-flight bands",
             "svo_instruments": [
               "CASTOR/CASTOR0"
@@ -3019,12 +3075,14 @@
             "detector_types": {
               "energy": 14
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 14
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 87262,
-            "size_human": "85.22 KB",
+            "size_bytes": 89132,
+            "size_human": "87.04 KB",
             "description": "CFH12K prime-focus CCD mosaic camera filters, CFHT (1999-2003)",
             "svo_instruments": [
               "CFHT/CFH12k"
@@ -3032,7 +3090,7 @@
           },
           "CFHT": {
             "name": "CFHT",
-            "filter_count": 355,
+            "filter_count": 364,
             "filters": [
               "G",
               "I",
@@ -3110,13 +3168,21 @@
               "cfh1624",
               "cfh1626",
               "cfh1627",
+              "cfh1627_inband",
               "cfh1628",
+              "cfh1628_inband",
               "cfh1629",
+              "cfh1629_inband",
               "cfh1630",
+              "cfh1630_inband",
               "cfh1631",
+              "cfh1631_inband",
               "cfh1632",
+              "cfh1632_inband",
               "cfh1633",
+              "cfh1633_inband",
               "cfh1634",
+              "cfh1634_inband",
               "cfh1701",
               "cfh1702",
               "cfh1703",
@@ -3183,6 +3249,7 @@
               "cfh4615",
               "cfh4616",
               "cfh4617",
+              "cfh4617_inband",
               "cfh4618",
               "cfh4701",
               "cfh4801",
@@ -3391,10 +3458,10 @@
               "cfh9901"
             ],
             "published_paths": {
-              "filter": 355
+              "filter": 364
             },
             "detector_types": {
-              "energy": 353,
+              "energy": 362,
               "photon": 2
             },
             "separate_components": {
@@ -3403,8 +3470,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2083789,
-            "size_human": "1.99 MB",
+            "size_bytes": 2123878,
+            "size_human": "2.03 MB",
             "description": "CFHT general filter collection: UBVRI and numbered cfh filters",
             "svo_instruments": [
               "CFHT/CFHT"
@@ -3427,12 +3494,14 @@
             "detector_types": {
               "energy": 6
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 6
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 34401,
-            "size_human": "33.59 KB",
+            "size_bytes": 35378,
+            "size_human": "34.55 KB",
             "description": "MOCAM prime-focus CCD mosaic camera filters, CFHT",
             "svo_instruments": [
               "CFHT/MOCAM"
@@ -3575,11 +3644,11 @@
               "energy": 15
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 58751,
-            "size_human": "57.37 KB",
+            "size_bytes": 59840,
+            "size_human": "58.44 KB",
             "description": "QUIRC near-infrared camera filters (CFHT and UH 2.2-m)",
             "svo_instruments": [
               "CFHT/QUIRC"
@@ -3681,11 +3750,11 @@
               "photon": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 55250,
-            "size_human": "53.96 KB",
+            "size_bytes": 56267,
+            "size_human": "54.95 KB",
             "description": "SAI MSU Speckle Polarimeter (SPP) filters, CMO 2.5-m telescope",
             "svo_instruments": [
               "CMO-SAI/SPP"
@@ -3719,11 +3788,11 @@
               "photon": 10
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 50457,
-            "size_human": "49.27 KB",
+            "size_bytes": 51716,
+            "size_human": "50.50 KB",
             "description": "COBE DIRBE ten infrared bands, 1.25-240 \u03bcm (filter and detector)",
             "svo_instruments": [
               "COBE/DIRBE"
@@ -3755,11 +3824,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 37964,
-            "size_human": "37.07 KB",
+            "size_bytes": 39090,
+            "size_human": "38.17 KB",
             "description": "COMS Geostationary Ocean Color Imager (GOCI) bands, 412-865 nm",
             "svo_instruments": [
               "COMS/GOCI"
@@ -3808,12 +3877,14 @@
             "detector_types": {
               "photon": 24
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 14
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 184197,
-            "size_human": "179.88 KB",
+            "size_bytes": 187288,
+            "size_human": "182.90 KB",
             "description": "CSST optical survey camera: NUV-y bands and slitless GU, GV, GI",
             "svo_instruments": [
               "CSST/SC0-Phot"
@@ -3840,11 +3911,11 @@
               "photon": 9
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 67125,
-            "size_human": "65.55 KB",
+            "size_bytes": 68260,
+            "size_human": "66.66 KB",
             "description": "CSST Multi-channel Imager (MCI) nine medium-band filters",
             "svo_instruments": [
               "CSST/MCI"
@@ -3868,12 +3939,14 @@
             "detector_types": {
               "photon": 6
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 6
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 49032,
-            "size_human": "47.88 KB",
+            "size_bytes": 50132,
+            "size_human": "48.96 KB",
             "description": "CSST Survey Camera spectroscopy: GU, GV, GI, grating only and grating+CCD",
             "svo_instruments": [
               "CSST/SC0-Spec"
@@ -3897,12 +3970,14 @@
             "detector_types": {
               "photon": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 13386,
-            "size_human": "13.07 KB",
+            "size_bytes": 13901,
+            "size_human": "13.58 KB",
             "description": "CSTAR telescope array at Dome A, Antarctica: g, r, i passbands",
             "svo_instruments": [
               "CSTAR/CSTAR1"
@@ -3920,12 +3995,14 @@
             "detector_types": {
               "photon": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 13477,
-            "size_human": "13.16 KB",
+            "size_bytes": 13993,
+            "size_human": "13.67 KB",
             "description": "CSTAR2 g filter, one of the four CSTAR Schmidt telescopes",
             "svo_instruments": [
               "CSTAR/CSTAR2"
@@ -3943,12 +4020,14 @@
             "detector_types": {
               "photon": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 13094,
-            "size_human": "12.79 KB",
+            "size_bytes": 13610,
+            "size_human": "13.29 KB",
             "description": "CSTAR4 r filter, one of the four CSTAR Schmidt telescopes",
             "svo_instruments": [
               "CSTAR/CSTAR4"
@@ -3980,12 +4059,14 @@
             "detector_types": {
               "energy": 9
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 9
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 54214,
-            "size_human": "52.94 KB",
+            "size_bytes": 55562,
+            "size_human": "54.26 KB",
             "description": "ANDICAM optical/near-IR dual camera filters, SMARTS 1.3-m at CTIO",
             "svo_instruments": [
               "CTIO/ANDICAM"
@@ -4043,12 +4124,14 @@
             "detector_types": {
               "photon": 41
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 41
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 263351,
-            "size_human": "257.18 KB",
+            "size_bytes": 268685,
+            "size_human": "262.39 KB",
             "description": "CTIO general filter pool (BLANK) for the Blanco 4-m and others",
             "svo_instruments": [
               "CTIO/BLANK"
@@ -4301,12 +4384,14 @@
               "energy": 220,
               "photon": 15
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 235
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1031034,
-            "size_human": "1006.87 KB",
+            "size_bytes": 1063146,
+            "size_human": "1.01 MB",
             "description": "CTIO observatory pool of optical narrow- and broad-band filters",
             "svo_instruments": [
               "CTIO/CTIO"
@@ -4385,12 +4470,14 @@
             "detector_types": {
               "photon": 17
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 17
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 157542,
-            "size_human": "153.85 KB",
+            "size_bytes": 159962,
+            "size_human": "156.21 KB",
             "description": "Goodman HTS imaging filters, SOAR 4.1-m telescope",
             "svo_instruments": [
               "CTIO/Goodman"
@@ -4435,12 +4522,14 @@
             "detector_types": {
               "energy": 28
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 28
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 201907,
-            "size_human": "197.17 KB",
+            "size_bytes": 205801,
+            "size_human": "200.98 KB",
             "description": "ISPI near-infrared imager filters, Blanco 4-m telescope at CTIO",
             "svo_instruments": [
               "CTIO/ISPI"
@@ -4481,12 +4570,14 @@
               "energy": 2,
               "photon": 21
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 23
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 193389,
-            "size_human": "188.86 KB",
+            "size_bytes": 196092,
+            "size_human": "191.50 KB",
             "description": "Mosaic II prime-focus CCD camera filters, Blanco 4-m at CTIO",
             "svo_instruments": [
               "CTIO/MosaicII"
@@ -4509,12 +4600,14 @@
             "detector_types": {
               "energy": 6
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 6
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 67502,
-            "size_human": "65.92 KB",
+            "size_bytes": 68564,
+            "size_human": "66.96 KB",
             "description": "Ohio State Infrared Imager/Spectrometer (OSIRIS) filters at CTIO",
             "svo_instruments": [
               "CTIO/OSIRIS"
@@ -4543,12 +4636,14 @@
             "detector_types": {
               "photon": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 89794,
-            "size_human": "87.69 KB",
+            "size_bytes": 91382,
+            "size_human": "89.24 KB",
             "description": "SOAR Adaptive Module Imager (SAMI) optical filters, SOAR 4.1-m",
             "svo_instruments": [
               "CTIO/SAMI"
@@ -4577,12 +4672,14 @@
             "detector_types": {
               "photon": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 49188,
-            "size_human": "48.04 KB",
+            "size_bytes": 50729,
+            "size_human": "49.54 KB",
             "description": "SMARTS 0.9-m telescope B, V, R, Kc filters (three sets each)",
             "svo_instruments": [
               "CTIO/SMARTS"
@@ -4617,12 +4714,14 @@
             "detector_types": {
               "energy": 18
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 166219,
-            "size_human": "162.32 KB",
+            "size_bytes": 168694,
+            "size_human": "164.74 KB",
             "description": "SOAR Optical Imager (SOI) broad- and narrow-band filters",
             "svo_instruments": [
               "CTIO/SOI"
@@ -4652,11 +4751,11 @@
               "photon": 12
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 82901,
-            "size_human": "80.96 KB",
+            "size_bytes": 84606,
+            "size_human": "82.62 KB",
             "description": "S-PLUS survey 12 filters (5 broad, 7 narrow), T80-South at CTIO",
             "svo_instruments": [
               "CTIO/S-PLUS"
@@ -4687,11 +4786,11 @@
               "energy": 13
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 110590,
-            "size_human": "108.00 KB",
+            "size_bytes": 111584,
+            "size_human": "108.97 KB",
             "description": "Spartan near-infrared camera filters, SOAR 4.1-m telescope",
             "svo_instruments": [
               "CTIO/Spartan"
@@ -4718,12 +4817,14 @@
               "energy": 4,
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 9
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 48266,
-            "size_human": "47.13 KB",
+            "size_bytes": 49620,
+            "size_human": "48.46 KB",
             "description": "Y4KCam optical imager filters, SMARTS 1.0-m telescope at CTIO",
             "svo_instruments": [
               "CTIO/Y4KCam"
@@ -4750,11 +4851,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19396,
-            "size_human": "18.94 KB",
+            "size_bytes": 20130,
+            "size_human": "19.66 KB",
             "description": "Arriflex D21 camera RGB responses (Mauer 2009)",
             "svo_instruments": [
               "Cameras/Arriflex"
@@ -4772,12 +4873,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16556,
-            "size_human": "16.17 KB",
+            "size_bytes": 17125,
+            "size_human": "16.72 KB",
             "description": "Canon 10D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4798,11 +4901,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19938,
-            "size_human": "19.47 KB",
+            "size_bytes": 20734,
+            "size_human": "20.25 KB",
             "description": "Canon 1DMarkII camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4823,11 +4926,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19509,
-            "size_human": "19.05 KB",
+            "size_bytes": 20318,
+            "size_human": "19.84 KB",
             "description": "Canon 1DMarkIII camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4849,12 +4952,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27304,
-            "size_human": "26.66 KB",
+            "size_bytes": 28187,
+            "size_human": "27.53 KB",
             "description": "Canon 20D RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4876,12 +4981,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27507,
-            "size_human": "26.86 KB",
+            "size_bytes": 28409,
+            "size_human": "27.74 KB",
             "description": "Canon 300D RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4899,12 +5006,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16680,
-            "size_human": "16.29 KB",
+            "size_bytes": 17249,
+            "size_human": "16.84 KB",
             "description": "Canon 30D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4922,12 +5031,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16252,
-            "size_human": "15.87 KB",
+            "size_bytes": 16828,
+            "size_human": "16.43 KB",
             "description": "Canon 350D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4948,11 +5059,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19579,
-            "size_human": "19.12 KB",
+            "size_bytes": 20310,
+            "size_human": "19.83 KB",
             "description": "Canon 40D camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4973,11 +5084,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19188,
-            "size_human": "18.74 KB",
+            "size_bytes": 19971,
+            "size_human": "19.50 KB",
             "description": "Canon EOS 450D without IR filter: RGB responses (Mauer 2009)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -4998,11 +5109,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19610,
-            "size_human": "19.15 KB",
+            "size_bytes": 20354,
+            "size_human": "19.88 KB",
             "description": "Canon 500D camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5023,11 +5134,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19361,
-            "size_human": "18.91 KB",
+            "size_bytes": 20092,
+            "size_human": "19.62 KB",
             "description": "Canon 50D camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5045,12 +5156,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16208,
-            "size_human": "15.83 KB",
+            "size_bytes": 16770,
+            "size_human": "16.38 KB",
             "description": "Canon 5D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5068,12 +5181,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 15359,
-            "size_human": "15.00 KB",
+            "size_bytes": 15935,
+            "size_human": "15.56 KB",
             "description": "Canon 5DII camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5094,11 +5209,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19596,
-            "size_human": "19.14 KB",
+            "size_bytes": 20340,
+            "size_human": "19.86 KB",
             "description": "Canon 600D camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5120,12 +5235,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27253,
-            "size_human": "26.61 KB",
+            "size_bytes": 28136,
+            "size_human": "27.48 KB",
             "description": "Canon 60D RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5143,12 +5260,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16180,
-            "size_human": "15.80 KB",
+            "size_bytes": 16749,
+            "size_human": "16.36 KB",
             "description": "Canon G1X camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5166,12 +5285,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16252,
-            "size_human": "15.87 KB",
+            "size_bytes": 16821,
+            "size_human": "16.43 KB",
             "description": "Canon T2i camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5189,12 +5310,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16463,
-            "size_human": "16.08 KB",
+            "size_bytes": 17025,
+            "size_human": "16.63 KB",
             "description": "Canon XS camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5212,12 +5335,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16480,
-            "size_human": "16.09 KB",
+            "size_bytes": 17049,
+            "size_human": "16.65 KB",
             "description": "Canon XSi camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Canon"
@@ -5235,12 +5360,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16050,
-            "size_human": "15.67 KB",
+            "size_bytes": 16615,
+            "size_human": "16.23 KB",
             "description": "Fujifilm S3 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Fujifilm"
@@ -5261,11 +5388,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 18730,
-            "size_human": "18.29 KB",
+            "size_bytes": 19490,
+            "size_human": "19.03 KB",
             "description": "Fujifilm S5 Pro camera RGB responses (Mauer 2009)",
             "svo_instruments": [
               "Cameras/Fujifilm"
@@ -5283,12 +5410,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16191,
-            "size_human": "15.81 KB",
+            "size_bytes": 16770,
+            "size_human": "16.38 KB",
             "description": "Fujifilm X100 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Fujifilm"
@@ -5306,12 +5435,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16356,
-            "size_human": "15.97 KB",
+            "size_bytes": 16942,
+            "size_human": "16.54 KB",
             "description": "Fujifilm Xpro1 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Fujifilm"
@@ -5332,11 +5463,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19966,
-            "size_human": "19.50 KB",
+            "size_bytes": 20689,
+            "size_human": "20.20 KB",
             "description": "Hasselblad H2 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Hasselblad"
@@ -5357,11 +5488,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19384,
-            "size_human": "18.93 KB",
+            "size_bytes": 20120,
+            "size_human": "19.65 KB",
             "description": "Hasselblad H3D camera RGB responses (Mauer 2009)",
             "svo_instruments": [
               "Cameras/Hasselblad"
@@ -5382,11 +5513,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19917,
-            "size_human": "19.45 KB",
+            "size_bytes": 20500,
+            "size_human": "20.02 KB",
             "description": "Kodak DCS200 digital camera RGB responses (Vora et al. 1997)",
             "svo_instruments": [
               "Cameras/Kodak"
@@ -5407,11 +5538,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20765,
-            "size_human": "20.28 KB",
+            "size_bytes": 21535,
+            "size_human": "21.03 KB",
             "description": "Kodak DCS-420 digital camera RGB responses (Vora et al. 1997)",
             "svo_instruments": [
               "Cameras/Kodak"
@@ -5432,11 +5563,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19594,
-            "size_human": "19.13 KB",
+            "size_bytes": 20312,
+            "size_human": "19.84 KB",
             "description": "Leica M8 camera RGB responses (Mauer 2009)",
             "svo_instruments": [
               "Cameras/Leica"
@@ -5454,12 +5585,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16200,
-            "size_human": "15.82 KB",
+            "size_bytes": 16769,
+            "size_human": "16.38 KB",
             "description": "Lumix G10 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Lumix"
@@ -5477,12 +5610,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16575,
-            "size_human": "16.19 KB",
+            "size_bytes": 17144,
+            "size_human": "16.74 KB",
             "description": "Lumix GF1 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Lumix"
@@ -5500,12 +5635,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16614,
-            "size_human": "16.22 KB",
+            "size_bytes": 17183,
+            "size_human": "16.78 KB",
             "description": "Lumix GF2 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Lumix"
@@ -5523,12 +5660,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16373,
-            "size_human": "15.99 KB",
+            "size_bytes": 16949,
+            "size_human": "16.55 KB",
             "description": "Nikon D100 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5550,12 +5689,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27205,
-            "size_human": "26.57 KB",
+            "size_bytes": 28107,
+            "size_human": "27.45 KB",
             "description": "Nikon D200 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5576,11 +5717,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19383,
-            "size_human": "18.93 KB",
+            "size_bytes": 20101,
+            "size_human": "19.63 KB",
             "description": "Nikon D3 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5598,12 +5739,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16483,
-            "size_human": "16.10 KB",
+            "size_bytes": 17066,
+            "size_human": "16.67 KB",
             "description": "Nikon D3000 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5624,11 +5767,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19789,
-            "size_human": "19.33 KB",
+            "size_bytes": 20546,
+            "size_human": "20.06 KB",
             "description": "Nikon D300s camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5646,12 +5789,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16454,
-            "size_human": "16.07 KB",
+            "size_bytes": 17037,
+            "size_human": "16.64 KB",
             "description": "Nikon D3100 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5672,11 +5817,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19646,
-            "size_human": "19.19 KB",
+            "size_bytes": 20377,
+            "size_human": "19.90 KB",
             "description": "Nikon D3X camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5698,12 +5843,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27608,
-            "size_human": "26.96 KB",
+            "size_bytes": 28491,
+            "size_human": "27.82 KB",
             "description": "Nikon D40 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5721,12 +5868,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16204,
-            "size_human": "15.82 KB",
+            "size_bytes": 16780,
+            "size_human": "16.39 KB",
             "description": "Nikon D40x camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5748,12 +5897,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27542,
-            "size_human": "26.90 KB",
+            "size_bytes": 28425,
+            "size_human": "27.76 KB",
             "description": "Nikon D50 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5774,11 +5925,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19786,
-            "size_human": "19.32 KB",
+            "size_bytes": 20543,
+            "size_human": "20.06 KB",
             "description": "Nikon D5100 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5796,12 +5947,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16408,
-            "size_human": "16.02 KB",
+            "size_bytes": 16977,
+            "size_human": "16.58 KB",
             "description": "Nikon D60 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5819,12 +5972,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16244,
-            "size_human": "15.86 KB",
+            "size_bytes": 16813,
+            "size_human": "16.42 KB",
             "description": "Nikon D70 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5845,11 +6000,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19850,
-            "size_human": "19.38 KB",
+            "size_bytes": 20594,
+            "size_human": "20.11 KB",
             "description": "Nikon D700 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5871,12 +6026,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27328,
-            "size_human": "26.69 KB",
+            "size_bytes": 28211,
+            "size_human": "27.55 KB",
             "description": "Nikon D80 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5898,12 +6055,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27640,
-            "size_human": "26.99 KB",
+            "size_bytes": 28523,
+            "size_human": "27.85 KB",
             "description": "Nikon D90 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
             "svo_instruments": [
               "Cameras/Nikon"
@@ -5924,11 +6083,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19459,
-            "size_human": "19.00 KB",
+            "size_bytes": 20203,
+            "size_human": "19.73 KB",
             "description": "Nokia N900 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Nokia"
@@ -5946,12 +6105,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16345,
-            "size_human": "15.96 KB",
+            "size_bytes": 16916,
+            "size_human": "16.52 KB",
             "description": "Olympus EP1 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Olympus"
@@ -5972,11 +6133,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19412,
-            "size_human": "18.96 KB",
+            "size_bytes": 20158,
+            "size_human": "19.69 KB",
             "description": "Olympus EPL2 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Olympus"
@@ -5997,11 +6158,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 18856,
-            "size_human": "18.41 KB",
+            "size_bytes": 19643,
+            "size_human": "19.18 KB",
             "description": "Panasonic DMC-LX3 camera RGB responses (camSPECS, Mauer thesis)",
             "svo_instruments": [
               "Cameras/Panasonic"
@@ -6019,12 +6180,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16323,
-            "size_human": "15.94 KB",
+            "size_bytes": 16907,
+            "size_human": "16.51 KB",
             "description": "Pentax K100D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6042,12 +6205,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16397,
-            "size_human": "16.01 KB",
+            "size_bytes": 16974,
+            "size_human": "16.58 KB",
             "description": "Pentax K10D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6068,11 +6233,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19438,
-            "size_human": "18.98 KB",
+            "size_bytes": 20157,
+            "size_human": "19.68 KB",
             "description": "Pentax K5 camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6093,11 +6258,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19644,
-            "size_human": "19.18 KB",
+            "size_bytes": 20350,
+            "size_human": "19.87 KB",
             "description": "Pentax Q camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6115,12 +6280,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16364,
-            "size_human": "15.98 KB",
+            "size_bytes": 16948,
+            "size_human": "16.55 KB",
             "description": "Pentax ist D camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6138,12 +6305,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16562,
-            "size_human": "16.17 KB",
+            "size_bytes": 17153,
+            "size_human": "16.75 KB",
             "description": "Pentax ist DL camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Pentax"
@@ -6164,11 +6333,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19736,
-            "size_human": "19.27 KB",
+            "size_bytes": 20418,
+            "size_human": "19.94 KB",
             "description": "PhaseOne camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/PhaseOne"
@@ -6189,11 +6358,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20016,
-            "size_human": "19.55 KB",
+            "size_bytes": 20946,
+            "size_human": "20.46 KB",
             "description": "PointGrey Grasshopper2 14S5C RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/PointGrey"
@@ -6214,11 +6383,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20019,
-            "size_human": "19.55 KB",
+            "size_bytes": 20936,
+            "size_human": "20.45 KB",
             "description": "PointGrey Grasshopper 50S5C RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/PointGrey"
@@ -6242,12 +6411,14 @@
             "detector_types": {
               "energy": 6
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 2
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 48468,
-            "size_human": "47.33 KB",
+            "size_bytes": 49563,
+            "size_human": "48.40 KB",
             "description": "Unihedron Sky Quality Meter (SQM) bands, CM-500 filter, scotopic eye",
             "svo_instruments": [
               "Cameras/SQM"
@@ -6265,12 +6436,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16415,
-            "size_human": "16.03 KB",
+            "size_bytes": 16993,
+            "size_human": "16.59 KB",
             "description": "Samsung NX10 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Samsung"
@@ -6288,12 +6461,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16491,
-            "size_human": "16.10 KB",
+            "size_bytes": 17076,
+            "size_human": "16.68 KB",
             "description": "Samsung NX100 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Samsung"
@@ -6311,12 +6486,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16576,
-            "size_human": "16.19 KB",
+            "size_bytes": 17151,
+            "size_human": "16.75 KB",
             "description": "Sony A200 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6334,12 +6511,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16312,
-            "size_human": "15.93 KB",
+            "size_bytes": 16880,
+            "size_human": "16.48 KB",
             "description": "Sony A55 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6357,12 +6536,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16581,
-            "size_human": "16.19 KB",
+            "size_bytes": 17156,
+            "size_human": "16.75 KB",
             "description": "Sony A290 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6380,12 +6561,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16274,
-            "size_human": "15.89 KB",
+            "size_bytes": 16849,
+            "size_human": "16.45 KB",
             "description": "Sony A300 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6403,12 +6586,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16146,
-            "size_human": "15.77 KB",
+            "size_bytes": 16721,
+            "size_human": "16.33 KB",
             "description": "Sony A330 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6429,11 +6614,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19392,
-            "size_human": "18.94 KB",
+            "size_bytes": 20148,
+            "size_human": "19.68 KB",
             "description": "Sony NEX5N camera RGB sensitivities (Jiang et al. 2013)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6451,12 +6636,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16347,
-            "size_human": "15.96 KB",
+            "size_bytes": 16936,
+            "size_human": "16.54 KB",
             "description": "Sony NEX 5N camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6474,12 +6661,14 @@
             "detector_types": {
               "energy": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16353,
-            "size_human": "15.97 KB",
+            "size_bytes": 16942,
+            "size_human": "16.54 KB",
             "description": "Sony NEX C3 camera internal UV/IR-cut filter (Kolari Vision)",
             "svo_instruments": [
               "Cameras/Sony"
@@ -6625,11 +6814,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 42465,
-            "size_human": "41.47 KB",
+            "size_bytes": 43253,
+            "size_human": "42.24 KB",
             "description": "Clementine HIRES high-resolution camera narrow-band filters",
             "svo_instruments": [
               "Clementine/HIRES"
@@ -6651,12 +6840,14 @@
             "detector_types": {
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47184,
-            "size_human": "46.08 KB",
+            "size_bytes": 48173,
+            "size_human": "47.04 KB",
             "description": "Clementine near-infrared (NIR) camera narrow-band filters",
             "svo_instruments": [
               "Clementine/NIR"
@@ -6678,12 +6869,14 @@
             "detector_types": {
               "photon": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47395,
-            "size_human": "46.28 KB",
+            "size_bytes": 48362,
+            "size_human": "47.23 KB",
             "description": "Clementine ultraviolet-visible (UVVIS) camera narrow-band filters",
             "svo_instruments": [
               "Clementine/UVVIS"
@@ -6729,12 +6922,14 @@
             "detector_types": {
               "photon": 22
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 19
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 86773,
-            "size_human": "84.74 KB",
+            "size_bytes": 90063,
+            "size_human": "87.95 KB",
             "description": "CONTOUR Forward Imager (CFI) bands, plus filter-only curves",
             "svo_instruments": [
               "Contour/CFI"
@@ -6771,12 +6966,14 @@
             "detector_types": {
               "photon": 19
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 19
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 81531,
-            "size_human": "79.62 KB",
+            "size_bytes": 84496,
+            "size_human": "82.52 KB",
             "description": "CONTOUR Remote Imager/Spectrometer (CRISP) bands and filter-only",
             "svo_instruments": [
               "Contour/CRISP"
@@ -6802,11 +6999,11 @@
               "photon": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 28198,
-            "size_human": "27.54 KB",
+            "size_bytes": 28771,
+            "size_human": "28.10 KB",
             "description": "CoRoT asteroseismology (AS) and exoplanet transit (PF) channels",
             "svo_instruments": [
               "Corot/Corot"
@@ -6842,11 +7039,11 @@
               "energy": 12
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 55231,
-            "size_human": "53.94 KB",
+            "size_bytes": 56882,
+            "size_human": "55.55 KB",
             "description": "DDO intermediate-band system (Mann & von Braun 2015 and ADPS)",
             "svo_instruments": [
               "GCPD/DDO"
@@ -7009,11 +7206,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 23414,
-            "size_human": "22.87 KB",
+            "size_bytes": 24127,
+            "size_human": "23.56 KB",
             "description": "Deep Near-Infrared Survey (DENIS) I (Gunn-i), J and Ks channels",
             "svo_instruments": [
               "DENIS/DENIS"
@@ -7045,11 +7242,11 @@
               "photon": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 67254,
-            "size_human": "65.68 KB",
+            "size_bytes": 68324,
+            "size_human": "66.72 KB",
             "description": "TIRCAM2 near-infrared camera, 3.6m Devasthal Optical Telescope",
             "svo_instruments": [
               "DOT/TIRCAM2"
@@ -7083,11 +7280,11 @@
               "energy": 10
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 70430,
-            "size_human": "68.78 KB",
+            "size_bytes": 71738,
+            "size_human": "70.06 KB",
             "description": "DSCOVR Earth Polychromatic Imaging Camera (EPIC) ten UV-NIR bands",
             "svo_instruments": [
               "DSCOVR/EPIC"
@@ -7119,11 +7316,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 68886,
-            "size_human": "67.27 KB",
+            "size_bytes": 70004,
+            "size_human": "68.36 KB",
             "description": "Dawn Framing Camera clear and seven narrow-band filters",
             "svo_instruments": [
               "Dawn/FC"
@@ -7165,12 +7362,14 @@
             "detector_types": {
               "photon": 18
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 262801,
-            "size_human": "256.64 KB",
+            "size_bytes": 265601,
+            "size_human": "259.38 KB",
             "description": "Deep Impact High Resolution Instrument visible CCD filters",
             "svo_instruments": [
               "DeepImpact/HRI-VIS"
@@ -7189,11 +7388,11 @@
               "photon": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 21437,
-            "size_human": "20.93 KB",
+            "size_bytes": 21938,
+            "size_human": "21.42 KB",
             "description": "Deep Impact Impactor Targeting Sensor visible CCD, unfiltered",
             "svo_instruments": [
               "DeepImpact/ITS-VIS"
@@ -7229,12 +7428,14 @@
             "detector_types": {
               "photon": 18
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 210258,
-            "size_human": "205.33 KB",
+            "size_bytes": 213094,
+            "size_human": "208.10 KB",
             "description": "Deep Impact Medium Resolution Instrument visible CCD filters",
             "svo_instruments": [
               "DeepImpact/MRI-VIS"
@@ -7261,11 +7462,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 96404,
-            "size_human": "94.14 KB",
+            "size_bytes": 97060,
+            "size_human": "94.79 KB",
             "description": "Earth Radiation Budget Experiment (ERBE) longwave, shortwave, total",
             "svo_instruments": [
               "ERBS/ERBE"
@@ -7339,11 +7540,11 @@
               "energy": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 15164,
-            "size_human": "14.81 KB",
+            "size_bytes": 15663,
+            "size_human": "15.30 KB",
             "description": "EROS-B Earth observation satellite panchromatic band",
             "svo_instruments": [
               "EROS/EROS-B"
@@ -7371,11 +7572,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22110,
-            "size_human": "21.59 KB",
+            "size_bytes": 22856,
+            "size_human": "22.32 KB",
             "description": "ERS-1 Along Track Scanning Radiometer (ATSR-1) channels",
             "svo_instruments": [
               "ERS/ATSR1"
@@ -7400,11 +7601,11 @@
               "energy": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43545,
-            "size_human": "42.52 KB",
+            "size_bytes": 44549,
+            "size_human": "43.50 KB",
             "description": "ERS-2 Along Track Scanning Radiometer (ATSR-2) channels",
             "svo_instruments": [
               "ERS/ATSR2"
@@ -8028,11 +8229,11 @@
               "energy": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 53441,
-            "size_human": "52.19 KB",
+            "size_bytes": 54449,
+            "size_human": "53.17 KB",
             "description": "Envisat Advanced Along Track Scanning Radiometer (AATSR) channels",
             "svo_instruments": [
               "Envisat/AATSR"
@@ -8065,11 +8266,11 @@
               "energy": 15
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 88853,
-            "size_human": "86.77 KB",
+            "size_bytes": 90721,
+            "size_human": "88.59 KB",
             "description": "Envisat Medium Resolution Imaging Spectrometer (MERIS) 15 bands",
             "svo_instruments": [
               "Envisat/MERIS"
@@ -8154,11 +8355,11 @@
               "photon": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45470,
-            "size_human": "44.40 KB",
+            "size_bytes": 45959,
+            "size_human": "44.88 KB",
             "description": "Euclid VIS visible camera broad band I_E",
             "svo_instruments": [
               "Euclid/VIS"
@@ -8190,12 +8391,14 @@
             "detector_types": {
               "photon": 8
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 8
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 69755,
-            "size_human": "68.12 KB",
+            "size_bytes": 71118,
+            "size_human": "69.45 KB",
             "description": "CaSSIS colour and stereo camera filters, ExoMars Trace Gas Orbiter",
             "svo_instruments": [
               "ExoMars/CaSSIS"
@@ -8247,12 +8450,14 @@
             "detector_types": {
               "photon": 29
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 29
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 203396,
-            "size_human": "198.63 KB",
+            "size_bytes": 207372,
+            "size_human": "202.51 KB",
             "description": "KeplerCam on FLWO 1.2m: Harris BVRI, SDSS ugriz and narrow bands",
             "svo_instruments": [
               "FLWO/KeplerCam"
@@ -8271,11 +8476,11 @@
               "photon": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 18819,
-            "size_human": "18.38 KB",
+            "size_bytes": 19324,
+            "size_human": "18.87 KB",
             "description": "MEarth-North M-dwarf transit survey custom iz passband",
             "svo_instruments": [
               "FLWO/MEarth"
@@ -8306,11 +8511,11 @@
               "photon": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43446,
-            "size_human": "42.43 KB",
+            "size_bytes": 44570,
+            "size_human": "43.53 KB",
             "description": "FY-1D Multi-channel Visible and Infrared Scanning Radiometer (MVISR)",
             "svo_instruments": [
               "FengYun/FY1D-MVISR"
@@ -8336,11 +8541,11 @@
               "photon": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 51238,
-            "size_human": "50.04 KB",
+            "size_bytes": 52463,
+            "size_human": "51.23 KB",
             "description": "FY-2C Visible and Infrared Spin Scan Radiometer (VISSR) IR channels",
             "svo_instruments": [
               "FengYun/FY2C-VISSR"
@@ -8366,11 +8571,11 @@
               "photon": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47978,
-            "size_human": "46.85 KB",
+            "size_bytes": 49203,
+            "size_human": "48.05 KB",
             "description": "FY-2D Visible and Infrared Spin Scan Radiometer (VISSR) IR channels",
             "svo_instruments": [
               "FengYun/FY2D-VISSR"
@@ -8570,11 +8775,11 @@
               "photon": 26
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 306456,
-            "size_human": "299.27 KB",
+            "size_bytes": 309498,
+            "size_human": "302.24 KB",
             "description": "FY-3A Infra-Red Atmospheric Sounder (IRAS), 26 channels",
             "svo_instruments": [
               "FengYun/FY3A-IRAS"
@@ -8612,11 +8817,11 @@
               "photon": 20
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 138979,
-            "size_human": "135.72 KB",
+            "size_bytes": 141416,
+            "size_human": "138.10 KB",
             "description": "FY-3A Medium Resolution Spectral Imager (MERSI), 20 channels",
             "svo_instruments": [
               "FengYun/FY3A-MERSI"
@@ -8660,11 +8865,11 @@
               "photon": 26
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 410708,
-            "size_human": "401.08 KB",
+            "size_bytes": 413750,
+            "size_human": "404.05 KB",
             "description": "FY-3B Infra-Red Atmospheric Sounder (IRAS), 26 channels",
             "svo_instruments": [
               "FengYun/FY3B-IRAS"
@@ -8701,11 +8906,11 @@
               "photon": 19
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 98447,
-            "size_human": "96.14 KB",
+            "size_bytes": 100783,
+            "size_human": "98.42 KB",
             "description": "FY-3B Medium Resolution Spectral Imager (MERSI), 19 of 20 channels",
             "svo_instruments": [
               "FengYun/FY3B-MERSI"
@@ -8733,11 +8938,11 @@
               "photon": 10
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 70533,
-            "size_human": "68.88 KB",
+            "size_bytes": 71959,
+            "size_human": "70.27 KB",
             "description": "FY-3B Visible and Infra-Red Radiometer (VIRR), 10 channels",
             "svo_instruments": [
               "FengYun/FY3B-VIRR"
@@ -8781,11 +8986,11 @@
               "photon": 26
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 382100,
-            "size_human": "373.14 KB",
+            "size_bytes": 385142,
+            "size_human": "376.12 KB",
             "description": "FY-3C Infra-Red Atmospheric Sounder (IRAS), 26 channels",
             "svo_instruments": [
               "FengYun/FY3C-IRAS"
@@ -8823,11 +9028,11 @@
               "photon": 20
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 88365,
-            "size_human": "86.29 KB",
+            "size_bytes": 90802,
+            "size_human": "88.67 KB",
             "description": "FY-3C Medium Resolution Spectral Imager (MERSI), 20 channels",
             "svo_instruments": [
               "FengYun/FY3C-MERSI"
@@ -8852,11 +9057,11 @@
               "photon": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 41991,
-            "size_human": "41.01 KB",
+            "size_bytes": 43114,
+            "size_human": "42.10 KB",
             "description": "FY-3C Visible and Infra-Red Radiometer (VIRR), 7 of 10 channels",
             "svo_instruments": [
               "FengYun/FY3C-VIRR"
@@ -9020,11 +9225,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 21527,
-            "size_human": "21.02 KB",
+            "size_bytes": 22319,
+            "size_human": "21.80 KB",
             "description": "Planet Flock-3p PS Blue, Green, Red and NIR spectral responses",
             "svo_instruments": [
               "Flock/PS3p"
@@ -9171,11 +9376,11 @@
               "energy": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 65289,
-            "size_human": "63.76 KB",
+            "size_bytes": 66157,
+            "size_human": "64.61 KB",
             "description": "Planet SuperDove (PSB.SD) imager, 5 of its 8 bands",
             "svo_instruments": [
               "Flock/SuperDove"
@@ -9281,11 +9486,11 @@
               "photon": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 102759,
-            "size_human": "100.35 KB",
+            "size_bytes": 103552,
+            "size_human": "101.12 KB",
             "description": "Gaia (E)DR3 passbands: G, BP, RP and RVS",
             "svo_instruments": [
               "GAIA/GAIA3"
@@ -9362,11 +9567,11 @@
               "photon": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47051,
-            "size_human": "45.95 KB",
+            "size_bytes": 47623,
+            "size_human": "46.51 KB",
             "description": "GALEX far-UV (FUV) and near-UV (NUV) imaging bands",
             "svo_instruments": [
               "GALEX/GALEX"
@@ -9431,11 +9636,11 @@
               "energy": 41
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 515016,
-            "size_human": "502.95 KB",
+            "size_bytes": 519434,
+            "size_human": "507.26 KB",
             "description": "GCOM-C Second-Generation Global Imager (SGLI) channels",
             "svo_instruments": [
               "GCOM-C/SGLI"
@@ -9463,11 +9668,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 28103,
-            "size_human": "27.44 KB",
+            "size_bytes": 28719,
+            "size_human": "28.05 KB",
             "description": "Cape UcBV system (Arp 1958): GCPD ADPS and revised curves",
             "svo_instruments": [
               "GCPD/Cape"
@@ -9489,11 +9694,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 28844,
-            "size_human": "28.17 KB",
+            "size_bytes": 29636,
+            "size_human": "28.94 KB",
             "description": "Kron-Cousins R and I bands from the GCPD (ADPS and revised)",
             "svo_instruments": [
               "GCPD/Cousins"
@@ -9513,11 +9718,11 @@
               "energy": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22825,
-            "size_human": "22.29 KB",
+            "size_bytes": 23279,
+            "size_human": "22.73 KB",
             "description": "Kron-Eggen R and I bands from the GCPD",
             "svo_instruments": [
               "GCPD/Eggen"
@@ -9549,11 +9754,11 @@
               "energy": 14
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 61073,
-            "size_human": "59.64 KB",
+            "size_bytes": 62848,
+            "size_human": "61.38 KB",
             "description": "Geneva seven-colour system (U B1 B B2 V1 V G) from the GCPD",
             "svo_instruments": [
               "GCPD/Geneva"
@@ -9585,11 +9790,11 @@
               "energy": 11
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47286,
-            "size_human": "46.18 KB",
+            "size_bytes": 48587,
+            "size_human": "47.45 KB",
             "description": "Johnson UBVRIJKLMN broad-band system from the GCPD (ADPS)",
             "svo_instruments": [
               "GCPD/JHKLMN"
@@ -9628,11 +9833,11 @@
               "energy": 20
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 87747,
-            "size_human": "85.69 KB",
+            "size_bytes": 90362,
+            "size_human": "88.24 KB",
             "description": "Johnson UBV, R and I in several GCPD realisations, incl. Landolt",
             "svo_instruments": [
               "GCPD/Johnson"
@@ -9658,11 +9863,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 42560,
-            "size_human": "41.56 KB",
+            "size_bytes": 43414,
+            "size_human": "42.40 KB",
             "description": "Str\u00f6mgren uvby intermediate-band system (GCPD and generic curves)",
             "svo_instruments": [
               "GCPD/Stromgren"
@@ -9694,11 +9899,11 @@
               "energy": 14
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 63145,
-            "size_human": "61.67 KB",
+            "size_bytes": 64897,
+            "size_human": "63.38 KB",
             "description": "Vilnius seven-colour intermediate-band system from the GCPD",
             "svo_instruments": [
               "GCPD/Vilnius"
@@ -9724,11 +9929,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43970,
-            "size_human": "42.94 KB",
+            "size_bytes": 45143,
+            "size_human": "44.08 KB",
             "description": "Sternberg WBVR four-colour system (Tien Shan) from the GCPD",
             "svo_instruments": [
               "GCPD/WBVR"
@@ -9751,11 +9956,11 @@
               "energy": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 30193,
-            "size_human": "29.49 KB",
+            "size_bytes": 31032,
+            "size_human": "30.30 KB",
             "description": "Walraven VBLUW five-band system (Leiden Southern Station), GCPD",
             "svo_instruments": [
               "GCPD/Walraven"
@@ -9781,11 +9986,11 @@
               "energy": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 38582,
-            "size_human": "37.68 KB",
+            "size_bytes": 39793,
+            "size_human": "38.86 KB",
             "description": "Washington C, M, T1, T2 system, photoelectric and photographic",
             "svo_instruments": [
               "GCPD/Washington"
@@ -11398,12 +11603,14 @@
             "detector_types": {
               "energy": 18
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 626375,
-            "size_human": "611.69 KB",
+            "size_bytes": 628525,
+            "size_human": "613.79 KB",
             "description": "GTC CanariCam mid-infrared camera filters (about 8-25 micron)",
             "svo_instruments": [
               "GTC/CanariCam"
@@ -11613,11 +11820,11 @@
               "photon": 8
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 42400,
-            "size_human": "41.41 KB",
+            "size_bytes": 43614,
+            "size_human": "42.59 KB",
             "description": "Galileo Solid-State Imaging (SSI) camera clear and colour filters",
             "svo_instruments": [
               "Galileo/SSI"
@@ -11643,12 +11850,14 @@
             "detector_types": {
               "energy": 3
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 3
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 36595,
-            "size_human": "35.74 KB",
+            "size_bytes": 37304,
+            "size_human": "36.43 KB",
             "description": "Gemini North Acquisition Camera (AcqCam) V, R and I filters",
             "svo_instruments": [
               "Gemini/AcqCam-N"
@@ -11670,12 +11879,14 @@
             "detector_types": {
               "energy": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 116823,
-            "size_human": "114.08 KB",
+            "size_bytes": 117722,
+            "size_human": "114.96 KB",
             "description": "Gemini South Acquisition Camera (AcqCam) UBVRI filters",
             "svo_instruments": [
               "Gemini/AcqCam-S"
@@ -11701,12 +11912,14 @@
             "detector_types": {
               "energy": 9
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 9
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 64785,
-            "size_human": "63.27 KB",
+            "size_bytes": 66225,
+            "size_human": "64.67 KB",
             "description": "Gemini North 'Alopeke speckle imager: narrow-band and SDSS filters",
             "svo_instruments": [
               "Gemini/Alopeke"
@@ -11732,12 +11945,14 @@
             "detector_types": {
               "photon": 8
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 8
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 68486,
-            "size_human": "66.88 KB",
+            "size_bytes": 69945,
+            "size_human": "68.31 KB",
             "description": "Gemini DSSI speckle camera bands, filter+CCD and filter-only",
             "svo_instruments": [
               "Gemini/DSSI"
@@ -11768,11 +11983,11 @@
               "photon": 13
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 203650,
-            "size_human": "198.88 KB",
+            "size_bytes": 204808,
+            "size_human": "200.01 KB",
             "description": "Gemini South FLAMINGOS-2 near-infrared imager filters",
             "svo_instruments": [
               "Gemini/Flamingos2"
@@ -11885,12 +12100,14 @@
             "detector_types": {
               "photon": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 105066,
-            "size_human": "102.60 KB",
+            "size_bytes": 106567,
+            "size_human": "104.07 KB",
             "description": "Gemini Near-InfraRed Spectrograph (GNIRS) filters",
             "svo_instruments": [
               "Gemini/GNIRS"
@@ -11912,12 +12129,14 @@
             "detector_types": {
               "energy": 5
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 5
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 196764,
-            "size_human": "192.15 KB",
+            "size_bytes": 197610,
+            "size_human": "192.98 KB",
             "description": "Gemini Planet Imager (GPI) Y, J, H, K1 and K2 bands",
             "svo_instruments": [
               "Gemini/GPI"
@@ -12406,11 +12625,11 @@
               "energy": 7
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 28258,
-            "size_human": "27.60 KB",
+            "size_bytes": 29233,
+            "size_human": "28.55 KB",
             "description": "Generic Johnson UBVRIJM passbands (SVO Generic/Johnson group)",
             "svo_instruments": [
               "Generic/Johnson"
@@ -12536,12 +12755,14 @@
             "detector_types": {
               "energy": 4
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 4
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19525,
-            "size_human": "19.07 KB",
+            "size_bytes": 20283,
+            "size_human": "19.81 KB",
             "description": "Str\u00f6mgren photometric system: generic u, v, b, y filters",
             "svo_instruments": [
               "Generic/Stromgren"
@@ -12744,12 +12965,14 @@
             "detector_types": {
               "photon": 12
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 351823,
-            "size_human": "343.58 KB",
+            "size_bytes": 353533,
+            "size_human": "345.25 KB",
             "description": "VLT HAWK-I wide-field near-infrared imager cryogenic filter scans",
             "svo_instruments": []
           }
@@ -12992,11 +13215,11 @@
               "photon": 6
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 68065,
-            "size_human": "66.47 KB",
+            "size_bytes": 69022,
+            "size_human": "67.40 KB",
             "description": "Hubble Fine Guidance Sensors (FGS) filters",
             "svo_instruments": [
               "HST/FGS"
@@ -13224,11 +13447,11 @@
               "photon": 6
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 115588,
-            "size_human": "112.88 KB",
+            "size_bytes": 116592,
+            "size_human": "113.86 KB",
             "description": "Hubble High Speed Photometer (HSP) polarization channel filters",
             "svo_instruments": [
               "HST/HSP_POL"
@@ -13570,11 +13793,11 @@
               "photon": 27
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2811892,
-            "size_human": "2.68 MB",
+            "size_bytes": 2815615,
+            "size_human": "2.69 MB",
             "description": "Hubble STIS CCD channel filters, with and without gratings",
             "svo_instruments": [
               "HST/STIS_CCD"
@@ -13622,10 +13845,10 @@
               "photon": 30
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1132420,
+            "size_bytes": 1136282,
             "size_human": "1.08 MB",
             "description": "Hubble STIS far-ultraviolet channel filters, with/without gratings",
             "svo_instruments": [
@@ -13696,11 +13919,11 @@
               "photon": 52
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 8287393,
-            "size_human": "7.90 MB",
+            "size_bytes": 8293961,
+            "size_human": "7.91 MB",
             "description": "Hubble STIS near-ultraviolet channel filters, with/without gratings",
             "svo_instruments": [
               "HST/STIS_NUV"
@@ -16433,11 +16656,11 @@
               "energy": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 98663,
-            "size_human": "96.35 KB",
+            "size_bytes": 99258,
+            "size_human": "96.93 KB",
             "description": "JCMT SCUBA-2 bolometer camera 450 and 850 \u00b5m passbands",
             "svo_instruments": [
               "JCMT/SCUBA2"
@@ -17327,11 +17550,11 @@
               "photon": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 125692,
-            "size_human": "122.75 KB",
+            "size_bytes": 126741,
+            "size_human": "123.77 KB",
             "description": "JWST NIRSpec spectrograph: grating/long-pass pairs and the prism",
             "svo_instruments": [
               "JWST/NIRSpec"
@@ -18219,11 +18442,11 @@
               "photon": 1
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 29604,
-            "size_human": "28.91 KB",
+            "size_bytes": 30110,
+            "size_human": "29.40 KB",
             "description": "Kepler Space Telescope wide optical passband (K), 430-890 nm",
             "svo_instruments": [
               "Kepler/Kepler"
@@ -20564,12 +20787,14 @@
             "detector_types": {
               "photon": 1
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19980,
-            "size_human": "19.51 KB",
+            "size_bytes": 20493,
+            "size_human": "20.01 KB",
             "description": "Liverpool Telescope RINGO polarimeter, VR filter (GG475 + KG3)",
             "svo_instruments": [
               "Liverpool/RINGO"
@@ -22592,11 +22817,11 @@
               "energy": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20999,
-            "size_human": "20.51 KB",
+            "size_bytes": 21618,
+            "size_human": "21.11 KB",
             "description": "Asteroid Terrestrial-impact Last Alert System (ATLAS) cyan and orange filters",
             "svo_instruments": [
               "Misc/Atlas"
@@ -27873,12 +28098,14 @@
             "detector_types": {
               "photon": 30
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 24
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1598365,
-            "size_human": "1.52 MB",
+            "size_bytes": 1602053,
+            "size_human": "1.53 MB",
             "description": "SPHERE IRDIS dual-band imager filters, incl. neutral densities",
             "svo_instruments": []
           },
@@ -27917,11 +28144,11 @@
               "photon": 23
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 553990,
-            "size_human": "541.01 KB",
+            "size_bytes": 555707,
+            "size_human": "542.68 KB",
             "description": "SPHERE Zurich Imaging Polarimeter (ZIMPOL) filters and NDs",
             "svo_instruments": []
           }
@@ -31073,11 +31300,11 @@
               "energy": 6
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 33418,
-            "size_human": "32.63 KB",
+            "size_bytes": 34334,
+            "size_human": "33.53 KB",
             "description": "Tycho B and V filters: original, Mann & von Braun 2014 and Bessell 2000",
             "svo_instruments": [
               "TYCHO/TYCHO"
@@ -31103,11 +31330,11 @@
               "energy": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22465,
-            "size_human": "21.94 KB",
+            "size_bytes": 22920,
+            "size_human": "22.38 KB",
             "description": "COSMOSOMAS COSMO11 11 GHz radiometer channels, Teide Observatory",
             "svo_instruments": []
           },
@@ -31126,11 +31353,11 @@
               "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 11287,
-            "size_human": "11.02 KB",
+            "size_bytes": 11815,
+            "size_human": "11.54 KB",
             "description": "COSMOSOMAS COSMO15 13-17 GHz radiometer channels, Teide Observatory",
             "svo_instruments": []
           }
@@ -32487,11 +32714,11 @@
               "energy": 4
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 67413,
-            "size_human": "65.83 KB",
+            "size_bytes": 68131,
+            "size_human": "66.53 KB",
             "description": "WISE W1-W4 relative system response curves (3.4-22 \u00b5m)",
             "svo_instruments": [
               "WISE/WISE"
@@ -32855,11 +33082,11 @@
               "energy": 40
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 228090,
-            "size_human": "222.74 KB",
+            "size_bytes": 232112,
+            "size_human": "226.67 KB",
             "description": "WMAP per-detector passbands of the K, Ka, Q, V and W radiometers",
             "svo_instruments": [
               "WMAP/WMAP"
@@ -33313,7 +33540,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T21:36:08Z",
+        "generated": "2026-11-30T22:53:06Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,
