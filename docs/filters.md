@@ -139,7 +139,7 @@ and `Filters.properties` (see [Python API](python-api.md)).
 
 ## Search and citation
 
-NJM serves a catalogue beside the curves. Hence finding a band, reading its
+NJM serves a catalogue beside the curves. Hence, finding a band, reading its
 properties and citing it do not require SVO:
 
 ```python
@@ -180,7 +180,7 @@ The properties are defined in [Photometry and zero points](photometry.md).
 ## Combining filter sets
 
 A filter set is only a folder of `.dat` curves and the index file that lists
-them. Thus sets can be combined without rebuilding any spectra or cubes.
+them. Thus, sets can be combined without rebuilding any spectra or cubes.
 `filters-combine` copies the selected curves into a new instrument folder, and
 writes its index file:
 
@@ -267,7 +267,7 @@ rows = Filters.tag_detector_types(dry_run=True)    # one row per file
 By default, `filters-detector` resolves untagged files, retries `assumed` ones
 (except curves built from original sources) and completes tags that lack
 `WavelengthUnit` or `Components`; `--force` re-resolves every file. An existing
-type is replaced only by a resolution of equal or higher precedence. Thus
+type is replaced only by a resolution of equal or higher precedence. Thus,
 SVO's label never overrides an `original` or `inferred` type. A weaker
 resolution is not written; instead, the run lists the file as kept, with the
 SVO answer and the reason (`kept photon [original]: original outranks svo; svo gives energy
@@ -384,7 +384,7 @@ remain the default, and photometry lookups by name skip `components/` and
   source support, and `recipes_by_band` shows the recipes that are available
   for only part of the bands. Instruments whose components have not been reviewed are marked
   `unreviewed` and remain available as published curves.
-- A product is replaced only after every selected band is built. Hence a
+- A product is replaced only after every selected band is built. Hence, a
   failed composition keeps the previous result.
 - Source failures remain visible in inventory and availability results.
   Published downloads are checked against the bands expected from the

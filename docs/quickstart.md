@@ -23,7 +23,7 @@ sed-tools grids --grids Kurucz2003all --teff 4000 8000 --logg 3 5
 ```
 
 Only the spectra with 4000 K ≤ Teff ≤ 8000 K and 3 ≤ log g ≤ 5 are downloaded.
-Kurucz2003all has two [alpha/M] values, 0 and 0.4. Hence SED_Tools splits it
+Kurucz2003all has two [alpha/M] values, 0 and 0.4. Hence, SED_Tools splits it
 into one folder per value (a ‘variant’), each with its own `flux_cube.bin` and
 `lookup_table.csv`, and prints one `stellar_atm` line per variant.
 

@@ -28,7 +28,7 @@ print(vega["V"].magnitude)
   spectrum), which always wins; (ii) otherwise, the one the filter file's
   header states; or (iii) otherwise, the band's `ZeroPointVega_flam` in the
   `properties.json` beside the curve, which an NJM download saves with the
-  set. Thus `sun.photometry("Generic/Johnson", system="Vega")` needs no
+  set. Thus, `sun.photometry("Generic/Johnson", system="Vega")` needs no
   spectrum for an NJM set. Without any of them it raises ValueError.
   `Filters.fetch_vega()` downloads NJM's Vega spectrum, the one MESA uses, and
   returns its path. The cube tool's `--vega-sed` (`python -m sed_tools.cube.tool`)
@@ -106,7 +106,7 @@ Profile Service lists for a curve:
 - FWHM and effective width;
 - the Vega-weighted effective and photon wavelengths;
 - Vega, AB and ST zero points, in f_λ and in Jy;
-- the AB−Vega and ST−Vega magnitude offsets (2MASS Ks: m_AB − m_Vega ≈ 1.85);
+- the AB−Vega and ST−Vega magnitude offsets (2MASS Ks: m_AB − m_Vega ≈ 1.86);
 - `Fsun`, the Sun's band-averaged f_λ at 1 AU (erg s⁻¹ cm⁻² Å⁻¹), when a solar
   spectrum is given;
 - `AfAv`, the extinction ratio A(λ)/A(V) at the pivot wavelength, from the
@@ -151,7 +151,7 @@ print(ks["Fsun"])
 
 NJM serves these values precomputed for every instrument in its
 `properties.json`. They are computed with MESA's `vega_flam.csv`, so that they
-match MESA colors. `Filters.properties("2MASS", "2MASS")` reads them.
+agree with MESA. `Filters.properties("2MASS", "2MASS")` reads them.
 
 `AfAv` is computed by the `F99` class of
 [dust_extinction](https://github.com/karllark/dust_extinction) (Gordon 2024,
@@ -160,7 +160,7 @@ dependency: `pip install "sed-tools[extinction]"`. Without it, `AfAv` is
 `None` and a warning says why. It is also `None` where the pivot lies outside
 the range dust_extinction defines for the law (1000 Å to 3.33 µm), as the law
 is never extrapolated. A(V) is the law's own normalisation (V-band averaged).
-Hence `AfAv` is 1 at 5414 Å, not at 5500 Å. We caution that SVO's `Af/AV`
+Hence, `AfAv` is 1 at 5414 Å, not at 5500 Å. We caution that SVO's `Af/AV`
 uses a different law, so the two differ.
 
 ## Display colours

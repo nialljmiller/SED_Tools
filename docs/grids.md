@@ -74,20 +74,20 @@ SED.fetch("bbody", source="njm", teff_min=3000, teff_max=12000)
 With any bound, only the spectra within the bounds are downloaded. A bound of
 0 is a bound, and a single bound leaves the other side open. The grid's folder
 (`~/.sed_tools/data/stellar_models/<grid>`) then holds those spectra, their
-lookup table, HDF5 bundle and flux cubes. Hence `SED.local` and MESA use that
+lookup table, HDF5 bundle and flux cubes. Hence, `SED.local` and MESA use that
 selection.
 
 - From NJM, the cut is made on the server, so NJM's cube and bundle of the
   whole grid are not downloaded. MSG downloads its grid's single HDF5 file
   whole and extracts the spectra within the bounds. SVO cannot select spectra.
-  Hence `sed-tools grids` refuses a cut for an SVO grid, while `SED.fetch`
+  Hence, `sed-tools grids` refuses a cut for an SVO grid, while `SED.fetch`
   downloads the whole grid, with a warning, and cuts only the `sed.grid` it
   returns. From SVO, with or without bounds, `SED.fetch` cuts nothing on disk
   and builds no flux cube; build it with `sed-tools rebuild --grids NAME`.
 - A folder that already holds every spectrum within the bounds, with a flux
   cube that holds every spectrum there, is used as it stands; nothing is
   downloaded or rewritten. This is judged from the cube and the lookup table,
-  not from file times. Thus a grid copied without its times (`cp -R`, `scp`)
+  not from file times. Thus, a grid copied without its times (`cp -R`, `scp`)
   still counts as complete.
 - A later fetch without bounds, or with wider ones, downloads the rest and
   rebuilds the lookup table, bundle and cube from every spectrum in the folder.
@@ -126,7 +126,7 @@ ML-extended grids) never are. Furthermore, a column that varies only between
 nodes labels the spectra and splits nothing.
 
 SED_Tools splits a grid with extra axes into one folder per combination of
-their values, which we call a **variant**:
+their values, which we call a ‘variant’:
 
 ```text
 ~/.sed_tools/data/stellar_models/Kurucz2003all/
@@ -159,7 +159,7 @@ Loading the top folder loads the all-axes cube, `flux_cube_nd.bin`. It takes
 each extra axis by keyword and interpolates it as it does Teff, log g and [M/H]
 (cubic Hermite); a text-valued axis is matched exactly. A missing or unknown
 keyword raises ValueError naming the axes. The file stores each node's
-spectrum in one piece. Hence an evaluation reads only the spectra of the nodes
+spectrum in one piece. Hence, an evaluation reads only the spectra of the nodes
 around the point, which is a small part of the file even for the largest grids.
 
 ```python
@@ -276,7 +276,7 @@ stays empty there. With `--ml-model PATH`, a trained ML generator
 ([ML](ml.md)) fills the points inside its training range instead.
 
 The source cube is read through a memory map, and the new one is built one
-block of wavelengths at a time, sized to half the available RAM. Hence cubes
+block of wavelengths at a time, sized to half the available RAM. Hence, cubes
 larger than memory work. The all-axes cube cannot be densified; densify a
 variant's cube instead.
 

@@ -1,7 +1,7 @@
 # SED_Tools documentation
 
 SED_Tools downloads stellar spectral grids and photometric filter curves,
-converts them to a single, consistent set of units and writes the files that
+converts them to one set of units and writes the files that
 MESA's `colors` module and SED_Model read. These pages describe both the
 command line (`sed-tools`) and the Python API.
 

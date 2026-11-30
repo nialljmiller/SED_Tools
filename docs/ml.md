@@ -22,7 +22,7 @@ The method is as follows:
 3. the network learns the corrections to that blackbody;
 4. masked training handles grids with different wavelength sampling;
 5. beyond the input spectrum's range, the prediction is blended into the
-   blackbody toward the ends of the requested range.
+   blackbody towards the ends of the requested range.
 
 To try it, download an optical-only part of Kurucz2003all into another
 folder, train the completer on the full-range variant and then extend the

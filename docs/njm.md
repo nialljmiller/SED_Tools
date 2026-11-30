@@ -30,7 +30,7 @@ we ask that large repeated downloads from it are not scripted.
 - **Atmospheres:** installed grids, then NJM, then the team's original files or
   ESO SkyCalc.
 
-Facility and instrument names, their one-line descriptions, and which SVO
+Facility and instrument names, their one-line descriptions and which SVO
 entries are the same product as an NJM instrument come from a catalogue shipped
 with the package
 ([`sed_tools/instrument_catalogue.json`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/instrument_catalogue.json)).

@@ -94,8 +94,8 @@ folder ([Spectral grids](grids.md) shows the layout). Hence, point
 The top folder holds `flux_cube_nd.bin`, the all-axes cube that SED_Tools
 reads and MESA cannot, and no `flux_cube.bin`. A `flux_cube.bin` found there
 was left by an earlier version and is not the grid's cube, although MESA would
-read it; "Split grids from earlier versions" in [Spectral grids](grids.md)
-says how to upgrade such a grid.
+read it; [Split grids from earlier versions](grids.md#split-grids-from-earlier-versions)
+in Spectral grids says how to upgrade such a grid.
 
 Pointed at a top folder without a `flux_cube.bin`, MESA prints
 `colors: no flux_cube.bin found; using slower per-file SED loading` and loads
@@ -138,7 +138,7 @@ its parent folder, which then point nowhere. It is for this reason that
 the folder and loads the curves it lists. A composed product
 (`products/<recipe>/`) and a combined set (`filters/Combined/<name>/`) are
 instrument folders too. MESA names each history column after the curve's
-file name without `.dat` (`G.dat` gives the column `G`). Hence two curves with
+file name without `.dat` (`G.dat` gives the column `G`). Hence, two curves with
 the same file name cannot be used together; `filters-combine` renames such
 duplicates ([Filters](filters.md)).
 
@@ -156,7 +156,7 @@ The folder `stellar_atm` names must hold both files:
 ```
 
 If it has `variants_index.csv`, it is a split grid's top folder; use one of
-its variant folders ("Grids split into variants" above).
+its variant folders ([Grids split into variants](#grids-split-into-variants) above).
 `sed-tools mesa-path <grid folder>` prints the right lines.
 
 ## Reading MESA's own data from Python
