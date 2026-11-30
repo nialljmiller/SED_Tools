@@ -1,0 +1,54 @@
+{
+ "facility": "JWST",
+ "instrument": "NIRISS",
+ "bands": {
+  "F090W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F090W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F090W.txt: FilterTrans x PCE)"
+  },
+  "F115W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F115W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F115W.txt: FilterTrans x PCE)"
+  },
+  "F140M_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F140M.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F140M.txt: FilterTrans x PCE)"
+  },
+  "F150W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F150W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F150W.txt: FilterTrans x PCE)"
+  },
+  "F158M_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F158M.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F158M.txt: FilterTrans x PCE)"
+  },
+  "F200W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F200W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F200W.txt: FilterTrans x PCE)"
+  },
+  "F277W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F277W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F277W.txt: FilterTrans x PCE)"
+  },
+  "F356W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F356W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F356W.txt: FilterTrans x PCE)"
+  },
+  "F380M_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F380M.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F380M.txt: FilterTrans x PCE)"
+  },
+  "F430M_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F430M.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F430M.txt: FilterTrans x PCE)"
+  },
+  "F444W_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F444W.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F444W.txt: FilterTrans x PCE)"
+  },
+  "F480M_total": {
+   "cleaning": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F480M.",
+   "sources": "https://jwst-docs.stsci.edu/files/216454094/216454098/1/1762450948325/niriss_filter_tarball.tar (DATA/NIRISS_F480M.txt: FilterTrans x PCE)"
+  }
+ }
+}

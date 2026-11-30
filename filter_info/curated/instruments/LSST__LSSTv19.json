@@ -16,5 +16,7 @@
       ],
       "applies_to": "all bands"
     }
-  ]
+  ],
+  "description": "Rubin Observatory LSST release 1.9 throughputs (lsst/throughputs tag v1.9.2): u g r i z y totals with the standard atmosphere at airmass 1.2, the filter-only curves (*_filter) and the hardware throughputs without atmosphere (*_hardware), with the filter, optics and detector components.",
+  "notes": "r_filter, u_filter, y_filter and z_filter and the six *_hardware bands were added on 30 Nov 2026 from lsst/throughputs v1.9.2 baseline; g_filter and i_filter are SVO's v1.9 records. SVO's LSST/LSST set (release 1.5) stays as SVO's own instrument."
 }

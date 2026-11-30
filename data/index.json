@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T18:20:20.384867",
+  "generated": "2026-11-30T18:52:47.757756",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
     "total_spectra": 24625,
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
-    "total_facilities": 226,
-    "total_filters": 12366
+    "total_facilities": 228,
+    "total_filters": 12409
   },
   "models": [
     "Husfeld",
@@ -144,6 +144,7 @@
       "BOOMERANG",
       "Beijing1",
       "Bepi_Colombo",
+      "BlackGEM",
       "CAHA",
       "CASTOR",
       "CFHT",
@@ -218,6 +219,7 @@
       "Jiheng",
       "KOMPSTAT",
       "KPNO",
+      "Kanata",
       "Keck",
       "Kepler",
       "LBT",
@@ -2226,6 +2228,47 @@
         },
         "instrument_count": 2
       },
+      "BlackGEM": {
+        "name": "BlackGEM",
+        "instruments": {
+          "BlackGEM": {
+            "name": "BlackGEM",
+            "filter_count": 12,
+            "filters": [
+              "g",
+              "g_filter",
+              "i",
+              "i_filter",
+              "q",
+              "q_filter",
+              "r",
+              "r_filter",
+              "u",
+              "u_filter",
+              "z",
+              "z_filter"
+            ],
+            "published_paths": {
+              "filter": 6,
+              "filter+optics+qe+atmosphere": 6
+            },
+            "detector_types": {
+              "photon": 12
+            },
+            "separate_components": {
+              "filter": 12
+            },
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 48135,
+            "size_human": "47.01 KB",
+            "description": "BlackGEM telescope array u, g, q, r, i, z (Groot et al. 2024)",
+            "svo_instruments": []
+          }
+        },
+        "instrument_count": 1
+      },
       "CAHA": {
         "name": "CAHA",
         "instruments": {
@@ -3534,22 +3577,27 @@
         "instruments": {
           "CHEOPS": {
             "name": "CHEOPS",
-            "filter_count": 1,
+            "filter_count": 2,
             "filters": [
-              "band"
+              "band",
+              "band_pycheops"
             ],
             "published_paths": {
-              "filter+qe+instrument": 1
+              "filter+qe+instrument": 1,
+              "optics+qe": 1
             },
             "detector_types": {
-              "photon": 1
+              "photon": 2
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "optics": 1,
+              "qe": 1
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22988,
-            "size_human": "22.45 KB",
+            "size_bytes": 69950,
+            "size_human": "68.31 KB",
             "description": "CHEOPS exoplanet satellite broad 330-1100 nm CCD passband",
             "svo_instruments": [
               "CHEOPS/CHEOPS"
@@ -16929,26 +16977,39 @@
           },
           "NIRISS": {
             "name": "NIRISS",
-            "filter_count": 12,
+            "filter_count": 24,
             "filters": [
               "F090W",
+              "F090W_total",
               "F115W",
+              "F115W_total",
               "F140M",
+              "F140M_total",
               "F150W",
+              "F150W_total",
               "F158M",
+              "F158M_total",
               "F200W",
+              "F200W_total",
               "F277W",
+              "F277W_total",
               "F356W",
+              "F356W_total",
               "F380M",
+              "F380M_total",
               "F430M",
+              "F430M_total",
               "F444W",
-              "F480M"
+              "F444W_total",
+              "F480M",
+              "F480M_total"
             ],
             "published_paths": {
-              "filter": 12
+              "filter": 12,
+              "filter+optics+qe": 12
             },
             "detector_types": {
-              "photon": 12
+              "photon": 24
             },
             "separate_components": {
               "filter": 12,
@@ -16958,8 +17019,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 4641839,
-            "size_human": "4.43 MB",
+            "size_bytes": 5835247,
+            "size_human": "5.56 MB",
             "description": "JWST NIRISS near-infrared imager and slitless spectrograph filters",
             "svo_instruments": [
               "JWST/NIRISS"
@@ -17512,6 +17573,41 @@
           }
         },
         "instrument_count": 9
+      },
+      "Kanata": {
+        "name": "Kanata",
+        "instruments": {
+          "HONIR": {
+            "name": "HONIR",
+            "filter_count": 7,
+            "filters": [
+              "B",
+              "H",
+              "Ic",
+              "J",
+              "Ks",
+              "Rc",
+              "V"
+            ],
+            "published_paths": {
+              "filter": 7
+            },
+            "detector_types": {
+              "photon": 7
+            },
+            "separate_components": {
+              "filter": 7
+            },
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 184471,
+            "size_human": "180.15 KB",
+            "description": "Kanata HONIR B, V, Rc, Ic, J, H, Ks (Hiroshima University)",
+            "svo_instruments": []
+          }
+        },
+        "instrument_count": 1
       },
       "Keck": {
         "name": "Keck",
@@ -19006,34 +19102,45 @@
           },
           "LSSTv19": {
             "name": "LSSTv19",
-            "filter_count": 8,
+            "filter_count": 18,
             "filters": [
               "g",
               "g_filter",
+              "g_hardware",
               "i",
               "i_filter",
+              "i_hardware",
               "r",
+              "r_filter",
+              "r_hardware",
               "u",
+              "u_filter",
+              "u_hardware",
               "y",
-              "z"
+              "y_filter",
+              "y_hardware",
+              "z",
+              "z_filter",
+              "z_hardware"
             ],
             "published_paths": {
-              "filter": 2,
+              "filter": 6,
+              "filter+optics+qe": 6,
               "filter+optics+qe+atmosphere": 6
             },
             "detector_types": {
-              "photon": 8
+              "photon": 18
             },
             "separate_components": {
-              "filter": 8,
-              "optics": 8,
-              "qe": 8
+              "filter": 12,
+              "optics": 18,
+              "qe": 18
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 4595119,
-            "size_human": "4.38 MB",
+            "size_bytes": 6263916,
+            "size_human": "5.97 MB",
             "description": "LSST full-throughput curves, Rubin release 1.9 (lsst/throughputs)",
             "svo_instruments": [
               "LSST/LSSTv19"
@@ -29795,22 +29902,24 @@
         "instruments": {
           "TESS": {
             "name": "TESS",
-            "filter_count": 1,
+            "filter_count": 2,
             "filters": [
-              "Red"
+              "Red",
+              "Red_2018"
             ],
             "published_paths": {
-              "filter+instrument": 1
+              "filter+instrument": 1,
+              "filter+qe": 1
             },
             "detector_types": {
-              "photon": 1
+              "photon": 2
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27906,
-            "size_human": "27.25 KB",
+            "size_bytes": 39979,
+            "size_human": "39.04 KB",
             "description": "TESS (Transiting Exoplanet Survey Satellite) 600-1000 nm bandpass",
             "svo_instruments": [
               "TESS/TESS"
@@ -32694,7 +32803,7 @@
         "ids": 11066,
         "sha256": "52a5f1c2475b77157e2ec8762b0ccf123f3aab65ee465b768a0edc02bba5dfe6"
       },
-      "references": 422,
+      "references": 425,
       "unresolved_references": 0,
       "svo_fields": {
         "Fsun": {
@@ -32711,7 +32820,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T18:17:17Z",
+        "generated": "2026-11-30T18:49:39Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

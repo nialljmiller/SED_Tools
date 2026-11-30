@@ -1,0 +1,22 @@
+{
+  "short_description": "BlackGEM telescope array u, g, q, r, i, z (Groot et al. 2024)",
+  "description": "BlackGEM is an array of 0.65 m telescopes at La Silla. The bands u, g, q, r, i and z are the total transmission from the top of the atmosphere at zenith; the *_filter bands are Astrodon's measurements of the filters alone (Groot et al. 2024, tables in the arXiv source, 5 nm bins).",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "scope": "The licence arXiv shows for 2405.18923v4, whose source holds the tables. Crossref records CC BY 3.0 for the journal version (doi:10.1088/1538-3873/ad8b6a)."
+  },
+  "references": [
+    "doi:10.1088/1538-3873/ad8b6a",
+    "url:https://arxiv.org/abs/2405.18923"
+  ],
+  "links": [
+    {
+      "url": "https://arxiv.org/abs/2405.18923v4",
+      "label": "Groot et al. 2024 (arXiv)",
+      "source": "arXiv"
+    }
+  ],
+  "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no BlackGEM set. MeerLICHT may use the same filters; this is not verified, so no MeerLICHT set is made from these."
+}

@@ -1,0 +1,54 @@
+{
+ "facility": "BlackGEM",
+ "instrument": "BlackGEM",
+ "bands": {
+  "u": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "u_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "g": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "g_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "q": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "q_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "r": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "r_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "i": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "i_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "z": {
+   "cleaning": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (BG_Totaltransmission.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  },
+  "z_filter": {
+   "cleaning": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100).",
+   "sources": "https://arxiv.org/e-print/2405.18923v4 (AstrodonMeasurements.tex) | https://doi.org/10.1088/1538-3873/ad8b6a"
+  }
+ }
+}

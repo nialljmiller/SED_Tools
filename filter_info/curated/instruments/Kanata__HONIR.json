@@ -1,0 +1,21 @@
+{
+  "short_description": "Kanata HONIR B, V, Rc, Ic, J, H, Ks (Hiroshima University)",
+  "description": "HONIR is the optical and near-infrared imager, spectrograph and polarimeter on the 1.5 m Kanata telescope (Akitaya et al. 2014). The owner page lists the optical filters as Asahi 'Modified Johnson-Cousins' (transmittance provided by the vendor) and J, H, Ks as BARR MKO filters (transmittance measured at room temperature).",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html",
+    "scope": "The owner page (footer '© HONIR Development Team since 2007') states no terms for its numerical data."
+  },
+  "references": [
+    "doi:10.1117/12.2054577"
+  ],
+  "links": [
+    {
+      "url": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html",
+      "label": "HONIR filters",
+      "source": "Hiroshima University"
+    }
+  ],
+  "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no HONIR set. The page says the B and V response is also affected by the dichroic mirror below 550 nm (its Fig. 3); the served curves are the filters' transmittance (Fig. 1), without the dichroic."
+}

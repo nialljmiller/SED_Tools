@@ -1,0 +1,34 @@
+{
+ "facility": "Kanata",
+ "instrument": "HONIR",
+ "bands": {
+  "B": {
+   "cleaning": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_optfilter_num_web.tgz (opt_eff/B_1.xy) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "V": {
+   "cleaning": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_optfilter_num_web.tgz (opt_eff/V_1.xy) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "Rc": {
+   "cleaning": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_optfilter_num_web.tgz (opt_eff/R_1.xy) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "Ic": {
+   "cleaning": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_optfilter_num_web.tgz (opt_eff/I_1.xy) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "J": {
+   "cleaning": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_irfilter_num_web.tgz (honir_irfilter_num_web/J_2_BOT.ASC) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "H": {
+   "cleaning": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_irfilter_num_web.tgz (honir_irfilter_num_web/H_1_BOT.ASC) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  },
+  "Ks": {
+   "cleaning": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published.",
+   "sources": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filterdata/honir_irfilter_num_web.tgz (honir_irfilter_num_web/K_2_BOT.ASC) | https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html"
+  }
+ }
+}

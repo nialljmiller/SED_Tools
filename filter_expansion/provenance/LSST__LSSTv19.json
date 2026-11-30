@@ -1,0 +1,46 @@
+{
+ "facility": "LSST",
+ "instrument": "LSSTv19",
+ "bands": {
+  "u_filter": {
+   "cleaning": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_u.dat, nm to Angstrom), added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/filter_u.dat"
+  },
+  "r_filter": {
+   "cleaning": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_r.dat, nm to Angstrom), added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/filter_r.dat"
+  },
+  "z_filter": {
+   "cleaning": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_z.dat, nm to Angstrom), added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/filter_z.dat"
+  },
+  "y_filter": {
+   "cleaning": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_y.dat, nm to Angstrom), added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/filter_y.dat"
+  },
+  "u_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_u.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_u.dat"
+  },
+  "g_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_g.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_g.dat"
+  },
+  "r_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_r.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_r.dat"
+  },
+  "i_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_i.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_i.dat"
+  },
+  "z_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_z.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_z.dat"
+  },
+  "y_hardware": {
+   "cleaning": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_y.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026.",
+   "sources": "https://raw.githubusercontent.com/lsst/throughputs/v1.9.2/baseline/hardware_y.dat"
+  }
+ }
+}

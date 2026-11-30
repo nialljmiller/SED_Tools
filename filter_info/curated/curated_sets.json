@@ -1,0 +1,342 @@
+{
+ "bands": [
+  {
+   "set": "TESS/TESS",
+   "band": "Red_2018",
+   "from_band": "Red",
+   "index": false,
+   "note": "The TESS response NJM served as Red until 30 Nov 2026: SVO's record TESS/TESS.Red (in SVO since 2018-03-08), kept beside the team's v2.0 curve (Nill, 30 Nov 2026, N9: \"Newer curve, keep the old too\"). Hosted beside the set, not in its MESA index."
+  },
+  {
+   "set": "TESS/TESS",
+   "band": "Red",
+   "file": "source_evidence/beyond-svo/curated/TESS__TESS/Red.dat",
+   "note": "The TESS team's response function v2.0 (HEASARC tess-response-function-v2.0.csv, header 'Version: 2.0, Date: 2020/07/30, Source: Roland Vanderspek'), nm to Angstrom, served as the main band (Nill, 30 Nov 2026, N9). DetectorType photon: HEASARC defines the TESS spectral response function as 'the product of the long-pass filter transmission curve and the detector quantum efficiency curve' (https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html). The file's column label 'lambda Transmission' is read as transmission against wavelength: the curve is not the 2018 curve times wavelength (their ratio does not follow wavelength). The 2018 curve is served as Red_2018."
+  },
+  {
+   "set": "CHEOPS/CHEOPS",
+   "band": "band_pycheops",
+   "from_band": "band",
+   "index": false,
+   "note": "The CHEOPS passband NJM served as band until 30 Nov 2026: SVO's record CHEOPS/CHEOPS.band, whose profile reference is pycheops (https://github.com/pmaxted/pycheops/), kept beside ESA's 2021 bandpass (Nill, 30 Nov 2026, N9). Hosted beside the set, not in its MESA index."
+  },
+  {
+   "set": "CHEOPS/CHEOPS",
+   "band": "band",
+   "file": "source_evidence/beyond-svo/curated/CHEOPS__CHEOPS/band.dat",
+   "note": "ESA's CHEOPS bandpass of April 2021 (CHEOPS_bandpass.csv, column PASSBAND = THROUGHPUT x QE; README_CHEOPS_Bandpass-April2021.pdf), nm to Angstrom, served as the main band (Nill, 30 Nov 2026, N9). Its THROUGHPUT and QE columns are the set's optics and qe components. The earlier curve is served as band_pycheops."
+  },
+  {
+   "set": "CHEOPS/CHEOPS",
+   "band": "band",
+   "role": "optics",
+   "file": "source_evidence/beyond-svo/curated/CHEOPS__CHEOPS/components/optics/band.dat"
+  },
+  {
+   "set": "CHEOPS/CHEOPS",
+   "band": "band",
+   "role": "qe",
+   "file": "source_evidence/beyond-svo/curated/CHEOPS__CHEOPS/components/qe/band.dat"
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "u_filter",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/u_filter.dat",
+   "note": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_u.dat, nm to Angstrom), added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "r_filter",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/r_filter.dat",
+   "note": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_r.dat, nm to Angstrom), added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "z_filter",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/z_filter.dat",
+   "note": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_z.dat, nm to Angstrom), added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "y_filter",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/y_filter.dat",
+   "note": "Rubin release 1.9 filter-only curve (lsst/throughputs v1.9.2 baseline/filter_y.dat, nm to Angstrom), added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "u_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/u_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_u.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "g_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/g_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_g.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "r_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/r_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_r.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "i_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/i_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_i.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "z_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/z_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_z.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "LSST/LSSTv19",
+   "band": "y_hardware",
+   "file": "source_evidence/beyond-svo/curated/LSST__LSSTv19/y_hardware.dat",
+   "note": "Rubin release 1.9 hardware throughput without atmosphere (lsst/throughputs v1.9.2 baseline/hardware_y.dat: filter, mirrors, lenses and detector), nm to Angstrom, added Nill, 30 Nov 2026."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "u",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/u.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "u_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/u_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "g",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/g.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "g_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/g_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "q",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/q.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "q_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/q_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "r",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/r.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "r_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/r_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "i",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/i.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "i_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/i_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "z",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/z.dat",
+   "note": "BlackGEM total transmission from the top of the atmosphere at zenith (Groot et al. 2024, PASP 136, 115003; arXiv 2405.18923v4 source, BG_Totaltransmission.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "BlackGEM/BlackGEM",
+   "band": "z_filter",
+   "file": "source_evidence/beyond-svo/curated/BlackGEM__BlackGEM/z_filter.dat",
+   "note": "Astrodon's measurement of the BlackGEM filter (Groot et al. 2024; arXiv 2405.18923v4 source, AstrodonMeasurements.tex, 5 nm bins, percent divided by 100)."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "B",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/B.dat",
+   "note": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "V",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/V.dat",
+   "note": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "Rc",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/Rc.dat",
+   "note": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "Ic",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/Ic.dat",
+   "note": "HONIR filter (HONIR #1) transmittance provided by the vendor (Asahi), from the owner's numerical data (honir_optfilter_num_web.tgz, opt_eff/*_1.xy, nm and percent). The Bessell (1990) curves in the same archive are not HONIR's and are not served."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "J",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/J.dat",
+   "note": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "H",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/H.dat",
+   "note": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published."
+  },
+  {
+   "set": "Kanata/HONIR",
+   "band": "Ks",
+   "file": "source_evidence/beyond-svo/curated/Kanata__HONIR/Ks.dat",
+   "note": "HONIR IR filter (BARR, MKO system) transmittance measured at room temperature (NAOJ ATC Optshop), from the owner's numerical data (honir_irfilter_num_web.tgz, *_BOT.ASC, nm and percent). Small negative values are measurement noise and are kept as published."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F090W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F090W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F090W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F115W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F115W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F115W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F140M_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F140M_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F140M."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F150W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F150W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F150W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F158M_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F158M_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F158M."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F200W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F200W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F200W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F277W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F277W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F277W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F356W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F356W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F356W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F380M_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F380M_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F380M."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F430M_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F430M_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F430M."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F444W_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F444W_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F444W."
+  },
+  {
+   "set": "JWST/NIRISS",
+   "band": "F480M_total",
+   "file": "source_evidence/beyond-svo/curated/JWST__NIRISS/F480M_total.dat",
+   "note": "NIRISS total system response from STScI's JDox filter tarball (in-flight update, Nov 2022): FilterTrans x PCE (electrons per photon; the PCE covers the OTE, pick-off mirror, collimator and camera three-mirror assemblies, detector and the CLEAR or CLEARP element, with the contamination model), micron to Angstrom, added Nill, 30 Nov 2026 beside the filter-only F480M."
+  }
+ ],
+ "instruments": {
+  "BlackGEM/BlackGEM": {
+   "short_description": "BlackGEM telescope array u, g, q, r, i, z (Groot et al. 2024)",
+   "description": "BlackGEM is an array of 0.65 m telescopes at La Silla. The bands u, g, q, r, i and z are the total transmission from the top of the atmosphere at zenith; the *_filter bands are Astrodon's measurements of the filters alone (Groot et al. 2024, tables in the arXiv source, 5 nm bins).",
+   "licence": {
+    "redistribution": "attribution",
+    "terms": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "scope": "The licence arXiv shows for 2405.18923v4, whose source holds the tables. Crossref records CC BY 3.0 for the journal version (doi:10.1088/1538-3873/ad8b6a)."
+   },
+   "references": [
+    "doi:10.1088/1538-3873/ad8b6a",
+    "url:https://arxiv.org/abs/2405.18923"
+   ],
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2405.18923v4",
+     "label": "Groot et al. 2024 (arXiv)",
+     "source": "arXiv"
+    }
+   ],
+   "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no BlackGEM set. MeerLICHT may use the same filters; this is not verified, so no MeerLICHT set is made from these."
+  },
+  "Kanata/HONIR": {
+   "short_description": "Kanata HONIR B, V, Rc, Ic, J, H, Ks (Hiroshima University)",
+   "description": "HONIR is the optical and near-infrared imager, spectrograph and polarimeter on the 1.5 m Kanata telescope (Akitaya et al. 2014). The owner page lists the optical filters as Asahi 'Modified Johnson-Cousins' (transmittance provided by the vendor) and J, H, Ks as BARR MKO filters (transmittance measured at room temperature).",
+   "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html",
+    "scope": "The owner page (footer '© HONIR Development Team since 2007') states no terms for its numerical data."
+   },
+   "references": [
+    "doi:10.1117/12.2054577"
+   ],
+   "links": [
+    {
+     "url": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html",
+     "label": "HONIR filters",
+     "source": "Hiroshima University"
+    }
+   ],
+   "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no HONIR set. The page says the B and V response is also affected by the dichroic mirror below 550 nm (its Fig. 3); the served curves are the filters' transmittance (Fig. 1), without the dichroic."
+  }
+ },
+ "notes": {
+  "TESS/TESS": "Since 30 Nov 2026 Red is the TESS team's v2.0 response (2020) and the earlier curve is served as Red_2018 (Nill, N9).",
+  "CHEOPS/CHEOPS": "Since 30 Nov 2026 band is ESA's 2021 bandpass, with its optics (THROUGHPUT) and qe (QE) columns as components; the earlier curve is served as band_pycheops (Nill, N9).",
+  "JWST/NIRISS": "The *_total bands (added 30 Nov 2026) are STScI's total system response, FilterTrans x PCE, from the JDox filter tarball (Nov 2022), beside the filter-only curves.",
+  "LSST/LSSTv19": {
+   "description": "Rubin Observatory LSST release 1.9 throughputs (lsst/throughputs tag v1.9.2): u g r i z y totals with the standard atmosphere at airmass 1.2, the filter-only curves (*_filter) and the hardware throughputs without atmosphere (*_hardware), with the filter, optics and detector components.",
+   "notes": "r_filter, u_filter, y_filter and z_filter and the six *_hardware bands were added on 30 Nov 2026 from lsst/throughputs v1.9.2 baseline; g_filter and i_filter are SVO's v1.9 records. SVO's LSST/LSST set (release 1.5) stays as SVO's own instrument."
+  }
+ }
+}

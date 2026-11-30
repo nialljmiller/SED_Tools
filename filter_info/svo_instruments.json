@@ -5,7 +5,7 @@
   "partial": 84,
   "split": 15
  },
- "generated": "2026-11-30T18:17:17Z",
+ "generated": "2026-11-30T18:49:39Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -159,6 +159,7 @@
   "Bepi_Colombo/STC": [
    "Bepi-Colombo/STC"
   ],
+  "BlackGEM/BlackGEM": [],
   "CAHA/ALHAMBRA": [
    "CAHA/ALHAMBRA"
   ],
@@ -1180,6 +1181,7 @@
   "KPNO/TIFKAM": [
    "KPNO/TIFKAM"
   ],
+  "Kanata/HONIR": [],
   "Keck/DEIMOS": [],
   "Keck/ESI": [
    "Keck/ESI"
@@ -19645,6 +19647,13 @@
       "CHEOPS/CHEOPS/band": {
        "compared": "as published",
        "how": "info.json",
+       "overlap": 0.9751,
+       "pivot_diff_pct": 0.404,
+       "same": false
+      },
+      "CHEOPS/CHEOPS/band_pycheops": {
+       "compared": "as published",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58541,7 +58550,7 @@
       },
       "Generic/Cousins/I": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58553,7 +58562,7 @@
      "njm": {
       "Generic/Cousins/R": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58669,7 +58678,7 @@
      "njm": {
       "Generic/Johnson_13col/110": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58681,7 +58690,7 @@
      "njm": {
       "Generic/Johnson_13col/33": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58693,7 +58702,7 @@
      "njm": {
       "Generic/Johnson_13col/35": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58705,7 +58714,7 @@
      "njm": {
       "Generic/Johnson_13col/37": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58717,7 +58726,7 @@
      "njm": {
       "Generic/Johnson_13col/40": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58729,7 +58738,7 @@
      "njm": {
       "Generic/Johnson_13col/45": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58741,7 +58750,7 @@
      "njm": {
       "Generic/Johnson_13col/52": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58753,7 +58762,7 @@
      "njm": {
       "Generic/Johnson_13col/58": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58765,7 +58774,7 @@
      "njm": {
       "Generic/Johnson_13col/58p": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58777,7 +58786,7 @@
      "njm": {
       "Generic/Johnson_13col/63": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58789,7 +58798,7 @@
      "njm": {
       "Generic/Johnson_13col/72": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58801,7 +58810,7 @@
      "njm": {
       "Generic/Johnson_13col/80": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58813,7 +58822,7 @@
      "njm": {
       "Generic/Johnson_13col/86": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58825,7 +58834,7 @@
      "njm": {
       "Generic/Johnson_13col/99": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58847,7 +58856,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58859,7 +58868,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/H": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58871,7 +58880,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/I": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58890,7 +58899,7 @@
       },
       "Generic/Johnson_UBVRIJHKL/J": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58902,7 +58911,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/K": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58914,7 +58923,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/LI": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58926,7 +58935,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/LII": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58938,7 +58947,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58950,7 +58959,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58969,7 +58978,7 @@
       },
       "Generic/Johnson_UBVRIJHKL/R": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58981,7 +58990,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/U": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58993,7 +59002,7 @@
      "njm": {
       "Generic/Johnson_UBVRIJHKL/V": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59126,7 +59135,7 @@
       },
       "Geneva/Geneva/B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59145,7 +59154,7 @@
       },
       "Geneva/Geneva/B1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59164,7 +59173,7 @@
       },
       "Geneva/Geneva/B2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59183,7 +59192,7 @@
       },
       "Geneva/Geneva/G": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59202,7 +59211,7 @@
       },
       "Geneva/Geneva/U": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59221,7 +59230,7 @@
       },
       "Geneva/Geneva/V": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -59233,7 +59242,7 @@
      "njm": {
       "Geneva/Geneva/V1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85604,7 +85613,7 @@
      "njm": {
       "JWST/NIRCam2025/F070W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85616,7 +85625,7 @@
      "njm": {
       "JWST/NIRCam2025/F090W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85628,7 +85637,7 @@
      "njm": {
       "JWST/NIRCam2025/F115W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85640,7 +85649,7 @@
      "njm": {
       "JWST/NIRCam2025/F140M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85652,7 +85661,7 @@
      "njm": {
       "JWST/NIRCam2025/F150W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85664,7 +85673,7 @@
      "njm": {
       "JWST/NIRCam2025/F150W2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85676,7 +85685,7 @@
      "njm": {
       "JWST/NIRCam2025/F162M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85688,7 +85697,7 @@
      "njm": {
       "JWST/NIRCam2025/F164N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85700,7 +85709,7 @@
      "njm": {
       "JWST/NIRCam2025/F182M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85712,7 +85721,7 @@
      "njm": {
       "JWST/NIRCam2025/F187N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85724,7 +85733,7 @@
      "njm": {
       "JWST/NIRCam2025/F200W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85736,7 +85745,7 @@
      "njm": {
       "JWST/NIRCam2025/F210M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85748,7 +85757,7 @@
      "njm": {
       "JWST/NIRCam2025/F212N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85760,7 +85769,7 @@
      "njm": {
       "JWST/NIRCam2025/F250M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85772,7 +85781,7 @@
      "njm": {
       "JWST/NIRCam2025/F277W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85784,7 +85793,7 @@
      "njm": {
       "JWST/NIRCam2025/F300M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85796,7 +85805,7 @@
      "njm": {
       "JWST/NIRCam2025/F322W2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85808,7 +85817,7 @@
      "njm": {
       "JWST/NIRCam2025/F323N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85820,7 +85829,7 @@
      "njm": {
       "JWST/NIRCam2025/F335M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85832,7 +85841,7 @@
      "njm": {
       "JWST/NIRCam2025/F356W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85844,7 +85853,7 @@
      "njm": {
       "JWST/NIRCam2025/F360M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85856,7 +85865,7 @@
      "njm": {
       "JWST/NIRCam2025/F405N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85868,7 +85877,7 @@
      "njm": {
       "JWST/NIRCam2025/F410M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85880,7 +85889,7 @@
      "njm": {
       "JWST/NIRCam2025/F430M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85892,7 +85901,7 @@
      "njm": {
       "JWST/NIRCam2025/F444W": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85904,7 +85913,7 @@
      "njm": {
       "JWST/NIRCam2025/F460M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85916,7 +85925,7 @@
      "njm": {
       "JWST/NIRCam2025/F466N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85928,7 +85937,7 @@
      "njm": {
       "JWST/NIRCam2025/F470N": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -85940,7 +85949,7 @@
      "njm": {
       "JWST/NIRCam2025/F480M": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120141,7 +120150,7 @@
      "njm": {
       "QUIJOTE/MFI/11GHz_H1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120153,7 +120162,7 @@
      "njm": {
       "QUIJOTE/MFI/11GHz_H3": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120165,7 +120174,7 @@
      "njm": {
       "QUIJOTE/MFI/13GHz_H1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120177,7 +120186,7 @@
      "njm": {
       "QUIJOTE/MFI/13GHz_H3": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120189,7 +120198,7 @@
      "njm": {
       "QUIJOTE/MFI/17GHz_H2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120201,7 +120210,7 @@
      "njm": {
       "QUIJOTE/MFI/19GHz_H2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125431,7 +125440,7 @@
      "njm": {
       "SPIDER/SPIDER/150GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125443,7 +125452,7 @@
      "njm": {
       "SPIDER/SPIDER/280GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -125455,7 +125464,7 @@
      "njm": {
       "SPIDER/SPIDER/90GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126559,7 +126568,7 @@
       },
       "Sentinel/MSI/B01_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.003,
        "same": true
@@ -126578,7 +126587,7 @@
       },
       "Sentinel/MSI/B01_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9975,
        "pivot_diff_pct": 0.024,
        "same": true
@@ -126597,7 +126606,7 @@
       },
       "Sentinel/MSI/B02_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9968,
        "pivot_diff_pct": 0.056,
        "same": true
@@ -126616,7 +126625,7 @@
       },
       "Sentinel/MSI/B02_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9977,
        "pivot_diff_pct": 0.04,
        "same": true
@@ -126635,7 +126644,7 @@
       },
       "Sentinel/MSI/B03_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126654,7 +126663,7 @@
       },
       "Sentinel/MSI/B03_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -126673,7 +126682,7 @@
       },
       "Sentinel/MSI/B04_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126692,7 +126701,7 @@
       },
       "Sentinel/MSI/B04_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126711,7 +126720,7 @@
       },
       "Sentinel/MSI/B05_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -126730,7 +126739,7 @@
       },
       "Sentinel/MSI/B05_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126749,7 +126758,7 @@
       },
       "Sentinel/MSI/B06_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -126768,7 +126777,7 @@
       },
       "Sentinel/MSI/B06_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -126787,7 +126796,7 @@
       },
       "Sentinel/MSI/B07_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126806,7 +126815,7 @@
       },
       "Sentinel/MSI/B07_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126825,7 +126834,7 @@
       },
       "Sentinel/MSI/B08_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126844,7 +126853,7 @@
       },
       "Sentinel/MSI/B08_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -126863,7 +126872,7 @@
       },
       "Sentinel/MSI/B08a_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126882,7 +126891,7 @@
       },
       "Sentinel/MSI/B08a_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126901,7 +126910,7 @@
       },
       "Sentinel/MSI/B09_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126920,7 +126929,7 @@
       },
       "Sentinel/MSI/B09_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126939,7 +126948,7 @@
       },
       "Sentinel/MSI/B10_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9993,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126958,7 +126967,7 @@
       },
       "Sentinel/MSI/B10_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126977,7 +126986,7 @@
       },
       "Sentinel/MSI/B11_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9996,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -126996,7 +127005,7 @@
       },
       "Sentinel/MSI/B11_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -127015,7 +127024,7 @@
       },
       "Sentinel/MSI/B12_A": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -127034,7 +127043,7 @@
       },
       "Sentinel/MSI/B12_B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -128830,7 +128839,7 @@
      "njm": {
       "Special/Meteor/A1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128842,7 +128851,7 @@
      "njm": {
       "Special/Meteor/BFeO": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128854,7 +128863,7 @@
      "njm": {
       "Special/Meteor/Bb": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128866,7 +128875,7 @@
      "njm": {
       "Special/Meteor/Bm": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128878,7 +128887,7 @@
      "njm": {
       "Special/Meteor/Br": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128890,7 +128899,7 @@
      "njm": {
       "Special/Meteor/C1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128902,7 +128911,7 @@
      "njm": {
       "Special/Meteor/C2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128914,7 +128923,7 @@
      "njm": {
       "Special/Meteor/D1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128926,7 +128935,7 @@
      "njm": {
       "Special/Meteor/F1a": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128938,7 +128947,7 @@
      "njm": {
       "Special/Meteor/F1b": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128950,7 +128959,7 @@
      "njm": {
       "Special/Meteor/F2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128962,7 +128971,7 @@
      "njm": {
       "Special/Meteor/H2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128974,7 +128983,7 @@
      "njm": {
       "Special/Meteor/M1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128986,7 +128995,7 @@
      "njm": {
       "Special/Meteor/M2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -128998,7 +129007,7 @@
      "njm": {
       "Special/Meteor/N2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129010,7 +129019,7 @@
      "njm": {
       "Special/Meteor/O2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129022,7 +129031,7 @@
      "njm": {
       "Special/Meteor/R1a": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129034,7 +129043,7 @@
      "njm": {
       "Special/Meteor/R1b": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -129046,7 +129055,7 @@
      "njm": {
       "Special/Meteor/S2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -132723,6 +132732,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "info.json",
+       "overlap": 0.9717,
+       "pivot_diff_pct": 1.085,
+       "same": false
+      },
+      "TESS/TESS/Red_2018": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -136001,7 +136018,7 @@
      "njm": {
       "UKIRT/UKIDSS/H": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.998,
        "pivot_diff_pct": 0.033,
        "same": true
@@ -136020,7 +136037,7 @@
      "njm": {
       "UKIRT/UKIDSS/J": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9989,
        "pivot_diff_pct": 0.003,
        "same": true
@@ -136039,7 +136056,7 @@
      "njm": {
       "UKIRT/UKIDSS/K": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9986,
        "pivot_diff_pct": 0.007,
        "same": true
@@ -136058,7 +136075,7 @@
      "njm": {
       "UKIRT/UKIDSS/Y": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9985,
        "pivot_diff_pct": 0.005,
        "same": true
@@ -136077,7 +136094,7 @@
      "njm": {
       "UKIRT/UKIDSS/Z": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9985,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -137822,7 +137839,7 @@
       },
       "WFIRST/WFI/F184": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137841,7 +137858,7 @@
       },
       "WFIRST/WFI/Grism": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137860,7 +137877,7 @@
       },
       "WFIRST/WFI/H158": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137879,7 +137896,7 @@
       },
       "WFIRST/WFI/J129": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137898,7 +137915,7 @@
       },
       "WFIRST/WFI/Prism": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137917,7 +137934,7 @@
       },
       "WFIRST/WFI/R062": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137936,7 +137953,7 @@
       },
       "WFIRST/WFI/W146": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137955,7 +137972,7 @@
       },
       "WFIRST/WFI/Y106": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -137974,7 +137991,7 @@
       },
       "WFIRST/WFI/Z087": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true

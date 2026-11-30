@@ -1,0 +1,14 @@
+{
+ "facility": "CHEOPS",
+ "instrument": "CHEOPS",
+ "bands": {
+  "band_pycheops": {
+   "cleaning": "The CHEOPS passband NJM served as band until 30 Nov 2026: SVO's record CHEOPS/CHEOPS.band, whose profile reference is pycheops (https://github.com/pmaxted/pycheops/), kept beside ESA's 2021 bandpass (Nill, 30 Nov 2026, N9). Hosted beside the set, not in its MESA index.",
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CHEOPS/CHEOPS.band"
+  },
+  "band": {
+   "cleaning": "ESA's CHEOPS bandpass of April 2021 (CHEOPS_bandpass.csv, column PASSBAND = THROUGHPUT x QE; README_CHEOPS_Bandpass-April2021.pdf), nm to Angstrom, served as the main band (Nill, 30 Nov 2026, N9). Its THROUGHPUT and QE columns are the set's optics and qe components. The earlier curve is served as band_pycheops.",
+   "sources": "https://www.cosmos.esa.int/web/cheops/performances-bandpass (CHEOPS_bandpass.csv, README_CHEOPS_Bandpass-April2021.pdf)"
+  }
+ }
+}
