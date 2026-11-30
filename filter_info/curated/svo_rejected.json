@@ -1,0 +1,5 @@
+{
+ "IRTF/MORIS": "SVO's MORIS records have the digitiser's 0-10000 axis as wavelength, not Angstrom; NJM serves the curves re-digitised from Gulbis et al. 2011, Fig. 4 (Nill, 25 Nov 2026), and keeps SVO's files in source_evidence/moris/svo-originals/ (Nill, 30 Nov 2026)",
+ "AlSat1/SLIM6": "NJM's AlSat1 curves are copies of Beijing1's; SVO's AlSat1 records are AlSat1's own and are served as the bands themselves (Nill, 30 Nov 2026, item 8), not beside them",
+ "LCO/e2v.i": "SVO's record LCO/e2v.i holds the r curve, not i (Nill, 25 Nov 2026: 'Replace with the real i'); NJM serves CSP's i_CSP2_tel_ccd_atm_ext_1.2.dat"
+}

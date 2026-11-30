@@ -121,6 +121,38 @@
   "Spencer23": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Spencer23 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Spencer23 as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
    "cleaning": "SVO's record IRTF/NSFCam.Spencer23 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Spencer23__fps_votable__20261027233425.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "HeI_blk": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.HeI_blk | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.HeI_blk as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.HeI_blk as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.HeI_blk__fps_votable__20261027233330.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Components filter (was filter in the manifest, filter in the header, DetectorType photon (svo), now photon (inferred)): the same curve as MKO/NSFCam's HeI_blk; IRTF's filter page states no detector convention, and NJM's NSFCam sets use photon (inferred) for the photon-counting InSb camera (Nill, 30 Nov 2026: 'Photon for both')."
+  },
+  "CONT_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Cont | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Cont as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.Cont as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Cont__fps_votable__20261027233302.xml): the in-band part (21551.7-23353.6 A) of the filter NJM serves in full (12820.5-60000 A) as CONT from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "FE_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Fe | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Fe as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.Fe as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Fe__fps_votable__20261027233307.xml): the in-band part (15817.8-17047.4 A) of the filter NJM serves in full (12820.5-60000 A) as FE from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "J_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.J_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.J_old as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.J_old as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.J_old__fps_votable__20261027233337.xml): the in-band part (12820.5-15342.1 A) of the filter NJM serves in full (12820.5-60000 A) as J from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.K as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.K as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.K__fps_votable__20261027233340.xml): the in-band part (19595-24145 A) of the filter NJM serves in full (12820.5-60000 A) as K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "KP_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Kp_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Kp_old as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.Kp_old as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Kp_old__fps_votable__20261027233349.xml): the in-band part (17787.3-24630.5 A) of the filter NJM serves in full (12820.5-60000 A) as KP from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "KS_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Ks_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Ks_old as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.Ks_old as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Ks_old__fps_votable__20261027233355.xml): the in-band part (18208.3-29103.6 A) of the filter NJM serves in full (12820.5-60000 A) as KS from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "PAB_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.Pab | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.Pab as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record IRTF/NSFCam.Pab as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/IRTF_NSFCam.Pab__fps_votable__20261027233412.xml): the in-band part (12820.5-13133.7 A) of the filter NJM serves in full (12820.5-60000 A) as PAB from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
   }
  }
 }

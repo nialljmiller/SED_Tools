@@ -49,6 +49,58 @@
   "band869_2": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band869_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band869_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
    "cleaning": "SVO's record Aqua/MODIS.band869_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band869_2__fps_votable__20261027200854.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band1240_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band1240 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band1240 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band1240 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band1240__fps_votable__20261027200510.xml): a different curve from the one NJM serves as band1240 from its publisher: SVO's covers 12140-12710 A against 12125.5-12717 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band1640_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band1640 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band1640 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band1640 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band1640__fps_votable__20261027200512.xml): a different curve from the one NJM serves as band1640 from its publisher: SVO's covers 15960-16600 A against 15950.4-16629.9 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band2130_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band2130 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band2130 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band2130 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band2130__fps_votable__20261027200515.xml): a different curve from the one NJM serves as band2130 from its publisher: SVO's covers 20580-21750 A against 20579.5-21756.5 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band412_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band412 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band412 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band412 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band412__fps_votable__20261027200517.xml): a different curve from the one NJM serves as band412 from its publisher: SVO's covers 3930-4330 A against 4004.94-4238.73 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band443_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band443 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band443 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band443 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band443__fps_votable__20261027200543.xml): a different curve from the one NJM serves as band443 from its publisher: SVO's covers 4230-4560 A against 4329.81-4512.38 A, and its pivot is 0.9998 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band469_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band469 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band469 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band469 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band469__fps_votable__20261027200607.xml): a different curve from the one NJM serves as band469 from its publisher: SVO's covers 4520-4810 A against 4513.12-4813.67 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band488_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band488 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band488 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band488 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band488__fps_votable__20261027200610.xml): a different curve from the one NJM serves as band488 from its publisher: SVO's covers 4480-5050 A against 4776.24-4959.28 A, and its pivot is 0.9998 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band531_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band531 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band531 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band531 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band531__fps_votable__20261027200634.xml): a different curve from the one NJM serves as band531 from its publisher: SVO's covers 5050-5730 A against 5197.24-5408.86 A, and its pivot is 1.0001 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band551_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band551 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band551 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band551 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band551__fps_votable__20261027200659.xml): a different curve from the one NJM serves as band551 from its publisher: SVO's covers 5120-5730 A against 5371.85-5569.17 A, and its pivot is 0.9999 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band667_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band667 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band667 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band667 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band667__fps_votable__20261027200729.xml): a different curve from the one NJM serves as band667 from its publisher: SVO's covers 6420-6830 A against 6561.81-6754.48 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band678_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band678 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band678 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band678 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band678__fps_votable__20261027200754.xml): a different curve from the one NJM serves as band678 from its publisher: SVO's covers 6380-6990 A against 6657.16-6887.2 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band748_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band748 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band748 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band748 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band748__fps_votable__20261027200819.xml): a different curve from the one NJM serves as band748 from its publisher: SVO's covers 7020-7650 A against 7354.96-7573.57 A, and its pivot is 0.9999 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "band869_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band869 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band869 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band869 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band869__fps_votable__20261027200847.xml): a different curve from the one NJM serves as band869 from its publisher: SVO's covers 8400-8960 A against 8513.11-8828.33 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
   }
  }
 }

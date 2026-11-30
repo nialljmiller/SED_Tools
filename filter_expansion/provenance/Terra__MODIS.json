@@ -1,0 +1,62 @@
+{
+ "facility": "Terra",
+ "instrument": "MODIS",
+ "bands": {
+  "Band01_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band01 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band01 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band01 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band01__fps_votable__20261028014842.xml): a different curve from the one NJM serves as Band01 from its publisher: SVO's covers 6101.9-6881.9 A against 6140.8-6818 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band02_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band02 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band02 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band02 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band02__fps_votable__20261028014845.xml): a different curve from the one NJM serves as Band02 from its publisher: SVO's covers 7800-9800 A against 8191.1-8995.2 A, and its pivot is 1.0005 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band05_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band05 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band05 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band05 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band05__fps_votable__20261028014851.xml): a different curve from the one NJM serves as Band05 from its publisher: SVO's covers 12065-13000 A against 12140-12815 A, and its pivot is 1.0001 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band06_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band06 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band06 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band06 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band06__fps_votable__20261028014854.xml): a different curve from the one NJM serves as Band06 from its publisher: SVO's covers 15815-16735 A against 15946-16627 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band07_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band07 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band07 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band07 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band07__fps_votable__20261028014856.xml): a different curve from the one NJM serves as Band07 from its publisher: SVO's covers 19000-21957 A against 20582-21759 A, and its pivot is 0.9996 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band08_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band08 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band08 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band08 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band08__fps_votable__20261028014858.xml): a different curve from the one NJM serves as Band08 from its publisher: SVO's covers 3941.7-4261.9 A against 3992.5-4234.7 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band13_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band13 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band13 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band13 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band13__fps_votable__20261028014910.xml): a different curve from the one NJM serves as Band13 from its publisher: SVO's covers 6532.1-6752.1 A against 6557.17-6751.37 A, and its pivot is 1.0000 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band20_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band20 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band20 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band20 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band20__fps_votable__20261028014926.xml): a different curve from the one NJM serves as Band20 from its publisher: SVO's covers 35410-40210 A against 36150-39630 A, and its pivot is 0.9998 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band21_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band21 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band21 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band21 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band21__fps_votable__20261028014928.xml): a different curve from the one NJM serves as Band21 from its publisher: SVO's covers 38610-41020 A against 39020-40813 A, and its pivot is 0.9998 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band22_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band22 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band22 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band22 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band22__fps_votable__20261028014930.xml): a different curve from the one NJM serves as Band22 from its publisher: SVO's covers 38190-40860 A against 38790-40604 A, and its pivot is 0.9998 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band26_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band26 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band26 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band26 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band26__fps_votable__20261028014939.xml): a different curve from the one NJM serves as Band26 from its publisher: SVO's covers 12600-14600 A against 13375-14366 A, and its pivot is 0.9997 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band27_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band27 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band27 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band27 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band27__fps_votable__20261028014942.xml): a different curve from the one NJM serves as Band27 from its publisher: SVO's covers 64220-75990 A against 64763-71754 A, and its pivot is 0.9993 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band28_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band28 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band28 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band28 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band28__fps_votable__20261028014944.xml): a different curve from the one NJM serves as Band28 from its publisher: SVO's covers 68770-79000 A against 69938-77040 A, and its pivot is 0.9991 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Band33_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Terra/MODIS.Band33 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Terra/MODIS.Band33 as archived on 2026-10-28 | https://mcst.gsfc.nasa.gov/calibration/parameters",
+   "cleaning": "SVO's record Terra/MODIS.Band33 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/Terra_MODIS.Band33__fps_votable__20261028014955.xml): a different curve from the one NJM serves as Band33 from its publisher: SVO's covers 128030-135930 A against 130533-136847 A, and its pivot is 0.9997 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

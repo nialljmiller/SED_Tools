@@ -29,6 +29,30 @@
   "PRISM": {
    "cleaning": "Cut at 5596.7 A (red end) and from 1970 A (blue start): beyond the measured range of fos/fos_prism_b_co_003_syn.fits and fos/fos_prism_003_syn.fits, SVO's stsynphot curve held the table at its value at that end (curve / other components = that value to 4e-06), so it was not measured (Nill, 24 Nov 2026). 109 samples removed from NJM's copy; no longer SVO's curve.",
    "sources": "https://ssb.stsci.edu/trds/comp/fos/fos_prism_b_co_003_syn.fits | https://ssb.stsci.edu/trds/comp/fos/fos_prism_003_syn.fits"
+  },
+  "G130H_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.G130H | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.G130H as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.G130H as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.G130H__fps_votable__20261027225022.xml): a different curve from the one NJM serves as G130H from its publisher: SVO's covers 1160-5810 A against 1160-1600 A, and its pivot is 2.0721 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "G160L_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.G160L | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.G160L as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.G160L as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.G160L__fps_votable__20261027225025.xml): a different curve from the one NJM serves as G160L from its publisher: SVO's covers 1160-5810 A against 1202.3-2490 A, and its pivot is 1.4979 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "G190H_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.G190H | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.G190H as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.G190H as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.G190H__fps_votable__20261027225027.xml): a different curve from the one NJM serves as G190H from its publisher: SVO's covers 1160-5810 A against 1609.5-2260 A, and its pivot is 1.5088 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "G270H_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.G270H | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.G270H as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.G270H as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.G270H__fps_votable__20261027225029.xml): a different curve from the one NJM serves as G270H from its publisher: SVO's covers 1580-5810 A against 2236-3290 A, and its pivot is 1.1451 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "G400H_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.G400H | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.G400H as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.G400H as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.G400H__fps_votable__20261027225031.xml): a different curve from the one NJM serves as G400H from its publisher: SVO's covers 1160-5810 A against 3245.3-4811.9 A, and its pivot is 0.7989 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "PRISM_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/FOS_BLUE.PRISM | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/FOS_BLUE.PRISM as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/FOS_BLUE.PRISM as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/HST_FOS_BLUE.PRISM__fps_votable__20261027225036.xml): a different curve from the one NJM serves as PRISM from its publisher: SVO's covers 1160-5810 A against 1970-5596.7 A, and its pivot is 0.9959 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
   }
  }
 }

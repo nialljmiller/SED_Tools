@@ -1,0 +1,10 @@
+{
+ "facility": "OAJ",
+ "instrument": "JPLUS",
+ "bands": {
+  "gSDSS_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=OAJ/JPLUS.gSDSS | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record OAJ/JPLUS.gSDSS as archived on 2026-10-28 | http://www.j-plus.es/survey/instrumentation",
+   "cleaning": "SVO's record OAJ/JPLUS.gSDSS as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/OAJ_JPLUS.gSDSS__fps_votable__20261028010233.xml): the in-band part (3861-5647 A) of the filter NJM serves in full (3480-5860 A) as gSDSS from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

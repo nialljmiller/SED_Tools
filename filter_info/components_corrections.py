@@ -7,7 +7,8 @@ curve stays only while that curve is filter-only (a curve that holds more is no 
 set's provenance record (filter_expansion/provenance/<Facility>__<Instrument>.json, bands.<band>.cleaning), which info.json shows.
 An entry with ``"manifest": false`` corrects only the header (a hosted band the manifest does not list). An entry with
 ``"published"`` and no ``band`` corrects the set-level ``published`` record ({"components": ..., "source": ...}).
-``decision`` names who decided and when (default: Nill, 25 Nov 2026, Q33).
+``decision`` names who decided and when (default: Nill, 25 Nov 2026, Q33). ``detector_type`` with
+``detector_type_source`` also sets the curve's DetectorType (header and manifest).
 
 ``problems`` is the class guard filter_info.check_manifests runs:
 - a manifest whose ``published`` source is ``assumed`` whose ``published_bands`` entry disagrees with a header that
@@ -125,15 +126,27 @@ def main(argv=None):
             old = published.get(band) if in_manifest else None
             if in_manifest:
                 published[band] = recipe
+            if not in_manifest and band in (manifest.get("archived_bands") or {}):
+                manifest["archived_bands"][band]["published"] = recipe  # a band beside the set keeps its own record
+            if e.get("detector_type"):
+                manifest.setdefault("detector_types", {})
+                manifest.setdefault("detector_type_sources", {})
+                if band in (manifest.get("archived_bands") or {}):
+                    manifest["archived_bands"][band].update(detector_type=e["detector_type"], detector_type_source=e["detector_type_source"])
+                elif in_manifest:
+                    manifest["detector_types"][band] = e["detector_type"]
+                    manifest["detector_type_sources"][band] = e["detector_type_source"]
             dropped = None
             if in_manifest and comp_filters is not None and comp_filters.get(band) == f"{band}.dat" and recipe != "filter":
                 dropped = comp_filters.pop(band)
             curve = filters / set_name / f"{band}.dat"
             fields = read_filter_header(curve)
             if e.get("header"):
-                if fields.get("Components") != recipe or fields.get("ComponentsSource") != e["components_source"]:
-                    headers.append((curve, {**fields, "Components": recipe, "ComponentsSource": e["components_source"]},
-                                    fields.get("Components")))
+                new = {**fields, "Components": recipe, "ComponentsSource": e["components_source"]}
+                if e.get("detector_type"):
+                    new.update(DetectorType=e["detector_type"], DetectorTypeSource=e["detector_type_source"])
+                if new != fields:
+                    headers.append((curve, new, fields.get("Components")))
             print(f"{set_name}/{band}: "
                   + (f"published_bands {old!r} -> {recipe!r}" if in_manifest else "not in the manifest")
                   + (f"; header {fields.get('Components')!r} -> {recipe!r} ({e['components_source']})" if e.get("header") else "")
@@ -142,6 +155,9 @@ def main(argv=None):
             was = [f"{old or 'none'} in the manifest"] if in_manifest else []
             if e.get("header"):
                 was.append(f"{fields.get('Components') or 'none'} in the header")
+            if e.get("detector_type"):
+                was.append(f"DetectorType {fields.get('DetectorType')} ({fields.get('DetectorTypeSource')}), now "
+                           f"{e['detector_type']} ({e['detector_type_source']})")
             if dropped:
                 was.append(f"the manifest listed this curve as its own filter component")
             provenance.setdefault(f"{fac}__{inst}", {})[band] = (

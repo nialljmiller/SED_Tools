@@ -1,0 +1,38 @@
+{
+ "facility": "ING",
+ "instrument": "ING",
+ "bands": {
+  "066_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.066 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.066 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.066 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.066__fps_votable__20261027232106.xml): the in-band part (6581-6722 A) of the filter NJM serves in full (6550-6750 A) as 066 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "067_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.067 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.067 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.067 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.067__fps_votable__20261027232108.xml): the in-band part (6603-6732 A) of the filter NJM serves in full (6550-6750 A) as 067 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "068_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.068 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.068 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.068 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.068__fps_votable__20261027232110.xml): the in-band part (6603-6732 A) of the filter NJM serves in full (6600-6800 A) as 068 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "069_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.069 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.069 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.069 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.069__fps_votable__20261027232112.xml): the in-band part (6627-6773 A) of the filter NJM serves in full (6600-6800 A) as 069 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "076_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.076 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.076 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.076 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.076__fps_votable__20261027232126.xml): the in-band part (6850-7000 A) of the filter NJM serves in full (6820-7020 A) as 076 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "080_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.080 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.080 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.080 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.080__fps_votable__20261027232135.xml): the in-band part (4635-4742 A) of the filter NJM serves in full (4550-4800 A) as 080 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "084_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.084 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.084 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.084 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.084__fps_votable__20261027232144.xml): the in-band part (6249-6356 A) of the filter NJM serves in full (6200-6400 A) as 084 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "086_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=ING/ING.086 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record ING/ING.086 as archived on 2026-10-27 | http://catserver.ing.iac.es/filter/list.php",
+   "cleaning": "SVO's record ING/ING.086 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/ING_ING.086__fps_votable__20261027232149.xml): the in-band part (6676-6776 A) of the filter NJM serves in full (6650-6800 A) as 086 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

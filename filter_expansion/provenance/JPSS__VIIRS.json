@@ -1,0 +1,10 @@
+{
+ "facility": "JPSS",
+ "instrument": "VIIRS",
+ "bands": {
+  "M16B_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=JPSS/VIIRS.M16B | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record JPSS/VIIRS.M16B as archived on 2026-10-27 | https://www.star.nesdis.noaa.gov/jpss/VIIRS.php",
+   "cleaning": "SVO's record JPSS/VIIRS.M16B as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/JPSS_VIIRS.M16B__fps_votable__20261027235953.xml): the in-band part (107370-130000 A) of the filter NJM serves in full (80000-130000 A) as M16B from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

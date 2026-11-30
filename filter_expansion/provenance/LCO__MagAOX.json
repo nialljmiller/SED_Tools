@@ -1,0 +1,26 @@
+{
+ "facility": "LCO",
+ "instrument": "MagAOX",
+ "bands": {
+  "Sci1-ip_atm_2021": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO/MagAOX.Sci1-ip_atm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LCO/MagAOX.Sci1-ip_atm as archived on 2026-10-28 | https://www.magao-x.org/docs/handbook/observers/filters.html",
+   "cleaning": "SVO's record LCO/MagAOX.Sci1-ip_atm as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/LCO_MagAOX.Sci1-ip_atm__fps_votable__20261028001724.xml): a different curve from the one NJM serves as Sci1-ip_atm from its publisher: SVO's covers 6692-8547 A against 6871-7609 A, and its pivot is 1.0454 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Sci1-ip_ri_atm_2021": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO/MagAOX.Sci1-ip_ri_atm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LCO/MagAOX.Sci1-ip_ri_atm as archived on 2026-10-28 | https://www.magao-x.org/docs/handbook/observers/filters.html",
+   "cleaning": "SVO's record LCO/MagAOX.Sci1-ip_ri_atm as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/LCO_MagAOX.Sci1-ip_ri_atm__fps_votable__20261028001728.xml): a different curve from the one NJM serves as Sci1-ip_ri_atm from its publisher: SVO's covers 6728-8580 A against 6871-7609 A, and its pivot is 1.0457 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Sci1-zp_open_atm_2021": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO/MagAOX.Sci1-zp_open_atm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LCO/MagAOX.Sci1-zp_open_atm as archived on 2026-10-28 | https://www.magao-x.org/docs/handbook/observers/filters.html",
+   "cleaning": "SVO's record LCO/MagAOX.Sci1-zp_open_atm as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/LCO_MagAOX.Sci1-zp_open_atm__fps_votable__20261028001743.xml): a different curve from the one NJM serves as Sci1-zp_open_atm from its publisher: SVO's covers 8042-10992 A against 7997-9499 A, and its pivot is 1.0278 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Sci1-zp_ri_atm_2021": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO/MagAOX.Sci1-zp_ri_atm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LCO/MagAOX.Sci1-zp_ri_atm as archived on 2026-10-28 | https://www.magao-x.org/docs/handbook/observers/filters.html",
+   "cleaning": "SVO's record LCO/MagAOX.Sci1-zp_ri_atm as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/LCO_MagAOX.Sci1-zp_ri_atm__fps_votable__20261028001748.xml): a different curve from the one NJM serves as Sci1-zp_ri_atm from its publisher: SVO's covers 8043-10992 A against 7996-9499 A, and its pivot is 1.0278 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "WFS_6535_atm_2021": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO/MagAOX.WFS_6535_atm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LCO/MagAOX.WFS_6535_atm as archived on 2026-10-28 | https://www.magao-x.org/docs/handbook/observers/filters.html",
+   "cleaning": "SVO's record LCO/MagAOX.WFS_6535_atm as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/LCO_MagAOX.WFS_6535_atm__fps_votable__20261028001826.xml): a different curve from the one NJM serves as WFS_6535_atm from its publisher: SVO's covers 5980-10990 A against 5990-6860 A, and its pivot is 1.2086 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

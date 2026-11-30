@@ -1,0 +1,10 @@
+{
+ "facility": "Himawari",
+ "instrument": "AHI8",
+ "bands": {
+  "Band01_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Himawari/AHI8.Band01 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Himawari/AHI8.Band01 as archived on 2026-10-27 | https://www.data.jma.go.jp/mscweb/en/support/support.html",
+   "cleaning": "SVO's record Himawari/AHI8.Band01 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/Himawari_AHI8.Band01__fps_votable__20261027231442.xml): a different curve from the one NJM serves as Band01 from its publisher: SVO's covers 4781.26-5449.89 A against 4000-5114.57 A, and its pivot is 1.0838 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

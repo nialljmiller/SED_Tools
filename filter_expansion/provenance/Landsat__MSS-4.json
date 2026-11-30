@@ -1,0 +1,10 @@
+{
+ "facility": "Landsat",
+ "instrument": "MSS-4",
+ "bands": {
+  "band3_2020": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Landsat/MSS-4.band3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Landsat/MSS-4.band3 as archived on 2026-10-28 | https://landsat.gsfc.nasa.gov/spectral-response-of-the-multispectral-scanner-system-in-band-band-average-relative-spectral-response/",
+   "cleaning": "SVO's record Landsat/MSS-4.band3 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Landsat_MSS-4.band3__fps_votable__20261028003735.xml): a different curve from the one NJM serves as band3 from its publisher: SVO's covers 6500-8500 A against 6750-8460 A, and its pivot is 1.0004 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

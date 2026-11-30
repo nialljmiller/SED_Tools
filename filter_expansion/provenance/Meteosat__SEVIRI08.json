@@ -1,0 +1,34 @@
+{
+ "facility": "Meteosat",
+ "instrument": "SEVIRI08",
+ "bands": {
+  "IR108_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR108_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR108_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR108_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR108_85K__fps_votable__20261028004830.xml): the in-band part (99600-116000 A) of the filter NJM serves in full (88000-128000 A) as IR108_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR120_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR120_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR120_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR120_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR120_85K__fps_votable__20261028004835.xml): the in-band part (111200-128000 A) of the filter NJM serves in full (100000-140000 A) as IR120_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR134_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR134_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR134_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR134_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR134_85K__fps_votable__20261028004839.xml): the in-band part (123200-145200 A) of the filter NJM serves in full (114000-154000 A) as IR134_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR62_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR62_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR62_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR62_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR62_85K__fps_votable__20261028004848.xml): the in-band part (55660-75460 A) of the filter NJM serves in full (44500-80500 A) as IR62_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR73_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR73_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR73_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR73_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR73_85K__fps_votable__20261028004853.xml): the in-band part (67900-79100 A) of the filter NJM serves in full (63500-83500 A) as IR73_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR87_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR87_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR87_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR87_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR87_85K__fps_votable__20261028004857.xml): the in-band part (82360-93400 A) of the filter NJM serves in full (79000-95000 A) as IR87_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "IR97_85K_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Meteosat/SEVIRI08.IR97_85K | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Meteosat/SEVIRI08.IR97_85K as archived on 2026-10-28 | https://www.eumetsat.int/website/home/Data/Products/Calibration/Instrumentstatusandcalibration/index.html#met8seviri",
+   "cleaning": "SVO's record Meteosat/SEVIRI08.IR97_85K as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b06-curves/raw/Meteosat_SEVIRI08.IR97_85K__fps_votable__20261028004902.xml): the in-band part (93800-102200 A) of the filter NJM serves in full (91000-102200 A) as IR97_85K from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}

@@ -53,6 +53,9 @@
   "Pab_blk": {
    "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.Pab_blk | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.Pab_blk as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
    "cleaning": "SVO's record MKO/NSFCam.Pab_blk as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.Pab_blk__fps_votable__20261027192205.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "HeI_blk": {
+   "cleaning": "Components filter (was filter in the manifest, filter in the header, DetectorType energy (svo), now photon (inferred)): the same curve as IRTF/NSFCam's HeI_blk; IRTF's filter page states no detector convention, and NJM's NSFCam sets use photon (inferred) for the photon-counting InSb camera; SVO's IRTF record says photon and its MKO record energy (Nill, 30 Nov 2026: 'Photon for both')."
   }
  }
 }

@@ -41,6 +41,22 @@
   "POLQ": {
    "cleaning": "Cut at 11000 A (red end) and from 1216 A (blue start): beyond the measured range of wfpc2/wfpc2_dqepc1_005_syn.fits, SVO's stsynphot curve held the table at its value at that end (curve / other components = that value to 2e-06), so it was not measured (Nill, 24 Nov 2026). 68 samples removed from NJM's copy; no longer SVO's curve.",
    "sources": "https://ssb.stsci.edu/trds/comp/wfpc2/wfpc2_dqepc1_005_syn.fits"
+  },
+  "F122M_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFPC2-PC.F122M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/WFPC2-PC.F122M as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/WFPC2-PC.F122M as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/HST_WFPC2-PC.F122M__fps_votable__20261027231017.xml): a different curve from the one NJM serves as F122M from its publisher: SVO's covers 1140-10260 A against 1216-10260 A, and its pivot is 0.9524 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "F157W_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFPC2-PC.F157W | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/WFPC2-PC.F157W as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/WFPC2-PC.F157W as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/HST_WFPC2-PC.F157W__fps_votable__20261027231022.xml): a different curve from the one NJM serves as F157W from its publisher: SVO's covers 1120-10300 A against 1216-10300 A, and its pivot is 0.9925 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "F160BW_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFPC2-PC.F160BW | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/WFPC2-PC.F160BW as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/WFPC2-PC.F160BW as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/HST_WFPC2-PC.F160BW__fps_votable__20261027231024.xml): a different curve from the one NJM serves as F160BW from its publisher: SVO's covers 1120-2230 A against 1216-2230 A, and its pivot is 0.9923 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "F953N_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFPC2-PC.F953N | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/WFPC2-PC.F953N as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/WFPC2-PC.F953N as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/HST_WFPC2-PC.F953N__fps_votable__20261027231146.xml): a different curve from the one NJM serves as F953N from its publisher: SVO's covers 1160-10460 A against 9457-9650 A, and its pivot is 0.7282 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
   }
  }
 }

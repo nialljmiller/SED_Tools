@@ -41,6 +41,10 @@
   "G800": {
    "cleaning": "Cut at 11000 A (red end): beyond the measured range of wfpc/wfpc_optics_003_syn.fits, SVO's stsynphot curve held the table at its value at that end (curve / other components = that value to 1e-06), so it was not measured (Nill, 24 Nov 2026). 36 samples removed from NJM's copy; no longer SVO's curve.",
    "sources": "https://ssb.stsci.edu/trds/comp/wfpc/wfpc_optics_003_syn.fits"
+  },
+  "F785LP_2019": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFPC1-WF.F785LP | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record HST/WFPC1-WF.F785LP as archived on 2026-10-27 | https://stsynphot.readthedocs.io/en/latest/stsynphot/appendixb.html",
+   "cleaning": "SVO's record HST/WFPC1-WF.F785LP as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b05-curves/raw/HST_WFPC1-WF.F785LP__fps_votable__20261027230943.xml): a different curve from the one NJM serves as F785LP from its publisher: SVO's covers 7000-30000 A against 7000-9980 A, and its pivot is 1.0247 times NJM's; the name gives the year SVO added the record; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
   }
  }
 }

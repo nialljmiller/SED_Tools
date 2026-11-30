@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T21:05:58.730530",
+  "generated": "2026-11-30T21:37:44.019496",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -8,7 +8,7 @@
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
     "total_facilities": 228,
-    "total_filters": 12705
+    "total_filters": 12874
   },
   "models": [
     "Husfeld",
@@ -1574,7 +1574,7 @@
           },
           "MODIS": {
             "name": "MODIS",
-            "filter_count": 126,
+            "filter_count": 139,
             "filters": [
               "Band17",
               "Band18",
@@ -1597,12 +1597,16 @@
               "Band35",
               "Band36",
               "band1240",
+              "band1240_2020",
               "band1640",
+              "band1640_2020",
               "band2130",
+              "band2130_2020",
               "band412",
               "band412_1",
               "band412_10",
               "band412_2",
+              "band412_2020",
               "band412_3",
               "band412_4",
               "band412_5",
@@ -1614,6 +1618,7 @@
               "band443_1",
               "band443_10",
               "band443_2",
+              "band443_2020",
               "band443_3",
               "band443_4",
               "band443_5",
@@ -1622,10 +1627,12 @@
               "band443_8",
               "band443_9",
               "band469",
+              "band469_2020",
               "band488",
               "band488_1",
               "band488_10",
               "band488_2",
+              "band488_2020",
               "band488_3",
               "band488_4",
               "band488_5",
@@ -1637,6 +1644,7 @@
               "band531_1",
               "band531_10",
               "band531_2",
+              "band531_2020",
               "band531_3",
               "band531_4",
               "band531_5",
@@ -1648,6 +1656,7 @@
               "band551_1",
               "band551_10",
               "band551_2",
+              "band551_2020",
               "band551_3",
               "band551_4",
               "band551_5",
@@ -1661,6 +1670,7 @@
               "band667_1",
               "band667_10",
               "band667_2",
+              "band667_2020",
               "band667_3",
               "band667_4",
               "band667_5",
@@ -1672,6 +1682,7 @@
               "band678_1",
               "band678_10",
               "band678_2",
+              "band678_2020",
               "band678_3",
               "band678_4",
               "band678_5",
@@ -1683,6 +1694,7 @@
               "band748_1",
               "band748_10",
               "band748_2",
+              "band748_2020",
               "band748_3",
               "band748_4",
               "band748_5",
@@ -1695,6 +1707,7 @@
               "band869_1",
               "band869_10",
               "band869_2",
+              "band869_2020",
               "band869_3",
               "band869_4",
               "band869_5",
@@ -1705,17 +1718,17 @@
             ],
             "published_paths": {
               "filter+optics+qe": 36,
-              "unspecified": 90
+              "unspecified": 103
             },
             "detector_types": {
-              "energy": 126
+              "energy": 139
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 780423,
-            "size_human": "762.13 KB",
+            "size_bytes": 835862,
+            "size_human": "816.27 KB",
             "description": "Aqua MODIS spectroradiometer band RSRs, incl. per-detector curves",
             "svo_instruments": [
               "Aqua/MODIS"
@@ -3019,7 +3032,7 @@
           },
           "CFHT": {
             "name": "CFHT",
-            "filter_count": 354,
+            "filter_count": 355,
             "filters": [
               "G",
               "I",
@@ -3269,6 +3282,7 @@
               "cfh5331",
               "cfh5332",
               "cfh5333",
+              "cfh5333_inband",
               "cfh5334",
               "cfh5335",
               "cfh5336",
@@ -3377,10 +3391,10 @@
               "cfh9901"
             ],
             "published_paths": {
-              "filter": 354
+              "filter": 355
             },
             "detector_types": {
-              "energy": 352,
+              "energy": 353,
               "photon": 2
             },
             "separate_components": {
@@ -3389,8 +3403,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2077089,
-            "size_human": "1.98 MB",
+            "size_bytes": 2083789,
+            "size_human": "1.99 MB",
             "description": "CFHT general filter collection: UBVRI and numbered cfh filters",
             "svo_instruments": [
               "CFHT/CFHT"
@@ -8079,8 +8093,7 @@
               "Y_2016"
             ],
             "published_paths": {
-              "filter+optics+qe": 3,
-              "filter+optics+qe+instrument": 3
+              "filter+optics+qe": 6
             },
             "detector_types": {
               "photon": 6
@@ -8093,8 +8106,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 233745,
-            "size_human": "228.27 KB",
+            "size_bytes": 235530,
+            "size_human": "230.01 KB",
             "description": "Euclid NISP Y, J, H passbands and blue/red slitless grisms",
             "svo_instruments": [
               "Euclid/NISP"
@@ -8102,23 +8115,27 @@
           },
           "NISP0": {
             "name": "NISP0",
-            "filter_count": 2,
+            "filter_count": 5,
             "filters": [
               "Blue",
-              "Red"
+              "H",
+              "J",
+              "Red",
+              "Y"
             ],
             "published_paths": {
-              "filter+instrument": 2
+              "filter+instrument": 2,
+              "filter+optics+qe": 3
             },
             "detector_types": {
-              "photon": 2
+              "photon": 5
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 34236,
-            "size_human": "33.43 KB",
+            "size_bytes": 74408,
+            "size_human": "72.66 KB",
             "description": "Euclid NISP approximate Blue and Red filters",
             "svo_instruments": [
               "Euclid/NISP0"
@@ -12987,35 +13004,42 @@
           },
           "FOC_F48": {
             "name": "FOC_F48",
-            "filter_count": 14,
+            "filter_count": 21,
             "filters": [
               "F130LP",
+              "F130LP_2019",
               "F140W",
               "F150W",
               "F175W",
               "F180LP",
+              "F180LP_2019",
               "F195W",
               "F220W",
               "F275W",
               "F305LP",
+              "F305LP_2019",
               "F342W",
+              "F342W_2019",
               "F430W",
               "PRISM1",
+              "PRISM1_2019",
               "PRISM2",
-              "PRISM3"
+              "PRISM2_2019",
+              "PRISM3",
+              "PRISM3_2019"
             ],
             "published_paths": {
-              "filter+qe+instrument": 14
+              "filter+qe+instrument": 21
             },
             "detector_types": {
-              "photon": 14
+              "photon": 21
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 770179,
-            "size_human": "752.13 KB",
+            "size_bytes": 1145391,
+            "size_human": "1.09 MB",
             "description": "Hubble Faint Object Camera (FOC) f/48 camera filters and prisms",
             "svo_instruments": [
               "HST/FOC_F48"
@@ -13023,20 +13047,26 @@
           },
           "FOC_F96": {
             "name": "FOC_F96",
-            "filter_count": 44,
+            "filter_count": 64,
             "filters": [
               "F120M",
+              "F120M_2019",
               "F130LP",
+              "F130LP_2019",
               "F130M",
+              "F130M_2019",
               "F140M",
               "F140W",
               "F152M",
               "F165W",
               "F170M",
+              "F170M_2019",
               "F175W",
               "F190M",
               "F195W",
+              "F195W_2019",
               "F1ND",
+              "F1ND_2019",
               "F210M",
               "F220W",
               "F231M",
@@ -13044,44 +13074,58 @@
               "F275W",
               "F278M",
               "F2ND",
+              "F2ND_2019",
               "F307M",
               "F320W",
               "F342W",
               "F346M",
               "F370LP",
+              "F370LP_2019",
               "F372M",
               "F410M",
               "F430W",
               "F437M",
+              "F437M_2019",
               "F470M",
               "F480LP",
+              "F480LP_2019",
               "F486N",
               "F4ND",
+              "F4ND_2019",
               "F501N",
               "F502M",
               "F550M",
               "F600M",
+              "F600M_2019",
               "F630M",
+              "F630M_2019",
               "F6ND",
+              "F6ND_2019",
               "F8ND",
+              "F8ND_2019",
               "POL0",
+              "POL0_2019",
               "POL120",
+              "POL120_2019",
               "POL60",
+              "POL60_2019",
               "PRISM1",
-              "PRISM2"
+              "PRISM1_2019",
+              "PRISM2",
+              "PRISM2_2019"
             ],
             "published_paths": {
-              "filter+qe+instrument": 44
+              "filter+qe+instrument": 64
             },
             "detector_types": {
-              "photon": 44
+              "photon": 64
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2009873,
-            "size_human": "1.92 MB",
+            "size_bytes": 3134260,
+            "size_human": "2.99 MB",
             "description": "Hubble Faint Object Camera (FOC) f/96 camera filters",
             "svo_instruments": [
               "HST/FOC_F96"
@@ -13089,28 +13133,34 @@
           },
           "FOS_BLUE": {
             "name": "FOS_BLUE",
-            "filter_count": 7,
+            "filter_count": 13,
             "filters": [
               "G130H",
+              "G130H_2019",
               "G160L",
+              "G160L_2019",
               "G190H",
+              "G190H_2019",
               "G270H",
+              "G270H_2019",
               "G400H",
+              "G400H_2019",
               "MIRROR",
-              "PRISM"
+              "PRISM",
+              "PRISM_2019"
             ],
             "published_paths": {
-              "filter+qe+instrument": 7
+              "filter+qe+instrument": 13
             },
             "detector_types": {
-              "photon": 7
+              "photon": 13
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 71927,
-            "size_human": "70.24 KB",
+            "size_bytes": 147759,
+            "size_human": "144.30 KB",
             "description": "Hubble Faint Object Spectrograph blue detector gratings and prism",
             "svo_instruments": [
               "HST/FOS_BLUE"
@@ -13118,30 +13168,38 @@
           },
           "FOS_RED": {
             "name": "FOS_RED",
-            "filter_count": 9,
+            "filter_count": 17,
             "filters": [
               "G160L",
+              "G160L_2019",
               "G190H",
+              "G190H_2019",
               "G270H",
+              "G270H_2019",
               "G400H",
+              "G400H_2019",
               "G570H",
+              "G570H_2019",
               "G650L",
+              "G650L_2019",
               "G780H",
+              "G780H_2019",
               "MIRROR",
-              "PRISM"
+              "PRISM",
+              "PRISM_2019"
             ],
             "published_paths": {
-              "filter+qe+instrument": 9
+              "filter+qe+instrument": 17
             },
             "detector_types": {
-              "photon": 9
+              "photon": 17
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 104245,
-            "size_human": "101.80 KB",
+            "size_bytes": 241544,
+            "size_human": "235.88 KB",
             "description": "Hubble Faint Object Spectrograph red detector gratings and prism",
             "svo_instruments": [
               "HST/FOS_RED"
@@ -13178,18 +13236,27 @@
           },
           "HSP_UV1": {
             "name": "HSP_UV1",
-            "filter_count": 24,
+            "filter_count": 34,
             "filters": [
               "F122M_A",
+              "F122M_A_2019",
               "F122M_B",
+              "F122M_B_2019",
               "F135W_A",
+              "F135W_A_2019",
               "F135W_B",
+              "F135W_B_2019",
               "F140LP_A",
+              "F140LP_A_2019",
               "F140LP_B",
               "F145M_A",
+              "F145M_A_2019",
               "F145M_B",
+              "F145M_B_2019",
               "F152M_A",
+              "F152M_A_2019",
               "F152M_B",
+              "F152M_B_2019",
               "F184W_A",
               "F184W_B",
               "F218M_A",
@@ -13203,20 +13270,21 @@
               "F278N_A",
               "F278N_B",
               "PRISM_BLUE",
+              "PRISM_BLUE_2019",
               "PRISM_RED"
             ],
             "published_paths": {
-              "filter+qe+instrument": 24
+              "filter+qe+instrument": 34
             },
             "detector_types": {
-              "photon": 24
+              "photon": 34
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 246188,
-            "size_human": "240.42 KB",
+            "size_bytes": 337504,
+            "size_human": "329.59 KB",
             "description": "Hubble High Speed Photometer (HSP) UV1 channel filters",
             "svo_instruments": [
               "HST/HSP_UV1"
@@ -13224,16 +13292,23 @@
           },
           "HSP_UV2": {
             "name": "HSP_UV2",
-            "filter_count": 26,
+            "filter_count": 34,
             "filters": [
               "F122M_A",
+              "F122M_A_2019",
               "F122M_B",
+              "F122M_B_2019",
               "F140LP_A",
+              "F140LP_A_2019",
               "F140LP_B",
               "F145M_A",
+              "F145M_A_2019",
               "F145M_B",
+              "F145M_B_2019",
               "F152M_A",
+              "F152M_A_2019",
               "F152M_B",
+              "F152M_B_2019",
               "F160LP_A",
               "F160LP_B",
               "F179M_A",
@@ -13251,20 +13326,21 @@
               "F284M_A",
               "F284M_B",
               "PRISM_BLUE",
+              "PRISM_BLUE_2019",
               "PRISM_RED"
             ],
             "published_paths": {
-              "filter+qe+instrument": 26
+              "filter+qe+instrument": 34
             },
             "detector_types": {
-              "photon": 26
+              "photon": 34
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 271268,
-            "size_human": "264.91 KB",
+            "size_bytes": 342825,
+            "size_human": "334.79 KB",
             "description": "Hubble High Speed Photometer (HSP) UV2 channel filters",
             "svo_instruments": [
               "HST/HSP_UV2"
@@ -13272,10 +13348,12 @@
           },
           "HSP_VIS": {
             "name": "HSP_VIS",
-            "filter_count": 22,
+            "filter_count": 28,
             "filters": [
               "F160LP_A",
+              "F160LP_A_2019",
               "F160LP_B",
+              "F160LP_B_2019",
               "F184W_A",
               "F184W_B",
               "F240W_A",
@@ -13285,7 +13363,9 @@
               "F355M_A",
               "F355M_B",
               "F400LP_A",
+              "F400LP_A_2019",
               "F400LP_B",
+              "F400LP_B_2019",
               "F419N_A",
               "F419N_B",
               "F450W_A",
@@ -13293,22 +13373,24 @@
               "F551W_A",
               "F551W_B",
               "F620W_A",
+              "F620W_A_2019",
               "F620W_B",
+              "F620W_B_2019",
               "PRISM_BLUE",
               "PRISM_RED"
             ],
             "published_paths": {
-              "filter+qe+instrument": 22
+              "filter+qe+instrument": 28
             },
             "detector_types": {
-              "photon": 22
+              "photon": 28
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 321774,
-            "size_human": "314.23 KB",
+            "size_bytes": 421958,
+            "size_human": "412.07 KB",
             "description": "Hubble High Speed Photometer (HSP) visible channel filters",
             "svo_instruments": [
               "HST/HSP_VIS"
@@ -13847,7 +13929,7 @@
           },
           "WFPC1-PC": {
             "name": "WFPC1-PC",
-            "filter_count": 49,
+            "filter_count": 50,
             "filters": [
               "F1042M",
               "F1083N",
@@ -13885,6 +13967,7 @@
               "F718M",
               "F725LP",
               "F785LP",
+              "F785LP_2019",
               "F791W",
               "F814W",
               "F850LP",
@@ -13900,17 +13983,17 @@
               "POL60"
             ],
             "published_paths": {
-              "filter+qe+instrument": 49
+              "filter+qe+instrument": 50
             },
             "detector_types": {
-              "photon": 49
+              "photon": 50
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 641713,
-            "size_human": "626.67 KB",
+            "size_bytes": 657710,
+            "size_human": "642.29 KB",
             "description": "Hubble WF/PC-1 Planetary Camera (detectors 5-8) filters",
             "svo_instruments": [
               "HST/WFPC1-PC"
@@ -13918,7 +14001,7 @@
           },
           "WFPC1-WF": {
             "name": "WFPC1-WF",
-            "filter_count": 49,
+            "filter_count": 50,
             "filters": [
               "F1042M",
               "F1083N",
@@ -13956,6 +14039,7 @@
               "F718M",
               "F725LP",
               "F785LP",
+              "F785LP_2019",
               "F791W",
               "F814W",
               "F850LP",
@@ -13971,17 +14055,17 @@
               "POL60"
             ],
             "published_paths": {
-              "filter+qe+instrument": 49
+              "filter+qe+instrument": 50
             },
             "detector_types": {
-              "photon": 49
+              "photon": 50
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 608563,
-            "size_human": "594.30 KB",
+            "size_bytes": 624590,
+            "size_human": "609.95 KB",
             "description": "Hubble WF/PC-1 Wide Field Camera (detectors 1-4) filters",
             "svo_instruments": [
               "HST/WFPC1-WF"
@@ -13989,13 +14073,16 @@
           },
           "WFPC2-PC": {
             "name": "WFPC2-PC",
-            "filter_count": 44,
+            "filter_count": 48,
             "filters": [
               "F1042M",
               "F122M",
+              "F122M_2019",
               "F130LP",
               "F157W",
+              "F157W_2019",
               "F160BW",
+              "F160BW_2019",
               "F165LP",
               "F170W",
               "F185W",
@@ -14032,15 +14119,16 @@
               "F814W",
               "F850LP",
               "F953N",
+              "F953N_2019",
               "FQCH4N",
               "FQUVN",
               "POLQ"
             ],
             "published_paths": {
-              "filter+qe+instrument": 44
+              "filter+qe+instrument": 48
             },
             "detector_types": {
-              "photon": 44
+              "photon": 48
             },
             "separate_components": {
               "filter": 28,
@@ -14050,8 +14138,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 3032751,
-            "size_human": "2.89 MB",
+            "size_bytes": 3107048,
+            "size_human": "2.96 MB",
             "description": "Hubble WFPC2 Planetary Camera (detector 1) filters",
             "svo_instruments": [
               "HST/WFPC2-PC"
@@ -14059,13 +14147,16 @@
           },
           "WFPC2-WF": {
             "name": "WFPC2-WF",
-            "filter_count": 52,
+            "filter_count": 56,
             "filters": [
               "F1042M",
               "F122M",
+              "F122M_2019",
               "F130LP",
               "F157W",
+              "F157W_2019",
               "F160BW",
+              "F160BW_2019",
               "F165LP",
               "F170W",
               "F185W",
@@ -14102,6 +14193,7 @@
               "F814W",
               "F850LP",
               "F953N",
+              "F953N_2019",
               "FQCH4N33",
               "FQCH4N_B",
               "FQCH4N_C",
@@ -14115,10 +14207,10 @@
               "POLQ_90"
             ],
             "published_paths": {
-              "filter+qe+instrument": 52
+              "filter+qe+instrument": 56
             },
             "detector_types": {
-              "photon": 52
+              "photon": 56
             },
             "separate_components": {
               "filter": 27,
@@ -14128,8 +14220,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 3048458,
-            "size_human": "2.91 MB",
+            "size_bytes": 3122796,
+            "size_human": "2.98 MB",
             "description": "Hubble WFPC2 Wide Field Camera (detectors 2-4) filters",
             "svo_instruments": [
               "HST/WFPC2-WF"
@@ -14302,9 +14394,10 @@
         "instruments": {
           "AHI8": {
             "name": "AHI8",
-            "filter_count": 16,
+            "filter_count": 17,
             "filters": [
               "Band01",
+              "Band01_2020",
               "Band02",
               "Band03",
               "Band04",
@@ -14322,17 +14415,19 @@
               "Band16"
             ],
             "published_paths": {
-              "filter+optics+qe": 16
+              "filter+optics+qe": 16,
+              "filter+qe+instrument": 1
             },
             "detector_types": {
-              "energy": 16
+              "energy": 16,
+              "photon": 1
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 899229,
-            "size_human": "878.15 KB",
+            "size_bytes": 953651,
+            "size_human": "931.30 KB",
             "description": "Advanced Himawari Imager AHI-08 on Himawari-8: 16 band responses",
             "svo_instruments": [
               "Himawari/AHI8"
@@ -14779,7 +14874,7 @@
         "instruments": {
           "ING": {
             "name": "ING",
-            "filter_count": 258,
+            "filter_count": 266,
             "filters": [
               "001",
               "003",
@@ -14843,9 +14938,13 @@
               "065",
               "065_2017",
               "066",
+              "066_inband",
               "067",
+              "067_inband",
               "068",
+              "068_inband",
               "069",
+              "069_inband",
               "071",
               "072",
               "073",
@@ -14854,18 +14953,22 @@
               "075",
               "075_2017",
               "076",
+              "076_inband",
               "077",
               "077_2017",
               "078",
               "078_2017",
               "079",
               "080",
+              "080_inband",
               "081",
               "082",
               "083",
               "084",
+              "084_inband",
               "085",
               "086",
+              "086_inband",
               "087",
               "091",
               "092",
@@ -15041,10 +15144,10 @@
               "704"
             ],
             "published_paths": {
-              "filter": 258
+              "filter": 266
             },
             "detector_types": {
-              "energy": 24,
+              "energy": 32,
               "photon": 234
             },
             "separate_components": {
@@ -15053,8 +15156,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2654810,
-            "size_human": "2.53 MB",
+            "size_bytes": 2695505,
+            "size_human": "2.57 MB",
             "description": "Isaac Newton Group (La Palma) filter database, by serial number",
             "svo_instruments": [
               "ING/ING"
@@ -15632,15 +15735,17 @@
           },
           "NSFCam": {
             "name": "NSFCam",
-            "filter_count": 45,
+            "filter_count": 53,
             "filters": [
               "BRG",
               "Blk",
               "CO",
               "CONT",
+              "CONT_inband",
               "CO_inband",
               "Cont_blk",
               "FE",
+              "FE_inband",
               "Fe_blk",
               "H2-2_blk",
               "H21",
@@ -15650,15 +15755,20 @@
               "HMK",
               "H_blk_old",
               "HeI_2021",
+              "HeI_blk",
               "J",
               "JMK",
               "J_blk_old",
+              "J_inband",
               "K",
               "KMK",
               "KP",
               "KPMK",
+              "KP_inband",
               "KS",
               "KSMK",
+              "KS_inband",
+              "K_inband",
               "K_old",
               "Kp_blk_old",
               "Ks_blk_old",
@@ -15673,6 +15783,7 @@
               "NSFCam_H2-2",
               "NSFCam_Pag_blk",
               "PAB",
+              "PAB_inband",
               "PAG_inband",
               "Pab_blk",
               "S17",
@@ -15681,19 +15792,19 @@
               "Spencer23"
             ],
             "published_paths": {
-              "filter": 45
+              "filter": 53
             },
             "detector_types": {
-              "photon": 45
+              "photon": 53
             },
             "separate_components": {
-              "filter": 42
+              "filter": 43
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1533480,
-            "size_human": "1.46 MB",
+            "size_bytes": 1631616,
+            "size_human": "1.56 MB",
             "description": "IRTF NSFCam 1-5 micron camera: broad, MKO-NIR and narrow-band filters",
             "svo_instruments": [
               "IRTF/NSFCam"
@@ -16827,7 +16938,7 @@
           },
           "VIIRS": {
             "name": "VIIRS",
-            "filter_count": 22,
+            "filter_count": 23,
             "filters": [
               "I1",
               "I2",
@@ -16843,6 +16954,7 @@
               "M15",
               "M16A",
               "M16B",
+              "M16B_inband",
               "M2",
               "M3",
               "M4",
@@ -16853,17 +16965,19 @@
               "M9"
             ],
             "published_paths": {
-              "filter+optics+qe": 22
+              "filter+optics+qe": 22,
+              "filter+qe+instrument": 1
             },
             "detector_types": {
-              "energy": 22
+              "energy": 22,
+              "photon": 1
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1540912,
-            "size_human": "1.47 MB",
+            "size_bytes": 1587221,
+            "size_human": "1.51 MB",
             "description": "VIIRS on Suomi NPP: at-launch band-averaged RSRs (22 bands)",
             "svo_instruments": [
               "JPSS/VIIRS"
@@ -18572,7 +18686,7 @@
           },
           "MagAOX": {
             "name": "MagAOX",
-            "filter_count": 40,
+            "filter_count": 45,
             "filters": [
               "Sci1-CH4",
               "Sci1-CH4_atm",
@@ -18580,10 +18694,12 @@
               "Sci1-Ha_atm",
               "Sci1-ip",
               "Sci1-ip_atm",
+              "Sci1-ip_atm_2021",
               "Sci1-ip_open",
               "Sci1-ip_open_atm",
               "Sci1-ip_ri",
               "Sci1-ip_ri_atm",
+              "Sci1-ip_ri_atm_2021",
               "Sci1-rp",
               "Sci1-rp_atm",
               "Sci1-rp_open",
@@ -18592,8 +18708,10 @@
               "Sci1-zp_atm",
               "Sci1-zp_open",
               "Sci1-zp_open_atm",
+              "Sci1-zp_open_atm_2021",
               "Sci1-zp_ri",
               "Sci1-zp_ri_atm",
+              "Sci1-zp_ri_atm_2021",
               "Sci2-CH4",
               "Sci2-CH4_atm",
               "Sci2-Ha",
@@ -18612,22 +18730,23 @@
               "Sci2-zp_atm",
               "WFS_6535",
               "WFS_6535_atm",
+              "WFS_6535_atm_2021",
               "WFS_HaIR",
               "WFS_HaIR_atm"
             ],
             "published_paths": {
               "filter+qe+instrument": 20,
-              "filter+qe+instrument+atmosphere": 20
+              "filter+qe+instrument+atmosphere": 25
             },
             "detector_types": {
-              "photon": 40
+              "photon": 45
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1525910,
-            "size_human": "1.46 MB",
+            "size_bytes": 1720241,
+            "size_human": "1.64 MB",
             "description": "MagAO-X extreme AO filters, Magellan Clay 6.5m, some with atmosphere",
             "svo_instruments": [
               "LCO/MagAOX"
@@ -19981,39 +20100,10 @@
           },
           "MSS-4": {
             "name": "MSS-4",
-            "filter_count": 7,
+            "filter_count": 8,
             "filters": [
               "band1",
               "band1_2020",
-              "band2",
-              "band2_2020",
-              "band3",
-              "band4",
-              "band4_2020"
-            ],
-            "published_paths": {
-              "filter+instrument": 3,
-              "filter+optics+qe": 4
-            },
-            "detector_types": {
-              "energy": 7
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 52522,
-            "size_human": "51.29 KB",
-            "description": "Landsat 4 Multispectral Scanner System (MSS), bands 1-4",
-            "svo_instruments": [
-              "Landsat/MSS-4"
-            ]
-          },
-          "MSS-5": {
-            "name": "MSS-5",
-            "filter_count": 7,
-            "filters": [
-              "band1",
               "band2",
               "band2_2020",
               "band3",
@@ -20022,18 +20112,49 @@
               "band4_2020"
             ],
             "published_paths": {
-              "filter+instrument": 3,
+              "filter+instrument": 4,
               "filter+optics+qe": 4
             },
             "detector_types": {
-              "energy": 7
+              "energy": 8
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 48549,
-            "size_human": "47.41 KB",
+            "size_bytes": 56598,
+            "size_human": "55.27 KB",
+            "description": "Landsat 4 Multispectral Scanner System (MSS), bands 1-4",
+            "svo_instruments": [
+              "Landsat/MSS-4"
+            ]
+          },
+          "MSS-5": {
+            "name": "MSS-5",
+            "filter_count": 8,
+            "filters": [
+              "band1",
+              "band1_2020",
+              "band2",
+              "band2_2020",
+              "band3",
+              "band3_2020",
+              "band4",
+              "band4_2020"
+            ],
+            "published_paths": {
+              "filter+instrument": 4,
+              "filter+optics+qe": 4
+            },
+            "detector_types": {
+              "energy": 8
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 52632,
+            "size_human": "51.40 KB",
             "description": "Landsat 5 Multispectral Scanner System (MSS), bands 1-4",
             "svo_instruments": [
               "Landsat/MSS-5"
@@ -21107,8 +21228,8 @@
               "filter": 28
             },
             "detector_types": {
-              "energy": 20,
-              "photon": 8
+              "energy": 19,
+              "photon": 9
             },
             "separate_components": {
               "filter": 28
@@ -21116,8 +21237,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 433898,
-            "size_human": "423.73 KB",
+            "size_bytes": 434463,
+            "size_human": "424.28 KB",
             "description": "NSFCam 1-5 micron camera filters, Mauna Kea Observatories",
             "svo_instruments": [
               "MKO/NSFCam"
@@ -22091,7 +22212,7 @@
           },
           "MVIRI07": {
             "name": "MVIRI07",
-            "filter_count": 11,
+            "filter_count": 13,
             "filters": [
               "IR1",
               "IR2",
@@ -22103,21 +22224,23 @@
               "VIS_backup_avg",
               "VIS_nominal_avg",
               "WV1",
-              "WV2"
+              "WV1_2020",
+              "WV2",
+              "WV2_2020"
             ],
             "published_paths": {
-              "filter+instrument": 1,
+              "filter+instrument": 3,
               "filter+optics+qe": 10
             },
             "detector_types": {
-              "energy": 11
+              "energy": 13
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 604497,
-            "size_human": "590.33 KB",
+            "size_bytes": 612615,
+            "size_human": "598.26 KB",
             "description": "Meteosat-7 Visible and InfraRed Imager (MVIRI) VIS, WV, IR channels",
             "svo_instruments": [
               "Meteosat/MVIRI07"
@@ -22125,135 +22248,40 @@
           },
           "SEVIRI08": {
             "name": "SEVIRI08",
-            "filter_count": 21,
-            "filters": [
-              "HRV",
-              "HRV_extended",
-              "IR108_85K",
-              "IR108_95K",
-              "IR120_85K",
-              "IR120_95K",
-              "IR134_85K",
-              "IR134_95K",
-              "IR39_85K",
-              "IR39_95K",
-              "IR62_85K",
-              "IR62_95K",
-              "IR73_85K",
-              "IR73_95K",
-              "IR87_85K",
-              "IR87_95K",
-              "IR97_85K",
-              "IR97_95K",
-              "NIR16",
-              "VIS06",
-              "VIS08"
-            ],
-            "published_paths": {
-              "filter+optics+qe": 21
-            },
-            "detector_types": {
-              "energy": 21
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 155841,
-            "size_human": "152.19 KB",
-            "description": "Meteosat-8 (MSG-1) SEVIRI channels; cold IR at 85 K and 95 K",
-            "svo_instruments": [
-              "Meteosat/SEVIRI08"
-            ]
-          },
-          "SEVIRI09": {
-            "name": "SEVIRI09",
-            "filter_count": 29,
-            "filters": [
-              "HRV",
-              "HRV_extended",
-              "IR108_85K",
-              "IR108_85K_2020",
-              "IR108_95K",
-              "IR120_85K",
-              "IR120_85K_2020",
-              "IR120_95K",
-              "IR134_85K",
-              "IR134_85K_2020",
-              "IR134_95K",
-              "IR39_85K",
-              "IR39_85K_2020",
-              "IR39_95K",
-              "IR62_85K",
-              "IR62_85K_2020",
-              "IR62_95K",
-              "IR73_85K",
-              "IR73_85K_2020",
-              "IR73_95K",
-              "IR87_85K",
-              "IR87_85K_2020",
-              "IR87_95K",
-              "IR97_85K",
-              "IR97_85K_2020",
-              "IR97_95K",
-              "NIR16",
-              "VIS06",
-              "VIS08"
-            ],
-            "published_paths": {
-              "filter+instrument": 8,
-              "filter+optics+qe": 21
-            },
-            "detector_types": {
-              "energy": 29
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 197278,
-            "size_human": "192.65 KB",
-            "description": "Meteosat-9 (MSG-2) SEVIRI channels; cold IR at 85 K and 95 K",
-            "svo_instruments": [
-              "Meteosat/SEVIRI09"
-            ]
-          },
-          "SEVIRI10": {
-            "name": "SEVIRI10",
             "filter_count": 28,
             "filters": [
               "HRV",
+              "HRV_extended",
               "IR108_85K",
-              "IR108_85K_2020",
+              "IR108_85K_inband",
               "IR108_95K",
               "IR120_85K",
-              "IR120_85K_2020",
+              "IR120_85K_inband",
               "IR120_95K",
               "IR134_85K",
-              "IR134_85K_2020",
+              "IR134_85K_inband",
               "IR134_95K",
               "IR39_85K",
-              "IR39_85K_2020",
               "IR39_95K",
               "IR62_85K",
-              "IR62_85K_2020",
+              "IR62_85K_inband",
               "IR62_95K",
               "IR73_85K",
-              "IR73_85K_2020",
+              "IR73_85K_inband",
               "IR73_95K",
               "IR87_85K",
-              "IR87_85K_2020",
+              "IR87_85K_inband",
               "IR87_95K",
               "IR97_85K",
-              "IR97_85K_2020",
+              "IR97_85K_inband",
               "IR97_95K",
               "NIR16",
               "VIS06",
               "VIS08"
             ],
             "published_paths": {
-              "filter+instrument": 8,
-              "filter+optics+qe": 20
+              "filter+instrument": 7,
+              "filter+optics+qe": 21
             },
             "detector_types": {
               "energy": 28
@@ -22262,8 +22290,127 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 185920,
-            "size_human": "181.56 KB",
+            "size_bytes": 190766,
+            "size_human": "186.29 KB",
+            "description": "Meteosat-8 (MSG-1) SEVIRI channels; cold IR at 85 K and 95 K",
+            "svo_instruments": [
+              "Meteosat/SEVIRI08"
+            ]
+          },
+          "SEVIRI09": {
+            "name": "SEVIRI09",
+            "filter_count": 37,
+            "filters": [
+              "HRV",
+              "HRV_extended",
+              "IR108_85K",
+              "IR108_85K_2020",
+              "IR108_95K",
+              "IR108_95K_inband",
+              "IR120_85K",
+              "IR120_85K_2020",
+              "IR120_95K",
+              "IR120_95K_inband",
+              "IR134_85K",
+              "IR134_85K_2020",
+              "IR134_95K",
+              "IR134_95K_inband",
+              "IR39_85K",
+              "IR39_85K_2020",
+              "IR39_95K",
+              "IR39_95K_inband",
+              "IR62_85K",
+              "IR62_85K_2020",
+              "IR62_95K",
+              "IR62_95K_inband",
+              "IR73_85K",
+              "IR73_85K_2020",
+              "IR73_95K",
+              "IR73_95K_inband",
+              "IR87_85K",
+              "IR87_85K_2020",
+              "IR87_95K",
+              "IR87_95K_inband",
+              "IR97_85K",
+              "IR97_85K_2020",
+              "IR97_95K",
+              "IR97_95K_inband",
+              "NIR16",
+              "VIS06",
+              "VIS08"
+            ],
+            "published_paths": {
+              "filter+instrument": 16,
+              "filter+optics+qe": 21
+            },
+            "detector_types": {
+              "energy": 37
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 238488,
+            "size_human": "232.90 KB",
+            "description": "Meteosat-9 (MSG-2) SEVIRI channels; cold IR at 85 K and 95 K",
+            "svo_instruments": [
+              "Meteosat/SEVIRI09"
+            ]
+          },
+          "SEVIRI10": {
+            "name": "SEVIRI10",
+            "filter_count": 36,
+            "filters": [
+              "HRV",
+              "IR108_85K",
+              "IR108_85K_2020",
+              "IR108_95K",
+              "IR108_95K_inband",
+              "IR120_85K",
+              "IR120_85K_2020",
+              "IR120_95K",
+              "IR120_95K_inband",
+              "IR134_85K",
+              "IR134_85K_2020",
+              "IR134_95K",
+              "IR134_95K_inband",
+              "IR39_85K",
+              "IR39_85K_2020",
+              "IR39_95K",
+              "IR39_95K_inband",
+              "IR62_85K",
+              "IR62_85K_2020",
+              "IR62_95K",
+              "IR62_95K_inband",
+              "IR73_85K",
+              "IR73_85K_2020",
+              "IR73_95K",
+              "IR73_95K_inband",
+              "IR87_85K",
+              "IR87_85K_2020",
+              "IR87_95K",
+              "IR87_95K_inband",
+              "IR97_85K",
+              "IR97_85K_2020",
+              "IR97_95K",
+              "IR97_95K_inband",
+              "NIR16",
+              "VIS06",
+              "VIS08"
+            ],
+            "published_paths": {
+              "filter+instrument": 16,
+              "filter+optics+qe": 20
+            },
+            "detector_types": {
+              "energy": 36
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 225593,
+            "size_human": "220.31 KB",
             "description": "Meteosat-10 (MSG-3) SEVIRI channels; cold IR at 85 K and 95 K",
             "svo_instruments": [
               "Meteosat/SEVIRI10"
@@ -22271,51 +22418,59 @@
           },
           "SEVIRI11": {
             "name": "SEVIRI11",
-            "filter_count": 29,
+            "filter_count": 37,
             "filters": [
               "HRV",
               "HRV_extended",
               "IR108_85K",
               "IR108_85K_2020",
               "IR108_95K",
+              "IR108_95K_inband",
               "IR120_85K",
               "IR120_85K_2020",
               "IR120_95K",
+              "IR120_95K_inband",
               "IR134_85K",
               "IR134_85K_2020",
               "IR134_95K",
+              "IR134_95K_inband",
               "IR39_85K",
               "IR39_85K_2020",
               "IR39_95K",
+              "IR39_95K_inband",
               "IR62_85K",
               "IR62_85K_2020",
               "IR62_95K",
+              "IR62_95K_inband",
               "IR73_85K",
               "IR73_85K_2020",
               "IR73_95K",
+              "IR73_95K_inband",
               "IR87_85K",
               "IR87_85K_2020",
               "IR87_95K",
+              "IR87_95K_inband",
               "IR97_85K",
               "IR97_85K_2020",
               "IR97_95K",
+              "IR97_95K_inband",
               "NIR16",
               "VIS06",
               "VIS08"
             ],
             "published_paths": {
-              "filter+instrument": 8,
+              "filter+instrument": 16,
               "filter+optics+qe": 21
             },
             "detector_types": {
-              "energy": 29
+              "energy": 37
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 196669,
-            "size_human": "192.06 KB",
+            "size_bytes": 237647,
+            "size_human": "232.08 KB",
             "description": "Meteosat-11 (MSG-4) SEVIRI channels; cold IR at 85 K and 95 K",
             "svo_instruments": [
               "Meteosat/SEVIRI11"
@@ -24128,7 +24283,7 @@
           },
           "JPLUS": {
             "name": "JPLUS",
-            "filter_count": 24,
+            "filter_count": 25,
             "filters": [
               "F0378_filter",
               "F0395_filter",
@@ -24146,6 +24301,7 @@
               "J0861",
               "gSDSS",
               "gSDSS_filter",
+              "gSDSS_inband",
               "iSDSS",
               "iSDSS_filter",
               "rSDSS",
@@ -24157,10 +24313,10 @@
             ],
             "published_paths": {
               "filter": 13,
-              "filter+instrument+atmosphere": 11
+              "filter+instrument+atmosphere": 12
             },
             "detector_types": {
-              "photon": 24
+              "photon": 25
             },
             "separate_components": {
               "filter": 14
@@ -24168,8 +24324,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 295230,
-            "size_human": "288.31 KB",
+            "size_bytes": 324041,
+            "size_human": "316.45 KB",
             "description": "J-PLUS filters for T80Cam on the JAST/T80 telescope, Javalambre",
             "svo_instruments": [
               "OAJ/JPLUS"
@@ -25413,7 +25569,7 @@
           },
           "HAWKI": {
             "name": "HAWKI",
-            "filter_count": 11,
+            "filter_count": 13,
             "filters": [
               "BrGamma",
               "CH4",
@@ -25423,14 +25579,17 @@
               "Knew",
               "Kold",
               "NB1060",
+              "NB1060_inband",
               "NB1190",
               "NB2090",
-              "Y"
+              "Y",
+              "Y_inband"
             ],
             "published_paths": {
-              "filter": 11
+              "filter": 13
             },
             "detector_types": {
+              "energy": 2,
               "photon": 11
             },
             "separate_components": {
@@ -25439,8 +25598,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 242348,
-            "size_human": "236.67 KB",
+            "size_bytes": 252794,
+            "size_human": "246.87 KB",
             "description": "VLT HAWK-I High-Acuity Wide-field K-band Imager filters",
             "svo_instruments": [
               "Paranal/HAWKI"
@@ -28393,7 +28552,7 @@
         "instruments": {
           "SeaWiFS": {
             "name": "SeaWiFS",
-            "filter_count": 11,
+            "filter_count": 13,
             "filters": [
               "band412",
               "band443",
@@ -28401,24 +28560,27 @@
               "band490_norm",
               "band510",
               "band555",
+              "band555_inband",
               "band670",
               "band670_norm",
               "band765",
               "band765_norm",
-              "band865"
+              "band865",
+              "band865_inband"
             ],
             "published_paths": {
-              "filter+optics+qe": 11
+              "filter+optics+qe": 11,
+              "unspecified": 2
             },
             "detector_types": {
-              "energy": 11
+              "energy": 13
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 227721,
-            "size_human": "222.38 KB",
+            "size_bytes": 240405,
+            "size_human": "234.77 KB",
             "description": "SeaWiFS (Sea-viewing Wide Field-of-view Sensor) bands 412-865 nm",
             "svo_instruments": [
               "SeaStar/SeaWiFS"
@@ -31012,22 +31174,29 @@
           },
           "MODIS": {
             "name": "MODIS",
-            "filter_count": 40,
+            "filter_count": 54,
             "filters": [
               "Band01",
+              "Band01_2020",
               "Band02",
+              "Band02_2020",
               "Band03",
               "Band04",
               "Band05",
+              "Band05_2020",
               "Band06",
+              "Band06_2020",
               "Band07",
+              "Band07_2020",
               "Band08",
+              "Band08_2020",
               "Band09",
               "Band10",
               "Band10_2020",
               "Band11",
               "Band12",
               "Band13",
+              "Band13_2020",
               "Band14",
               "Band15",
               "Band16",
@@ -31035,19 +31204,26 @@
               "Band18",
               "Band19",
               "Band20",
+              "Band20_2020",
               "Band21",
+              "Band21_2020",
               "Band22",
+              "Band22_2020",
               "Band23",
               "Band24",
               "Band25",
               "Band26",
+              "Band26_2020",
               "Band27",
+              "Band27_2020",
               "Band28",
+              "Band28_2020",
               "Band29",
               "Band30",
               "Band31",
               "Band32",
               "Band33",
+              "Band33_2020",
               "Band34",
               "Band34_inband",
               "Band35",
@@ -31057,18 +31233,18 @@
             ],
             "published_paths": {
               "filter+optics+qe": 36,
-              "filter+qe+instrument": 4
+              "filter+qe+instrument": 18
             },
             "detector_types": {
               "energy": 36,
-              "photon": 4
+              "photon": 18
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 429652,
-            "size_human": "419.58 KB",
+            "size_bytes": 490221,
+            "size_human": "478.73 KB",
             "description": "Terra MODIS (PFM) 36 bands, 0.41-14.4 um, MCST band-averaged RSRs",
             "svo_instruments": [
               "Terra/MODIS"
@@ -33137,7 +33313,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T21:04:34Z",
+        "generated": "2026-11-30T21:36:08Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

@@ -38,6 +38,8 @@ from .svo_archive import curve_digest, decode, parse_votable
 from .svo_instruments import _key, newest_votables, read_svo_lists
 from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, svo_fields
 
+CORRECTIONS = Path(__file__).with_name("curated") / "components_corrections.json"
+
 
 def _roles(text):
     try:
@@ -112,7 +114,9 @@ def plan(data_dir):
                 src = other_svo[0] if other_svo else same[0]
                 copied = read_filter_header(filters / f"{src}.dat").get("Components")
                 says = _svo_roles(fid, record)
-                if says is not None and _roles(copied) is not None and says != _roles(copied):
+                decided = {(e["set"], e.get("band")) for e in json.loads(CORRECTIONS.read_text())}
+                if says is not None and _roles(copied) is not None and says != _roles(copied) \
+                        and tuple(src.rsplit("/", 1)) not in decided:  # a label Nill decided stands
                     held.append((group, fid, f"SVO's record says {'+'.join(sorted(says))}; NJM's same curve {src} is "
                                              f"labelled {copied}"))
                     continue

@@ -221,5 +221,84 @@
   },
   "evidence": "NASA OBPG's table seawifs_rsrs.txt ('Spectral response functions for SeaWiFS', https://oceandata.sci.gsfc.nasa.gov/rsr_tables/images/rsr/seawifs_rsrs.txt) gives each band's whole-instrument relative spectral response; Barnes et al. 1994, SeaWiFS Technical Report Series Vol. 23 (NASA TM 104566, 'SeaWiFS Prelaunch Radiometric Calibration and Spectral Characterization', https://oceancolor.gsfc.nasa.gov/images/resources/seawifs/PreLVol23.pdf), built the band responses from 'measurements of individual parts in the instrument's optical train' (interference filter, mirrors, dichroics, broadband filters, photodiode); no filter-only curve is published as data (copies in source_evidence/components-20261127/)",
   "decision": "Nill, 27 Nov 2026, 'Correct the labels'"
+ },
+ {
+  "set": "Euclid/NISP",
+  "band": "Y_2016",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "manifest": false,
+  "evidence": "Maciaszek et al. 2016 (SPIE 9904, 99040T), the profile reference of SVO's Euclid/NISP0 records, shows for Y, J and H only 'Figure 7-7: Best estimate of the PCE for photometry' (the photon conversion efficiency of the telescope, NISP optics, filter and detector) and states that the filters themselves transmit over 95 % in band; these curves peak at 0.52-0.55, so they are that PCE, not filter curves. SVO labels them 'Filter + Instrument'; NJM labelled them filter+optics+qe+instrument",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "Euclid/NISP",
+  "band": "J_2016",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "manifest": false,
+  "evidence": "Maciaszek et al. 2016 (SPIE 9904, 99040T), the profile reference of SVO's Euclid/NISP0 records, shows for Y, J and H only 'Figure 7-7: Best estimate of the PCE for photometry' (the photon conversion efficiency of the telescope, NISP optics, filter and detector) and states that the filters themselves transmit over 95 % in band; these curves peak at 0.52-0.55, so they are that PCE, not filter curves. SVO labels them 'Filter + Instrument'; NJM labelled them filter+optics+qe+instrument",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "Euclid/NISP",
+  "band": "H_2016",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "manifest": false,
+  "evidence": "Maciaszek et al. 2016 (SPIE 9904, 99040T), the profile reference of SVO's Euclid/NISP0 records, shows for Y, J and H only 'Figure 7-7: Best estimate of the PCE for photometry' (the photon conversion efficiency of the telescope, NISP optics, filter and detector) and states that the filters themselves transmit over 95 % in band; these curves peak at 0.52-0.55, so they are that PCE, not filter curves. SVO labels them 'Filter + Instrument'; NJM labelled them filter+optics+qe+instrument",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "MKO/NSFCam",
+  "band": "HeI_blk",
+  "recipe": "filter",
+  "header": true,
+  "components_source": "svo",
+  "detector_type": "photon",
+  "detector_type_source": "inferred",
+  "evidence": "the same curve as IRTF/NSFCam's HeI_blk; IRTF's filter page states no detector convention, and NJM's NSFCam sets use photon (inferred) for the photon-counting InSb camera; SVO's IRTF record says photon and its MKO record energy",
+  "decision": "Nill, 30 Nov 2026: 'Photon for both'"
+ },
+ {
+  "set": "Euclid/NISP0",
+  "band": "Y",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "evidence": "the same curve as Euclid/NISP/Y_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument'",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "Euclid/NISP0",
+  "band": "J",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "evidence": "the same curve as Euclid/NISP/J_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument'",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "Euclid/NISP0",
+  "band": "H",
+  "recipe": "filter+optics+qe",
+  "header": true,
+  "components_source": "inferred",
+  "evidence": "the same curve as Euclid/NISP/H_2016 (see its note): Maciaszek et al. 2016's photometric PCE; SVO's record says 'Filter + Instrument'",
+  "decision": "Nill, 30 Nov 2026: 'Yes, apply'"
+ },
+ {
+  "set": "IRTF/NSFCam",
+  "band": "HeI_blk",
+  "recipe": "filter",
+  "header": true,
+  "components_source": "svo",
+  "detector_type": "photon",
+  "detector_type_source": "inferred",
+  "evidence": "the same curve as MKO/NSFCam's HeI_blk; IRTF's filter page states no detector convention, and NJM's NSFCam sets use photon (inferred) for the photon-counting InSb camera",
+  "decision": "Nill, 30 Nov 2026: 'Photon for both'"
  }
 ]

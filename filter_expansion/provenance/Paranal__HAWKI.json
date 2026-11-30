@@ -1,0 +1,14 @@
+{
+ "facility": "Paranal",
+ "instrument": "HAWKI",
+ "bands": {
+  "NB1060_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Paranal/HAWKI.NB1060 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Paranal/HAWKI.NB1060 as archived on 2026-10-28 | http://www.eso.org/sci/facilities/paranal/instruments/hawki/inst/",
+   "cleaning": "SVO's record Paranal/HAWKI.NB1060 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/Paranal_HAWKI.NB1060__fps_votable__20261028011112.xml): the in-band part (10507-10733 A) of the filter NJM serves in full (10389.6-10789.2 A) as NB1060 from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  },
+  "Y_inband": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Paranal/HAWKI.Y | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Paranal/HAWKI.Y as archived on 2026-10-28 | http://www.eso.org/sci/facilities/paranal/instruments/hawki/inst/",
+   "cleaning": "SVO's record Paranal/HAWKI.Y as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/Paranal_HAWKI.Y__fps_votable__20261028011119.xml): the in-band part (9471-11149 A) of the filter NJM serves in full (4995-29970 A) as Y from its publisher; served beside it (Nill, 30 Nov 2026, N3: SVO's own curve beside a different publisher curve). Not in the MESA index."
+  }
+ }
+}
