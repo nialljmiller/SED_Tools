@@ -34,6 +34,7 @@ from sed_tools.filters.manifest import set_problems
 
 from .components_corrections import problems as components_problems
 from .manifest_providers import problems as provider_problems
+from .negative_transmissions import problems as negative_problems
 from .numeric_duplicates import problems as duplicate_problems
 
 CLAIMS = Path(__file__).with_name("svo_instruments.json")
@@ -74,6 +75,8 @@ def problems(filters_dir, claims=None):
     for instrument_dir in sorted(p for p in filters_dir.glob("*/*") if p.is_dir()):
         for message in set_problems(instrument_dir, claims):
             yield instrument_dir, message
+    for message in negative_problems(filters_dir):  # a filter cannot transmit less than 0 (Nill, 30 Nov 2026)
+        yield Path(message.split(":")[0]).parent, message
 
 
 def main(argv):

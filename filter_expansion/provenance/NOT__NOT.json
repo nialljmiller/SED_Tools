@@ -1,0 +1,34 @@
+{
+ "facility": "NOT",
+ "instrument": "NOT",
+ "bands": {
+  "007": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/7.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/U, served as SVO's NOT/NOT.007: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "012": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/12.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/i_int, served as SVO's NOT/NOT.012: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "074": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/74.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/B, served as SVO's NOT/NOT.074: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "075": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/75.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/V, served as SVO's NOT/NOT.075: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "076": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/76.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/R, served as SVO's NOT/NOT.076: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "109": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/109.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/up, served as SVO's NOT/NOT.109: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "120": {
+   "sources": "https://www.not.iac.es/instruments/filters/curves-ascii/120.txt | https://www.not.iac.es/instruments/filters/filters.php",
+   "cleaning": "The same curve as NJM's NOT/ALFOSC/gp, served as SVO's NOT/NOT.120: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

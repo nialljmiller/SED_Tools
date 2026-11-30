@@ -1,0 +1,22 @@
+{
+ "facility": "TNT",
+ "instrument": "ULTRASPEC",
+ "bands": {
+  "Ha_broad_noatm": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=TNT/ULTRASPEC.Ha_broad_noatm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record TNT/ULTRASPEC.Ha_broad_noatm as archived on 2026-10-27 | https://github.com/StuartLittlefair/ucam_thruput",
+   "cleaning": "SVO's record TNT/ULTRASPEC.Ha_broad_noatm as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/TNT_ULTRASPEC.Ha_broad_noatm__fps_votable__20261027194755.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ha_narrow_filter": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=TNT/ULTRASPEC.Ha_narrow_filter | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record TNT/ULTRASPEC.Ha_narrow_filter as archived on 2026-10-27 | https://github.com/StuartLittlefair/ucam_thruput",
+   "cleaning": "SVO's record TNT/ULTRASPEC.Ha_narrow_filter as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/TNT_ULTRASPEC.Ha_narrow_filter__fps_votable__20261027194758.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "N86_noatm": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=TNT/ULTRASPEC.N86_noatm | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record TNT/ULTRASPEC.N86_noatm as archived on 2026-10-27 | https://github.com/StuartLittlefair/ucam_thruput",
+   "cleaning": "SVO's record TNT/ULTRASPEC.N86_noatm as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/TNT_ULTRASPEC.N86_noatm__fps_votable__20261027194804.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "rcont": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=TNT/ULTRASPEC.rcont | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record TNT/ULTRASPEC.rcont as archived on 2026-10-27 | https://github.com/StuartLittlefair/ucam_thruput",
+   "cleaning": "SVO's record TNT/ULTRASPEC.rcont as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/TNT_ULTRASPEC.rcont__fps_votable__20261027194842.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

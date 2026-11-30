@@ -1,0 +1,34 @@
+{
+ "facility": "GOES",
+ "instrument": "Sounder11",
+ "bands": {
+  "IR14_d2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.IR14_d2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.IR14_d2 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.IR14_d2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.IR14_d2__fps_votable__20261027220852.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IR14_d4": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.IR14_d4 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.IR14_d4 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.IR14_d4 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.IR14_d4__fps_votable__20261027220857.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IR15_d4": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.IR15_d4 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.IR15_d4 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.IR15_d4 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.IR15_d4__fps_votable__20261027220906.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IR18_d4": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.IR18_d4 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.IR18_d4 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.IR18_d4 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.IR18_d4__fps_votable__20261027220934.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "VIS_d2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.VIS_d2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.VIS_d2 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.VIS_d2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.VIS_d2__fps_votable__20261027221100.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "VIS_d3": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.VIS_d3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.VIS_d3 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.VIS_d3 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.VIS_d3__fps_votable__20261027221102.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "VIS_d4": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=GOES/Sounder11.VIS_d4 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record GOES/Sounder11.VIS_d4 as archived on 2026-10-27 | https://www.ospo.noaa.gov/Operations/GOES/goes-sounder-srfs.html",
+   "cleaning": "SVO's record GOES/Sounder11.VIS_d4 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b04-curves/raw/GOES_Sounder11.VIS_d4__fps_votable__20261027221104.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

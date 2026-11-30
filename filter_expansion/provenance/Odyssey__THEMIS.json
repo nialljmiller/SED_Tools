@@ -1,0 +1,10 @@
+{
+ "facility": "Odyssey",
+ "instrument": "THEMIS",
+ "bands": {
+  "IR2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Odyssey/THEMIS.IR2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Odyssey/THEMIS.IR2 as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/2003JGRE..108.5115S/",
+   "cleaning": "SVO's record Odyssey/THEMIS.IR2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Odyssey_THEMIS.IR2__fps_votable__20261027193553.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

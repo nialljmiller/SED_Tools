@@ -1,0 +1,14 @@
+{
+ "facility": "Misc",
+ "instrument": "MUSYC",
+ "bands": {
+  "O3_1030": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Misc/MUSYC.O3_1030 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Misc/MUSYC.O3_1030 as archived on 2026-10-27 | http://www.astro.yale.edu/MUSYC/data.html",
+   "cleaning": "SVO's record Misc/MUSYC.O3_1030 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Misc_MUSYC.O3_1030__fps_votable__20261027192531.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "O3_cdfs": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Misc/MUSYC.O3_cdfs | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Misc/MUSYC.O3_cdfs as archived on 2026-10-27 | http://www.astro.yale.edu/MUSYC/data.html",
+   "cleaning": "SVO's record Misc/MUSYC.O3_cdfs as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Misc_MUSYC.O3_cdfs__fps_votable__20261027192534.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

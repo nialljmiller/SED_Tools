@@ -1,0 +1,54 @@
+{
+ "facility": "Aqua",
+ "instrument": "MODIS",
+ "bands": {
+  "band412_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band412_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band412_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band412_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band412_2__fps_votable__20261027200524.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band443_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band443_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band443_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band443_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band443_2__fps_votable__20261027200549.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band488_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band488_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band488_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band488_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band488_2__fps_votable__20261027200616.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band488_3": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band488_3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band488_3 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band488_3 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band488_3__fps_votable__20261027200619.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band531_10": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band531_10 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band531_10 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band531_10 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band531_10__fps_votable__20261027200639.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band531_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band531_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band531_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band531_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band531_2__fps_votable__20261027200641.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band531_3": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band531_3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band531_3 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band531_3 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band531_3__fps_votable__20261027200643.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band551_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band551_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band551_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band551_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band551_2__fps_votable__20261027200706.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band667_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band667_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band667_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band667_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band667_2__fps_votable__20261027200736.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band678_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band678_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band678_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band678_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band678_2__fps_votable__20261027200801.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band748_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band748_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band748_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band748_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band748_2__fps_votable__20261027200826.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "band869_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Aqua/MODIS.band869_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Aqua/MODIS.band869_2 as archived on 2026-10-27 | https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+   "cleaning": "SVO's record Aqua/MODIS.band869_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/Aqua_MODIS.band869_2__fps_votable__20261027200854.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

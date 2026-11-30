@@ -1,0 +1,90 @@
+{
+ "facility": "WIYN",
+ "instrument": "Hydra",
+ "bands": {
+  "BHarris_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.BHarris_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.BHarris_1 as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.BHarris_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.BHarris_1__fps_votable__20261027195124.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "BHarris_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.BHarris_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.BHarris_2 as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.BHarris_2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.BHarris_2__fps_votable__20261027195126.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ca_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.Ca_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.Ca_1 as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.Ca_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.Ca_1__fps_votable__20261027195133.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ca_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.Ca_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.Ca_2 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.Ca_2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.Ca_2__fps_votable__20261028020003.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "DDO51_0": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.DDO51_0 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.DDO51_0 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.DDO51_0 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.DDO51_0__fps_votable__20261028020005.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "DDO51_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.DDO51_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.DDO51_1 as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.DDO51_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.DDO51_1__fps_votable__20261027195138.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "MWash_0": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.MWash_0 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.MWash_0 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.MWash_0 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.MWash_0__fps_votable__20261028020014.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "MWash_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.MWash_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.MWash_1 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.MWash_1 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.MWash_1__fps_votable__20261028020017.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "UliqTek_2a": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.UliqTek_2a | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.UliqTek_2a as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.UliqTek_2a as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.UliqTek_2a__fps_votable__20261028020024.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "UliqTek_2b": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.UliqTek_2b | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.UliqTek_2b as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.UliqTek_2b as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.UliqTek_2b__fps_votable__20261028020026.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "UliqTek_3": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.UliqTek_3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.UliqTek_3 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.UliqTek_3 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.UliqTek_3__fps_votable__20261028020029.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Uliq_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.Uliq_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.Uliq_1 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.Uliq_1 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.Uliq_1__fps_votable__20261028020031.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Uliq_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.Uliq_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.Uliq_2 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.Uliq_2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.Uliq_2__fps_votable__20261028020033.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "gGunn_T_0": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.gGunn_T_0 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.gGunn_T_0 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.gGunn_T_0 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.gGunn_T_0__fps_votable__20261028020042.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "gGunn_T_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.gGunn_T_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.gGunn_T_1 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.gGunn_T_1 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.gGunn_T_1__fps_votable__20261028020045.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "gSDSS_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.gSDSS_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.gSDSS_1 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.gSDSS_1 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.gSDSS_1__fps_votable__20261028020047.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "gSDSS_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.gSDSS_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.gSDSS_2 as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.gSDSS_2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.gSDSS_2__fps_votable__20261028020049.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "iSDSS": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.iSDSS | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.iSDSS as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.iSDSS as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.iSDSS__fps_votable__20261028020051.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "rGunn_T": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.rGunn_T | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.rGunn_T as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.rGunn_T as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.rGunn_T__fps_votable__20261027195200.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "rSDSS": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.rSDSS | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.rSDSS as archived on 2026-10-28 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.rSDSS as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b08-curves/raw/WIYN_Hydra.rSDSS__fps_votable__20261028020056.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "vStrom": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=WIYN/Hydra.vStrom | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record WIYN/Hydra.vStrom as archived on 2026-10-27 | https://noirlab.edu/science/filters",
+   "cleaning": "SVO's record WIYN/Hydra.vStrom as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/WIYN_Hydra.vStrom__fps_votable__20261027195203.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

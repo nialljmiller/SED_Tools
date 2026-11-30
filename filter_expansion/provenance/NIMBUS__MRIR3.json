@@ -1,0 +1,10 @@
+{
+ "facility": "NIMBUS",
+ "instrument": "MRIR3",
+ "bands": {
+  "Ch4": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=NIMBUS/MRIR3.Ch4 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record NIMBUS/MRIR3.Ch4 as archived on 2026-10-27 | https://docserver.gesdisc.eosdis.nasa.gov/repository/Mission/NIMBUS/3.3_Product_Documentation/3.3.5_Product_Quality/NimbusIIIUG.pdf",
+   "cleaning": "SVO's record NIMBUS/MRIR3.Ch4 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/NIMBUS_MRIR3.Ch4__fps_votable__20261027192631.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

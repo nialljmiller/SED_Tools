@@ -1,11 +1,11 @@
 {
  "counts": {
-  "held": 543,
-  "not held": 8,
-  "partial": 84,
-  "split": 15
+  "held": 582,
+  "not held": 7,
+  "partial": 49,
+  "split": 12
  },
- "generated": "2026-11-30T18:49:39Z",
+ "generated": "2026-11-30T19:25:44Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -6451,7 +6451,15 @@
     },
     "Aqua/MODIS.band412_2": {
      "capture": "20261027200524",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band412_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band412_3": {
      "capture": "20261027200526",
@@ -6575,7 +6583,15 @@
     },
     "Aqua/MODIS.band443_2": {
      "capture": "20261027200549",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band443_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band443_3": {
      "capture": "20261027200552",
@@ -6711,11 +6727,27 @@
     },
     "Aqua/MODIS.band488_2": {
      "capture": "20261027200616",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band488_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band488_3": {
      "capture": "20261027200619",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band488_3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band488_4": {
      "capture": "20261027200621",
@@ -6815,15 +6847,39 @@
     },
     "Aqua/MODIS.band531_10": {
      "capture": "20261027200639",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band531_10": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band531_2": {
      "capture": "20261027200641",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band531_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band531_3": {
      "capture": "20261027200643",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band531_3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band531_4": {
      "capture": "20261027200646",
@@ -6935,7 +6991,15 @@
     },
     "Aqua/MODIS.band551_2": {
      "capture": "20261027200706",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band551_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band551_3": {
      "capture": "20261027200708",
@@ -7083,7 +7147,15 @@
     },
     "Aqua/MODIS.band667_2": {
      "capture": "20261027200736",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band667_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band667_3": {
      "capture": "20261027200738",
@@ -7207,7 +7279,15 @@
     },
     "Aqua/MODIS.band678_2": {
      "capture": "20261027200801",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band678_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band678_3": {
      "capture": "20261027200803",
@@ -7331,7 +7411,15 @@
     },
     "Aqua/MODIS.band748_2": {
      "capture": "20261027200826",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band748_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band748_3": {
      "capture": "20261027200828",
@@ -7467,7 +7555,15 @@
     },
     "Aqua/MODIS.band869_2": {
      "capture": "20261027200854",
-     "njm": {}
+     "njm": {
+      "Aqua/MODIS/band869_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Aqua/MODIS.band869_3": {
      "capture": "20261027200856",
@@ -7554,7 +7650,7 @@
      }
     }
    },
-   "held_ids": 81,
+   "held_ids": 93,
    "ids": 106,
    "njm": [],
    "status": "partial"
@@ -7873,17 +7969,35 @@
     },
     "BICEP/BICEP1.150GHz": {
      "capture": "20261027190237",
-     "njm": {}
+     "njm": {
+      "BICEP/BICEP1/150GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "BICEP/BICEP1.220GHz": {
      "capture": "20261027190239",
-     "njm": {}
+     "njm": {
+      "BICEP/BICEP1/220GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 1,
+   "held_ids": 3,
    "ids": 3,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "BICEP/BICEP1"
+   ],
+   "status": "held"
   },
   "BICEP/BICEP2": {
    "bands": {
@@ -8931,7 +9045,15 @@
     },
     "CAHA/ALHAMBRA.F365W_1": {
      "capture": "20261027201303",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F365W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F365W_2": {
      "capture": "20261027201305",
@@ -8983,7 +9105,15 @@
     },
     "CAHA/ALHAMBRA.F396W_1": {
      "capture": "20261027201314",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F396W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F396W_2": {
      "capture": "20261027201316",
@@ -9035,7 +9165,15 @@
     },
     "CAHA/ALHAMBRA.F427W_1": {
      "capture": "20261027201326",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F427W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F427W_2": {
      "capture": "20261027201328",
@@ -9087,7 +9225,15 @@
     },
     "CAHA/ALHAMBRA.F458W_1": {
      "capture": "20261027201337",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F458W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F458W_2": {
      "capture": "20261027201340",
@@ -9139,7 +9285,15 @@
     },
     "CAHA/ALHAMBRA.F489W_1": {
      "capture": "20261027201349",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F489W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F489W_2": {
      "capture": "20261027201351",
@@ -9191,7 +9345,15 @@
     },
     "CAHA/ALHAMBRA.F520W_1": {
      "capture": "20261027201400",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F520W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F520W_2": {
      "capture": "20261027201402",
@@ -9243,7 +9405,15 @@
     },
     "CAHA/ALHAMBRA.F551W_1": {
      "capture": "20261027201411",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F551W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F551W_2": {
      "capture": "20261027201414",
@@ -9295,7 +9465,15 @@
     },
     "CAHA/ALHAMBRA.F582W_1": {
      "capture": "20261027201423",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F582W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F582W_2": {
      "capture": "20261027201426",
@@ -9347,7 +9525,15 @@
     },
     "CAHA/ALHAMBRA.F613W_1": {
      "capture": "20261027201435",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F613W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F613W_2": {
      "capture": "20261027201437",
@@ -9399,7 +9585,15 @@
     },
     "CAHA/ALHAMBRA.F644W_1": {
      "capture": "20261027201446",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F644W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F644W_2": {
      "capture": "20261027201448",
@@ -9451,7 +9645,15 @@
     },
     "CAHA/ALHAMBRA.F675W_1": {
      "capture": "20261027201457",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F675W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F675W_2": {
      "capture": "20261027201500",
@@ -9503,7 +9705,15 @@
     },
     "CAHA/ALHAMBRA.F706W_1": {
      "capture": "20261027201509",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F706W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F706W_2": {
      "capture": "20261027201511",
@@ -9555,7 +9765,15 @@
     },
     "CAHA/ALHAMBRA.F737W_1": {
      "capture": "20261027201520",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F737W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F737W_2": {
      "capture": "20261027201523",
@@ -9607,7 +9825,15 @@
     },
     "CAHA/ALHAMBRA.F768W_1": {
      "capture": "20261027201532",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F768W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F768W_2": {
      "capture": "20261027201534",
@@ -9659,7 +9885,15 @@
     },
     "CAHA/ALHAMBRA.F799W_1": {
      "capture": "20261027201543",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F799W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F799W_2": {
      "capture": "20261027201545",
@@ -9711,7 +9945,15 @@
     },
     "CAHA/ALHAMBRA.F830W_1": {
      "capture": "20261027201554",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F830W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F830W_2": {
      "capture": "20261027201557",
@@ -9763,7 +10005,15 @@
     },
     "CAHA/ALHAMBRA.F861W_1": {
      "capture": "20261027201606",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F861W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F861W_2": {
      "capture": "20261027201608",
@@ -9815,7 +10065,15 @@
     },
     "CAHA/ALHAMBRA.F892W_1": {
      "capture": "20261027201617",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F892W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F892W_2": {
      "capture": "20261027201619",
@@ -9867,7 +10125,15 @@
     },
     "CAHA/ALHAMBRA.F923W_1": {
      "capture": "20261027201628",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F923W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F923W_2": {
      "capture": "20261027201630",
@@ -9919,7 +10185,15 @@
     },
     "CAHA/ALHAMBRA.F954W_1": {
      "capture": "20261027201640",
-     "njm": {}
+     "njm": {
+      "CAHA/ALHAMBRA/F954W_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "CAHA/ALHAMBRA.F954W_2": {
      "capture": "20261027201642",
@@ -9960,6 +10234,13 @@
     "CAHA/ALHAMBRA.H": {
      "capture": "20261027201649",
      "njm": {
+      "CAHA/ALHAMBRA/H": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "CAHA/Omega2000/H": {
        "compared": "as published",
        "how": "svo_aliases.json (name)",
@@ -9972,6 +10253,13 @@
     "CAHA/ALHAMBRA.J": {
      "capture": "20261027201651",
      "njm": {
+      "CAHA/ALHAMBRA/J": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "CAHA/Omega2000/J": {
        "compared": "as published",
        "how": "svo_aliases.json (name)",
@@ -9984,6 +10272,13 @@
     "CAHA/ALHAMBRA.Ks": {
      "capture": "20261027201653",
      "njm": {
+      "CAHA/ALHAMBRA/Ks": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "CAHA/Omega2000/Ks": {
        "compared": "as published",
        "how": "svo_aliases.json (name)",
@@ -9994,10 +10289,12 @@
      }
     }
    },
-   "held_ids": 103,
+   "held_ids": 123,
    "ids": 123,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "CAHA/ALHAMBRA"
+   ],
+   "status": "held"
   },
   "CAHA/Astralux": {
    "bands": {
@@ -19653,7 +19950,7 @@
       },
       "CHEOPS/CHEOPS/band_pycheops": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -44091,15 +44388,39 @@
     },
     "GOES/Imager10.IR2_d1s2": {
      "capture": "20261027215808",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/IR2_d1s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.IR2_d2s1": {
      "capture": "20261027215811",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/IR2_d2s1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.IR2_d2s2": {
      "capture": "20261027215813",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/IR2_d2s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.IR3_d1s1": {
      "capture": "20261027215815",
@@ -44259,29 +44580,71 @@
     },
     "GOES/Imager10.VIS_d4": {
      "capture": "20261027215845",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.VIS_d5": {
      "capture": "20261027215847",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.VIS_d6": {
      "capture": "20261027215849",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.VIS_d7": {
      "capture": "20261027215851",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager10.VIS_d8": {
      "capture": "20261027215854",
-     "njm": {}
+     "njm": {
+      "GOES/Imager10/VIS_d8": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 14,
+   "held_ids": 22,
    "ids": 22,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager10"
+   ],
+   "status": "held"
   },
   "GOES/Imager11": {
    "bands": {
@@ -44503,25 +44866,59 @@
     },
     "GOES/Imager11.VIS_d5": {
      "capture": "20261027215937",
-     "njm": {}
+     "njm": {
+      "GOES/Imager11/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager11.VIS_d6": {
      "capture": "20261027215939",
-     "njm": {}
+     "njm": {
+      "GOES/Imager11/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager11.VIS_d7": {
      "capture": "20261027215942",
-     "njm": {}
+     "njm": {
+      "GOES/Imager11/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager11.VIS_d8": {
      "capture": "20261027215944",
-     "njm": {}
+     "njm": {
+      "GOES/Imager11/VIS_d8": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 18,
+   "held_ids": 22,
    "ids": 22,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager11"
+   ],
+   "status": "held"
   },
   "GOES/Imager12": {
    "bands": {
@@ -44587,7 +44984,15 @@
     },
     "GOES/Imager12.IR3_d1s2": {
      "capture": "20261027215958",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/IR3_d1s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.IR3_d2s1": {
      "capture": "20261027220001",
@@ -44699,27 +45104,75 @@
     },
     "GOES/Imager12.VIS_d2": {
      "capture": "20261027220022",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d3": {
      "capture": "20261027220024",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d4": {
      "capture": "20261027220026",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d5": {
      "capture": "20261027220028",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d6": {
      "capture": "20261027220031",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d7": {
      "capture": "20261027220033",
-     "njm": {}
+     "njm": {
+      "GOES/Imager12/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager12.VIS_d8": {
      "capture": "20261027220035",
@@ -44734,10 +45187,12 @@
      }
     }
    },
-   "held_ids": 15,
+   "held_ids": 22,
    "ids": 22,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager12"
+   ],
+   "status": "held"
   },
   "GOES/Imager13": {
    "bands": {
@@ -44755,11 +45210,27 @@
     },
     "GOES/Imager13.IR2_d1s2": {
      "capture": "20261027220040",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/IR2_d1s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.IR2_d2s1": {
      "capture": "20261027220043",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/IR2_d2s1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.IR2_d2s2": {
      "capture": "20261027220045",
@@ -44938,7 +45409,15 @@
     },
     "GOES/Imager13.IR6_d1s2v3": {
      "capture": "20261027220120",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/IR6_d1s2v3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.VIS_d1": {
      "capture": "20261027220122",
@@ -44954,11 +45433,27 @@
     },
     "GOES/Imager13.VIS_d2": {
      "capture": "20261027220125",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.VIS_d3": {
      "capture": "20261027220127",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.VIS_d4": {
      "capture": "20261027220129",
@@ -44986,11 +45481,27 @@
     },
     "GOES/Imager13.VIS_d6": {
      "capture": "20261027220134",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.VIS_d7": {
      "capture": "20261027220136",
-     "njm": {}
+     "njm": {
+      "GOES/Imager13/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager13.VIS_d8": {
      "capture": "20261027220138",
@@ -45005,10 +45516,12 @@
      }
     }
    },
-   "held_ids": 19,
+   "held_ids": 26,
    "ids": 26,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager13"
+   ],
+   "status": "held"
   },
   "GOES/Imager14": {
    "bands": {
@@ -45026,15 +45539,39 @@
     },
     "GOES/Imager14.IR2_d1s2": {
      "capture": "20261027220143",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/IR2_d1s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.IR2_d2s1": {
      "capture": "20261027220146",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/IR2_d2s1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.IR2_d2s2": {
      "capture": "20261027220149",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/IR2_d2s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.IR3_d1s1": {
      "capture": "20261027220151",
@@ -45194,37 +45731,95 @@
     },
     "GOES/Imager14.VIS_d2": {
      "capture": "20261027220221",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d3": {
      "capture": "20261027220224",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d4": {
      "capture": "20261027220226",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d5": {
      "capture": "20261027220228",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d6": {
      "capture": "20261027220230",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d7": {
      "capture": "20261027220233",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager14.VIS_d8": {
      "capture": "20261027220235",
-     "njm": {}
+     "njm": {
+      "GOES/Imager14/VIS_d8": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 14,
+   "held_ids": 24,
    "ids": 24,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager14"
+   ],
+   "status": "held"
   },
   "GOES/Imager15": {
    "bands": {
@@ -45242,15 +45837,39 @@
     },
     "GOES/Imager15.IR2_d1s2": {
      "capture": "20261027220240",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/IR2_d1s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.IR2_d2s1": {
      "capture": "20261027220242",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/IR2_d2s1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.IR2_d2s2": {
      "capture": "20261027220245",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/IR2_d2s2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.IR3_d1s1": {
      "capture": "20261027220247",
@@ -45410,11 +46029,27 @@
     },
     "GOES/Imager15.VIS_d2": {
      "capture": "20261027220317",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.VIS_d3": {
      "capture": "20261027220320",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.VIS_d4": {
      "capture": "20261027220323",
@@ -45430,25 +46065,59 @@
     },
     "GOES/Imager15.VIS_d5": {
      "capture": "20261027220325",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.VIS_d6": {
      "capture": "20261027220327",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.VIS_d7": {
      "capture": "20261027220329",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d7": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager15.VIS_d8": {
      "capture": "20261027220332",
-     "njm": {}
+     "njm": {
+      "GOES/Imager15/VIS_d8": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 15,
+   "held_ids": 24,
    "ids": 24,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager15"
+   ],
+   "status": "held"
   },
   "GOES/Imager8": {
    "bands": {
@@ -45908,7 +46577,15 @@
     },
     "GOES/Imager9.VIS_d2": {
      "capture": "20261027220503",
-     "njm": {}
+     "njm": {
+      "GOES/Imager9/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager9.VIS_d3": {
      "capture": "20261027220505",
@@ -45936,11 +46613,27 @@
     },
     "GOES/Imager9.VIS_d5": {
      "capture": "20261027220509",
-     "njm": {}
+     "njm": {
+      "GOES/Imager9/VIS_d5": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager9.VIS_d6": {
      "capture": "20261027220512",
-     "njm": {}
+     "njm": {
+      "GOES/Imager9/VIS_d6": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Imager9.VIS_d7": {
      "capture": "20261027220514",
@@ -45956,13 +46649,23 @@
     },
     "GOES/Imager9.VIS_d8": {
      "capture": "20261027220516",
-     "njm": {}
+     "njm": {
+      "GOES/Imager9/VIS_d8": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 18,
+   "held_ids": 22,
    "ids": 22,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Imager9"
+   ],
+   "status": "held"
   },
   "GOES/Sounder10": {
    "bands": {
@@ -46172,7 +46875,15 @@
     },
     "GOES/Sounder10.IR14_d2": {
      "capture": "20261027220558",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder10/IR14_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder10.IR14_d3": {
      "capture": "20261027220600",
@@ -46836,7 +47547,15 @@
     },
     "GOES/Sounder10.VIS_d2": {
      "capture": "20261027220807",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder10/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder10.VIS_d3": {
      "capture": "20261027220809",
@@ -46852,13 +47571,23 @@
     },
     "GOES/Sounder10.VIS_d4": {
      "capture": "20261027220811",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder10/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 73,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder10"
+   ],
+   "status": "held"
   },
   "GOES/Sounder11": {
    "bands": {
@@ -47068,7 +47797,15 @@
     },
     "GOES/Sounder11.IR14_d2": {
      "capture": "20261027220852",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/IR14_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.IR14_d3": {
      "capture": "20261027220854",
@@ -47084,7 +47821,15 @@
     },
     "GOES/Sounder11.IR14_d4": {
      "capture": "20261027220857",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.IR15_d1": {
      "capture": "20261027220859",
@@ -47124,7 +47869,15 @@
     },
     "GOES/Sounder11.IR15_d4": {
      "capture": "20261027220906",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/IR15_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.IR16_d1": {
      "capture": "20261027220908",
@@ -47260,7 +48013,15 @@
     },
     "GOES/Sounder11.IR18_d4": {
      "capture": "20261027220934",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/IR18_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.IR1_d1": {
      "capture": "20261027220936",
@@ -47708,21 +48469,47 @@
     },
     "GOES/Sounder11.VIS_d2": {
      "capture": "20261027221100",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.VIS_d3": {
      "capture": "20261027221102",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder11.VIS_d4": {
      "capture": "20261027221104",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder11/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 69,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder11"
+   ],
+   "status": "held"
   },
   "GOES/Sounder12": {
    "bands": {
@@ -47944,11 +48731,27 @@
     },
     "GOES/Sounder12.IR14_d3": {
      "capture": "20261027221149",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR14_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR14_d4": {
      "capture": "20261027221151",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR15_d1": {
      "capture": "20261027221153",
@@ -48072,11 +48875,27 @@
     },
     "GOES/Sounder12.IR17_d3": {
      "capture": "20261027221216",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR17_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR17_d4": {
      "capture": "20261027221218",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR17_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR18_d1": {
      "capture": "20261027221221",
@@ -48104,11 +48923,27 @@
     },
     "GOES/Sounder12.IR18_d3": {
      "capture": "20261027221226",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR18_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR18_d4": {
      "capture": "20261027221228",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/IR18_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.IR1_d1": {
      "capture": "20261027221231",
@@ -48556,21 +49391,47 @@
     },
     "GOES/Sounder12.VIS_d2": {
      "capture": "20261027221355",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.VIS_d3": {
      "capture": "20261027221358",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder12.VIS_d4": {
      "capture": "20261027221400",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder12/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 67,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder12"
+   ],
+   "status": "held"
   },
   "GOES/Sounder13": {
    "bands": {
@@ -48804,7 +49665,15 @@
     },
     "GOES/Sounder13.IR14_d4": {
      "capture": "20261027221446",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder13/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder13.IR15_d1": {
      "capture": "20261027221448",
@@ -49444,7 +50313,15 @@
     },
     "GOES/Sounder13.VIS_d2": {
      "capture": "20261027221650",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder13/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder13.VIS_d3": {
      "capture": "20261027221653",
@@ -49460,13 +50337,23 @@
     },
     "GOES/Sounder13.VIS_d4": {
      "capture": "20261027221656",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder13/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 73,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder13"
+   ],
+   "status": "held"
   },
   "GOES/Sounder14": {
    "bands": {
@@ -49688,11 +50575,27 @@
     },
     "GOES/Sounder14.IR14_d3": {
      "capture": "20261027221740",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR14_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR14_d4": {
      "capture": "20261027221742",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR15_d1": {
      "capture": "20261027221745",
@@ -49768,11 +50671,27 @@
     },
     "GOES/Sounder14.IR16_d3": {
      "capture": "20261027221758",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR16_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR16_d4": {
      "capture": "20261027221800",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR16_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR17_d1": {
      "capture": "20261027221803",
@@ -49848,11 +50767,27 @@
     },
     "GOES/Sounder14.IR18_d3": {
      "capture": "20261027221817",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR18_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR18_d4": {
      "capture": "20261027221819",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/IR18_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.IR1_d1": {
      "capture": "20261027221822",
@@ -50300,21 +51235,47 @@
     },
     "GOES/Sounder14.VIS_d2": {
      "capture": "20261027221946",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.VIS_d3": {
      "capture": "20261027221949",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder14.VIS_d4": {
      "capture": "20261027221951",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder14/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 67,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder14"
+   ],
+   "status": "held"
   },
   "GOES/Sounder15": {
    "bands": {
@@ -50500,7 +51461,15 @@
     },
     "GOES/Sounder15.IR13_d4": {
      "capture": "20261027222029",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/IR13_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.IR14_d1": {
      "capture": "20261027222031",
@@ -50516,7 +51485,15 @@
     },
     "GOES/Sounder15.IR14_d2": {
      "capture": "20261027222033",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/IR14_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.IR14_d3": {
      "capture": "20261027222035",
@@ -50532,7 +51509,15 @@
     },
     "GOES/Sounder15.IR14_d4": {
      "capture": "20261027222038",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.IR15_d1": {
      "capture": "20261027222040",
@@ -50620,7 +51605,15 @@
     },
     "GOES/Sounder15.IR16_d4": {
      "capture": "20261027222056",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/IR16_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.IR17_d1": {
      "capture": "20261027222059",
@@ -50684,7 +51677,15 @@
     },
     "GOES/Sounder15.IR18_d2": {
      "capture": "20261027222110",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/IR18_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.IR18_d3": {
      "capture": "20261027222113",
@@ -51156,21 +52157,47 @@
     },
     "GOES/Sounder15.VIS_d2": {
      "capture": "20261027222243",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.VIS_d3": {
      "capture": "20261027222245",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder15.VIS_d4": {
      "capture": "20261027222248",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder15/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 68,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder15"
+   ],
+   "status": "held"
   },
   "GOES/Sounder8": {
    "bands": {
@@ -51380,15 +52407,39 @@
     },
     "GOES/Sounder8.IR14_d2": {
      "capture": "20261027222330",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/IR14_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.IR14_d3": {
      "capture": "20261027222332",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/IR14_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.IR14_d4": {
      "capture": "20261027222334",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.IR15_d1": {
      "capture": "20261027222337",
@@ -51548,11 +52599,27 @@
     },
     "GOES/Sounder8.IR18_d2": {
      "capture": "20261027222408",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/IR18_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.IR18_d3": {
      "capture": "20261027222411",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/IR18_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.IR18_d4": {
      "capture": "20261027222413",
@@ -52012,21 +53079,47 @@
     },
     "GOES/Sounder8.VIS_d2": {
      "capture": "20261027222540",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.VIS_d3": {
      "capture": "20261027222542",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder8.VIS_d4": {
      "capture": "20261027222544",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder8/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 68,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder8"
+   ],
+   "status": "held"
   },
   "GOES/Sounder9": {
    "bands": {
@@ -52188,15 +53281,39 @@
     },
     "GOES/Sounder9.IR13_d2": {
      "capture": "20261027222616",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR13_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR13_d3": {
      "capture": "20261027222618",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR13_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR13_d4": {
      "capture": "20261027222621",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR13_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR14_d1": {
      "capture": "20261027222623",
@@ -52212,15 +53329,39 @@
     },
     "GOES/Sounder9.IR14_d2": {
      "capture": "20261027222625",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR14_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR14_d3": {
      "capture": "20261027222627",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR14_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR14_d4": {
      "capture": "20261027222630",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR14_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR15_d1": {
      "capture": "20261027222632",
@@ -52236,15 +53377,39 @@
     },
     "GOES/Sounder9.IR15_d2": {
      "capture": "20261027222634",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR15_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR15_d3": {
      "capture": "20261027222636",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR15_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR15_d4": {
      "capture": "20261027222640",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR15_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR16_d1": {
      "capture": "20261027222643",
@@ -52260,15 +53425,39 @@
     },
     "GOES/Sounder9.IR16_d2": {
      "capture": "20261027222646",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR16_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR16_d3": {
      "capture": "20261027222648",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR16_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR16_d4": {
      "capture": "20261027222650",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR16_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR17_d1": {
      "capture": "20261027222653",
@@ -52284,15 +53473,39 @@
     },
     "GOES/Sounder9.IR17_d2": {
      "capture": "20261027222655",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR17_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR17_d3": {
      "capture": "20261027222657",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR17_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR17_d4": {
      "capture": "20261027222700",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/IR17_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.IR18_d1": {
      "capture": "20261027222702",
@@ -52788,21 +54001,47 @@
     },
     "GOES/Sounder9.VIS_d2": {
      "capture": "20261027222837",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/VIS_d2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.VIS_d3": {
      "capture": "20261027222839",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/VIS_d3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "GOES/Sounder9.VIS_d4": {
      "capture": "20261027222842",
-     "njm": {}
+     "njm": {
+      "GOES/Sounder9/VIS_d4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 58,
+   "held_ids": 76,
    "ids": 76,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "GOES/Sounder9"
+   ],
+   "status": "held"
   },
   "GOES/VAS4": {
    "bands": {
@@ -59391,7 +60630,15 @@
     },
     "Giotto/HMC.C12_fil": {
      "capture": "20261027190927",
-     "njm": {}
+     "njm": {
+      "Giotto/HMC/C12_fil": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Giotto/HMC.C2": {
      "capture": "20261027190929",
@@ -59538,10 +60785,12 @@
      }
     }
    },
-   "held_ids": 17,
+   "held_ids": 18,
    "ids": 18,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Giotto/HMC"
+   ],
+   "status": "held"
   },
   "HCT/HFOSC": {
    "bands": {
@@ -76001,7 +77250,15 @@
     },
     "IRTF/NSFCam.Cont_blk": {
      "capture": "20261027233305",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Cont_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Fe": {
      "capture": "20261027233307",
@@ -76017,7 +77274,15 @@
     },
     "IRTF/NSFCam.Fe_blk": {
      "capture": "20261027233310",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Fe_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.H": {
      "capture": "20261027233312",
@@ -76040,12 +77305,27 @@
        "overlap": 0.939,
        "pivot_diff_pct": 0.72,
        "same": false
+      },
+      "IRTF/NSFCam/H2_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "IRTF/NSFCam.H2-1_blk": {
      "capture": "20261027233318",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/H2_1_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.H2-2": {
      "capture": "20261027233320",
@@ -76073,7 +77353,15 @@
     },
     "IRTF/NSFCam.H_blk_old": {
      "capture": "20261027233325",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/H_blk_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.HeI": {
      "capture": "20261027233327",
@@ -76113,9 +77401,9 @@
     "IRTF/NSFCam.J_blk_old": {
      "capture": "20261027233335",
      "njm": {
-      "IRTF/NSFCam/J": {
+      "IRTF/NSFCam/J_blk_old": {
        "compared": "as published",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9977,
        "pivot_diff_pct": 0.158,
        "same": true
@@ -76148,7 +77436,15 @@
     },
     "IRTF/NSFCam.K_old": {
      "capture": "20261027233342",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/K_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Kp": {
      "capture": "20261027233344",
@@ -76164,7 +77460,15 @@
     },
     "IRTF/NSFCam.Kp_blk_old": {
      "capture": "20261027233347",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Kp_blk_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Kp_old": {
      "capture": "20261027233349",
@@ -76192,7 +77496,15 @@
     },
     "IRTF/NSFCam.Ks_blk_old": {
      "capture": "20261027233353",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Ks_blk_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Ks_old": {
      "capture": "20261027233355",
@@ -76268,7 +77580,15 @@
     },
     "IRTF/NSFCam.Mp_old": {
      "capture": "20261027233410",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Mp_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Pab": {
      "capture": "20261027233412",
@@ -76276,7 +77596,15 @@
     },
     "IRTF/NSFCam.Pab_blk": {
      "capture": "20261027233414",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Pab_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Pag": {
      "capture": "20261027233417",
@@ -76304,14 +77632,30 @@
     },
     "IRTF/NSFCam.Spencer17": {
      "capture": "20261027233422",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Spencer17": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "IRTF/NSFCam.Spencer23": {
      "capture": "20261027233425",
-     "njm": {}
+     "njm": {
+      "IRTF/NSFCam/Spencer23": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 16,
+   "held_ids": 28,
    "ids": 39,
    "njm": [],
    "status": "partial"
@@ -80799,7 +82143,15 @@
    "bands": {
     "Integral/OMC.V": {
      "capture": "20261027191347",
-     "njm": {}
+     "njm": {
+      "Integral/OMC/V": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Integral/OMC.V_filter": {
      "capture": "20261027234649",
@@ -80826,10 +82178,12 @@
      }
     }
    },
-   "held_ids": 2,
+   "held_ids": 3,
    "ids": 3,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Integral/OMC"
+   ],
+   "status": "held"
   },
   "JCMT/SCUBA2": {
    "bands": {
@@ -85975,6 +87329,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F090W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9442,
+       "pivot_diff_pct": 0.032,
+       "same": false
       }
      }
     },
@@ -85987,6 +87348,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F115W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9259,
+       "pivot_diff_pct": 0.59,
+       "same": false
       }
      }
     },
@@ -85999,6 +87367,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F140M_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9432,
+       "pivot_diff_pct": 0.092,
+       "same": false
       }
      }
     },
@@ -86011,6 +87386,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F150W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9515,
+       "pivot_diff_pct": 0.345,
+       "same": false
       }
      }
     },
@@ -86023,6 +87405,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F158M_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9553,
+       "pivot_diff_pct": 0.125,
+       "same": false
       }
      }
     },
@@ -86035,6 +87424,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F200W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9617,
+       "pivot_diff_pct": 0.114,
+       "same": false
       }
      }
     },
@@ -86047,6 +87443,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F277W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9575,
+       "pivot_diff_pct": 0.35,
+       "same": false
       }
      }
     },
@@ -86059,6 +87462,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F356W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.975,
+       "pivot_diff_pct": 0.081,
+       "same": false
       }
      }
     },
@@ -86071,6 +87481,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F380M_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9514,
+       "pivot_diff_pct": 0.002,
+       "same": false
       }
      }
     },
@@ -86083,6 +87500,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F430M_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9286,
+       "pivot_diff_pct": 0.073,
+       "same": false
       }
      }
     },
@@ -86095,6 +87519,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F444W_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9629,
+       "pivot_diff_pct": 0.303,
+       "same": false
       }
      }
     },
@@ -86107,6 +87538,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "JWST/NIRISS/F480M_total": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9284,
+       "pivot_diff_pct": 0.013,
+       "same": false
       }
      }
     }
@@ -87813,13 +89251,23 @@
     },
     "KPNO/MzLS.z_filter": {
      "capture": "20261028000712",
-     "njm": {}
+     "njm": {
+      "KPNO/MzLS/z_filter": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 1,
+   "held_ids": 2,
    "ids": 2,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "KPNO/MzLS"
+   ],
+   "status": "held"
   },
   "KPNO/RCSpec": {
    "bands": {
@@ -92734,7 +94182,15 @@
     },
     "LCO/VisAO.SII": {
      "capture": "20261027191744",
-     "njm": {}
+     "njm": {
+      "LCO/VisAO/SII": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LCO/VisAO.SIIc": {
      "capture": "20261028001930",
@@ -92797,10 +94253,12 @@
      }
     }
    },
-   "held_ids": 7,
+   "held_ids": 8,
    "ids": 8,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "LCO/VisAO"
+   ],
+   "status": "held"
   },
   "LCO/WFCCD": {
    "bands": {
@@ -93489,7 +94947,15 @@
     },
     "LICK/LICK.4380_20_old": {
      "capture": "20261027191757",
-     "njm": {}
+     "njm": {
+      "LICK/LICK/4380_20_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LICK/LICK.4450_60": {
      "capture": "20261028002133",
@@ -94489,7 +95955,15 @@
     },
     "LICK/LICK.6570_70": {
      "capture": "20261028002446",
-     "njm": {}
+     "njm": {
+      "LICK/LICK/6570_70": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LICK/LICK.6588_15": {
      "capture": "20261028002448",
@@ -95243,7 +96717,7 @@
      }
     }
    },
-   "held_ids": 180,
+   "held_ids": 182,
    "ids": 185,
    "njm": [],
    "status": "partial"
@@ -95715,6 +97189,13 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.017,
        "same": true
+      },
+      "LSST/LSSTv19/g_hardware": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9724,
+       "pivot_diff_pct": 0.502,
+       "same": false
       }
      }
     },
@@ -95739,6 +97220,13 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.005,
        "same": true
+      },
+      "LSST/LSSTv19/i_hardware": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9789,
+       "pivot_diff_pct": 0.05,
+       "same": false
       }
      }
     },
@@ -96434,7 +97922,15 @@
     },
     "LaSilla/DFOSC.Halpha700": {
      "capture": "20261027191848",
-     "njm": {}
+     "njm": {
+      "LaSilla/DFOSC/Halpha700": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/DFOSC.Halpha700_filter": {
      "capture": "20261028002955",
@@ -96558,11 +98054,27 @@
     },
     "LaSilla/DFOSC.NH2_filter": {
      "capture": "20261027191852",
-     "njm": {}
+     "njm": {
+      "LaSilla/DFOSC/NH2_filter": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/DFOSC.OIII": {
      "capture": "20261027191854",
-     "njm": {}
+     "njm": {
+      "LaSilla/DFOSC/OIII": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/DFOSC.OIII_filter": {
      "capture": "20261028003015",
@@ -96625,10 +98137,12 @@
      }
     }
    },
-   "held_ids": 39,
+   "held_ids": 42,
    "ids": 42,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "LaSilla/DFOSC"
+   ],
+   "status": "held"
   },
   "LaSilla/EFOSC": {
    "bands": {
@@ -98702,7 +100216,15 @@
     },
     "LaSilla/WFI.ESO859": {
      "capture": "20261027191937",
-     "njm": {}
+     "njm": {
+      "LaSilla/WFI/ESO859": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/WFI.ESO859_filter": {
      "capture": "20261028003555",
@@ -98790,7 +100312,15 @@
     },
     "LaSilla/WFI.ESO863": {
      "capture": "20261027191943",
-     "njm": {}
+     "njm": {
+      "LaSilla/WFI/ESO863": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/WFI.ESO863_filter": {
      "capture": "20261028003606",
@@ -99214,7 +100744,15 @@
     },
     "LaSilla/WFI.NB549-16": {
      "capture": "20261027192015",
-     "njm": {}
+     "njm": {
+      "LaSilla/WFI/NB549_16": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/WFI.NB549_filter": {
      "capture": "20261028003656",
@@ -99309,7 +100847,15 @@
     },
     "LaSilla/WFI.OIII-2": {
      "capture": "20261027192031",
-     "njm": {}
+     "njm": {
+      "LaSilla/WFI/OIII_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "LaSilla/WFI.OIII-2_filter": {
      "capture": "20261028003658",
@@ -99372,7 +100918,7 @@
      }
     }
    },
-   "held_ids": 83,
+   "held_ids": 87,
    "ids": 92,
    "njm": [],
    "status": "partial"
@@ -99885,6 +101431,14 @@
     "LasCumbres/LasCumbres.Bessel_B": {
      "capture": "20261028003815",
      "njm": {
+      "LasCumbres/LasCumbres/Bessel_B": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.006,
+       "same": true
+      },
       "LasCumbres/Spectral/B": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -99898,6 +101452,14 @@
     "LasCumbres/LasCumbres.Bessel_I": {
      "capture": "20261028003818",
      "njm": {
+      "LasCumbres/LasCumbres/Bessel_I": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "LasCumbres/Spectral/I": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -99911,10 +101473,10 @@
     "LasCumbres/LasCumbres.Bessel_R": {
      "capture": "20261027192041",
      "njm": {
-      "LasCumbres/Spectral/R": {
+      "LasCumbres/LasCumbres/Bessel_R": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -99924,10 +101486,10 @@
     "LasCumbres/LasCumbres.Bessel_V": {
      "capture": "20261027192043",
      "njm": {
-      "LasCumbres/Spectral/V": {
+      "LasCumbres/LasCumbres/Bessel_V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.003,
        "same": true
@@ -99997,10 +101559,10 @@
     "LasCumbres/LasCumbres.PS_y": {
      "capture": "20261027192047",
      "njm": {
-      "LasCumbres/Spectral/Y": {
+      "LasCumbres/LasCumbres/PS_y": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.006,
        "same": true
@@ -100010,10 +101572,10 @@
     "LasCumbres/LasCumbres.PS_z": {
      "capture": "20261027192050",
      "njm": {
-      "LasCumbres/Spectral/zs": {
+      "LasCumbres/LasCumbres/PS_z": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.013,
        "same": true
@@ -100023,6 +101585,14 @@
     "LasCumbres/LasCumbres.SDSS_gp": {
      "capture": "20261028003829",
      "njm": {
+      "LasCumbres/LasCumbres/SDSS_gp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.999,
+       "pivot_diff_pct": 0.148,
+       "same": true
+      },
       "LasCumbres/Spectral/gp": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -100036,6 +101606,14 @@
     "LasCumbres/LasCumbres.SDSS_ip": {
      "capture": "20261028003831",
      "njm": {
+      "LasCumbres/LasCumbres/SDSS_ip": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9992,
+       "pivot_diff_pct": 0.044,
+       "same": true
+      },
       "LasCumbres/Spectral/ip": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -100049,6 +101627,14 @@
     "LasCumbres/LasCumbres.SDSS_rp": {
      "capture": "20261028003834",
      "njm": {
+      "LasCumbres/LasCumbres/SDSS_rp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9985,
+       "pivot_diff_pct": 0.146,
+       "same": true
+      },
       "LasCumbres/Spectral/rp": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -100098,8 +101684,10 @@
    },
    "held_ids": 18,
    "ids": 18,
-   "njm": [],
-   "status": "split"
+   "njm": [
+    "LasCumbres/LasCumbres"
+   ],
+   "status": "held"
   },
   "Liverpool/IOI": {
    "bands": {
@@ -101951,19 +103539,11 @@
     "MKO/NSFCam.Co": {
      "capture": "20261027192140",
      "njm": {
-      "IRTF/NSFCam/CO_inband": {
+      "MKO/NSFCam/Co": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
-       "pivot_diff_pct": 0.0,
-       "same": true
-      },
-      "IRTF/NSFCam/NSFCam_CO_blk": {
-       "compared": "as photon response",
-       "detector": "NJM photon, SVO energy",
-       "how": "curve search",
-       "overlap": 0.9996,
        "pivot_diff_pct": 0.0,
        "same": true
       }
@@ -101983,11 +103563,27 @@
     },
     "MKO/NSFCam.Cont": {
      "capture": "20261027192142",
-     "njm": {}
+     "njm": {
+      "MKO/NSFCam/Cont": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "MKO/NSFCam.Cont_blk": {
      "capture": "20261027192145",
-     "njm": {}
+     "njm": {
+      "MKO/NSFCam/Cont_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "MKO/NSFCam.FeII": {
      "capture": "20261028004255",
@@ -102016,10 +103612,10 @@
     "MKO/NSFCam.H": {
      "capture": "20261027192147",
      "njm": {
-      "IRTF/NSFCam/HMK": {
+      "MKO/NSFCam/H": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -102101,10 +103697,10 @@
     "MKO/NSFCam.J": {
      "capture": "20261027192152",
      "njm": {
-      "IRTF/NSFCam/JMK": {
+      "MKO/NSFCam/J": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102114,10 +103710,10 @@
     "MKO/NSFCam.K": {
      "capture": "20261027192154",
      "njm": {
-      "IRTF/NSFCam/KMK": {
+      "MKO/NSFCam/K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.004,
        "same": true
@@ -102127,10 +103723,10 @@
     "MKO/NSFCam.Kp": {
      "capture": "20261027192156",
      "njm": {
-      "IRTF/NSFCam/KPMK": {
+      "MKO/NSFCam/Kp": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102147,12 +103743,28 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
+      },
+      "MKO/NSFCam/Ks": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
       }
      }
     },
     "MKO/NSFCam.L": {
      "capture": "20261027192158",
-     "njm": {}
+     "njm": {
+      "MKO/NSFCam/L": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "MKO/NSFCam.Lp": {
      "capture": "20261028004313",
@@ -102164,12 +103776,28 @@
        "overlap": 0.9996,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "MKO/NSFCam/Lp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     },
     "MKO/NSFCam.M": {
      "capture": "20261027192201",
-     "njm": {}
+     "njm": {
+      "MKO/NSFCam/M": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "MKO/NSFCam.Mp": {
      "capture": "20261028004315",
@@ -102178,6 +103806,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "svo_aliases.json (curve)",
+       "overlap": 0.9967,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
+      "MKO/NSFCam/Mp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 0.9967,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -102198,7 +103834,15 @@
     },
     "MKO/NSFCam.Pab_blk": {
      "capture": "20261027192205",
-     "njm": {}
+     "njm": {
+      "MKO/NSFCam/Pab_blk": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "MKO/NSFCam.Pag": {
      "capture": "20261028004318",
@@ -102249,10 +103893,12 @@
      }
     }
    },
-   "held_ids": 23,
+   "held_ids": 28,
    "ids": 28,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "MKO/NSFCam"
+   ],
+   "status": "held"
   },
   "MMT/Clio": {
    "bands": {
@@ -103692,7 +105338,15 @@
     },
     "Mars2020/MastCamZ.R1": {
      "capture": "20261027192355",
-     "njm": {}
+     "njm": {
+      "Mars2020/MastCamZ/R1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Mars2020/MastCamZ.R2": {
      "capture": "20261028004544",
@@ -103767,10 +105421,12 @@
      }
     }
    },
-   "held_ids": 14,
+   "held_ids": 15,
    "ids": 15,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Mars2020/MastCamZ"
+   ],
+   "status": "held"
   },
   "Mars2020/WATSON": {
    "bands": {
@@ -106712,11 +108368,27 @@
     },
     "Misc/MUSYC.O3_1030": {
      "capture": "20261027192531",
-     "njm": {}
+     "njm": {
+      "Misc/MUSYC/O3_1030": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Misc/MUSYC.O3_cdfs": {
      "capture": "20261027192534",
-     "njm": {}
+     "njm": {
+      "Misc/MUSYC/O3_cdfs": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Misc/MUSYC.O3_hdfs": {
      "capture": "20261028005222",
@@ -106863,10 +108535,12 @@
      }
     }
    },
-   "held_ids": 27,
+   "held_ids": 29,
    "ids": 29,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Misc/MUSYC"
+   ],
+   "status": "held"
   },
   "Misc/ROTSE": {
    "bands": {
@@ -107737,7 +109411,15 @@
     },
     "NIMBUS/MRIR3.Ch4": {
      "capture": "20261027192631",
-     "njm": {}
+     "njm": {
+      "NIMBUS/MRIR3/Ch4": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "NIMBUS/MRIR3.Ch5": {
      "capture": "20261028005423",
@@ -107752,37 +109434,39 @@
      }
     }
    },
-   "held_ids": 4,
+   "held_ids": 5,
    "ids": 5,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "NIMBUS/MRIR3"
+   ],
+   "status": "held"
   },
   "NIRT/NSFCAM": {
    "bands": {
     "NIRT/NSFCAM.CO": {
      "capture": "20261027192633",
      "njm": {
-      "IRTF/NSFCam/CO_inband": {
+      "NIRT/NSFCAM/CO": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9972,
        "pivot_diff_pct": 0.001,
-       "same": true
-      },
-      "IRTF/NSFCam/NSFCam_CO_blk": {
-       "compared": "as published",
-       "detector": "NJM photon, SVO energy",
-       "how": "curve search",
-       "overlap": 0.999,
-       "pivot_diff_pct": 0.0,
        "same": true
       }
      }
     },
     "NIRT/NSFCAM.FeII": {
      "capture": "20261027192635",
-     "njm": {}
+     "njm": {
+      "NIRT/NSFCAM/FeII": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "NIRT/NSFCAM.H": {
      "capture": "20261028005425",
@@ -107794,12 +109478,28 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "NIRT/NSFCAM/H": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
     "NIRT/NSFCAM.H2-1": {
      "capture": "20261027192638",
-     "njm": {}
+     "njm": {
+      "NIRT/NSFCAM/H2_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "NIRT/NSFCAM.H2-2": {
      "capture": "20261028005427",
@@ -107823,6 +109523,14 @@
        "overlap": 0.9995,
        "pivot_diff_pct": 0.003,
        "same": true
+      },
+      "NIRT/NSFCAM/J": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.003,
+       "same": true
       }
      }
     },
@@ -107833,6 +109541,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "svo_aliases.json (curve)",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.004,
+       "same": true
+      },
+      "NIRT/NSFCAM/K": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 0.9996,
        "pivot_diff_pct": 0.004,
        "same": true
@@ -107861,6 +109577,14 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "NIRT/NSFCAM/Kp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -107871,6 +109595,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "svo_aliases.json (curve)",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
+      "NIRT/NSFCAM/Ks": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -107887,6 +109619,14 @@
        "overlap": 0.9996,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "NIRT/NSFCAM/Lp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     },
@@ -107900,22 +109640,48 @@
        "overlap": 0.9964,
        "pivot_diff_pct": 0.004,
        "same": true
+      },
+      "NIRT/NSFCAM/Mp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9964,
+       "pivot_diff_pct": 0.004,
+       "same": true
       }
      }
     },
     "NIRT/NSFCAM.Spencer17": {
      "capture": "20261027192640",
-     "njm": {}
+     "njm": {
+      "NIRT/NSFCAM/Spencer17": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "NIRT/NSFCAM.Spencer23": {
      "capture": "20261027192642",
-     "njm": {}
+     "njm": {
+      "NIRT/NSFCAM/Spencer23": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 10,
+   "held_ids": 14,
    "ids": 14,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "NIRT/NSFCAM"
+   ],
+   "status": "held"
   },
   "NOAA/AVHRR-10": {
    "bands": {
@@ -109222,10 +110988,10 @@
     "NOT/NOT.007": {
      "capture": "20261027192712",
      "njm": {
-      "NOT/ALFOSC/U": {
+      "NOT/NOT/007": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.012,
        "same": true
@@ -109271,10 +111037,10 @@
     "NOT/NOT.012": {
      "capture": "20261027192721",
      "njm": {
-      "NOT/ALFOSC/i_int": {
+      "NOT/NOT/012": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -110023,16 +111789,24 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.003,
        "same": true
+      },
+      "NOT/NOT/074": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.003,
+       "same": true
       }
      }
     },
     "NOT/NOT.075": {
      "capture": "20261027192844",
      "njm": {
-      "NOT/ALFOSC/V": {
+      "NOT/NOT/075": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -110046,6 +111820,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "svo_aliases.json (curve)",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.009,
+       "same": true
+      },
+      "NOT/NOT/076": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.009,
        "same": true
@@ -110403,10 +112185,10 @@
     "NOT/NOT.109": {
      "capture": "20261027192927",
      "njm": {
-      "NOT/ALFOSC/up": {
+      "NOT/NOT/109": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "curve search",
+       "how": "FilterID",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -110548,6 +112330,14 @@
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "svo_aliases.json (curve)",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "NOT/NOT/120": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -110737,8 +112527,10 @@
    },
    "held_ids": 131,
    "ids": 131,
-   "njm": [],
-   "status": "split"
+   "njm": [
+    "NOT/NOT"
+   ],
+   "status": "held"
   },
   "NOT/NOTcam": {
    "bands": {
@@ -111240,7 +113032,15 @@
     },
     "NewHorizons/MVIC.Pan1": {
      "capture": "20261027193022",
-     "njm": {}
+     "njm": {
+      "NewHorizons/MVIC/Pan1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "NewHorizons/MVIC.Pan2": {
      "capture": "20261028010055",
@@ -111279,10 +113079,12 @@
      }
     }
    },
-   "held_ids": 10,
+   "held_ids": 11,
    "ids": 11,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "NewHorizons/MVIC"
+   ],
+   "status": "held"
   },
   "NigeriaSat1/SLIM6": {
    "bands": {
@@ -112772,7 +114574,15 @@
     },
     "OHP/Cam120.F4785": {
      "capture": "20261027193259",
-     "njm": {}
+     "njm": {
+      "OHP/Cam120/F4785": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OHP/Cam120.F4785fil": {
      "capture": "20261028010258",
@@ -112824,7 +114634,15 @@
     },
     "OHP/Cam120.F5016fil": {
      "capture": "20261027193301",
-     "njm": {}
+     "njm": {
+      "OHP/Cam120/F5016fil": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OHP/Cam120.F5364": {
      "capture": "20261028010307",
@@ -112852,7 +114670,15 @@
     },
     "OHP/Cam120.F6450": {
      "capture": "20261027193303",
-     "njm": {}
+     "njm": {
+      "OHP/Cam120/F6450": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OHP/Cam120.F6450fil": {
      "capture": "20261028010311",
@@ -112868,7 +114694,15 @@
     },
     "OHP/Cam120.F6561": {
      "capture": "20261027193305",
-     "njm": {}
+     "njm": {
+      "OHP/Cam120/F6561": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OHP/Cam120.F6561fil": {
      "capture": "20261028010314",
@@ -112896,7 +114730,15 @@
     },
     "OHP/Cam120.F6737fil": {
      "capture": "20261027193308",
-     "njm": {}
+     "njm": {
+      "OHP/Cam120/F6737fil": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OHP/Cam120.F9241": {
      "capture": "20261028010318",
@@ -113019,10 +114861,12 @@
      }
     }
    },
-   "held_ids": 23,
+   "held_ids": 28,
    "ids": 28,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "OHP/Cam120"
+   ],
+   "status": "held"
   },
   "OHP/MISTRAL": {
    "bands": {
@@ -114160,7 +116004,15 @@
     },
     "OSN/Johnson.U": {
      "capture": "20261027193512",
-     "njm": {}
+     "njm": {
+      "OSN/Johnson/U": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OSN/Johnson.U2": {
      "capture": "20261028010500",
@@ -114176,7 +116028,15 @@
     },
     "OSN/Johnson.V": {
      "capture": "20261027193514",
-     "njm": {}
+     "njm": {
+      "OSN/Johnson/V": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "OSN/Johnson.V2": {
      "capture": "20261028010502",
@@ -114191,10 +116051,12 @@
      }
     }
    },
-   "held_ids": 12,
+   "held_ids": 14,
    "ids": 14,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "OSN/Johnson"
+   ],
+   "status": "held"
   },
   "OSN/Lines": {
    "bands": {
@@ -115152,7 +117014,15 @@
     },
     "Odyssey/THEMIS.IR2": {
      "capture": "20261027193553",
-     "njm": {}
+     "njm": {
+      "Odyssey/THEMIS/IR2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Odyssey/THEMIS.IR3": {
      "capture": "20261028010721",
@@ -115299,10 +117169,12 @@
      }
     }
    },
-   "held_ids": 14,
+   "held_ids": 15,
    "ids": 15,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Odyssey/THEMIS"
+   ],
+   "status": "held"
   },
   "P200/LFC": {
    "bands": {
@@ -118787,6 +120659,13 @@
        "overlap": 0.9962,
        "pivot_diff_pct": 0.608,
        "same": false
+      },
+      "Paranal/SPHERE/IRDIS_D_J23_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -118800,6 +120679,13 @@
        "overlap": 0.9979,
        "pivot_diff_pct": 0.255,
        "same": false
+      },
+      "Paranal/SPHERE/IRDIS_D_J23_3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -118832,6 +120718,14 @@
     "Paranal/SPHERE.IRDIS_D_ND-H23_2": {
      "capture": "20261028011504",
      "njm": {
+      "Paranal/SPHERE/IRDIS_D_ND_H23_2": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9973,
+       "pivot_diff_pct": 0.114,
+       "same": true
+      },
       "SPHERE/IRDIS/D_ND_H23_H2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -118845,6 +120739,14 @@
     "Paranal/SPHERE.IRDIS_D_ND-H23_3": {
      "capture": "20261028011506",
      "njm": {
+      "Paranal/SPHERE/IRDIS_D_ND_H23_3": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9972,
+       "pivot_diff_pct": 0.047,
+       "same": true
+      },
       "SPHERE/IRDIS/D_ND_H23_H3": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119014,6 +120916,14 @@
     "Paranal/SPHERE.ZIMPOL_730_NB": {
      "capture": "20261028011537",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_730_NB": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/730_NB": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119027,6 +120937,14 @@
     "Paranal/SPHERE.ZIMPOL_B_Ha": {
      "capture": "20261028011539",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_B_Ha": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/B_Ha": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119040,6 +120958,14 @@
     "Paranal/SPHERE.ZIMPOL_CH4_727": {
      "capture": "20261028011541",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_CH4_727": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/CH4_727": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119053,6 +120979,14 @@
     "Paranal/SPHERE.ZIMPOL_Cnt748": {
      "capture": "20261028011543",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_Cnt748": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/Cnt748": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119066,6 +121000,14 @@
     "Paranal/SPHERE.ZIMPOL_Cnt820": {
      "capture": "20261028011546",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_Cnt820": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/Cnt820": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119079,6 +121021,14 @@
     "Paranal/SPHERE.ZIMPOL_Cnt_Ha": {
      "capture": "20261028011548",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_Cnt_Ha": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/Cnt_Ha": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119092,6 +121042,14 @@
     "Paranal/SPHERE.ZIMPOL_HeI": {
      "capture": "20261028011550",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_HeI": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/HeI": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119105,6 +121063,14 @@
     "Paranal/SPHERE.ZIMPOL_I_L": {
      "capture": "20261028011552",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_I_L": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/I_L": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119118,6 +121084,14 @@
     "Paranal/SPHERE.ZIMPOL_I_PRIM": {
      "capture": "20261028011555",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_I_PRIM": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/I_PRIM": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119131,6 +121105,14 @@
     "Paranal/SPHERE.ZIMPOL_KI": {
      "capture": "20261028011557",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_KI": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/KI": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119144,6 +121126,14 @@
     "Paranal/SPHERE.ZIMPOL_N_Ha": {
      "capture": "20261028011559",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_N_Ha": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9981,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "SPHERE/ZIMPOL/N_Ha": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119157,6 +121147,14 @@
     "Paranal/SPHERE.ZIMPOL_N_I": {
      "capture": "20261028011601",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_N_I": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/N_I": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119170,6 +121168,14 @@
     "Paranal/SPHERE.ZIMPOL_N_R": {
      "capture": "20261028011604",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_N_R": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/N_R": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119183,6 +121189,14 @@
     "Paranal/SPHERE.ZIMPOL_OI_630": {
      "capture": "20261028011606",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_OI_630": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/OI_630": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119196,6 +121210,14 @@
     "Paranal/SPHERE.ZIMPOL_R_PRIM": {
      "capture": "20261028011608",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_R_PRIM": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
       "SPHERE/ZIMPOL/R_PRIM": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119209,6 +121231,14 @@
     "Paranal/SPHERE.ZIMPOL_TiO_717": {
      "capture": "20261028011610",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_TiO_717": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/TiO_717": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119222,6 +121252,14 @@
     "Paranal/SPHERE.ZIMPOL_V": {
      "capture": "20261028011613",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_V": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119235,6 +121273,14 @@
     "Paranal/SPHERE.ZIMPOL_VBB": {
      "capture": "20261028011615",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_VBB": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/VBB": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119248,6 +121294,14 @@
     "Paranal/SPHERE.ZIMPOL_V_L": {
      "capture": "20261028011617",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_V_L": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "SPHERE/ZIMPOL/V_L": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119261,6 +121315,14 @@
     "Paranal/SPHERE.ZIMPOL_V_S": {
      "capture": "20261028011619",
      "njm": {
+      "Paranal/SPHERE/ZIMPOL_V_S": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "SPHERE/ZIMPOL/V_S": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -119272,10 +121334,12 @@
      }
     }
    },
-   "held_ids": 44,
+   "held_ids": 46,
    "ids": 46,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Paranal/SPHERE"
+   ],
+   "status": "held"
   },
   "Paranal/VIMOS": {
    "bands": {
@@ -121961,7 +124025,15 @@
     },
     "Rosetta/OSIRIS_NAC.F27": {
      "capture": "20261027193954",
-     "njm": {}
+     "njm": {
+      "Rosetta/OSIRIS_NAC/F27": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "Rosetta/OSIRIS_NAC.F28": {
      "capture": "20261028011916",
@@ -122396,10 +124468,12 @@
      }
     }
    },
-   "held_ids": 44,
+   "held_ids": 45,
    "ids": 45,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "Rosetta/OSIRIS_NAC"
+   ],
+   "status": "held"
   },
   "Rosetta/OSIRIS_WAC": {
    "bands": {
@@ -125303,7 +127377,15 @@
     },
     "SPECULOOS/SPECULOOS_S.clear_old": {
      "capture": "20261028012513",
-     "njm": {}
+     "njm": {
+      "SPECULOOS/SPECULOOS_S/clear_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "SPECULOOS/SPECULOOS_S.g": {
      "capture": "20261028012515",
@@ -125343,7 +127425,15 @@
     },
     "SPECULOOS/SPECULOOS_S.iz_old": {
      "capture": "20261028012520",
-     "njm": {}
+     "njm": {
+      "SPECULOOS/SPECULOOS_S/iz_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "SPECULOOS/SPECULOOS_S.r": {
      "capture": "20261028012522",
@@ -125370,10 +127460,12 @@
      }
     }
    },
-   "held_ids": 6,
+   "held_ids": 8,
    "ids": 8,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "SPECULOOS/SPECULOOS_S"
+   ],
+   "status": "held"
   },
   "SPECULOOS/SPIRIT": {
    "bands": {
@@ -130334,6 +132426,14 @@
     "Subaru/Suprime.B_filter": {
      "capture": "20261028013705",
      "njm": {
+      "Subaru/Suprime/B_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.005,
+       "same": true
+      },
       "Subaru/SuprimeCam/B": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130491,6 +132591,14 @@
     "Subaru/Suprime.Ic_filter": {
      "capture": "20261028013735",
      "njm": {
+      "Subaru/Suprime/Ic_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
       "Subaru/SuprimeCam/Ic": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130576,6 +132684,14 @@
     "Subaru/Suprime.Rc_filter": {
      "capture": "20261028013751",
      "njm": {
+      "Subaru/Suprime/Rc_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.004,
+       "same": true
+      },
       "Subaru/SuprimeCam/Rc": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130608,6 +132724,14 @@
     "Subaru/Suprime.V_filter": {
      "capture": "20261028013756",
      "njm": {
+      "Subaru/Suprime/V_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.006,
+       "same": true
+      },
       "Subaru/SuprimeCam/V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130621,6 +132745,14 @@
     "Subaru/Suprime.Y_filter": {
      "capture": "20261028013758",
      "njm": {
+      "Subaru/Suprime/Y_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "Subaru/SuprimeCam/Y": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130653,6 +132785,14 @@
     "Subaru/Suprime.g_filter": {
      "capture": "20261028013802",
      "njm": {
+      "Subaru/Suprime/g_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "Subaru/SuprimeCam/g": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130685,6 +132825,14 @@
     "Subaru/Suprime.i_filter": {
      "capture": "20261028013807",
      "njm": {
+      "Subaru/Suprime/i_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.008,
+       "same": true
+      },
       "Subaru/SuprimeCam/i": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130717,6 +132865,14 @@
     "Subaru/Suprime.r_filter": {
      "capture": "20261028013812",
      "njm": {
+      "Subaru/Suprime/r_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "Subaru/SuprimeCam/r": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130761,6 +132917,14 @@
     "Subaru/Suprime.z_filter": {
      "capture": "20261028013818",
      "njm": {
+      "Subaru/Suprime/z_filter": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "FilterID",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "Subaru/SuprimeCam/z": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -130774,8 +132938,10 @@
    },
    "held_ids": 34,
    "ids": 34,
-   "njm": [],
-   "status": "split"
+   "njm": [
+    "Subaru/Suprime"
+   ],
+   "status": "held"
   },
   "Subaru/VAMPIRES": {
    "bands": {
@@ -130805,13 +132971,21 @@
     },
     "Subaru/VAMPIRES.Halpha_old": {
      "capture": "20261028013825",
-     "njm": {}
+     "njm": {
+      "Subaru/VAMPIRES/Halpha_old": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     }
    },
-   "held_ids": 0,
+   "held_ids": 1,
    "ids": 3,
    "njm": [],
-   "status": "not held"
+   "status": "partial"
   },
   "Swift/UVOT": {
    "bands": {
@@ -132739,7 +134913,7 @@
       "TESS/TESS/Red_2018": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -134467,7 +136641,15 @@
     },
     "TNT/ULTRASPEC.Ha_broad_noatm": {
      "capture": "20261027194755",
-     "njm": {}
+     "njm": {
+      "TNT/ULTRASPEC/Ha_broad_noatm": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "TNT/ULTRASPEC.Ha_narrow": {
      "capture": "20261028014731",
@@ -134483,7 +136665,15 @@
     },
     "TNT/ULTRASPEC.Ha_narrow_filter": {
      "capture": "20261027194758",
-     "njm": {}
+     "njm": {
+      "TNT/ULTRASPEC/Ha_narrow_filter": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "TNT/ULTRASPEC.Ha_narrow_noatm": {
      "capture": "20261028014733",
@@ -134559,7 +136749,15 @@
     },
     "TNT/ULTRASPEC.N86_noatm": {
      "capture": "20261027194804",
-     "njm": {}
+     "njm": {
+      "TNT/ULTRASPEC/N86_noatm": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "TNT/ULTRASPEC.NaI": {
      "capture": "20261027194807",
@@ -134851,7 +137049,15 @@
     },
     "TNT/ULTRASPEC.rcont": {
      "capture": "20261027194842",
-     "njm": {}
+     "njm": {
+      "TNT/ULTRASPEC/rcont": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "TNT/ULTRASPEC.rcont_filter": {
      "capture": "20261028014803",
@@ -134950,10 +137156,12 @@
      }
     }
    },
-   "held_ids": 41,
+   "held_ids": 45,
    "ids": 45,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "TNT/ULTRASPEC"
+   ],
+   "status": "held"
   },
   "TRMM/CERES": {
    "bands": {
@@ -139962,11 +142170,27 @@
    "bands": {
     "WIYN/Hydra.BHarris_1": {
      "capture": "20261027195124",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/BHarris_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.BHarris_2": {
      "capture": "20261027195126",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/BHarris_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.BTek1": {
      "capture": "20261028015958",
@@ -140018,11 +142242,27 @@
     },
     "WIYN/Hydra.Ca_1": {
      "capture": "20261027195133",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/Ca_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.Ca_2": {
      "capture": "20261028020003",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/Ca_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.DDO51": {
      "capture": "20261027195136",
@@ -140038,11 +142278,27 @@
     },
     "WIYN/Hydra.DDO51_0": {
      "capture": "20261028020005",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/DDO51_0": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.DDO51_1": {
      "capture": "20261027195138",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/DDO51_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.Halpha": {
      "capture": "20261028020008",
@@ -140130,11 +142386,27 @@
     },
     "WIYN/Hydra.MWash_0": {
      "capture": "20261028020014",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/MWash_0": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.MWash_1": {
      "capture": "20261028020017",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/MWash_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.RGunn_3": {
      "capture": "20261028020019",
@@ -140210,23 +142482,63 @@
     },
     "WIYN/Hydra.UliqTek_2a": {
      "capture": "20261028020024",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/UliqTek_2a": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.UliqTek_2b": {
      "capture": "20261028020026",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/UliqTek_2b": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.UliqTek_3": {
      "capture": "20261028020029",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/UliqTek_3": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.Uliq_1": {
      "capture": "20261028020031",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/Uliq_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.Uliq_2": {
      "capture": "20261028020033",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/Uliq_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.V": {
      "capture": "20261027195158",
@@ -140278,23 +142590,63 @@
     },
     "WIYN/Hydra.gGunn_T_0": {
      "capture": "20261028020042",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/gGunn_T_0": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.gGunn_T_1": {
      "capture": "20261028020045",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/gGunn_T_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.gSDSS_1": {
      "capture": "20261028020047",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/gSDSS_1": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.gSDSS_2": {
      "capture": "20261028020049",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/gSDSS_2": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.iSDSS": {
      "capture": "20261028020051",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/iSDSS": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.rGunn": {
      "capture": "20261028020054",
@@ -140310,15 +142662,39 @@
     },
     "WIYN/Hydra.rGunn_T": {
      "capture": "20261027195200",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/rGunn_T": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.rSDSS": {
      "capture": "20261028020056",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/rSDSS": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.vStrom": {
      "capture": "20261027195203",
-     "njm": {}
+     "njm": {
+      "WIYN/Hydra/vStrom": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
     },
     "WIYN/Hydra.yStrom": {
      "capture": "20261027195205",
@@ -140333,10 +142709,12 @@
      }
     }
    },
-   "held_ids": 24,
+   "held_ids": 45,
    "ids": 45,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "WIYN/Hydra"
+   ],
+   "status": "held"
   },
   "WIYN/NESSI": {
    "bands": {

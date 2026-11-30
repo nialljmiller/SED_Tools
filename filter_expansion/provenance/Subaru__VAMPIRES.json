@@ -9,6 +9,10 @@
   "Cont": {
    "cleaning": "Wavelengths were in nm although the header (as SVO's record) declared Angstrom; multiplied by 10 to Angstrom (Uyama et al. 2020, JATIS 6, 045004 (arXiv:2008.10780), the curve's source: VAMPIRES continuum filter at 647.68 nm, width 2.05 nm; Nill, 24 Nov 2026).",
    "sources": "https://arxiv.org/abs/2008.10780"
+  },
+  "Halpha_old": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Subaru/VAMPIRES.Halpha_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Subaru/VAMPIRES.Halpha_old as archived on 2026-10-28 | https://ui.adsabs.harvard.edu/abs/2020JATIS...6d5004U/abstract",
+   "cleaning": "SVO's record Subaru/VAMPIRES.Halpha_old as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/Subaru_VAMPIRES.Halpha_old__fps_votable__20261028013825.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
   }
  }
 }

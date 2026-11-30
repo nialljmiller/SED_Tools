@@ -1,0 +1,102 @@
+{
+ "facility": "Paranal",
+ "instrument": "SPHERE",
+ "bands": {
+  "IRDIS_D_J23_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Paranal/SPHERE.IRDIS_D_J23_2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Paranal/SPHERE.IRDIS_D_J23_2 as archived on 2026-10-28 | https://www.eso.org/sci/facilities/paranal/instruments/sphere/inst/filters.html",
+   "cleaning": "SVO's record Paranal/SPHERE.IRDIS_D_J23_2 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/Paranal_SPHERE.IRDIS_D_J23_2__fps_votable__20261028011455.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IRDIS_D_J23_3": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Paranal/SPHERE.IRDIS_D_J23_3 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Paranal/SPHERE.IRDIS_D_J23_3 as archived on 2026-10-28 | https://www.eso.org/sci/facilities/paranal/instruments/sphere/inst/filters.html",
+   "cleaning": "SVO's record Paranal/SPHERE.IRDIS_D_J23_3 as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/Paranal_SPHERE.IRDIS_D_J23_3__fps_votable__20261028011457.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IRDIS_D_ND_H23_2": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/IRDIS/D_ND_H23_H2, served as SVO's Paranal/SPHERE.IRDIS_D_ND-H23_2: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "IRDIS_D_ND_H23_3": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/IRDIS/D_ND_H23_H3, served as SVO's Paranal/SPHERE.IRDIS_D_ND-H23_3: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_730_NB": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/730_NB, served as SVO's Paranal/SPHERE.ZIMPOL_730_NB: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_B_Ha": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/B_Ha, served as SVO's Paranal/SPHERE.ZIMPOL_B_Ha: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_CH4_727": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/CH4_727, served as SVO's Paranal/SPHERE.ZIMPOL_CH4_727: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_Cnt748": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/Cnt748, served as SVO's Paranal/SPHERE.ZIMPOL_Cnt748: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_Cnt820": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/Cnt820, served as SVO's Paranal/SPHERE.ZIMPOL_Cnt820: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_Cnt_Ha": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/Cnt_Ha, served as SVO's Paranal/SPHERE.ZIMPOL_Cnt_Ha: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_HeI": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/HeI, served as SVO's Paranal/SPHERE.ZIMPOL_HeI: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_I_L": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/I_L, served as SVO's Paranal/SPHERE.ZIMPOL_I_L: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_I_PRIM": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/I_PRIM, served as SVO's Paranal/SPHERE.ZIMPOL_I_PRIM: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_KI": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/KI, served as SVO's Paranal/SPHERE.ZIMPOL_KI: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_N_Ha": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/N_Ha, served as SVO's Paranal/SPHERE.ZIMPOL_N_Ha: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_N_I": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/N_I, served as SVO's Paranal/SPHERE.ZIMPOL_N_I: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_N_R": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/N_R, served as SVO's Paranal/SPHERE.ZIMPOL_N_R: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_OI_630": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/OI_630, served as SVO's Paranal/SPHERE.ZIMPOL_OI_630: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_R_PRIM": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/R_PRIM, served as SVO's Paranal/SPHERE.ZIMPOL_R_PRIM: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_TiO_717": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/TiO_717, served as SVO's Paranal/SPHERE.ZIMPOL_TiO_717: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_V": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/V, served as SVO's Paranal/SPHERE.ZIMPOL_V: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_VBB": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/VBB, served as SVO's Paranal/SPHERE.ZIMPOL_VBB: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_V_L": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/V_L, served as SVO's Paranal/SPHERE.ZIMPOL_V_L: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ZIMPOL_V_S": {
+   "sources": "",
+   "cleaning": "The same curve as NJM's SPHERE/ZIMPOL/V_S, served as SVO's Paranal/SPHERE.ZIMPOL_V_S: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

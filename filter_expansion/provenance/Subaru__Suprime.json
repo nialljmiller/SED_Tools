@@ -1,0 +1,42 @@
+{
+ "facility": "Subaru",
+ "instrument": "Suprime",
+ "bands": {
+  "B_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/B.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/B, served as SVO's Subaru/Suprime.B_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ic_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/I.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/Ic, served as SVO's Subaru/Suprime.Ic_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Rc_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/R.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/Rc, served as SVO's Subaru/Suprime.Rc_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "V_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/V.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/V, served as SVO's Subaru/Suprime.V_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Y_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/Y.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/Y, served as SVO's Subaru/Suprime.Y_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "g_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/g.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/g, served as SVO's Subaru/Suprime.g_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "i_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/i.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/i, served as SVO's Subaru/Suprime.i_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "r_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/r.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/r, served as SVO's Subaru/Suprime.r_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "z_filter": {
+   "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/z.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
+   "cleaning": "The same curve as NJM's Subaru/SuprimeCam/z, served as SVO's Subaru/Suprime.z_filter: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

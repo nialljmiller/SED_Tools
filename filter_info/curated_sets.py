@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from sed_tools.filters.curve_metadata import read_filter_header
-from sed_tools.filters.manifest import (FILTER, InstrumentManifest, parse_components, recipe_name,
+from sed_tools.filters.manifest import (FILTER, InstrumentManifest, index_listing, parse_components, recipe_name,
                                         write_filter_index)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,10 +42,19 @@ def _manifest(set_dir, added, archived, roles):
     if path.is_file():
         data = json.loads(path.read_text())
     else:
-        listed = [p.stem for p in sorted(set_dir.glob("*.dat")) if p.stem not in archived]
+        index = index_listing(set_dir)
+        stems = [p.stem for p in sorted(set_dir.glob("*.dat"))]
+        listed = [Path(n).stem for n in index] if index is not None else stems
+        listed = [b for b in listed if (set_dir / f"{b}.dat").is_file() and b not in archived]
         headers = {b: read_filter_header(set_dir / f"{b}.dat") for b in listed}
         InstrumentManifest.from_headers(set_dir.parent.name, set_dir.name, headers).save(set_dir)
         data = json.loads(path.read_text())
+        for b in stems:  # curves the index leaves out stay out of it: archived bands
+            if b not in listed and b not in added:
+                h = read_filter_header(set_dir / f"{b}.dat")
+                data.setdefault("archived_bands", {})[b] = {
+                    "detector_type": h.get("DetectorType"), "detector_type_source": h.get("DetectorTypeSource"),
+                    "published": recipe_name(parse_components(h.get("Components"))) if h.get("Components") else None}
     for band in added:
         h = read_filter_header(set_dir / f"{band}.dat")
         recipe = recipe_name(parse_components(h.get("Components")))

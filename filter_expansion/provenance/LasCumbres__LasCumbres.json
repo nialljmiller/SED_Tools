@@ -1,0 +1,42 @@
+{
+ "facility": "LasCumbres",
+ "instrument": "LasCumbres",
+ "bands": {
+  "Bessel_B": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-bx-004.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/B, served as SVO's LasCumbres/LasCumbres.Bessel_B: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Bessel_I": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-ix-023.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/I, served as SVO's LasCumbres/LasCumbres.Bessel_I: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Bessel_R": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-rx-007.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/R, served as SVO's LasCumbres/LasCumbres.Bessel_R: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Bessel_V": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-vx-022.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/V, served as SVO's LasCumbres/LasCumbres.Bessel_V: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "PS_y": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#PSTR-YX-avg.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/Y, served as SVO's LasCumbres/LasCumbres.PS_y: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "PS_z": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#PSTR-ZS-avg.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/zs, served as SVO's LasCumbres/LasCumbres.PS_z: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "SDSS_gp": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.gp.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/gp, served as SVO's LasCumbres/LasCumbres.SDSS_gp: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "SDSS_ip": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.ip.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/ip, served as SVO's LasCumbres/LasCumbres.SDSS_ip: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "SDSS_rp": {
+   "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.rp.txt | https://lco.global/observatory/instruments/filters/",
+   "cleaning": "The same curve as NJM's LasCumbres/Spectral/rp, served as SVO's LasCumbres/LasCumbres.SDSS_rp: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "facility": "MKO",
+ "instrument": "NSFCam",
+ "bands": {
+  "Co": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=IRTF/NSFCam.CO | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record IRTF/NSFCam.CO retrieved from the SVO Filter Profile Service on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/CO_inband, served as SVO's MKO/NSFCam.Co: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Cont": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.Cont | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.Cont as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record MKO/NSFCam.Cont as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.Cont__fps_votable__20261027192142.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Cont_blk": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.Cont_blk | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.Cont_blk as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record MKO/NSFCam.Cont_blk as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.Cont_blk__fps_votable__20261027192145.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "H": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_hmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/HMK, served as SVO's MKO/NSFCam.H: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "J": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_jmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/JMK, served as SVO's MKO/NSFCam.J: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "K": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_kmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/KMK, served as SVO's MKO/NSFCam.K: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Kp": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_kpmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/KPMK, served as SVO's MKO/NSFCam.Kp: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ks": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_ksmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/KSMK, served as SVO's MKO/NSFCam.Ks: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "L": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.L | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.L as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record MKO/NSFCam.L as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.L__fps_votable__20261027192158.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Lp": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_lpmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/LPMK, served as SVO's MKO/NSFCam.Lp: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "M": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.M | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.M as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record MKO/NSFCam.M as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.M__fps_votable__20261027192201.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Mp": {
+   "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_mpmk_trans.dat",
+   "cleaning": "The same curve as NJM's IRTF/NSFCam/MPMK, served as SVO's MKO/NSFCam.Mp: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Pab_blk": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=MKO/NSFCam.Pab_blk | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record MKO/NSFCam.Pab_blk as archived on 2026-10-27 | http://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
+   "cleaning": "SVO's record MKO/NSFCam.Pab_blk as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/MKO_NSFCam.Pab_blk__fps_votable__20261027192205.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "facility": "Giotto",
+ "instrument": "HMC",
+ "bands": {
+  "C12_fil": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Giotto/HMC.C12_fil | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Giotto/HMC.C12_fil as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/1986ehac....2..347K/abstract",
+   "cleaning": "SVO's record Giotto/HMC.C12_fil as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Giotto_HMC.C12_fil__fps_votable__20261027190927.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

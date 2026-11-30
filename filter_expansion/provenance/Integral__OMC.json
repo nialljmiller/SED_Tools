@@ -1,0 +1,10 @@
+{
+ "facility": "Integral",
+ "instrument": "OMC",
+ "bands": {
+  "V": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Integral/OMC.V | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record Integral/OMC.V as archived on 2026-10-27 | https://ui.adsabs.harvard.edu/abs/2003A%26A...411L.269M/abstract",
+   "cleaning": "SVO's record Integral/OMC.V as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/Integral_OMC.V__fps_votable__20261027191347.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

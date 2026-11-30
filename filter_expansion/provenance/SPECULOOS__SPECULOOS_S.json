@@ -1,0 +1,14 @@
+{
+ "facility": "SPECULOOS",
+ "instrument": "SPECULOOS_S",
+ "bands": {
+  "clear_old": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=SPECULOOS/SPECULOOS_S.clear_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record SPECULOOS/SPECULOOS_S.clear_old as archived on 2026-10-28 | https://ui.adsabs.harvard.edu/abs/2018SPIE10700E..1ID",
+   "cleaning": "SVO's record SPECULOOS/SPECULOOS_S.clear_old as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/SPECULOOS_SPECULOOS_S.clear_old__fps_votable__20261028012513.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "iz_old": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=SPECULOOS/SPECULOOS_S.iz_old | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record SPECULOOS/SPECULOOS_S.iz_old as archived on 2026-10-28 | https://ui.adsabs.harvard.edu/abs/2018SPIE10700E..1ID",
+   "cleaning": "SVO's record SPECULOOS/SPECULOOS_S.iz_old as archived on 20261028 (source_evidence/svo-archive/svo-live-2026-10-27-b07-curves/raw/SPECULOOS_SPECULOOS_S.iz_old__fps_votable__20261028012520.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}

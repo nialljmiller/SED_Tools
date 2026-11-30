@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T18:52:47.757756",
+  "generated": "2026-11-30T19:29:06.395005",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -8,7 +8,7 @@
     "total_size_bytes": 110801999002,
     "total_size_human": "103.19 GB",
     "total_facilities": 228,
-    "total_filters": 12409
+    "total_filters": 12702
   },
   "models": [
     "Husfeld",
@@ -1574,7 +1574,7 @@
           },
           "MODIS": {
             "name": "MODIS",
-            "filter_count": 114,
+            "filter_count": 126,
             "filters": [
               "Band17",
               "Band18",
@@ -1602,6 +1602,7 @@
               "band412",
               "band412_1",
               "band412_10",
+              "band412_2",
               "band412_3",
               "band412_4",
               "band412_5",
@@ -1612,6 +1613,7 @@
               "band443",
               "band443_1",
               "band443_10",
+              "band443_2",
               "band443_3",
               "band443_4",
               "band443_5",
@@ -1623,6 +1625,8 @@
               "band488",
               "band488_1",
               "band488_10",
+              "band488_2",
+              "band488_3",
               "band488_4",
               "band488_5",
               "band488_6",
@@ -1631,6 +1635,9 @@
               "band488_9",
               "band531",
               "band531_1",
+              "band531_10",
+              "band531_2",
+              "band531_3",
               "band531_4",
               "band531_5",
               "band531_6",
@@ -1640,6 +1647,7 @@
               "band551",
               "band551_1",
               "band551_10",
+              "band551_2",
               "band551_3",
               "band551_4",
               "band551_5",
@@ -1652,6 +1660,7 @@
               "band667",
               "band667_1",
               "band667_10",
+              "band667_2",
               "band667_3",
               "band667_4",
               "band667_5",
@@ -1662,6 +1671,7 @@
               "band678",
               "band678_1",
               "band678_10",
+              "band678_2",
               "band678_3",
               "band678_4",
               "band678_5",
@@ -1672,6 +1682,7 @@
               "band748",
               "band748_1",
               "band748_10",
+              "band748_2",
               "band748_3",
               "band748_4",
               "band748_5",
@@ -1683,6 +1694,7 @@
               "band869",
               "band869_1",
               "band869_10",
+              "band869_2",
               "band869_3",
               "band869_4",
               "band869_5",
@@ -1693,17 +1705,17 @@
             ],
             "published_paths": {
               "filter+optics+qe": 36,
-              "unspecified": 78
+              "unspecified": 90
             },
             "detector_types": {
-              "energy": 114
+              "energy": 126
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 722655,
-            "size_human": "705.72 KB",
+            "size_bytes": 780423,
+            "size_human": "762.13 KB",
             "description": "Aqua MODIS spectroradiometer band RSRs, incl. per-detector curves",
             "svo_instruments": [
               "Aqua/MODIS"
@@ -1830,22 +1842,24 @@
           },
           "BICEP1": {
             "name": "BICEP1",
-            "filter_count": 1,
+            "filter_count": 3,
             "filters": [
-              "100GHz"
+              "100GHz",
+              "150GHz",
+              "220GHz"
             ],
             "published_paths": {
-              "filter+instrument": 1
+              "filter+instrument": 3
             },
             "detector_types": {
-              "energy": 1
+              "energy": 3
             },
             "separate_components": {},
-            "has_component_manifest": false,
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 18021,
-            "size_human": "17.60 KB",
+            "size_bytes": 33500,
+            "size_human": "32.71 KB",
             "description": "BICEP1 bolometric CMB polarimeter: 100 GHz spectral response",
             "svo_instruments": [
               "BICEP/BICEP1"
@@ -2274,7 +2288,7 @@
         "instruments": {
           "ALHAMBRA": {
             "name": "ALHAMBRA",
-            "filter_count": 100,
+            "filter_count": 123,
             "filters": [
               "A366M",
               "A394M",
@@ -2297,99 +2311,124 @@
               "A921M",
               "A948M",
               "F365W",
+              "F365W_1",
               "F365W_2",
               "F365W_3",
               "F365W_4",
               "F396W",
+              "F396W_1",
               "F396W_2",
               "F396W_3",
               "F396W_4",
               "F427W",
+              "F427W_1",
               "F427W_2",
               "F427W_3",
               "F427W_4",
               "F458W",
+              "F458W_1",
               "F458W_2",
               "F458W_3",
               "F458W_4",
               "F489W",
+              "F489W_1",
               "F489W_2",
               "F489W_3",
               "F489W_4",
               "F520W",
+              "F520W_1",
               "F520W_2",
               "F520W_3",
               "F520W_4",
               "F551W",
+              "F551W_1",
               "F551W_2",
               "F551W_3",
               "F551W_4",
               "F582W",
+              "F582W_1",
               "F582W_2",
               "F582W_3",
               "F582W_4",
               "F613W",
+              "F613W_1",
               "F613W_2",
               "F613W_3",
               "F613W_4",
               "F644W",
+              "F644W_1",
               "F644W_2",
               "F644W_3",
               "F644W_4",
               "F675W",
+              "F675W_1",
               "F675W_2",
               "F675W_3",
               "F675W_4",
               "F706W",
+              "F706W_1",
               "F706W_2",
               "F706W_3",
               "F706W_4",
               "F737W",
+              "F737W_1",
               "F737W_2",
               "F737W_3",
               "F737W_4",
               "F768W",
+              "F768W_1",
               "F768W_2",
               "F768W_3",
               "F768W_4",
               "F799W",
+              "F799W_1",
               "F799W_2",
               "F799W_3",
               "F799W_4",
               "F830W",
+              "F830W_1",
               "F830W_2",
               "F830W_3",
               "F830W_4",
               "F861W",
+              "F861W_1",
               "F861W_2",
               "F861W_3",
               "F861W_4",
               "F892W",
+              "F892W_1",
               "F892W_2",
               "F892W_3",
               "F892W_4",
               "F923W",
+              "F923W_1",
               "F923W_2",
               "F923W_3",
               "F923W_4",
               "F954W",
+              "F954W_1",
               "F954W_2",
               "F954W_3",
-              "F954W_4"
+              "F954W_4",
+              "H",
+              "J",
+              "Ks"
             ],
             "published_paths": {
-              "filter": 80,
+              "filter": 103,
               "filter+instrument+atmosphere": 20
             },
             "detector_types": {
-              "energy": 100
+              "energy": 123
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 103
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 641899,
-            "size_human": "626.85 KB",
+            "size_bytes": 818864,
+            "size_human": "799.67 KB",
             "description": "ALHAMBRA Survey filters, Calar Alto observatory, with quad 2-4 versions",
             "svo_instruments": [
               "CAHA/ALHAMBRA"
@@ -9905,44 +9944,7 @@
           },
           "Imager10": {
             "name": "Imager10",
-            "filter_count": 14,
-            "filters": [
-              "IR2_d1s1",
-              "IR3_d1s1",
-              "IR3_d1s2",
-              "IR4_d1s1",
-              "IR4_d1s2",
-              "IR4_d2s1",
-              "IR4_d2s2",
-              "IR5_d1s1",
-              "IR5_d1s2",
-              "IR5_d2s1",
-              "IR5_d2s2",
-              "VIS_d1",
-              "VIS_d2",
-              "VIS_d3"
-            ],
-            "published_paths": {
-              "filter+instrument": 2,
-              "filter+optics+qe": 12
-            },
-            "detector_types": {
-              "energy": 14
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 428075,
-            "size_human": "418.04 KB",
-            "description": "GOES-10 five-channel Imager, per-detector and scan-side SRFs",
-            "svo_instruments": [
-              "GOES/Imager10"
-            ]
-          },
-          "Imager11": {
-            "name": "Imager11",
-            "filter_count": 18,
+            "filter_count": 22,
             "filters": [
               "IR2_d1s1",
               "IR2_d1s2",
@@ -9961,21 +9963,70 @@
               "VIS_d1",
               "VIS_d2",
               "VIS_d3",
-              "VIS_d4"
+              "VIS_d4",
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
+              "VIS_d8"
             ],
             "published_paths": {
               "filter+instrument": 10,
-              "filter+optics+qe": 8
+              "filter+optics+qe": 12
             },
             "detector_types": {
-              "energy": 18
+              "energy": 22
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 491785,
-            "size_human": "480.26 KB",
+            "size_bytes": 580989,
+            "size_human": "567.37 KB",
+            "description": "GOES-10 five-channel Imager, per-detector and scan-side SRFs",
+            "svo_instruments": [
+              "GOES/Imager10"
+            ]
+          },
+          "Imager11": {
+            "name": "Imager11",
+            "filter_count": 22,
+            "filters": [
+              "IR2_d1s1",
+              "IR2_d1s2",
+              "IR2_d2s1",
+              "IR2_d2s2",
+              "IR3_d1s1",
+              "IR3_d1s2",
+              "IR4_d1s1",
+              "IR4_d1s2",
+              "IR4_d2s1",
+              "IR4_d2s2",
+              "IR5_d1s1",
+              "IR5_d1s2",
+              "IR5_d2s1",
+              "IR5_d2s2",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4",
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
+              "VIS_d8"
+            ],
+            "published_paths": {
+              "filter+instrument": 14,
+              "filter+optics+qe": 8
+            },
+            "detector_types": {
+              "energy": 22
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 524509,
+            "size_human": "512.22 KB",
             "description": "GOES-11 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
               "GOES/Imager11"
@@ -9983,13 +10034,14 @@
           },
           "Imager12": {
             "name": "Imager12",
-            "filter_count": 15,
+            "filter_count": 22,
             "filters": [
               "IR2_d1s1",
               "IR2_d1s2",
               "IR2_d2s1",
               "IR2_d2s2",
               "IR3_d1s1",
+              "IR3_d1s2",
               "IR3_d2s1",
               "IR3_d2s2",
               "IR4_d1s1",
@@ -9999,21 +10051,27 @@
               "IR6_d1s1",
               "IR6_d1s2",
               "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4",
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
               "VIS_d8"
             ],
             "published_paths": {
-              "filter+instrument": 7,
+              "filter+instrument": 14,
               "filter+optics+qe": 8
             },
             "detector_types": {
-              "energy": 15
+              "energy": 22
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 860986,
-            "size_human": "840.81 KB",
+            "size_bytes": 998115,
+            "size_human": "974.72 KB",
             "description": "GOES-12 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
               "GOES/Imager12"
@@ -10021,9 +10079,11 @@
           },
           "Imager13": {
             "name": "Imager13",
-            "filter_count": 20,
+            "filter_count": 27,
             "filters": [
               "IR2_d1s1",
+              "IR2_d1s2",
+              "IR2_d2s1",
               "IR2_d2s2",
               "IR3_d1s1",
               "IR3_d1s2",
@@ -10039,24 +10099,29 @@
               "IR6_d1s2",
               "IR6_d1s2v1",
               "IR6_d1s2v2",
+              "IR6_d1s2v3",
               "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
               "VIS_d4",
               "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
               "VIS_d8"
             ],
             "published_paths": {
-              "filter+instrument": 8,
+              "filter+instrument": 15,
               "filter+optics+qe": 12
             },
             "detector_types": {
-              "energy": 20
+              "energy": 27
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1732894,
-            "size_human": "1.65 MB",
+            "size_bytes": 1973732,
+            "size_human": "1.88 MB",
             "description": "GOES-13 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
               "GOES/Imager13"
@@ -10064,45 +10129,12 @@
           },
           "Imager14": {
             "name": "Imager14",
-            "filter_count": 14,
+            "filter_count": 24,
             "filters": [
               "IR2_d1s1",
-              "IR3_d1s1",
-              "IR3_d1s2",
-              "IR3_d2s1",
-              "IR3_d2s2",
-              "IR4_d1s1",
-              "IR4_d1s2",
-              "IR4_d2s1",
-              "IR4_d2s2",
-              "IR6_d1s1",
-              "IR6_d1s2",
-              "IR6_d2s1",
-              "IR6_d2s2",
-              "VIS_d1"
-            ],
-            "published_paths": {
-              "filter+optics+qe": 14
-            },
-            "detector_types": {
-              "energy": 14
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 2245095,
-            "size_human": "2.14 MB",
-            "description": "GOES-14 five-channel Imager, per-detector and scan-side SRFs",
-            "svo_instruments": [
-              "GOES/Imager14"
-            ]
-          },
-          "Imager15": {
-            "name": "Imager15",
-            "filter_count": 15,
-            "filters": [
-              "IR2_d1s1",
+              "IR2_d1s2",
+              "IR2_d2s1",
+              "IR2_d2s2",
               "IR3_d1s1",
               "IR3_d1s2",
               "IR3_d2s1",
@@ -10116,21 +10148,74 @@
               "IR6_d2s1",
               "IR6_d2s2",
               "VIS_d1",
-              "VIS_d4"
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4",
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
+              "VIS_d8"
             ],
             "published_paths": {
-              "filter+instrument": 1,
+              "filter+instrument": 10,
               "filter+optics+qe": 14
             },
             "detector_types": {
-              "energy": 15
+              "energy": 24
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2021213,
-            "size_human": "1.93 MB",
+            "size_bytes": 2583205,
+            "size_human": "2.46 MB",
+            "description": "GOES-14 five-channel Imager, per-detector and scan-side SRFs",
+            "svo_instruments": [
+              "GOES/Imager14"
+            ]
+          },
+          "Imager15": {
+            "name": "Imager15",
+            "filter_count": 24,
+            "filters": [
+              "IR2_d1s1",
+              "IR2_d1s2",
+              "IR2_d2s1",
+              "IR2_d2s2",
+              "IR3_d1s1",
+              "IR3_d1s2",
+              "IR3_d2s1",
+              "IR3_d2s2",
+              "IR4_d1s1",
+              "IR4_d1s2",
+              "IR4_d2s1",
+              "IR4_d2s2",
+              "IR6_d1s1",
+              "IR6_d1s2",
+              "IR6_d2s1",
+              "IR6_d2s2",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4",
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
+              "VIS_d8"
+            ],
+            "published_paths": {
+              "filter+instrument": 10,
+              "filter+optics+qe": 14
+            },
+            "detector_types": {
+              "energy": 24
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 2334611,
+            "size_human": "2.23 MB",
             "description": "GOES-15 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
               "GOES/Imager15"
@@ -10182,7 +10267,7 @@
           },
           "Imager9": {
             "name": "Imager9",
-            "filter_count": 18,
+            "filter_count": 22,
             "filters": [
               "IR2_d1s1",
               "IR2_d1s2",
@@ -10199,23 +10284,27 @@
               "IR5_d2s1",
               "IR5_d2s2",
               "VIS_d1",
+              "VIS_d2",
               "VIS_d3",
               "VIS_d4",
-              "VIS_d7"
+              "VIS_d5",
+              "VIS_d6",
+              "VIS_d7",
+              "VIS_d8"
             ],
             "published_paths": {
-              "filter+instrument": 6,
+              "filter+instrument": 10,
               "filter+optics+qe": 12
             },
             "detector_types": {
-              "energy": 18
+              "energy": 22
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 726113,
-            "size_human": "709.09 KB",
+            "size_bytes": 760653,
+            "size_human": "742.83 KB",
             "description": "GOES-9 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
               "GOES/Imager9"
@@ -10223,7 +10312,7 @@
           },
           "Sounder10": {
             "name": "Sounder10",
-            "filter_count": 73,
+            "filter_count": 76,
             "filters": [
               "IR10_d1",
               "IR10_d2",
@@ -10242,6 +10331,7 @@
               "IR13_d3",
               "IR13_d4",
               "IR14_d1",
+              "IR14_d2",
               "IR14_d3",
               "IR14_d4",
               "IR15_d1",
@@ -10297,21 +10387,23 @@
               "IR9_d3",
               "IR9_d4",
               "VIS_d1",
-              "VIS_d3"
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
             ],
             "published_paths": {
-              "filter+instrument": 6,
+              "filter+instrument": 9,
               "filter+optics+qe": 67
             },
             "detector_types": {
-              "energy": 73
+              "energy": 76
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1983178,
-            "size_human": "1.89 MB",
+            "size_bytes": 2009015,
+            "size_human": "1.92 MB",
             "description": "GOES-10 19-channel Sounder, per-detector SRFs",
             "svo_instruments": [
               "GOES/Sounder10"
@@ -10319,189 +10411,7 @@
           },
           "Sounder11": {
             "name": "Sounder11",
-            "filter_count": 69,
-            "filters": [
-              "IR10_d1",
-              "IR10_d2",
-              "IR10_d3",
-              "IR10_d4",
-              "IR11_d1",
-              "IR11_d2",
-              "IR11_d3",
-              "IR11_d4",
-              "IR12_d1",
-              "IR12_d2",
-              "IR12_d3",
-              "IR12_d4",
-              "IR13_d1",
-              "IR13_d2",
-              "IR13_d3",
-              "IR13_d4",
-              "IR14_d1",
-              "IR14_d3",
-              "IR15_d1",
-              "IR15_d2",
-              "IR15_d3",
-              "IR16_d1",
-              "IR16_d2",
-              "IR16_d3",
-              "IR16_d4",
-              "IR17_d1",
-              "IR17_d2",
-              "IR17_d3",
-              "IR17_d4",
-              "IR18_d1",
-              "IR18_d2",
-              "IR18_d3",
-              "IR1_d1",
-              "IR1_d2",
-              "IR1_d3",
-              "IR1_d4",
-              "IR2_d1",
-              "IR2_d2",
-              "IR2_d3",
-              "IR2_d4",
-              "IR3_d1",
-              "IR3_d2",
-              "IR3_d3",
-              "IR3_d4",
-              "IR4_d1",
-              "IR4_d2",
-              "IR4_d3",
-              "IR4_d4",
-              "IR5_d1",
-              "IR5_d2",
-              "IR5_d3",
-              "IR5_d4",
-              "IR6_d1",
-              "IR6_d2",
-              "IR6_d3",
-              "IR6_d4",
-              "IR7_d1",
-              "IR7_d2",
-              "IR7_d3",
-              "IR7_d4",
-              "IR8_d1",
-              "IR8_d2",
-              "IR8_d3",
-              "IR8_d4",
-              "IR9_d1",
-              "IR9_d2",
-              "IR9_d3",
-              "IR9_d4",
-              "VIS_d1"
-            ],
-            "published_paths": {
-              "filter+instrument": 8,
-              "filter+optics+qe": 61
-            },
-            "detector_types": {
-              "energy": 69
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 1632509,
-            "size_human": "1.56 MB",
-            "description": "GOES-11 19-channel Sounder, per-detector SRFs",
-            "svo_instruments": [
-              "GOES/Sounder11"
-            ]
-          },
-          "Sounder12": {
-            "name": "Sounder12",
-            "filter_count": 67,
-            "filters": [
-              "IR10_d1",
-              "IR10_d2",
-              "IR10_d3",
-              "IR10_d4",
-              "IR11_d1",
-              "IR11_d2",
-              "IR11_d3",
-              "IR11_d4",
-              "IR12_d1",
-              "IR12_d2",
-              "IR12_d3",
-              "IR12_d4",
-              "IR13_d1",
-              "IR13_d2",
-              "IR13_d3",
-              "IR13_d4",
-              "IR14_d1",
-              "IR14_d2",
-              "IR15_d1",
-              "IR15_d2",
-              "IR15_d3",
-              "IR15_d4",
-              "IR16_d1",
-              "IR16_d2",
-              "IR16_d3",
-              "IR16_d4",
-              "IR17_d1",
-              "IR17_d2",
-              "IR18_d1",
-              "IR18_d2",
-              "IR1_d1",
-              "IR1_d2",
-              "IR1_d3",
-              "IR1_d4",
-              "IR2_d1",
-              "IR2_d2",
-              "IR2_d3",
-              "IR2_d4",
-              "IR3_d1",
-              "IR3_d2",
-              "IR3_d3",
-              "IR3_d4",
-              "IR4_d1",
-              "IR4_d2",
-              "IR4_d3",
-              "IR4_d4",
-              "IR5_d1",
-              "IR5_d2",
-              "IR5_d3",
-              "IR5_d4",
-              "IR6_d1",
-              "IR6_d2",
-              "IR6_d3",
-              "IR6_d4",
-              "IR7_d1",
-              "IR7_d2",
-              "IR7_d3",
-              "IR7_d4",
-              "IR8_d1",
-              "IR8_d2",
-              "IR8_d3",
-              "IR8_d4",
-              "IR9_d1",
-              "IR9_d2",
-              "IR9_d3",
-              "IR9_d4",
-              "VIS_d1"
-            ],
-            "published_paths": {
-              "filter+instrument": 6,
-              "filter+optics+qe": 61
-            },
-            "detector_types": {
-              "energy": 67
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 1619267,
-            "size_human": "1.54 MB",
-            "description": "GOES-12 19-channel Sounder, per-detector SRFs",
-            "svo_instruments": [
-              "GOES/Sounder12"
-            ]
-          },
-          "Sounder13": {
-            "name": "Sounder13",
-            "filter_count": 73,
+            "filter_count": 76,
             "filters": [
               "IR10_d1",
               "IR10_d2",
@@ -10522,6 +10432,7 @@
               "IR14_d1",
               "IR14_d2",
               "IR14_d3",
+              "IR14_d4",
               "IR15_d1",
               "IR15_d2",
               "IR15_d3",
@@ -10575,29 +10486,31 @@
               "IR9_d3",
               "IR9_d4",
               "VIS_d1",
-              "VIS_d3"
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
             ],
             "published_paths": {
-              "filter+instrument": 6,
-              "filter+optics+qe": 67
+              "filter+instrument": 15,
+              "filter+optics+qe": 61
             },
             "detector_types": {
-              "energy": 73
+              "energy": 76
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2108789,
-            "size_human": "2.01 MB",
-            "description": "GOES-13 19-channel Sounder, per-detector SRFs",
+            "size_bytes": 1735677,
+            "size_human": "1.66 MB",
+            "description": "GOES-11 19-channel Sounder, per-detector SRFs",
             "svo_instruments": [
-              "GOES/Sounder13"
+              "GOES/Sounder11"
             ]
           },
-          "Sounder14": {
-            "name": "Sounder14",
-            "filter_count": 67,
+          "Sounder12": {
+            "name": "Sounder12",
+            "filter_count": 76,
             "filters": [
               "IR10_d1",
               "IR10_d2",
@@ -10617,95 +10530,8 @@
               "IR13_d4",
               "IR14_d1",
               "IR14_d2",
-              "IR15_d1",
-              "IR15_d2",
-              "IR15_d3",
-              "IR15_d4",
-              "IR16_d1",
-              "IR16_d2",
-              "IR17_d1",
-              "IR17_d2",
-              "IR17_d3",
-              "IR17_d4",
-              "IR18_d1",
-              "IR18_d2",
-              "IR1_d1",
-              "IR1_d2",
-              "IR1_d3",
-              "IR1_d4",
-              "IR2_d1",
-              "IR2_d2",
-              "IR2_d3",
-              "IR2_d4",
-              "IR3_d1",
-              "IR3_d2",
-              "IR3_d3",
-              "IR3_d4",
-              "IR4_d1",
-              "IR4_d2",
-              "IR4_d3",
-              "IR4_d4",
-              "IR5_d1",
-              "IR5_d2",
-              "IR5_d3",
-              "IR5_d4",
-              "IR6_d1",
-              "IR6_d2",
-              "IR6_d3",
-              "IR6_d4",
-              "IR7_d1",
-              "IR7_d2",
-              "IR7_d3",
-              "IR7_d4",
-              "IR8_d1",
-              "IR8_d2",
-              "IR8_d3",
-              "IR8_d4",
-              "IR9_d1",
-              "IR9_d2",
-              "IR9_d3",
-              "IR9_d4",
-              "VIS_d1"
-            ],
-            "published_paths": {
-              "filter+instrument": 6,
-              "filter+optics+qe": 61
-            },
-            "detector_types": {
-              "energy": 67
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 1798560,
-            "size_human": "1.72 MB",
-            "description": "GOES-14 19-channel Sounder, per-detector SRFs",
-            "svo_instruments": [
-              "GOES/Sounder14"
-            ]
-          },
-          "Sounder15": {
-            "name": "Sounder15",
-            "filter_count": 68,
-            "filters": [
-              "IR10_d1",
-              "IR10_d2",
-              "IR10_d3",
-              "IR10_d4",
-              "IR11_d1",
-              "IR11_d2",
-              "IR11_d3",
-              "IR11_d4",
-              "IR12_d1",
-              "IR12_d2",
-              "IR12_d3",
-              "IR12_d4",
-              "IR13_d1",
-              "IR13_d2",
-              "IR13_d3",
-              "IR14_d1",
               "IR14_d3",
+              "IR14_d4",
               "IR15_d1",
               "IR15_d2",
               "IR15_d3",
@@ -10713,11 +10539,13 @@
               "IR16_d1",
               "IR16_d2",
               "IR16_d3",
+              "IR16_d4",
               "IR17_d1",
               "IR17_d2",
               "IR17_d3",
               "IR17_d4",
               "IR18_d1",
+              "IR18_d2",
               "IR18_d3",
               "IR18_d4",
               "IR1_d1",
@@ -10756,29 +10584,32 @@
               "IR9_d2",
               "IR9_d3",
               "IR9_d4",
-              "VIS_d1"
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
             ],
             "published_paths": {
-              "filter+instrument": 7,
+              "filter+instrument": 15,
               "filter+optics+qe": 61
             },
             "detector_types": {
-              "energy": 68
+              "energy": 76
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1879896,
-            "size_human": "1.79 MB",
-            "description": "GOES-15 19-channel Sounder, per-detector SRFs",
+            "size_bytes": 1795415,
+            "size_human": "1.71 MB",
+            "description": "GOES-12 19-channel Sounder, per-detector SRFs",
             "svo_instruments": [
-              "GOES/Sounder15"
+              "GOES/Sounder12"
             ]
           },
-          "Sounder8": {
-            "name": "Sounder8",
-            "filter_count": 68,
+          "Sounder13": {
+            "name": "Sounder13",
+            "filter_count": 76,
             "filters": [
               "IR10_d1",
               "IR10_d2",
@@ -10797,6 +10628,9 @@
               "IR13_d3",
               "IR13_d4",
               "IR14_d1",
+              "IR14_d2",
+              "IR14_d3",
+              "IR14_d4",
               "IR15_d1",
               "IR15_d2",
               "IR15_d3",
@@ -10809,85 +10643,6 @@
               "IR17_d2",
               "IR17_d3",
               "IR17_d4",
-              "IR18_d1",
-              "IR18_d4",
-              "IR1_d1",
-              "IR1_d2",
-              "IR1_d3",
-              "IR1_d4",
-              "IR2_d1",
-              "IR2_d2",
-              "IR2_d3",
-              "IR2_d4",
-              "IR3_d1",
-              "IR3_d2",
-              "IR3_d3",
-              "IR3_d4",
-              "IR4_d1",
-              "IR4_d2",
-              "IR4_d3",
-              "IR4_d4",
-              "IR5_d1",
-              "IR5_d2",
-              "IR5_d3",
-              "IR5_d4",
-              "IR6_d1",
-              "IR6_d2",
-              "IR6_d3",
-              "IR6_d4",
-              "IR7_d1",
-              "IR7_d2",
-              "IR7_d3",
-              "IR7_d4",
-              "IR8_d1",
-              "IR8_d2",
-              "IR8_d3",
-              "IR8_d4",
-              "IR9_d1",
-              "IR9_d2",
-              "IR9_d3",
-              "IR9_d4",
-              "VIS_d1"
-            ],
-            "published_paths": {
-              "filter+instrument": 13,
-              "filter+optics+qe": 55
-            },
-            "detector_types": {
-              "energy": 68
-            },
-            "separate_components": {},
-            "has_component_manifest": true,
-            "properties": "properties.json",
-            "info": "info.json",
-            "size_bytes": 2380505,
-            "size_human": "2.27 MB",
-            "description": "GOES-8 19-channel Sounder, per-detector SRFs",
-            "svo_instruments": [
-              "GOES/Sounder8"
-            ]
-          },
-          "Sounder9": {
-            "name": "Sounder9",
-            "filter_count": 58,
-            "filters": [
-              "IR10_d1",
-              "IR10_d2",
-              "IR10_d3",
-              "IR10_d4",
-              "IR11_d1",
-              "IR11_d2",
-              "IR11_d3",
-              "IR11_d4",
-              "IR12_d1",
-              "IR12_d2",
-              "IR12_d3",
-              "IR12_d4",
-              "IR13_d1",
-              "IR14_d1",
-              "IR15_d1",
-              "IR16_d1",
-              "IR17_d1",
               "IR18_d1",
               "IR18_d2",
               "IR18_d3",
@@ -10928,21 +10683,420 @@
               "IR9_d2",
               "IR9_d3",
               "IR9_d4",
-              "VIS_d1"
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
             ],
             "published_paths": {
-              "filter+instrument": 3,
-              "filter+optics+qe": 55
+              "filter+instrument": 9,
+              "filter+optics+qe": 67
             },
             "detector_types": {
-              "energy": 58
+              "energy": 76
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1489937,
-            "size_human": "1.42 MB",
+            "size_bytes": 2133034,
+            "size_human": "2.03 MB",
+            "description": "GOES-13 19-channel Sounder, per-detector SRFs",
+            "svo_instruments": [
+              "GOES/Sounder13"
+            ]
+          },
+          "Sounder14": {
+            "name": "Sounder14",
+            "filter_count": 76,
+            "filters": [
+              "IR10_d1",
+              "IR10_d2",
+              "IR10_d3",
+              "IR10_d4",
+              "IR11_d1",
+              "IR11_d2",
+              "IR11_d3",
+              "IR11_d4",
+              "IR12_d1",
+              "IR12_d2",
+              "IR12_d3",
+              "IR12_d4",
+              "IR13_d1",
+              "IR13_d2",
+              "IR13_d3",
+              "IR13_d4",
+              "IR14_d1",
+              "IR14_d2",
+              "IR14_d3",
+              "IR14_d4",
+              "IR15_d1",
+              "IR15_d2",
+              "IR15_d3",
+              "IR15_d4",
+              "IR16_d1",
+              "IR16_d2",
+              "IR16_d3",
+              "IR16_d4",
+              "IR17_d1",
+              "IR17_d2",
+              "IR17_d3",
+              "IR17_d4",
+              "IR18_d1",
+              "IR18_d2",
+              "IR18_d3",
+              "IR18_d4",
+              "IR1_d1",
+              "IR1_d2",
+              "IR1_d3",
+              "IR1_d4",
+              "IR2_d1",
+              "IR2_d2",
+              "IR2_d3",
+              "IR2_d4",
+              "IR3_d1",
+              "IR3_d2",
+              "IR3_d3",
+              "IR3_d4",
+              "IR4_d1",
+              "IR4_d2",
+              "IR4_d3",
+              "IR4_d4",
+              "IR5_d1",
+              "IR5_d2",
+              "IR5_d3",
+              "IR5_d4",
+              "IR6_d1",
+              "IR6_d2",
+              "IR6_d3",
+              "IR6_d4",
+              "IR7_d1",
+              "IR7_d2",
+              "IR7_d3",
+              "IR7_d4",
+              "IR8_d1",
+              "IR8_d2",
+              "IR8_d3",
+              "IR8_d4",
+              "IR9_d1",
+              "IR9_d2",
+              "IR9_d3",
+              "IR9_d4",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
+            ],
+            "published_paths": {
+              "filter+instrument": 15,
+              "filter+optics+qe": 61
+            },
+            "detector_types": {
+              "energy": 76
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 2001741,
+            "size_human": "1.91 MB",
+            "description": "GOES-14 19-channel Sounder, per-detector SRFs",
+            "svo_instruments": [
+              "GOES/Sounder14"
+            ]
+          },
+          "Sounder15": {
+            "name": "Sounder15",
+            "filter_count": 76,
+            "filters": [
+              "IR10_d1",
+              "IR10_d2",
+              "IR10_d3",
+              "IR10_d4",
+              "IR11_d1",
+              "IR11_d2",
+              "IR11_d3",
+              "IR11_d4",
+              "IR12_d1",
+              "IR12_d2",
+              "IR12_d3",
+              "IR12_d4",
+              "IR13_d1",
+              "IR13_d2",
+              "IR13_d3",
+              "IR13_d4",
+              "IR14_d1",
+              "IR14_d2",
+              "IR14_d3",
+              "IR14_d4",
+              "IR15_d1",
+              "IR15_d2",
+              "IR15_d3",
+              "IR15_d4",
+              "IR16_d1",
+              "IR16_d2",
+              "IR16_d3",
+              "IR16_d4",
+              "IR17_d1",
+              "IR17_d2",
+              "IR17_d3",
+              "IR17_d4",
+              "IR18_d1",
+              "IR18_d2",
+              "IR18_d3",
+              "IR18_d4",
+              "IR1_d1",
+              "IR1_d2",
+              "IR1_d3",
+              "IR1_d4",
+              "IR2_d1",
+              "IR2_d2",
+              "IR2_d3",
+              "IR2_d4",
+              "IR3_d1",
+              "IR3_d2",
+              "IR3_d3",
+              "IR3_d4",
+              "IR4_d1",
+              "IR4_d2",
+              "IR4_d3",
+              "IR4_d4",
+              "IR5_d1",
+              "IR5_d2",
+              "IR5_d3",
+              "IR5_d4",
+              "IR6_d1",
+              "IR6_d2",
+              "IR6_d3",
+              "IR6_d4",
+              "IR7_d1",
+              "IR7_d2",
+              "IR7_d3",
+              "IR7_d4",
+              "IR8_d1",
+              "IR8_d2",
+              "IR8_d3",
+              "IR8_d4",
+              "IR9_d1",
+              "IR9_d2",
+              "IR9_d3",
+              "IR9_d4",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
+            ],
+            "published_paths": {
+              "filter+instrument": 15,
+              "filter+optics+qe": 61
+            },
+            "detector_types": {
+              "energy": 76
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 2022483,
+            "size_human": "1.93 MB",
+            "description": "GOES-15 19-channel Sounder, per-detector SRFs",
+            "svo_instruments": [
+              "GOES/Sounder15"
+            ]
+          },
+          "Sounder8": {
+            "name": "Sounder8",
+            "filter_count": 76,
+            "filters": [
+              "IR10_d1",
+              "IR10_d2",
+              "IR10_d3",
+              "IR10_d4",
+              "IR11_d1",
+              "IR11_d2",
+              "IR11_d3",
+              "IR11_d4",
+              "IR12_d1",
+              "IR12_d2",
+              "IR12_d3",
+              "IR12_d4",
+              "IR13_d1",
+              "IR13_d2",
+              "IR13_d3",
+              "IR13_d4",
+              "IR14_d1",
+              "IR14_d2",
+              "IR14_d3",
+              "IR14_d4",
+              "IR15_d1",
+              "IR15_d2",
+              "IR15_d3",
+              "IR15_d4",
+              "IR16_d1",
+              "IR16_d2",
+              "IR16_d3",
+              "IR16_d4",
+              "IR17_d1",
+              "IR17_d2",
+              "IR17_d3",
+              "IR17_d4",
+              "IR18_d1",
+              "IR18_d2",
+              "IR18_d3",
+              "IR18_d4",
+              "IR1_d1",
+              "IR1_d2",
+              "IR1_d3",
+              "IR1_d4",
+              "IR2_d1",
+              "IR2_d2",
+              "IR2_d3",
+              "IR2_d4",
+              "IR3_d1",
+              "IR3_d2",
+              "IR3_d3",
+              "IR3_d4",
+              "IR4_d1",
+              "IR4_d2",
+              "IR4_d3",
+              "IR4_d4",
+              "IR5_d1",
+              "IR5_d2",
+              "IR5_d3",
+              "IR5_d4",
+              "IR6_d1",
+              "IR6_d2",
+              "IR6_d3",
+              "IR6_d4",
+              "IR7_d1",
+              "IR7_d2",
+              "IR7_d3",
+              "IR7_d4",
+              "IR8_d1",
+              "IR8_d2",
+              "IR8_d3",
+              "IR8_d4",
+              "IR9_d1",
+              "IR9_d2",
+              "IR9_d3",
+              "IR9_d4",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
+            ],
+            "published_paths": {
+              "filter+instrument": 21,
+              "filter+optics+qe": 55
+            },
+            "detector_types": {
+              "energy": 76
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 2619520,
+            "size_human": "2.50 MB",
+            "description": "GOES-8 19-channel Sounder, per-detector SRFs",
+            "svo_instruments": [
+              "GOES/Sounder8"
+            ]
+          },
+          "Sounder9": {
+            "name": "Sounder9",
+            "filter_count": 76,
+            "filters": [
+              "IR10_d1",
+              "IR10_d2",
+              "IR10_d3",
+              "IR10_d4",
+              "IR11_d1",
+              "IR11_d2",
+              "IR11_d3",
+              "IR11_d4",
+              "IR12_d1",
+              "IR12_d2",
+              "IR12_d3",
+              "IR12_d4",
+              "IR13_d1",
+              "IR13_d2",
+              "IR13_d3",
+              "IR13_d4",
+              "IR14_d1",
+              "IR14_d2",
+              "IR14_d3",
+              "IR14_d4",
+              "IR15_d1",
+              "IR15_d2",
+              "IR15_d3",
+              "IR15_d4",
+              "IR16_d1",
+              "IR16_d2",
+              "IR16_d3",
+              "IR16_d4",
+              "IR17_d1",
+              "IR17_d2",
+              "IR17_d3",
+              "IR17_d4",
+              "IR18_d1",
+              "IR18_d2",
+              "IR18_d3",
+              "IR18_d4",
+              "IR1_d1",
+              "IR1_d2",
+              "IR1_d3",
+              "IR1_d4",
+              "IR2_d1",
+              "IR2_d2",
+              "IR2_d3",
+              "IR2_d4",
+              "IR3_d1",
+              "IR3_d2",
+              "IR3_d3",
+              "IR3_d4",
+              "IR4_d1",
+              "IR4_d2",
+              "IR4_d3",
+              "IR4_d4",
+              "IR5_d1",
+              "IR5_d2",
+              "IR5_d3",
+              "IR5_d4",
+              "IR6_d1",
+              "IR6_d2",
+              "IR6_d3",
+              "IR6_d4",
+              "IR7_d1",
+              "IR7_d2",
+              "IR7_d3",
+              "IR7_d4",
+              "IR8_d1",
+              "IR8_d2",
+              "IR8_d3",
+              "IR8_d4",
+              "IR9_d1",
+              "IR9_d2",
+              "IR9_d3",
+              "IR9_d4",
+              "VIS_d1",
+              "VIS_d2",
+              "VIS_d3",
+              "VIS_d4"
+            ],
+            "published_paths": {
+              "filter+instrument": 21,
+              "filter+optics+qe": 55
+            },
+            "detector_types": {
+              "energy": 76
+            },
+            "separate_components": {},
+            "has_component_manifest": true,
+            "properties": "properties.json",
+            "info": "info.json",
+            "size_bytes": 1774434,
+            "size_human": "1.69 MB",
             "description": "GOES-9 19-channel Sounder, per-detector SRFs",
             "svo_instruments": [
               "GOES/Sounder9"
@@ -12504,13 +12658,14 @@
         "instruments": {
           "HMC": {
             "name": "HMC",
-            "filter_count": 17,
+            "filter_count": 18,
             "filters": [
               "C10",
               "C10_fil",
               "C11",
               "C11_fil",
               "C12",
+              "C12_fil",
               "C2",
               "C2_fil",
               "C3",
@@ -12525,19 +12680,19 @@
               "C9_fil"
             ],
             "published_paths": {
-              "filter": 17
+              "filter": 18
             },
             "detector_types": {
-              "photon": 17
+              "photon": 18
             },
             "separate_components": {
-              "filter": 17
+              "filter": 18
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 142041,
-            "size_human": "138.71 KB",
+            "size_bytes": 149557,
+            "size_human": "146.05 KB",
             "description": "Giotto Halley Multicolour Camera (HMC) filters",
             "svo_instruments": [
               "Giotto/HMC"
@@ -15477,55 +15632,68 @@
           },
           "NSFCam": {
             "name": "NSFCam",
-            "filter_count": 32,
+            "filter_count": 45,
             "filters": [
               "BRG",
               "Blk",
               "CO",
               "CONT",
               "CO_inband",
+              "Cont_blk",
               "FE",
+              "Fe_blk",
               "H2-2_blk",
               "H21",
               "H22",
+              "H2_1",
+              "H2_1_blk",
               "HMK",
+              "H_blk_old",
               "HeI_2021",
               "J",
               "JMK",
+              "J_blk_old",
               "K",
               "KMK",
               "KP",
               "KPMK",
               "KS",
               "KSMK",
+              "K_old",
+              "Kp_blk_old",
+              "Ks_blk_old",
               "L",
               "LP",
               "LPMK",
               "M",
               "MP1",
               "MPMK",
+              "Mp_old",
               "NSFCam_CO_blk",
               "NSFCam_H2-2",
               "NSFCam_Pag_blk",
               "PAB",
               "PAG_inband",
+              "Pab_blk",
               "S17",
-              "S23"
+              "S23",
+              "Spencer17",
+              "Spencer23"
             ],
             "published_paths": {
-              "filter": 32
+              "filter": 45
             },
             "detector_types": {
-              "photon": 32
+              "photon": 45
             },
             "separate_components": {
-              "filter": 29
+              "filter": 42
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1351925,
-            "size_human": "1.29 MB",
+            "size_bytes": 1533480,
+            "size_human": "1.46 MB",
             "description": "IRTF NSFCam 1-5 micron camera: broad, MKO-NIR and narrow-band filters",
             "svo_instruments": [
               "IRTF/NSFCam"
@@ -16107,17 +16275,19 @@
         "instruments": {
           "OMC": {
             "name": "OMC",
-            "filter_count": 2,
+            "filter_count": 3,
             "filters": [
+              "V",
               "V_filter",
               "V_opt"
             ],
             "published_paths": {
               "filter": 1,
-              "filter+optics": 1
+              "filter+optics": 1,
+              "filter+optics+qe": 1
             },
             "detector_types": {
-              "photon": 2
+              "photon": 3
             },
             "separate_components": {
               "filter": 1
@@ -16125,8 +16295,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19492,
-            "size_human": "19.04 KB",
+            "size_bytes": 23196,
+            "size_human": "22.65 KB",
             "description": "INTEGRAL Optical Monitoring Camera (OMC) V filter",
             "svo_instruments": [
               "Integral/OMC"
@@ -17474,15 +17644,17 @@
           },
           "MzLS": {
             "name": "MzLS",
-            "filter_count": 1,
+            "filter_count": 2,
             "filters": [
-              "z"
+              "z",
+              "z_filter"
             ],
             "published_paths": {
-              "filter+optics+qe+atmosphere": 1
+              "filter+optics+qe+atmosphere": 1,
+              "unspecified": 1
             },
             "detector_types": {
-              "photon": 1
+              "photon": 2
             },
             "separate_components": {
               "filter": 1
@@ -17490,8 +17662,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27864,
-            "size_human": "27.21 KB",
+            "size_bytes": 33908,
+            "size_human": "33.11 KB",
             "description": "Mayall z-band Legacy Survey (MzLS) z, full system and filter only",
             "svo_instruments": [
               "KPNO/MzLS"
@@ -17601,8 +17773,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 184471,
-            "size_human": "180.15 KB",
+            "size_bytes": 168764,
+            "size_human": "164.81 KB",
             "description": "Kanata HONIR B, V, Rc, Ic, J, H, Ks (Hiroshima University)",
             "svo_instruments": []
           }
@@ -18586,10 +18758,11 @@
           },
           "VisAO": {
             "name": "VisAO",
-            "filter_count": 7,
+            "filter_count": 8,
             "filters": [
               "Ha",
               "Hac",
+              "SII",
               "SIIc",
               "Ys",
               "ip",
@@ -18597,17 +18770,17 @@
               "zp"
             ],
             "published_paths": {
-              "filter+qe+instrument": 7
+              "filter+qe+instrument": 8
             },
             "detector_types": {
-              "photon": 7
+              "photon": 8
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 85660,
-            "size_human": "83.65 KB",
+            "size_bytes": 94708,
+            "size_human": "92.49 KB",
             "description": "VisAO camera filters, Magellan Clay telescope",
             "svo_instruments": [
               "LCO/VisAO"
@@ -18705,7 +18878,7 @@
         "instruments": {
           "LICK": {
             "name": "LICK",
-            "filter_count": 185,
+            "filter_count": 187,
             "filters": [
               "3300_1150",
               "3380_30",
@@ -18746,6 +18919,7 @@
               "4315_30",
               "4360_45",
               "4380_20",
+              "4380_20_old",
               "4450_60",
               "4479_60",
               "4512_60",
@@ -18829,6 +19003,7 @@
               "6563_45",
               "6563_75",
               "6567_15",
+              "6570_70",
               "6588_15",
               "6606_75",
               "6649_76",
@@ -18894,19 +19069,19 @@
               "V"
             ],
             "published_paths": {
-              "filter": 185
+              "filter": 187
             },
             "detector_types": {
-              "photon": 185
+              "photon": 187
             },
             "separate_components": {
-              "filter": 183
+              "filter": 185
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1293751,
-            "size_human": "1.23 MB",
+            "size_bytes": 1304167,
+            "size_human": "1.24 MB",
             "description": "Lick Observatory (Mount Hamilton) filter collection",
             "svo_instruments": [
               "LICK/LICK"
@@ -19234,7 +19409,7 @@
           },
           "DFOSC": {
             "name": "DFOSC",
-            "filter_count": 39,
+            "filter_count": 42,
             "filters": [
               "Bcont",
               "Bcont_filter",
@@ -19260,6 +19435,7 @@
               "Gunn_r_filter",
               "Gunn_z",
               "Gunn_z_filter",
+              "Halpha700",
               "Halpha700_filter",
               "Halpha800",
               "Halpha800_filter",
@@ -19270,6 +19446,8 @@
               "Hbeta_C_filter",
               "Hbeta_filter",
               "NH2",
+              "NH2_filter",
+              "OIII",
               "OIII_filter",
               "Rcont",
               "Rcont_filter",
@@ -19277,20 +19455,20 @@
               "SII_filter"
             ],
             "published_paths": {
-              "filter": 20,
-              "filter+instrument": 19
+              "filter": 21,
+              "filter+instrument": 21
             },
             "detector_types": {
-              "photon": 39
+              "photon": 42
             },
             "separate_components": {
-              "filter": 29
+              "filter": 30
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 345622,
-            "size_human": "337.52 KB",
+            "size_bytes": 362945,
+            "size_human": "354.44 KB",
             "description": "DFOSC on the Danish 1.54 m: ESO-numbered filters, filter only",
             "svo_instruments": [
               "LaSilla/DFOSC"
@@ -19572,7 +19750,7 @@
           },
           "WFI": {
             "name": "WFI",
-            "filter_count": 90,
+            "filter_count": 94,
             "filters": [
               "ESO841",
               "ESO841_filter",
@@ -19609,6 +19787,7 @@
               "ESO857_filter",
               "ESO858",
               "ESO858_filter",
+              "ESO859",
               "ESO859_filter",
               "ESO860",
               "ESO860_filter",
@@ -19616,6 +19795,7 @@
               "ESO861_filter",
               "ESO862",
               "ESO862_filter",
+              "ESO863",
               "ESO863_filter",
               "ESO864",
               "ESO864_filter",
@@ -19651,6 +19831,7 @@
               "Gieren_501_filter",
               "NB513",
               "NB513_filter",
+              "NB549_16",
               "NB549_filter",
               "NB549_filter_2020",
               "NB810",
@@ -19660,6 +19841,7 @@
               "NB824",
               "NB824_filter",
               "OIII-2_filter",
+              "OIII_2",
               "Wash_m",
               "Wash_m_filter",
               "White",
@@ -19667,10 +19849,10 @@
             ],
             "published_paths": {
               "filter": 48,
-              "filter+instrument": 42
+              "filter+instrument": 46
             },
             "detector_types": {
-              "photon": 90
+              "photon": 94
             },
             "separate_components": {
               "filter": 51
@@ -19678,8 +19860,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 848507,
-            "size_human": "828.62 KB",
+            "size_bytes": 872380,
+            "size_human": "851.93 KB",
             "description": "Wide Field Imager (WFI) on the MPG/ESO 2.2 m, by ESO filter number",
             "svo_instruments": [
               "LaSilla/WFI"
@@ -20025,30 +20207,42 @@
         "instruments": {
           "LasCumbres": {
             "name": "LasCumbres",
-            "filter_count": 9,
+            "filter_count": 18,
             "filters": [
               "BSkymapper_v",
+              "Bessel_B",
+              "Bessel_I",
+              "Bessel_R",
+              "Bessel_V",
               "D51",
               "Halpha",
               "Hbeta",
               "OIII",
               "PS_w",
+              "PS_y",
+              "PS_z",
+              "SDSS_gp",
+              "SDSS_ip",
+              "SDSS_rp",
               "SDSS_up",
               "Solar",
               "UV"
             ],
             "published_paths": {
-              "filter": 9
+              "filter": 18
             },
             "detector_types": {
-              "energy": 9
+              "energy": 9,
+              "photon": 9
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 18
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 92395,
-            "size_human": "90.23 KB",
+            "size_bytes": 861860,
+            "size_human": "841.66 KB",
             "description": "Las Cumbres Observatory filters: narrow bands, u', w, v, UV and solar",
             "svo_instruments": [
               "LasCumbres/LasCumbres"
@@ -20878,36 +21072,52 @@
           },
           "NSFCam": {
             "name": "NSFCam",
-            "filter_count": 15,
+            "filter_count": 28,
             "filters": [
               "Brg",
+              "Co",
               "Co_blk",
+              "Cont",
+              "Cont_blk",
               "FeII",
               "FeII_blk",
+              "H",
               "H21",
               "H21_blk",
               "H22",
               "H22_blk",
               "HeI",
               "HeI_blk",
+              "J",
+              "K",
+              "Kp",
+              "Ks",
+              "L",
+              "Lp",
+              "M",
+              "Mp",
               "Pab",
+              "Pab_blk",
               "Pag",
               "Pag_blk",
               "Sp17",
               "Sp23"
             ],
             "published_paths": {
-              "filter": 15
+              "filter": 28
             },
             "detector_types": {
-              "energy": 15
+              "energy": 20,
+              "photon": 8
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 28
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 120825,
-            "size_human": "117.99 KB",
+            "size_bytes": 433898,
+            "size_human": "423.73 KB",
             "description": "NSFCam 1-5 micron camera filters, Mauna Kea Observatories",
             "svo_instruments": [
               "MKO/NSFCam"
@@ -21491,7 +21701,7 @@
         "instruments": {
           "MastCamZ": {
             "name": "MastCamZ",
-            "filter_count": 14,
+            "filter_count": 15,
             "filters": [
               "Blue",
               "Green",
@@ -21501,6 +21711,7 @@
               "L4",
               "L5",
               "L6",
+              "R1",
               "R2",
               "R3",
               "R4",
@@ -21509,17 +21720,17 @@
               "Red"
             ],
             "published_paths": {
-              "filter+qe+instrument": 14
+              "filter+qe+instrument": 15
             },
             "detector_types": {
-              "photon": 14
+              "photon": 15
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 144429,
-            "size_human": "141.04 KB",
+            "size_bytes": 151693,
+            "size_human": "148.14 KB",
             "description": "Mastcam-Z zoom mast camera filters, Mars 2020 Perseverance rover",
             "svo_instruments": [
               "Mars2020/MastCamZ"
@@ -22324,7 +22535,7 @@
           },
           "MUSYC": {
             "name": "MUSYC",
-            "filter_count": 27,
+            "filter_count": 29,
             "filters": [
               "B_1255",
               "B_cdfs",
@@ -22341,6 +22552,8 @@
               "Ja",
               "Ka",
               "Kgem",
+              "O3_1030",
+              "O3_cdfs",
               "O3_hdfs",
               "R_1255",
               "R_cdfs",
@@ -22355,17 +22568,17 @@
               "z_ecdfs"
             ],
             "published_paths": {
-              "filter+instrument+atmosphere": 27
+              "filter+instrument+atmosphere": 29
             },
             "detector_types": {
-              "photon": 27
+              "photon": 29
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 494767,
-            "size_human": "483.17 KB",
+            "size_bytes": 505112,
+            "size_human": "493.27 KB",
             "description": "Multiwavelength Survey by Yale-Chile (MUSYC) filters",
             "svo_instruments": [
               "Misc/MUSYC"
@@ -22642,25 +22855,26 @@
           },
           "MRIR3": {
             "name": "MRIR3",
-            "filter_count": 4,
+            "filter_count": 5,
             "filters": [
               "Ch1",
               "Ch2",
               "Ch3",
+              "Ch4",
               "Ch5"
             ],
             "published_paths": {
-              "filter+instrument": 4
+              "filter+instrument": 5
             },
             "detector_types": {
-              "energy": 4
+              "energy": 5
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 27020,
-            "size_human": "26.39 KB",
+            "size_bytes": 31261,
+            "size_human": "30.53 KB",
             "description": "Medium Resolution Infrared Radiometer (MRIR) channels, Nimbus-3",
             "svo_instruments": [
               "NIMBUS/MRIR3"
@@ -22674,23 +22888,38 @@
         "instruments": {
           "NSFCAM": {
             "name": "NSFCAM",
-            "filter_count": 2,
+            "filter_count": 14,
             "filters": [
+              "CO",
+              "FeII",
+              "H",
+              "H2_1",
               "H2_2",
-              "Kcont"
+              "J",
+              "K",
+              "Kcont",
+              "Kp",
+              "Ks",
+              "Lp",
+              "Mp",
+              "Spencer17",
+              "Spencer23"
             ],
             "published_paths": {
-              "filter": 2
+              "filter": 14
             },
             "detector_types": {
-              "energy": 2
+              "energy": 6,
+              "photon": 8
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 14
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16949,
-            "size_human": "16.55 KB",
+            "size_bytes": 309872,
+            "size_human": "302.61 KB",
             "description": "NSFCam 1-5 micron camera, NASA Infrared Telescope Facility: H2-2 and Kcont",
             "svo_instruments": [
               "NIRT/NSFCAM"
@@ -23421,7 +23650,7 @@
           },
           "NOT": {
             "name": "NOT",
-            "filter_count": 124,
+            "filter_count": 131,
             "filters": [
               "001",
               "002",
@@ -23429,9 +23658,11 @@
               "004",
               "005",
               "006",
+              "007",
               "008",
               "009",
               "010",
+              "012",
               "013",
               "014",
               "015",
@@ -23493,6 +23724,9 @@
               "071",
               "072",
               "073",
+              "074",
+              "075",
+              "076",
               "077",
               "078",
               "079",
@@ -23522,6 +23756,7 @@
               "106",
               "107",
               "108",
+              "109",
               "110",
               "111",
               "112",
@@ -23532,6 +23767,7 @@
               "117",
               "118",
               "119",
+              "120",
               "121",
               "122",
               "123",
@@ -23549,17 +23785,20 @@
               "137"
             ],
             "published_paths": {
-              "filter": 124
+              "filter": 131
             },
             "detector_types": {
-              "energy": 124
+              "energy": 124,
+              "photon": 7
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 131
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1093222,
-            "size_human": "1.04 MB",
+            "size_bytes": 1223228,
+            "size_human": "1.17 MB",
             "description": "Nordic Optical Telescope filters, by NOT filter number",
             "svo_instruments": [
               "NOT/NOT"
@@ -23696,7 +23935,7 @@
           },
           "MVIC": {
             "name": "MVIC",
-            "filter_count": 10,
+            "filter_count": 11,
             "filters": [
               "Blue",
               "Blue_fil",
@@ -23705,16 +23944,17 @@
               "Clear_fil",
               "NIR",
               "NIR_fil",
+              "Pan1",
               "Pan2",
               "Red",
               "Red_fil"
             ],
             "published_paths": {
               "filter": 5,
-              "filter+qe": 5
+              "filter+qe": 6
             },
             "detector_types": {
-              "photon": 10
+              "photon": 11
             },
             "separate_components": {
               "filter": 6
@@ -23722,8 +23962,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 96509,
-            "size_human": "94.25 KB",
+            "size_bytes": 109885,
+            "size_human": "107.31 KB",
             "description": "New Horizons Multispectral Visible Imaging Camera (MVIC) filters",
             "svo_instruments": [
               "NewHorizons/MVIC"
@@ -24077,21 +24317,26 @@
         "instruments": {
           "Cam120": {
             "name": "Cam120",
-            "filter_count": 23,
+            "filter_count": 28,
             "filters": [
               "B",
               "B_fil",
               "F3808",
               "F3808fil",
+              "F4785",
               "F4785fil",
               "F4863",
               "F4863fil",
               "F5016",
+              "F5016fil",
               "F5364",
               "F5364fil",
+              "F6450",
               "F6450fil",
+              "F6561",
               "F6561fil",
               "F6737",
+              "F6737fil",
               "F9241",
               "F9241fil",
               "I",
@@ -24104,20 +24349,20 @@
               "V_fil"
             ],
             "published_paths": {
-              "filter": 12,
-              "filter+qe": 11
+              "filter": 14,
+              "filter+qe": 14
             },
             "detector_types": {
-              "photon": 23
+              "photon": 28
             },
             "separate_components": {
-              "filter": 12
+              "filter": 14
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 216564,
-            "size_human": "211.49 KB",
+            "size_bytes": 237064,
+            "size_human": "231.51 KB",
             "description": "CCD camera filters, 1.20-m telescope, Observatoire de Haute-Provence",
             "svo_instruments": [
               "OHP/Cam120"
@@ -24494,7 +24739,7 @@
           },
           "Johnson": {
             "name": "Johnson",
-            "filter_count": 12,
+            "filter_count": 14,
             "filters": [
               "B",
               "B2",
@@ -24506,24 +24751,26 @@
               "Cousins_R1",
               "Cousins_R2",
               "Cousins_R3",
+              "U",
               "U2",
+              "V",
               "V2"
             ],
             "published_paths": {
-              "filter": 12
+              "filter": 14
             },
             "detector_types": {
               "energy": 1,
-              "photon": 11
+              "photon": 13
             },
             "separate_components": {
-              "filter": 12
+              "filter": 14
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 497811,
-            "size_human": "486.14 KB",
+            "size_bytes": 529526,
+            "size_human": "517.12 KB",
             "description": "Observatorio de Sierra Nevada Johnson UBV and Cousins RI filters",
             "svo_instruments": [
               "OSN/Johnson"
@@ -24711,10 +24958,11 @@
         "instruments": {
           "THEMIS": {
             "name": "THEMIS",
-            "filter_count": 14,
+            "filter_count": 15,
             "filters": [
               "IR1",
               "IR10",
+              "IR2",
               "IR3",
               "IR4",
               "IR5",
@@ -24729,17 +24977,17 @@
               "VIS5"
             ],
             "published_paths": {
-              "filter+qe+instrument": 14
+              "filter+qe+instrument": 15
             },
             "detector_types": {
-              "photon": 14
+              "photon": 15
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 79805,
-            "size_human": "77.93 KB",
+            "size_bytes": 84846,
+            "size_human": "82.86 KB",
             "description": "Mars Odyssey Thermal Emission Imaging System (THEMIS) bands",
             "svo_instruments": [
               "Odyssey/THEMIS"
@@ -25434,7 +25682,7 @@
           },
           "SPHERE": {
             "name": "SPHERE",
-            "filter_count": 24,
+            "filter_count": 48,
             "filters": [
               "B_H",
               "B_J",
@@ -25450,6 +25698,10 @@
               "D_K12_K2",
               "D_Y23_Y2",
               "D_Y23_Y3",
+              "IRDIS_D_J23_2",
+              "IRDIS_D_J23_3",
+              "IRDIS_D_ND_H23_2",
+              "IRDIS_D_ND_H23_3",
               "N_BrG",
               "N_CO",
               "N_CntH",
@@ -25459,22 +25711,44 @@
               "N_FeII",
               "N_H2",
               "N_HeI",
-              "N_PaB"
+              "N_PaB",
+              "ZIMPOL_730_NB",
+              "ZIMPOL_B_Ha",
+              "ZIMPOL_CH4_727",
+              "ZIMPOL_Cnt748",
+              "ZIMPOL_Cnt820",
+              "ZIMPOL_Cnt_Ha",
+              "ZIMPOL_HeI",
+              "ZIMPOL_I_L",
+              "ZIMPOL_I_PRIM",
+              "ZIMPOL_KI",
+              "ZIMPOL_N_Ha",
+              "ZIMPOL_N_I",
+              "ZIMPOL_N_R",
+              "ZIMPOL_OI_630",
+              "ZIMPOL_R_PRIM",
+              "ZIMPOL_TiO_717",
+              "ZIMPOL_V",
+              "ZIMPOL_VBB",
+              "ZIMPOL_V_L",
+              "ZIMPOL_V_S"
             ],
             "published_paths": {
-              "filter": 24
+              "filter": 26,
+              "unspecified": 22
             },
             "detector_types": {
-              "photon": 24
+              "energy": 2,
+              "photon": 46
             },
             "separate_components": {
-              "filter": 24
+              "filter": 26
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 975079,
-            "size_human": "952.23 KB",
+            "size_bytes": 1653867,
+            "size_human": "1.58 MB",
             "description": "VLT SPHERE/IRDIS broad-, dual- and narrow-band filters (ESO)",
             "svo_instruments": [
               "Paranal/SPHERE"
@@ -25846,8 +26120,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 56775,
-            "size_human": "55.44 KB",
+            "size_bytes": 56933,
+            "size_human": "55.60 KB",
             "description": "QUIJOTE/MFI as SVO lists it: 6 bands",
             "svo_instruments": [
               "QUIJOTE/MFI"
@@ -26631,7 +26905,7 @@
           },
           "OSIRIS_NAC": {
             "name": "OSIRIS_NAC",
-            "filter_count": 44,
+            "filter_count": 45,
             "filters": [
               "Blue",
               "F15",
@@ -26641,6 +26915,7 @@
               "F23",
               "F24",
               "F26",
+              "F27",
               "F28",
               "F31",
               "F32",
@@ -26680,10 +26955,10 @@
             ],
             "published_paths": {
               "filter": 16,
-              "filter+qe+instrument": 28
+              "filter+qe+instrument": 29
             },
             "detector_types": {
-              "photon": 44
+              "photon": 45
             },
             "separate_components": {
               "filter": 16
@@ -26691,8 +26966,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 281683,
-            "size_human": "275.08 KB",
+            "size_bytes": 288306,
+            "size_human": "281.55 KB",
             "description": "Rosetta OSIRIS imaging system, narrow-angle camera (NAC) filters",
             "svo_instruments": [
               "Rosetta/OSIRIS_NAC"
@@ -27331,29 +27606,31 @@
           },
           "SPECULOOS_S": {
             "name": "SPECULOOS_S",
-            "filter_count": 6,
+            "filter_count": 8,
             "filters": [
               "clear",
+              "clear_old",
               "g",
               "i",
               "iz",
+              "iz_old",
               "r",
               "z"
             ],
             "published_paths": {
-              "filter+optics+qe+instrument+atmosphere": 5,
-              "optics+qe+instrument+atmosphere": 1
+              "filter+optics+qe+instrument+atmosphere": 6,
+              "optics+qe+instrument+atmosphere": 2
             },
             "detector_types": {
               "energy": 1,
-              "photon": 5
+              "photon": 7
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 63475,
-            "size_human": "61.99 KB",
+            "size_bytes": 80768,
+            "size_human": "78.88 KB",
             "description": "SPECULOOS Southern Observatory g, r, i, z, iz, clear, incl. atmosphere",
             "svo_instruments": [
               "SPECULOOS/SPECULOOS_S"
@@ -29359,9 +29636,10 @@
           },
           "Suprime": {
             "name": "Suprime",
-            "filter_count": 25,
+            "filter_count": 34,
             "filters": [
               "B",
+              "B_filter",
               "IB427",
               "IB464",
               "IB484",
@@ -29374,33 +29652,43 @@
               "IB738",
               "IB767",
               "IB827",
+              "Ic_filter",
               "NA656_filter",
               "NB711",
               "NB711_filter",
               "NB816",
               "NB816_filter",
               "NB921_filter",
+              "Rc_filter",
               "V",
+              "V_filter",
+              "Y_filter",
               "g",
+              "g_filter",
               "i",
+              "i_filter",
               "r",
+              "r_filter",
               "z",
-              "z_FD"
+              "z_FD",
+              "z_filter"
             ],
             "published_paths": {
-              "filter": 4,
+              "filter": 13,
               "filter+instrument+atmosphere": 21
             },
             "detector_types": {
               "energy": 4,
-              "photon": 21
+              "photon": 30
             },
-            "separate_components": {},
-            "has_component_manifest": false,
+            "separate_components": {
+              "filter": 15
+            },
+            "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 461061,
-            "size_human": "450.25 KB",
+            "size_bytes": 525450,
+            "size_human": "513.13 KB",
             "description": "Subaru Prime Focus Camera (Suprime-Cam) filters, mostly full transmission",
             "svo_instruments": [
               "Subaru/Suprime"
@@ -29440,25 +29728,26 @@
           },
           "VAMPIRES": {
             "name": "VAMPIRES",
-            "filter_count": 2,
+            "filter_count": 3,
             "filters": [
               "Cont",
-              "Halpha"
+              "Halpha",
+              "Halpha_old"
             ],
             "published_paths": {
-              "filter": 2
+              "filter": 3
             },
             "detector_types": {
-              "photon": 2
+              "photon": 3
             },
             "separate_components": {
-              "filter": 2
+              "filter": 3
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 26431,
-            "size_human": "25.81 KB",
+            "size_bytes": 31063,
+            "size_human": "30.33 KB",
             "description": "Subaru SCExAO VAMPIRES H-alpha and continuum filters (Uyama+ 2020)",
             "svo_instruments": [
               "Subaru/VAMPIRES"
@@ -30329,17 +30618,20 @@
         "instruments": {
           "ULTRASPEC": {
             "name": "ULTRASPEC",
-            "filter_count": 41,
+            "filter_count": 45,
             "filters": [
               "Ha_broad",
               "Ha_broad_filter",
+              "Ha_broad_noatm",
               "Ha_narrow",
+              "Ha_narrow_filter",
               "Ha_narrow_noatm",
               "KG5",
               "KG5_filter",
               "KG5_noatm",
               "N86",
               "N86_filter",
+              "N86_noatm",
               "NaI",
               "NaI_filter",
               "NaI_noatm",
@@ -30364,6 +30656,7 @@
               "r",
               "r_filter",
               "r_noatm",
+              "rcont",
               "rcont_filter",
               "rcont_noatm",
               "u",
@@ -30374,21 +30667,21 @@
               "z_noatm"
             ],
             "published_paths": {
-              "filter": 14,
-              "filter+instrument": 13,
-              "filter+instrument+atmosphere": 14
+              "filter": 15,
+              "filter+instrument": 15,
+              "filter+instrument+atmosphere": 15
             },
             "detector_types": {
-              "photon": 41
+              "photon": 45
             },
             "separate_components": {
-              "filter": 19
+              "filter": 20
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 513456,
-            "size_human": "501.42 KB",
+            "size_bytes": 545090,
+            "size_human": "532.31 KB",
             "description": "ULTRASPEC high-speed EMCCD camera filters, Thai National Telescope",
             "svo_instruments": [
               "TNT/ULTRASPEC"
@@ -32033,13 +32326,19 @@
         "instruments": {
           "Hydra": {
             "name": "Hydra",
-            "filter_count": 24,
+            "filter_count": 45,
             "filters": [
+              "BHarris_1",
+              "BHarris_2",
               "BTek1",
               "BTek2",
               "BTek3",
               "CWash",
+              "Ca_1",
+              "Ca_2",
               "DDO51",
+              "DDO51_0",
+              "DDO51_1",
               "Halpha",
               "IGunn_3",
               "IGunn_4",
@@ -32047,33 +32346,48 @@
               "ITek_2",
               "ITek_3",
               "Ikc",
+              "MWash_0",
+              "MWash_1",
               "RGunn_3",
               "RTek_1",
               "RTek_2",
               "R_2",
               "Supernova",
               "T1Wash",
+              "UliqTek_2a",
+              "UliqTek_2b",
+              "UliqTek_3",
+              "Uliq_1",
+              "Uliq_2",
               "V",
               "VHST",
               "VTek_1",
               "VTek_2",
+              "gGunn_T_0",
+              "gGunn_T_1",
+              "gSDSS_1",
+              "gSDSS_2",
+              "iSDSS",
               "rGunn",
+              "rGunn_T",
+              "rSDSS",
+              "vStrom",
               "yStrom"
             ],
             "published_paths": {
-              "filter": 24
+              "filter": 45
             },
             "detector_types": {
-              "photon": 24
+              "photon": 45
             },
             "separate_components": {
-              "filter": 24
+              "filter": 45
             },
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 175163,
-            "size_human": "171.06 KB",
+            "size_bytes": 287245,
+            "size_human": "280.51 KB",
             "description": "WIYN Hydra multi-fiber positioner filter set",
             "svo_instruments": [
               "WIYN/Hydra"
@@ -32803,7 +33117,7 @@
         "ids": 11066,
         "sha256": "52a5f1c2475b77157e2ec8762b0ccf123f3aab65ee465b768a0edc02bba5dfe6"
       },
-      "references": 425,
+      "references": 426,
       "unresolved_references": 0,
       "svo_fields": {
         "Fsun": {
@@ -32820,7 +33134,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T18:49:39Z",
+        "generated": "2026-11-30T19:25:44Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

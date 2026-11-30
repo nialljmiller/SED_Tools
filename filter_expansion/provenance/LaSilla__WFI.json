@@ -103,6 +103,22 @@
   },
   "ESO875_filter": {
    "cleaning": "T = 0 samples fill the 4 gap(s) next to the isolated ESO reading(s) at 3000, 7980, 12000 A, spaced from the neighbouring real step and growing by at most 2x per step: ESO's La Silla tables leave out readings below about 1e-4, so these gaps are zero, not a straight line (Nill, 24 Nov 2026; spacing, 25 Nov 2026; the La Silla filter file this curve copies). ESO's readings are kept."
+  },
+  "ESO859": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LaSilla/WFI.ESO859 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LaSilla/WFI.ESO859 as archived on 2026-10-27 | http://www.eso.org/sci/facilities/lasilla/instruments/wfi/inst/filters/",
+   "cleaning": "SVO's record LaSilla/WFI.ESO859 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/LaSilla_WFI.ESO859__fps_votable__20261027191937.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "ESO863": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LaSilla/WFI.ESO863 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LaSilla/WFI.ESO863 as archived on 2026-10-27 | http://www.eso.org/sci/facilities/lasilla/instruments/wfi/inst/filters/",
+   "cleaning": "SVO's record LaSilla/WFI.ESO863 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/LaSilla_WFI.ESO863__fps_votable__20261027191943.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "NB549_16": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LaSilla/WFI.NB549-16 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LaSilla/WFI.NB549-16 as archived on 2026-10-27 | http://www.eso.org/sci/facilities/lasilla/instruments/wfi/inst/filters/",
+   "cleaning": "SVO's record LaSilla/WFI.NB549-16 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/LaSilla_WFI.NB549-16__fps_votable__20261027192015.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "OIII_2": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LaSilla/WFI.OIII-2 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record LaSilla/WFI.OIII-2 as archived on 2026-10-27 | http://www.eso.org/sci/facilities/lasilla/instruments/wfi/inst/filters/",
+   "cleaning": "SVO's record LaSilla/WFI.OIII-2 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b01-curves/raw/LaSilla_WFI.OIII-2__fps_votable__20261027192031.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
   }
  }
 }

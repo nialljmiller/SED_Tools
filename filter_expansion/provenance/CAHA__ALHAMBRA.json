@@ -1,0 +1,98 @@
+{
+ "facility": "CAHA",
+ "instrument": "ALHAMBRA",
+ "bands": {
+  "F365W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F365W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F365W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F365W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F365W_1__fps_votable__20261027201303.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F396W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F396W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F396W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F396W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F396W_1__fps_votable__20261027201314.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F427W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F427W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F427W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F427W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F427W_1__fps_votable__20261027201326.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F458W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F458W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F458W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F458W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F458W_1__fps_votable__20261027201337.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F489W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F489W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F489W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F489W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F489W_1__fps_votable__20261027201349.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F520W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F520W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F520W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F520W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F520W_1__fps_votable__20261027201400.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F551W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F551W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F551W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F551W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F551W_1__fps_votable__20261027201411.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F582W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F582W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F582W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F582W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F582W_1__fps_votable__20261027201423.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F613W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F613W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F613W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F613W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F613W_1__fps_votable__20261027201435.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F644W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F644W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F644W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F644W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F644W_1__fps_votable__20261027201446.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F675W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F675W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F675W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F675W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F675W_1__fps_votable__20261027201457.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F706W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F706W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F706W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F706W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F706W_1__fps_votable__20261027201509.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F737W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F737W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F737W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F737W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F737W_1__fps_votable__20261027201520.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F768W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F768W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F768W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F768W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F768W_1__fps_votable__20261027201532.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F799W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F799W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F799W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F799W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F799W_1__fps_votable__20261027201543.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F830W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F830W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F830W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F830W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F830W_1__fps_votable__20261027201554.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F861W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F861W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F861W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F861W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F861W_1__fps_votable__20261027201606.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F892W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F892W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F892W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F892W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F892W_1__fps_votable__20261027201617.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F923W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F923W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F923W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F923W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F923W_1__fps_votable__20261027201628.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "F954W_1": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/ALHAMBRA.F954W_1 | SVO Filter Profile Service (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024), record CAHA/ALHAMBRA.F954W_1 as archived on 2026-10-27 | http://arxiv.org/abs/1306.4968",
+   "cleaning": "SVO's record CAHA/ALHAMBRA.F954W_1 as archived on 20261027 (source_evidence/svo-archive/svo-live-2026-10-27-b02-curves/raw/CAHA_ALHAMBRA.F954W_1__fps_votable__20261027201640.xml); NJM held no curve for it (N1, Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "H": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/Omega2000.H",
+   "cleaning": "The same curve as NJM's CAHA/Omega2000/H, served as SVO's CAHA/ALHAMBRA.H: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "J": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/Omega2000.J",
+   "cleaning": "The same curve as NJM's CAHA/Omega2000/J, served as SVO's CAHA/ALHAMBRA.J: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  },
+  "Ks": {
+   "sources": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CAHA/Omega2000.Ks",
+   "cleaning": "The same curve as NJM's CAHA/Omega2000/Ks, served as SVO's CAHA/ALHAMBRA.Ks: NJM held the same curve only in another folder (N1) (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument)."
+  }
+ }
+}
