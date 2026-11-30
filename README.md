@@ -81,10 +81,9 @@ copied into MESA's own data folder. `sed-tools mesa-path PATH` prints the lines
 again for any installed grid or filter set, and `sed-tools vega` downloads the
 Vega spectrum that MESA uses for Vega magnitudes.
 
-A grid split into 'variants' (Kurucz2003all: [alpha/M] 0 and 0.4) has one folder
-per variant, and MESA reads one of them. The grid's top folder is for SED_Tools
-only. A `flux_cube.bin` found there was left by 0.6.0 or earlier: rename it and
-run `sed-tools rebuild`. Do not copy a whole split grid into
+A grid split into ‘variants’ (Kurucz2003all: [alpha/M] 0 and 0.4) has one folder
+per variant, and MESA reads one of them; the grid's top folder is for SED_Tools
+only. Do not copy a whole split grid into
 `$MESA_DIR/data/colors_data/stellar_models/`: its files mix with MESA's own
 Kurucz2003all, and it replaces MESA's lookup table. The
 [MESA guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md)

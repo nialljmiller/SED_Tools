@@ -24,7 +24,6 @@ pip install "sed-tools[extinction]"
 pip install "sed-tools[full,ml-tune]"
 ```
 
-The ML tools need torch and scikit-learn, both of which come with `full`.
 Every dependency is listed in `pyproject.toml`.
 
 ## From source

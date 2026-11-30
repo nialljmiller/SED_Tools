@@ -92,13 +92,12 @@ folder ([Spectral grids](grids.md) shows the layout). Hence, point
 `stellar_atm` at a variant folder, never at the grid's top folder.
 
 The top folder holds `flux_cube_nd.bin`, the all-axes cube that SED_Tools
-reads and MESA cannot, and no `flux_cube.bin`. However, a grid split or
-downloaded with 0.6.0 or earlier, or with a build from 19–24 Nov 2026, can
-still have an old `flux_cube.bin` at its top, which MESA would read if pointed
-there. SED_Tools does not move it. Rename or remove that file and run `sed-tools rebuild
---grids NAME` ([Spectral grids](grids.md)).
+reads and MESA cannot, and no `flux_cube.bin`. A `flux_cube.bin` found there
+was left by an earlier version and is not the grid's cube, although MESA would
+read it; "Split grids from earlier versions" in [Spectral grids](grids.md)
+says how to upgrade such a grid.
 
-Pointed at a top folder without that file, MESA prints
+Pointed at a top folder without a `flux_cube.bin`, MESA prints
 `colors: no flux_cube.bin found; using slower per-file SED loading` and loads
 spectra one by one from the top-level `lookup_table.csv`, which lists every
 variant. We caution that the result is not that of any one variant.
@@ -157,10 +156,8 @@ The folder `stellar_atm` names must hold both files:
 ```
 
 If it has `variants_index.csv`, it is a split grid's top folder; use one of
-its variant folders. A `flux_cube.bin` in such a top folder was left by an
-earlier version and is not the grid's cube: rename it and rebuild (see
-"Grids split into variants" above). `sed-tools mesa-path <grid folder>`
-prints the right lines.
+its variant folders ("Grids split into variants" above).
+`sed-tools mesa-path <grid folder>` prints the right lines.
 
 ## Reading MESA's own data from Python
 
