@@ -1,11 +1,11 @@
 {
  "counts": {
-  "held": 607,
+  "held": 608,
   "not held": 7,
-  "partial": 25,
+  "partial": 24,
   "split": 11
  },
- "generated": "2026-11-30T23:14:12Z",
+ "generated": "2026-11-30T23:34:45Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -6327,11 +6327,11 @@
      "capture": "20261027200501",
      "njm": {
       "AlSat1/SLIM6/NIR1": {
-       "compared": "as photon response",
+       "compared": "as published",
        "how": "info.json",
-       "overlap": 0.9814,
-       "pivot_diff_pct": 0.075,
-       "same": false
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -6339,11 +6339,11 @@
      "capture": "20261027200503",
      "njm": {
       "AlSat1/SLIM6/NIR2": {
-       "compared": "as photon response",
+       "compared": "as published",
        "how": "info.json",
-       "overlap": 0.9686,
-       "pivot_diff_pct": 0.333,
-       "same": false
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -6353,9 +6353,9 @@
       "AlSat1/SLIM6/Red1": {
        "compared": "as published",
        "how": "info.json",
-       "overlap": 0.9579,
-       "pivot_diff_pct": 0.294,
-       "same": false
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -6365,17 +6365,19 @@
       "AlSat1/SLIM6/Red2": {
        "compared": "as published",
        "how": "info.json",
-       "overlap": 0.9586,
-       "pivot_diff_pct": 0.294,
-       "same": false
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     }
    },
-   "held_ids": 2,
+   "held_ids": 6,
    "ids": 6,
-   "njm": [],
-   "status": "partial"
+   "njm": [
+    "AlSat1/SLIM6"
+   ],
+   "status": "held"
   },
   "Aqua/MODIS": {
    "bands": {
@@ -20467,7 +20469,7 @@
      "njm": {
       "Teide/COSMO11/Ch1": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -20479,7 +20481,7 @@
      "njm": {
       "Teide/COSMO11/Ch2": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -58333,7 +58335,7 @@
       "Gemini/NIFS/HK_77K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.042,
        "same": true
@@ -58346,7 +58348,7 @@
       "Gemini/NIFS/HK_298K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.034,
        "same": true
@@ -58359,7 +58361,7 @@
       "Gemini/NIFS/JH_77K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9996,
        "pivot_diff_pct": 0.009,
        "same": true
@@ -58372,7 +58374,7 @@
       "Gemini/NIFS/JH_298K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9995,
        "pivot_diff_pct": 0.01,
        "same": true
@@ -58385,7 +58387,7 @@
       "Gemini/NIFS/ZJ_298K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -78102,7 +78104,7 @@
      "njm": {
       "IRTF/NSFCam/HMK": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -78420,7 +78422,7 @@
      "njm": {
       "IRTF/NSFCam/MPMK": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9964,
        "pivot_diff_pct": 0.003,
        "same": true
@@ -86568,7 +86570,7 @@
      "njm": {
       "JPSS/VIIRS-J1/M9": {
        "compared": "as photon response",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.034,
        "same": true
@@ -93485,7 +93487,7 @@
       "Magellan/FourStar/NB118": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102685,7 +102687,7 @@
      "njm": {
       "Liverpool/IOO/B": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102829,7 +102831,7 @@
      "njm": {
       "Liverpool/IOO/g": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.006,
        "same": true
@@ -102853,7 +102855,7 @@
      "njm": {
       "Liverpool/IOO/i": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -102877,7 +102879,7 @@
      "njm": {
       "Liverpool/IOO/r": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -102901,7 +102903,7 @@
      "njm": {
       "Liverpool/IOO/u": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.015,
        "same": true
@@ -102925,7 +102927,7 @@
      "njm": {
       "Liverpool/IOO/z": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -102937,7 +102939,7 @@
      "njm": {
       "Liverpool/IOO/V": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "path",
        "overlap": 0.9764,
        "pivot_diff_pct": 0.28,
        "same": false
@@ -102956,7 +102958,7 @@
      "njm": {
       "Liverpool/IOO/V": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -111993,7 +111995,7 @@
       "NOT/ALFOSC/B": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.009,
        "same": true
@@ -112018,7 +112020,7 @@
       "NOT/ALFOSC/R": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.035,
        "same": true
@@ -112031,7 +112033,7 @@
       "NOT/ALFOSC/U": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.013,
        "same": true
@@ -112044,7 +112046,7 @@
       "NOT/ALFOSC/V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.007,
        "same": true
@@ -112057,7 +112059,7 @@
       "NOT/ALFOSC/i_int": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -119191,7 +119193,7 @@
      "njm": {
       "Planck/LFI/30": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119203,7 +119205,7 @@
      "njm": {
       "Planck/LFI/44": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -119215,7 +119217,7 @@
      "njm": {
       "Planck/LFI/70": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119681,7 +119683,7 @@
      "njm": {
       "ERIS/NIX/Br-a-cont": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119693,7 +119695,7 @@
      "njm": {
       "ERIS/NIX/Br-g": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119741,7 +119743,7 @@
      "njm": {
       "ERIS/NIX/H2-cont": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119753,7 +119755,7 @@
      "njm": {
       "ERIS/NIX/IB-2p42": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -119765,7 +119767,7 @@
      "njm": {
       "ERIS/NIX/IB-2p48": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -120221,7 +120223,7 @@
       "Paranal/HAWKI/Kold": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -121737,7 +121739,7 @@
       "Paranal/SPHERE/B_H": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9996,
        "pivot_diff_pct": 0.019,
        "same": true
@@ -121750,7 +121752,7 @@
       "Paranal/SPHERE/B_J": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9992,
        "pivot_diff_pct": 0.115,
        "same": true
@@ -121763,7 +121765,7 @@
       "Paranal/SPHERE/B_Ks": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.023,
        "same": true
@@ -121776,7 +121778,7 @@
       "Paranal/SPHERE/B_Y": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9994,
        "pivot_diff_pct": 0.053,
        "same": true
@@ -121789,7 +121791,7 @@
       "Paranal/SPHERE/D_H23_H2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9982,
        "pivot_diff_pct": 0.105,
        "same": true
@@ -121802,7 +121804,7 @@
       "Paranal/SPHERE/D_H23_H3": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9982,
        "pivot_diff_pct": 0.036,
        "same": true
@@ -121815,7 +121817,7 @@
       "Paranal/SPHERE/D_H34_H3": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.999,
        "pivot_diff_pct": 0.037,
        "same": true
@@ -121828,7 +121830,7 @@
       "Paranal/SPHERE/D_H34_H4": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9984,
        "pivot_diff_pct": 0.021,
        "same": true
@@ -121881,7 +121883,7 @@
       "Paranal/SPHERE/D_K12_K1": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9992,
        "pivot_diff_pct": 0.03,
        "same": true
@@ -121894,7 +121896,7 @@
       "Paranal/SPHERE/D_K12_K2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.999,
        "pivot_diff_pct": 0.051,
        "same": true
@@ -121949,7 +121951,7 @@
       "Paranal/SPHERE/D_Y23_Y2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9987,
        "pivot_diff_pct": 0.133,
        "same": true
@@ -121962,7 +121964,7 @@
       "Paranal/SPHERE/D_Y23_Y3": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9989,
        "pivot_diff_pct": 0.096,
        "same": true
@@ -121975,7 +121977,7 @@
       "Paranal/SPHERE/N_BrG": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.999,
        "pivot_diff_pct": 0.028,
        "same": true
@@ -121988,7 +121990,7 @@
       "Paranal/SPHERE/N_CO": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9985,
        "pivot_diff_pct": 0.034,
        "same": true
@@ -122001,7 +122003,7 @@
       "Paranal/SPHERE/N_CntH": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9992,
        "pivot_diff_pct": 0.003,
        "same": true
@@ -122014,7 +122016,7 @@
       "Paranal/SPHERE/N_CntJ": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9993,
        "pivot_diff_pct": 0.011,
        "same": true
@@ -122027,7 +122029,7 @@
       "Paranal/SPHERE/N_CntK1": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9991,
        "pivot_diff_pct": 0.018,
        "same": true
@@ -122040,7 +122042,7 @@
       "Paranal/SPHERE/N_CntK2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9987,
        "pivot_diff_pct": 0.046,
        "same": true
@@ -122053,7 +122055,7 @@
       "Paranal/SPHERE/N_FeII": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9991,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -122066,7 +122068,7 @@
       "Paranal/SPHERE/N_H2": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9988,
        "pivot_diff_pct": 0.055,
        "same": true
@@ -122079,7 +122081,7 @@
       "Paranal/SPHERE/N_HeI": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9991,
        "pivot_diff_pct": 0.019,
        "same": true
@@ -122092,7 +122094,7 @@
       "Paranal/SPHERE/N_PaB": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9992,
        "pivot_diff_pct": 0.007,
        "same": true
@@ -132494,7 +132496,7 @@
      "njm": {
       "Spitzer/IRS/PU_red": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.016,
        "same": true
@@ -141610,7 +141612,7 @@
       "WHT/INGRID/H2V10_COLD": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9984,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -141623,7 +141625,7 @@
       "WHT/INGRID/H2V10_WARM": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9985,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -141649,7 +141651,7 @@
       "WHT/INGRID/H2V21_WARM": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9987,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -141678,14 +141680,6 @@
        "overlap": 0.9986,
        "pivot_diff_pct": 0.0,
        "same": true
-      },
-      "WHT/INGRID/HCONT_WARM": {
-       "compared": "as published",
-       "detector": "NJM photon, SVO energy",
-       "how": "info.json",
-       "overlap": 0.6577,
-       "pivot_diff_pct": 0.52,
-       "same": false
       }
      }
     },
@@ -141695,7 +141689,7 @@
       "WHT/INGRID/HCONT_WARM": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 0.9988,
        "pivot_diff_pct": 0.0,
        "same": true

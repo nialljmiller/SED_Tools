@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T23:15:35.926016",
+  "generated": "2026-11-30T23:36:13.512758",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -1417,8 +1417,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 196258,
-            "size_human": "191.66 KB",
+            "size_bytes": 201047,
+            "size_human": "196.33 KB",
             "description": "AWS microwave sounder channel SRFs (EUMETSAT NWP SAF, for RTTOV)",
             "svo_instruments": []
           }
@@ -1564,8 +1564,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 54674,
-            "size_human": "53.39 KB",
+            "size_bytes": 56128,
+            "size_human": "54.81 KB",
             "description": "SSTL SLIM6 multispectral imager on AlSat-1 (one band from Beijing-1)",
             "svo_instruments": [
               "AlSat1/SLIM6"
@@ -1607,8 +1607,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119435,
-            "size_human": "116.64 KB",
+            "size_bytes": 122136,
+            "size_human": "119.27 KB",
             "description": "Aqua AMSU-A microwave sounder channels (CRTM boxcar models)",
             "svo_instruments": []
           },
@@ -1767,8 +1767,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 860957,
-            "size_human": "840.78 KB",
+            "size_bytes": 864695,
+            "size_human": "844.43 KB",
             "description": "Aqua MODIS spectroradiometer band RSRs, incl. per-detector curves",
             "svo_instruments": [
               "Aqua/MODIS"
@@ -1801,8 +1801,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 217928,
-            "size_human": "212.82 KB",
+            "size_bytes": 219223,
+            "size_human": "214.08 KB",
             "description": "Argus Array beta and rho bands on DR280 telescopes (measured filters\u00d7optics\u00d7QE)",
             "svo_instruments": []
           }
@@ -1962,8 +1962,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 46646,
-            "size_human": "45.55 KB",
+            "size_bytes": 49251,
+            "size_human": "48.10 KB",
             "description": "BICEP/Keck BK18 bandpasses: BICEP3 95 GHz, Keck 95/150/220 GHz",
             "svo_instruments": []
           }
@@ -2484,8 +2484,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 818864,
-            "size_human": "799.67 KB",
+            "size_bytes": 819578,
+            "size_human": "800.37 KB",
             "description": "ALHAMBRA Survey filters, Calar Alto observatory, with quad 2-4 versions",
             "svo_instruments": [
               "CAHA/ALHAMBRA"
@@ -2549,8 +2549,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 532665,
-            "size_human": "520.18 KB",
+            "size_bytes": 534370,
+            "size_human": "521.85 KB",
             "description": "AstraLux lucky-imaging camera filters, Calar Alto 2.2 m",
             "svo_instruments": [
               "CAHA/Astralux"
@@ -2585,8 +2585,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 54734,
-            "size_human": "53.45 KB",
+            "size_bytes": 56050,
+            "size_human": "54.74 KB",
             "description": "BUSCA four-channel simultaneous CCD camera filters, Calar Alto 2.2 m",
             "svo_instruments": [
               "CAHA/BUSCA"
@@ -3470,7 +3470,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2243030,
+            "size_bytes": 2244655,
             "size_human": "2.14 MB",
             "description": "CFHT general filter collection: UBVRI and numbered cfh filters",
             "svo_instruments": [
@@ -7106,8 +7106,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 87402,
-            "size_human": "85.35 KB",
+            "size_bytes": 88231,
+            "size_human": "86.16 KB",
             "description": "Dark Energy Camera (DECam) medium bands M411-M517, Blanco 4m",
             "svo_instruments": []
           },
@@ -7137,8 +7137,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 227744,
-            "size_human": "222.41 KB",
+            "size_bytes": 228879,
+            "size_human": "223.51 KB",
             "description": "Dark Energy Camera (DECam) narrow-band emission-line filters",
             "svo_instruments": []
           },
@@ -7180,8 +7180,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 443496,
-            "size_human": "433.10 KB",
+            "size_bytes": 445141,
+            "size_human": "434.71 KB",
             "description": "Dark Energy Camera (DECam): all 21 broad, medium and narrow bands",
             "svo_instruments": []
           }
@@ -8620,8 +8620,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 194956,
-            "size_human": "190.39 KB",
+            "size_bytes": 201068,
+            "size_human": "196.36 KB",
             "description": "FY-3 MWRI-RM microwave channels, RTTOV FY-3 satellite id 7 (NWP SAF)",
             "svo_instruments": []
           },
@@ -8655,8 +8655,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 276250,
-            "size_human": "269.78 KB",
+            "size_bytes": 280337,
+            "size_human": "273.77 KB",
             "description": "FY-3 MWHS-2 microwave channels, RTTOV FY-3 satellite id 8 (NWP SAF)",
             "svo_instruments": []
           },
@@ -8695,8 +8695,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 202620,
-            "size_human": "197.87 KB",
+            "size_bytes": 207763,
+            "size_human": "202.89 KB",
             "description": "FY-3 MWRI-2 microwave channels, RTTOV FY-3 satellite id 8 (NWP SAF)",
             "svo_instruments": []
           },
@@ -8732,8 +8732,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 400670,
-            "size_human": "391.28 KB",
+            "size_bytes": 405147,
+            "size_human": "395.65 KB",
             "description": "FY-3 MWTS-3 microwave channels, RTTOV FY-3 satellite id 8 (NWP SAF)",
             "svo_instruments": []
           },
@@ -9097,8 +9097,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 278695,
-            "size_human": "272.16 KB",
+            "size_bytes": 282782,
+            "size_human": "276.15 KB",
             "description": "FY-3F MWHS-2 microwave channels, RTTOV FY-3 satellite id 6 (NWP SAF)",
             "svo_instruments": []
           },
@@ -9137,8 +9137,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 146587,
-            "size_human": "143.15 KB",
+            "size_bytes": 151730,
+            "size_human": "148.17 KB",
             "description": "FY-3F MWRI-2 microwave channels, RTTOV FY-3 satellite id 6 (NWP SAF)",
             "svo_instruments": []
           },
@@ -9174,8 +9174,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 230835,
-            "size_human": "225.42 KB",
+            "size_bytes": 235312,
+            "size_human": "229.80 KB",
             "description": "FY-3F MWTS-3 microwave channels, RTTOV FY-3 satellite id 6 (NWP SAF)",
             "svo_instruments": []
           }
@@ -9204,8 +9204,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 47780,
-            "size_human": "46.66 KB",
+            "size_bytes": 48839,
+            "size_human": "47.69 KB",
             "description": "PlanetScope Dove-R (satellite_id 11xx) 4-band spectral responses",
             "svo_instruments": []
           },
@@ -9254,8 +9254,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17422,
-            "size_human": "17.01 KB",
+            "size_bytes": 18481,
+            "size_human": "18.05 KB",
             "description": "PlanetScope Doves, satellite_id 0cxx/0dxx: 4-band responses",
             "svo_instruments": []
           },
@@ -9278,8 +9278,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17254,
-            "size_human": "16.85 KB",
+            "size_bytes": 18313,
+            "size_human": "17.88 KB",
             "description": "PlanetScope Doves, satellite_id 0exx: 4-band responses",
             "svo_instruments": []
           },
@@ -9302,8 +9302,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17112,
-            "size_human": "16.71 KB",
+            "size_bytes": 18171,
+            "size_human": "17.75 KB",
             "description": "PlanetScope Doves, satellite_id 0fxx and Dove-Classic 10xx, 4 bands",
             "svo_instruments": []
           },
@@ -9409,8 +9409,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 82416,
-            "size_human": "80.48 KB",
+            "size_bytes": 84059,
+            "size_human": "82.09 KB",
             "description": "Planet SuperDove (PSB.SD) imager, all eight bands",
             "svo_instruments": []
           }
@@ -9757,8 +9757,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 69424,
-            "size_human": "67.80 KB",
+            "size_bytes": 69781,
+            "size_human": "68.15 KB",
             "description": "Geneva seven-colour system (U B1 B B2 V1 V G) from the GCPD",
             "svo_instruments": [
               "GCPD/Geneva"
@@ -9866,8 +9866,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 43961,
-            "size_human": "42.93 KB",
+            "size_bytes": 44326,
+            "size_human": "43.29 KB",
             "description": "Str\u00f6mgren uvby intermediate-band system (GCPD and generic curves)",
             "svo_instruments": [
               "GCPD/Stromgren"
@@ -10342,7 +10342,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1973732,
+            "size_bytes": 1975259,
             "size_human": "1.88 MB",
             "description": "GOES-13 five-channel Imager, per-detector and scan-side SRFs",
             "svo_instruments": [
@@ -11385,8 +11385,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 500780,
-            "size_human": "489.04 KB",
+            "size_bytes": 502698,
+            "size_human": "490.92 KB",
             "description": "GOES-5 VAS atmospheric sounder channels",
             "svo_instruments": [
               "GOES/VAS5"
@@ -11453,8 +11453,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 608577,
-            "size_human": "594.31 KB",
+            "size_bytes": 610480,
+            "size_human": "596.17 KB",
             "description": "GOES-7 VAS atmospheric sounder channels",
             "svo_instruments": [
               "GOES/VAS7"
@@ -11536,8 +11536,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 824299,
-            "size_human": "804.98 KB",
+            "size_bytes": 827360,
+            "size_human": "807.97 KB",
             "description": "GPM Microwave Imager (GMI) channels, RTTOV SRFs from NWP SAF",
             "svo_instruments": []
           }
@@ -12761,8 +12761,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20283,
-            "size_human": "19.81 KB",
+            "size_bytes": 22263,
+            "size_human": "21.74 KB",
             "description": "Str\u00f6mgren photometric system: generic u, v, b, y filters",
             "svo_instruments": [
               "Generic/Stromgren"
@@ -15578,8 +15578,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 32269,
-            "size_human": "31.51 KB",
+            "size_bytes": 33858,
+            "size_human": "33.06 KB",
             "description": "INT Photometric H-Alpha Survey (IPHAS) filters",
             "svo_instruments": [
               "INT/IPHAS"
@@ -16026,7 +16026,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1634115,
+            "size_bytes": 1637820,
             "size_human": "1.56 MB",
             "description": "IRTF NSFCam 1-5 micron camera: broad, MKO-NIR and narrow-band filters",
             "svo_instruments": [
@@ -16051,8 +16051,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 16652,
-            "size_human": "16.26 KB",
+            "size_bytes": 17005,
+            "size_human": "16.61 KB",
             "description": "IRTF iSHELL 1.1-5.3 um high-resolution spectrograph, 5.1 um filter",
             "svo_instruments": [
               "IRTF/iSHELL"
@@ -16532,8 +16532,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 32140,
-            "size_human": "31.39 KB",
+            "size_bytes": 35519,
+            "size_human": "34.69 KB",
             "description": "International Ultraviolet Explorer (IUE) 2150-2200 \u00c5 band",
             "svo_instruments": [
               "IUE/IUE"
@@ -16812,7 +16812,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 2860080,
+            "size_bytes": 2867180,
             "size_human": "2.73 MB",
             "description": "ATMS microwave sounder on NOAA-21 (JPSS-2): measured channel SRFs",
             "svo_instruments": []
@@ -16874,7 +16874,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 3843885,
+            "size_bytes": 3851345,
             "size_human": "3.67 MB",
             "description": "ATMS microwave sounder for JPSS-3 (SN 306): pre-launch channel SRFs",
             "svo_instruments": []
@@ -16936,8 +16936,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 3841546,
-            "size_human": "3.66 MB",
+            "size_bytes": 3849006,
+            "size_human": "3.67 MB",
             "description": "ATMS microwave sounder for JPSS-4 (SN 305): pre-launch channel SRFs",
             "svo_instruments": []
           },
@@ -17599,8 +17599,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 950377,
-            "size_human": "928.10 KB",
+            "size_bytes": 955328,
+            "size_human": "932.94 KB",
             "description": "Jiheng microwave radiometer channel SRFs (NWP SAF, for RTTOV)",
             "svo_instruments": []
           }
@@ -17656,8 +17656,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 42492,
-            "size_human": "41.50 KB",
+            "size_bytes": 43866,
+            "size_human": "42.84 KB",
             "description": "AEISS-A imager on KOMPSAT-3A: four multispectral band responses",
             "svo_instruments": []
           },
@@ -17681,8 +17681,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 19364,
-            "size_human": "18.91 KB",
+            "size_bytes": 20929,
+            "size_human": "20.44 KB",
             "description": "MSC imager on KOMPSAT-2: Pan, Blue, Green, Red and NIR responses",
             "svo_instruments": []
           },
@@ -17893,8 +17893,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 68780,
-            "size_human": "67.17 KB",
+            "size_bytes": 74345,
+            "size_human": "72.60 KB",
             "description": "KPNO 4-inch filters: Gunn v, r, I, z and Stromgren y",
             "svo_instruments": [
               "KPNO/KP4in"
@@ -17971,8 +17971,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 538992,
-            "size_human": "526.36 KB",
+            "size_bytes": 540772,
+            "size_human": "528.10 KB",
             "description": "KPNO Mosaic imager filters: Harris, SDSS, BATC medium bands and more",
             "svo_instruments": [
               "KPNO/MOSAIC",
@@ -18110,8 +18110,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 168764,
-            "size_human": "164.81 KB",
+            "size_bytes": 170882,
+            "size_human": "166.88 KB",
             "description": "Kanata HONIR B, V, Rc, Ic, J, H, Ks (Hiroshima University)",
             "svo_instruments": []
           }
@@ -19656,8 +19656,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 6263916,
-            "size_human": "5.97 MB",
+            "size_bytes": 6269642,
+            "size_human": "5.98 MB",
             "description": "LSST full-throughput curves, Rubin release 1.9 (lsst/throughputs)",
             "svo_instruments": [
               "LSST/LSSTv19"
@@ -20045,8 +20045,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 155283,
-            "size_human": "151.64 KB",
+            "size_bytes": 157066,
+            "size_human": "153.38 KB",
             "description": "SUSI2 (SUperb Seeing Imager 2) on the NTT, ESO-numbered filters",
             "svo_instruments": [
               "LaSilla/SUSI2"
@@ -20238,8 +20238,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 40686,
-            "size_human": "39.73 KB",
+            "size_bytes": 42874,
+            "size_human": "41.87 KB",
             "description": "Landsat 7 Enhanced Thematic Mapper Plus (ETM+), bands 1-8",
             "svo_instruments": []
           },
@@ -20438,8 +20438,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 44633,
-            "size_human": "43.59 KB",
+            "size_bytes": 46516,
+            "size_human": "45.43 KB",
             "description": "Landsat 9 Operational Land Imager-2 (OLI-2), GLAMR-derived RSRs",
             "svo_instruments": []
           },
@@ -20484,8 +20484,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 13540,
-            "size_human": "13.22 KB",
+            "size_bytes": 14350,
+            "size_human": "14.01 KB",
             "description": "Landsat 9 Thermal Infrared Sensor-2 (TIRS-2), bands 10 and 11",
             "svo_instruments": []
           },
@@ -20511,8 +20511,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 37869,
-            "size_human": "36.98 KB",
+            "size_bytes": 39894,
+            "size_human": "38.96 KB",
             "description": "Landsat 4 Thematic Mapper (TM), bands 1-7",
             "svo_instruments": []
           },
@@ -20538,8 +20538,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 37728,
-            "size_human": "36.84 KB",
+            "size_bytes": 39753,
+            "size_human": "38.82 KB",
             "description": "Landsat 5 Thematic Mapper (TM), bands 1-7",
             "svo_instruments": []
           }
@@ -20620,8 +20620,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 977524,
-            "size_human": "954.61 KB",
+            "size_bytes": 982959,
+            "size_human": "959.92 KB",
             "description": "Las Cumbres 1-m network Sinistro imager: Bessell and SDSS filters",
             "svo_instruments": []
           },
@@ -20652,8 +20652,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 879581,
-            "size_human": "858.97 KB",
+            "size_bytes": 884528,
+            "size_human": "863.80 KB",
             "description": "Spectral cameras on the Las Cumbres 2-m Faulkes Telescopes",
             "svo_instruments": []
           }
@@ -20768,8 +20768,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 48852,
-            "size_human": "47.71 KB",
+            "size_bytes": 49779,
+            "size_human": "48.61 KB",
             "description": "Liverpool Telescope RATCam optical CCD camera filters",
             "svo_instruments": [
               "Liverpool/RATCam"
@@ -20997,8 +20997,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119613,
-            "size_human": "116.81 KB",
+            "size_bytes": 122314,
+            "size_human": "119.45 KB",
             "description": "AMSU-A microwave sounder on MetOp-A: CRTM boxcar channel models",
             "svo_instruments": []
           },
@@ -21032,8 +21032,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119534,
-            "size_human": "116.73 KB",
+            "size_bytes": 122235,
+            "size_human": "119.37 KB",
             "description": "AMSU-A microwave sounder on MetOp-B: CRTM boxcar channel models",
             "svo_instruments": []
           },
@@ -21067,8 +21067,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119612,
-            "size_human": "116.81 KB",
+            "size_bytes": 122313,
+            "size_human": "119.45 KB",
             "description": "AMSU-A microwave sounder on MetOp-C: CRTM boxcar channel models",
             "svo_instruments": []
           },
@@ -21156,8 +21156,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 213279,
-            "size_human": "208.28 KB",
+            "size_bytes": 216964,
+            "size_human": "211.88 KB",
             "description": "Ice Cloud Imager (ICI) first flight model, Metop-SG: channel SRFs",
             "svo_instruments": []
           },
@@ -21265,8 +21265,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 794827,
-            "size_human": "776.20 KB",
+            "size_bytes": 801476,
+            "size_human": "782.69 KB",
             "description": "Microwave Imager (MWI) flight model FM2, Metop-SG: channel SRFs",
             "svo_instruments": []
           },
@@ -21309,8 +21309,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 568365,
-            "size_human": "555.04 KB",
+            "size_bytes": 574558,
+            "size_human": "561.09 KB",
             "description": "Microwave Sounder (MWS) protoflight model, Metop-SG: channel SRFs",
             "svo_instruments": []
           }
@@ -21367,8 +21367,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 22918,
-            "size_human": "22.38 KB",
+            "size_bytes": 23646,
+            "size_human": "23.09 KB",
             "description": "Mars Express Visual Monitoring Camera (VMC): B&W and colour",
             "svo_instruments": [
               "MEX/VMC"
@@ -22335,8 +22335,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 576504,
-            "size_human": "562.99 KB",
+            "size_bytes": 577441,
+            "size_human": "563.91 KB",
             "description": "Meteosat-3 Visible and InfraRed Imager (MVIRI) VIS, WV, IR channels",
             "svo_instruments": [
               "Meteosat/MVIRI03"
@@ -22728,8 +22728,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 350271,
-            "size_human": "342.06 KB",
+            "size_bytes": 352441,
+            "size_human": "344.18 KB",
             "description": "MHS channel responses on Microsat-2b (NWP SAF RTTOV SRFs)",
             "svo_instruments": []
           }
@@ -22762,8 +22762,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 37209,
-            "size_human": "36.34 KB",
+            "size_bytes": 40609,
+            "size_human": "39.66 KB",
             "description": "APASS survey filters, defined as Johnson B, V and SDSS i, z",
             "svo_instruments": [
               "Misc/APASS"
@@ -22796,8 +22796,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 204320,
-            "size_human": "199.53 KB",
+            "size_bytes": 210249,
+            "size_human": "205.32 KB",
             "description": "AndromedA Observatory, Sofia: Chroma Bessell and Schuler filters",
             "svo_instruments": [
               "Misc/AndromedA"
@@ -22845,8 +22845,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 13485,
-            "size_human": "13.17 KB",
+            "size_bytes": 13810,
+            "size_human": "13.49 KB",
             "description": "Catalina Survey (CRTS) clear-filter passband",
             "svo_instruments": [
               "Misc/CRTS"
@@ -22982,8 +22982,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 23537,
-            "size_human": "22.99 KB",
+            "size_bytes": 23866,
+            "size_human": "23.31 KB",
             "description": "ROTSE-III approximate response (Robotic Optical Transient Search)",
             "svo_instruments": [
               "Misc/ROTSE"
@@ -23015,8 +23015,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 35636,
-            "size_human": "34.80 KB",
+            "size_bytes": 38357,
+            "size_human": "37.46 KB",
             "description": "UCAC4 filters, defined as Johnson B and SDSS g, r",
             "svo_instruments": [
               "Misc/UCAC"
@@ -23341,8 +23341,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119538,
-            "size_human": "116.74 KB",
+            "size_bytes": 122239,
+            "size_human": "119.37 KB",
             "description": "NOAA-15 AMSU-A microwave sounder, 15 channels (CRTM boxcar models)",
             "svo_instruments": []
           },
@@ -23376,8 +23376,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119528,
-            "size_human": "116.73 KB",
+            "size_bytes": 122229,
+            "size_human": "119.36 KB",
             "description": "NOAA-16 AMSU-A microwave sounder, 15 channels (CRTM boxcar models)",
             "svo_instruments": []
           },
@@ -23411,8 +23411,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119492,
-            "size_human": "116.69 KB",
+            "size_bytes": 122193,
+            "size_human": "119.33 KB",
             "description": "NOAA-17 AMSU-A microwave sounder, 15 channels (CRTM boxcar models)",
             "svo_instruments": []
           },
@@ -23446,8 +23446,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119524,
-            "size_human": "116.72 KB",
+            "size_bytes": 122225,
+            "size_human": "119.36 KB",
             "description": "NOAA-18 AMSU-A microwave sounder, 15 channels (CRTM boxcar models)",
             "svo_instruments": []
           },
@@ -23481,7 +23481,7 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 1929635,
+            "size_bytes": 1932336,
             "size_human": "1.84 MB",
             "description": "NOAA-19 AMSU-A microwave sounder, 15 channels (measured SRFs)",
             "svo_instruments": []
@@ -23506,8 +23506,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45498,
-            "size_human": "44.43 KB",
+            "size_bytes": 46719,
+            "size_human": "45.62 KB",
             "description": "NOAA-15 AMSU-B microwave humidity sounder, 5 channels (CRTM boxcar)",
             "svo_instruments": []
           },
@@ -23531,8 +23531,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45493,
-            "size_human": "44.43 KB",
+            "size_bytes": 46714,
+            "size_human": "45.62 KB",
             "description": "NOAA-16 AMSU-B microwave humidity sounder, 5 channels (CRTM boxcar)",
             "svo_instruments": []
           },
@@ -23556,8 +23556,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 45487,
-            "size_human": "44.42 KB",
+            "size_bytes": 46708,
+            "size_human": "45.61 KB",
             "description": "NOAA-17 AMSU-B microwave humidity sounder, 5 channels (CRTM boxcar)",
             "svo_instruments": []
           },
@@ -23718,8 +23718,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 170146,
-            "size_human": "166.16 KB",
+            "size_bytes": 173935,
+            "size_human": "169.86 KB",
             "description": "NOAA-15 Advanced Very High Resolution Radiometer (AVHRR/3) channels",
             "svo_instruments": [
               "NOAA/AVHRR-15"
@@ -24021,8 +24021,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 207340,
-            "size_human": "202.48 KB",
+            "size_bytes": 209657,
+            "size_human": "204.74 KB",
             "description": "ALFOSC filter-only curves, 2.56-m Nordic Optical Telescope",
             "svo_instruments": [
               "NOT/ALFOSC"
@@ -24411,8 +24411,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 24900,
-            "size_human": "24.32 KB",
+            "size_bytes": 27425,
+            "size_human": "26.78 KB",
             "description": "Bessell B and I filters, Observatorio Astron\u00f3mico de Forcarei",
             "svo_instruments": [
               "OAF/Bessell"
@@ -24549,8 +24549,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 324041,
-            "size_human": "316.45 KB",
+            "size_bytes": 324976,
+            "size_human": "317.36 KB",
             "description": "J-PLUS filters for T80Cam on the JAST/T80 telescope, Javalambre",
             "svo_instruments": [
               "OAJ/JPLUS"
@@ -24685,8 +24685,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 70554,
-            "size_human": "68.90 KB",
+            "size_bytes": 72044,
+            "size_human": "70.36 KB",
             "description": "OGLE-IV mosaic camera I and V interference filters (Asahi Spectra)",
             "svo_instruments": []
           }
@@ -24872,8 +24872,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 70434,
-            "size_human": "68.78 KB",
+            "size_bytes": 74689,
+            "size_human": "72.94 KB",
             "description": "Orbital Microsystems GEMS-1 channels (NWP SAF RTTOV SRFs)",
             "svo_instruments": []
           }
@@ -25785,8 +25785,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 216640,
-            "size_human": "211.56 KB",
+            "size_bytes": 217403,
+            "size_human": "212.31 KB",
             "description": "VLT FORS2 Bessell I, R_SPECIAL and high-throughput u/b/v/g filters",
             "svo_instruments": [
               "Paranal/FORS2"
@@ -26203,8 +26203,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 153999,
-            "size_human": "150.39 KB",
+            "size_bytes": 154890,
+            "size_human": "151.26 KB",
             "description": "VISIR mid-infrared imager and spectrometer filters, VLT UT3",
             "svo_instruments": [
               "Paranal/VISIR"
@@ -26612,8 +26612,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 8241515,
-            "size_human": "7.86 MB",
+            "size_bytes": 8248525,
+            "size_human": "7.87 MB",
             "description": "Advanced Technology Microwave Sounder (ATMS) on QuickSounder",
             "svo_instruments": []
           }
@@ -26695,8 +26695,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 309821,
-            "size_human": "302.56 KB",
+            "size_bytes": 312924,
+            "size_human": "305.59 KB",
             "description": "Roman WFI detector-averaged: 8 filters, grism, prism (+ old curves)",
             "svo_instruments": [
               "Roman/WFI"
@@ -26728,8 +26728,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237833,
-            "size_human": "232.26 KB",
+            "size_bytes": 240182,
+            "size_human": "234.55 KB",
             "description": "Roman WFI detector SCA01 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26759,8 +26759,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237463,
-            "size_human": "231.90 KB",
+            "size_bytes": 239812,
+            "size_human": "234.19 KB",
             "description": "Roman WFI detector SCA02 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26790,8 +26790,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237475,
-            "size_human": "231.91 KB",
+            "size_bytes": 239824,
+            "size_human": "234.20 KB",
             "description": "Roman WFI detector SCA03 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26821,8 +26821,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237876,
-            "size_human": "232.30 KB",
+            "size_bytes": 240225,
+            "size_human": "234.59 KB",
             "description": "Roman WFI detector SCA04 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26852,8 +26852,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237469,
-            "size_human": "231.90 KB",
+            "size_bytes": 239818,
+            "size_human": "234.20 KB",
             "description": "Roman WFI detector SCA05 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26883,8 +26883,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237332,
-            "size_human": "231.77 KB",
+            "size_bytes": 239681,
+            "size_human": "234.06 KB",
             "description": "Roman WFI detector SCA06 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26914,8 +26914,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237975,
-            "size_human": "232.40 KB",
+            "size_bytes": 240324,
+            "size_human": "234.69 KB",
             "description": "Roman WFI detector SCA07 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26945,8 +26945,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237430,
-            "size_human": "231.87 KB",
+            "size_bytes": 239779,
+            "size_human": "234.16 KB",
             "description": "Roman WFI detector SCA08 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -26976,8 +26976,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237200,
-            "size_human": "231.64 KB",
+            "size_bytes": 239549,
+            "size_human": "233.93 KB",
             "description": "Roman WFI detector SCA09 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27007,8 +27007,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237727,
-            "size_human": "232.16 KB",
+            "size_bytes": 240076,
+            "size_human": "234.45 KB",
             "description": "Roman WFI detector SCA10 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27038,8 +27038,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237523,
-            "size_human": "231.96 KB",
+            "size_bytes": 239872,
+            "size_human": "234.25 KB",
             "description": "Roman WFI detector SCA11 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27069,8 +27069,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237472,
-            "size_human": "231.91 KB",
+            "size_bytes": 239821,
+            "size_human": "234.20 KB",
             "description": "Roman WFI detector SCA12 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27100,8 +27100,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237755,
-            "size_human": "232.18 KB",
+            "size_bytes": 240104,
+            "size_human": "234.48 KB",
             "description": "Roman WFI detector SCA13 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27131,8 +27131,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237654,
-            "size_human": "232.08 KB",
+            "size_bytes": 240003,
+            "size_human": "234.38 KB",
             "description": "Roman WFI detector SCA14 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27162,8 +27162,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237351,
-            "size_human": "231.79 KB",
+            "size_bytes": 239700,
+            "size_human": "234.08 KB",
             "description": "Roman WFI detector SCA15 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27193,8 +27193,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237850,
-            "size_human": "232.28 KB",
+            "size_bytes": 240199,
+            "size_human": "234.57 KB",
             "description": "Roman WFI detector SCA16 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27224,8 +27224,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237474,
-            "size_human": "231.91 KB",
+            "size_bytes": 239823,
+            "size_human": "234.20 KB",
             "description": "Roman WFI detector SCA17 only: eight filters, grism and prism",
             "svo_instruments": []
           },
@@ -27255,8 +27255,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 237424,
-            "size_human": "231.86 KB",
+            "size_bytes": 239773,
+            "size_human": "234.15 KB",
             "description": "Roman WFI detector SCA18 only: eight filters, grism and prism",
             "svo_instruments": []
           }
@@ -28261,8 +28261,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14214,
-            "size_human": "13.88 KB",
+            "size_bytes": 15448,
+            "size_human": "15.09 KB",
             "description": "SPOT 1 HRV1 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28285,8 +28285,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14237,
-            "size_human": "13.90 KB",
+            "size_bytes": 15471,
+            "size_human": "15.11 KB",
             "description": "SPOT 1 HRV2 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28309,8 +28309,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14152,
-            "size_human": "13.82 KB",
+            "size_bytes": 15386,
+            "size_human": "15.03 KB",
             "description": "SPOT 2 HRV1 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28333,8 +28333,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14151,
-            "size_human": "13.82 KB",
+            "size_bytes": 15385,
+            "size_human": "15.02 KB",
             "description": "SPOT 2 HRV2 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28357,8 +28357,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14208,
-            "size_human": "13.88 KB",
+            "size_bytes": 15442,
+            "size_human": "15.08 KB",
             "description": "SPOT 3 HRV1 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28381,8 +28381,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 14223,
-            "size_human": "13.89 KB",
+            "size_bytes": 15457,
+            "size_human": "15.09 KB",
             "description": "SPOT 3 HRV2 imager band spectral sensitivities (Pan, Xs1-Xs3)",
             "svo_instruments": []
           },
@@ -28406,8 +28406,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17633,
-            "size_human": "17.22 KB",
+            "size_bytes": 19038,
+            "size_human": "18.59 KB",
             "description": "SPOT 4 HRVIR1 imager band spectral sensitivities (Mono, Xi1-Xi4)",
             "svo_instruments": []
           },
@@ -28431,8 +28431,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 17495,
-            "size_human": "17.08 KB",
+            "size_bytes": 18900,
+            "size_human": "18.46 KB",
             "description": "SPOT 4 HRVIR2 imager band spectral sensitivities (Mono, Xi1-Xi4)",
             "svo_instruments": []
           },
@@ -28456,8 +28456,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20811,
-            "size_human": "20.32 KB",
+            "size_bytes": 22216,
+            "size_human": "21.70 KB",
             "description": "SPOT 5 HRG1 imager band spectral sensitivities (Pa, B1-B3, MIR)",
             "svo_instruments": []
           },
@@ -28481,8 +28481,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 20772,
-            "size_human": "20.29 KB",
+            "size_bytes": 22177,
+            "size_human": "21.66 KB",
             "description": "SPOT 5 HRG2 imager band spectral sensitivities (Pa, B1-B3, MIR)",
             "svo_instruments": []
           },
@@ -28536,8 +28536,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 21438,
-            "size_human": "20.94 KB",
+            "size_bytes": 23129,
+            "size_human": "22.59 KB",
             "description": "South Pole Telescope SPT-3G camera bandpasses, 95/150/220 GHz",
             "svo_instruments": []
           },
@@ -28931,8 +28931,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 392488,
-            "size_human": "383.29 KB",
+            "size_bytes": 396267,
+            "size_human": "386.98 KB",
             "description": "Sentinel-2A MultiSpectral Instrument (MSI) bands B01-B12, B8A",
             "svo_instruments": []
           },
@@ -28964,8 +28964,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 392439,
-            "size_human": "383.24 KB",
+            "size_bytes": 396218,
+            "size_human": "386.93 KB",
             "description": "Sentinel-2B MultiSpectral Instrument (MSI) bands B01-B12, B8A",
             "svo_instruments": []
           },
@@ -28997,8 +28997,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 392613,
-            "size_human": "383.41 KB",
+            "size_bytes": 396392,
+            "size_human": "387.10 KB",
             "description": "Sentinel-2C MultiSpectral Instrument (MSI) bands B01-B12, B8A",
             "svo_instruments": []
           },
@@ -29345,8 +29345,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 61799,
-            "size_human": "60.35 KB",
+            "size_bytes": 63004,
+            "size_human": "61.53 KB",
             "description": "SkySat-14 to SkySat-19 (Planet) relative spectral responses",
             "svo_instruments": []
           },
@@ -29637,8 +29637,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 85674,
-            "size_human": "83.67 KB",
+            "size_bytes": 92329,
+            "size_human": "90.17 KB",
             "description": "Special/Meteor as SVO lists it: 19 bands",
             "svo_instruments": [
               "Special/Meteor"
@@ -29701,8 +29701,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 36377,
-            "size_human": "35.52 KB",
+            "size_bytes": 36758,
+            "size_human": "35.90 KB",
             "description": "Spitzer IRS peak-up imaging blue and red filters",
             "svo_instruments": [
               "Spitzer/IRS"
@@ -30483,8 +30483,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 95234,
-            "size_human": "93.00 KB",
+            "size_bytes": 107820,
+            "size_human": "105.29 KB",
             "description": "TD1 satellite filters centred at 1400-2740 A",
             "svo_instruments": [
               "TD1/TD1"
@@ -30544,8 +30544,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 23005,
-            "size_human": "22.47 KB",
+            "size_bytes": 24962,
+            "size_human": "24.38 KB",
             "description": "TEMPEST-D (Pathfinder) radiometer channel SRFs from EUMETSAT NWP SAF",
             "svo_instruments": []
           },
@@ -30569,8 +30569,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 41586,
-            "size_human": "40.61 KB",
+            "size_bytes": 43543,
+            "size_human": "42.52 KB",
             "description": "TEMPEST-H8 radiometer (STP-H8) channel SRFs from EUMETSAT NWP SAF",
             "svo_instruments": []
           }
@@ -30834,8 +30834,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 125869,
-            "size_human": "122.92 KB",
+            "size_bytes": 126712,
+            "size_human": "123.74 KB",
             "description": "TNG NICS infrared camera/spectrometer K filter",
             "svo_instruments": [
               "TNG/NICS"
@@ -31142,8 +31142,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 41404,
-            "size_human": "40.43 KB",
+            "size_bytes": 45041,
+            "size_human": "43.99 KB",
             "description": "TROPICS SV1 (Pathfinder) radiometer channel SRFs (EUMETSAT NWP SAF)",
             "svo_instruments": []
           },
@@ -31174,8 +31174,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 40047,
-            "size_human": "39.11 KB",
+            "size_bytes": 43684,
+            "size_human": "42.66 KB",
             "description": "TROPICS radiometer, RTTOV satellite id 3 (MIT LL SV2-SV7 data)",
             "svo_instruments": []
           },
@@ -31206,8 +31206,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 40024,
-            "size_human": "39.09 KB",
+            "size_bytes": 43661,
+            "size_human": "42.64 KB",
             "description": "TROPICS radiometer, RTTOV satellite id 5 (MIT LL SV2-SV7 data)",
             "svo_instruments": []
           },
@@ -31238,8 +31238,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 39779,
-            "size_human": "38.85 KB",
+            "size_bytes": 43416,
+            "size_human": "42.40 KB",
             "description": "TROPICS radiometer, RTTOV satellite id 6 (MIT LL SV2-SV7 data)",
             "svo_instruments": []
           },
@@ -31270,8 +31270,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 40033,
-            "size_human": "39.09 KB",
+            "size_bytes": 43670,
+            "size_human": "42.65 KB",
             "description": "TROPICS radiometer, RTTOV satellite id 7 (MIT LL SV2-SV7 data)",
             "svo_instruments": []
           }
@@ -31511,8 +31511,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 147743,
-            "size_human": "144.28 KB",
+            "size_bytes": 151065,
+            "size_human": "147.52 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S01, channel SRFs",
             "svo_instruments": []
           },
@@ -31543,8 +31543,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 144845,
-            "size_human": "141.45 KB",
+            "size_bytes": 148167,
+            "size_human": "144.69 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S02, channel SRFs",
             "svo_instruments": []
           },
@@ -31575,8 +31575,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 152994,
-            "size_human": "149.41 KB",
+            "size_bytes": 156316,
+            "size_human": "152.65 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S03, channel SRFs",
             "svo_instruments": []
           },
@@ -31607,8 +31607,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 153119,
-            "size_human": "149.53 KB",
+            "size_bytes": 156441,
+            "size_human": "152.77 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S04, channel SRFs",
             "svo_instruments": []
           },
@@ -31639,8 +31639,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 152833,
-            "size_human": "149.25 KB",
+            "size_bytes": 156155,
+            "size_human": "152.50 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S05, channel SRFs",
             "svo_instruments": []
           },
@@ -31671,8 +31671,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 163266,
-            "size_human": "159.44 KB",
+            "size_bytes": 166588,
+            "size_human": "162.68 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S06, channel SRFs",
             "svo_instruments": []
           },
@@ -31703,8 +31703,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 163785,
-            "size_human": "159.95 KB",
+            "size_bytes": 167107,
+            "size_human": "163.19 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S07, channel SRFs",
             "svo_instruments": []
           },
@@ -31735,8 +31735,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 162394,
-            "size_human": "158.59 KB",
+            "size_bytes": 165716,
+            "size_human": "161.83 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S08, channel SRFs",
             "svo_instruments": []
           },
@@ -31767,8 +31767,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 176536,
-            "size_human": "172.40 KB",
+            "size_bytes": 179858,
+            "size_human": "175.64 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S09, channel SRFs",
             "svo_instruments": []
           },
@@ -31799,8 +31799,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 180612,
-            "size_human": "176.38 KB",
+            "size_bytes": 183979,
+            "size_human": "179.67 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S10, channel SRFs",
             "svo_instruments": []
           },
@@ -31831,8 +31831,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 171758,
-            "size_human": "167.73 KB",
+            "size_bytes": 175125,
+            "size_human": "171.02 KB",
             "description": "Tomorrow.io Microwave Sounder (TMS) on Tomorrow-S11, channel SRFs",
             "svo_instruments": []
           }
@@ -33127,8 +33127,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 514115,
-            "size_human": "502.07 KB",
+            "size_bytes": 517848,
+            "size_human": "505.71 KB",
             "description": "Microwave Imager (MWI) on WSF-M1, channel SRFs (EUMETSAT NWP SAF)",
             "svo_instruments": []
           }
@@ -33177,8 +33177,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 828113,
-            "size_human": "808.70 KB",
+            "size_bytes": 834306,
+            "size_human": "814.75 KB",
             "description": "Weather Stream GEMS2A mission sensor channel SRFs (NWP SAF)",
             "svo_instruments": []
           }
@@ -33541,7 +33541,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T23:14:12Z",
+        "generated": "2026-11-30T23:34:45Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,
