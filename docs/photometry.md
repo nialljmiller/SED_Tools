@@ -151,7 +151,7 @@ print(ks["Fsun"])
 
 NJM serves these values precomputed for every instrument in its
 `properties.json`. They are computed with MESA's `vega_flam.csv`, so that they
-agree with MESA. `Filters.properties("2MASS", "2MASS")` reads them.
+agree with MESA's `colors` module. `Filters.properties("2MASS", "2MASS")` reads them.
 
 `AfAv` is computed by the `F99` class of
 [dust_extinction](https://github.com/karllark/dust_extinction) (Gordon 2024,
