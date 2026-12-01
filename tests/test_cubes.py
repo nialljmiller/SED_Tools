@@ -1906,10 +1906,62 @@ def photometry_keeps_apart_the_bands_of_two_sets_that_share_a_name(t):
 
 
 @row
-def photometry_refuses_a_system_other_than_ab_or_vega(t):
+def photometry_gives_st_magnitudes_and_refuses_another_system(t):
     evaluated, (v, _) = _evaluated(t), _bands(t)
-    with pytest.raises(ValueError, match="Photometric system must be either 'AB' or 'Vega'"):
-        evaluated.photometry(v, system="ST")
+    st = evaluated.photometry(v, system="st")["johnson_v"]
+    assert st.system == "ST" and st.magnitude == -2.5 * math.log10(st.flux_density / 3.631e-9)
+    with pytest.raises(ValueError, match="Photometric system must be 'AB', 'ST' or 'Vega'"):
+        evaluated.photometry(v, system="XY")
+
+
+@row
+def photometry_table_gives_each_star_the_magnitudes_photometry_gives_it(t):
+    # Nill, 11 Nov 2026 (P1): one call for a table of stars, for pipelines and the MCP server.
+    from sed_tools import photometry_table
+
+    _evaluated(t)
+    (t.tmp / "stellar" / "tiny").mkdir(parents=True)
+    shutil.move(t.tmp / "flux_cube.bin", t.tmp / "stellar" / "tiny" / "flux_cube.bin")
+    v, b = _bands(t)
+    vega = t.tmp / "vega.txt"
+    vega.write_text("".join(f"{w} {1e-9 * (1 + w / 1e4)}\n" for w in range(3000, 8001, 100)))
+    stars = [{"id": "a", "teff": 4500.0, "logg": 4.2, "metallicity": -0.3},
+             {"id": "b", "teff": 9000.0, "logg": 4.8, "metallicity": 0.1}]  # 9000 K: clamped to 6000 K
+    table = photometry_table(stars, "tiny", [v, b], ("ab", "ST", "Vega"), model_root=t.tmp / "stellar",
+                             vega_spectrum=vega)
+    bands = [f"johnson_{x}_{s}" for x in "vb" for s in ("AB", "ST", "Vega")]
+    assert list(table.columns) == ["id", "teff", "logg", "metallicity", *bands]
+    model = SEDModel("tiny", t.tmp / "stellar" / "tiny" / "flux_cube.bin")
+    for star, row in zip(stars, table.to_dict("records")):
+        sed = model(star["teff"], star["logg"], star["metallicity"])
+        for system in ("AB", "ST", "Vega"):
+            for band, result in sed.photometry(v, b, system=system, vega_spectrum=vega).items():
+                assert row[f"{band}_{system}"] == result.magnitude, (star["id"], band, system)
+    # radius and distance together: apparent magnitudes; one system and one filter as plain strings
+    apparent = photometry_table({"teff": [4500.0], "logg": [4.2], "metallicity": [-0.3], "radius": [2.0],
+                                 "distance": [10.0]}, t.tmp / "stellar" / "tiny", str(v), "AB")
+    assert apparent["johnson_v_AB"][0] == pytest.approx(
+        table["johnson_v_AB"][0] - 5 * math.log10(2.0 * RSUN_TO_M / (10.0 * PC_TO_M)), rel=1e-12)
+    with pytest.raises(ValueError, match="Requested Teff=9000.0 is outside the grid range"):
+        photometry_table(stars, "tiny", v, model_root=t.tmp / "stellar", fill_gaps=False)
+
+
+@row
+def photometry_table_takes_a_split_grids_extra_axes_from_their_columns(t):
+    from sed_tools import photometry_table
+    from sed_tools.api import SED as API
+
+    _split_grid(t)
+    v = _box_filter(t.tmp / "V.dat", ANGSTROM)
+    stars = {"name": ["x", "y"], "teff": [5500.0, 5750.0], "logg": [4.5, 4.0], "metallicity": [0.0, 0.0],
+             "Alpha": [0.4, 0.0]}
+    table = photometry_table(stars, "KuruczAlpha", v, model_root=t.tmp / "stellar")
+    sed = API.local("KuruczAlpha", model_root=t.tmp / "stellar")
+    assert list(table["V_AB"]) == [sed(5500.0, 4.5, 0.0, alpha=0.4).photometry(v)["V"].magnitude,
+                                   sed(5750.0, 4.0, 0.0, alpha=0.0).photometry(v)["V"].magnitude]
+    with pytest.raises(ValueError, match="KuruczAlpha needs a value for each of its extra axes"):
+        photometry_table({k: stars[k] for k in ("teff", "logg", "metallicity")}, "KuruczAlpha", v,
+                         model_root=t.tmp / "stellar")
 
 
 @row

@@ -38,6 +38,7 @@ from ..grids.pipeline import (  # noqa: F401  (_build_combined_grid and _paramet
     spectra_grabber,
 )
 from .filters import Filters, _listing_failures  # noqa: F401  (re-exported)
+from .table import photometry_table  # noqa: F401  (re-exported)
 from ..mesa_inlist import _print_mesa_inlist
 from ..photometry import save_spectrum
 

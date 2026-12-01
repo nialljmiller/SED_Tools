@@ -174,6 +174,30 @@ Removed: aliases, command lines, parameters and functions
 Added
 ~~~~~
 
+- **Photometry for a table of stars in one call.**
+  ``sed_tools.photometry_table(stars, grid, filters, systems=("AB",), *,
+  model_root=None, filter_root=None, vega_spectrum=None, fill_gaps=True)``
+  takes a DataFrame, a list of dicts or a dict of columns (``teff``,
+  ``logg``, ``metallicity``, a column per extra axis of a split grid, and
+  optionally ``radius`` in R☉ and ``distance`` in pc) and returns the same
+  table with a magnitude column per band and system, ``<band>_<system>``.
+  Other columns are kept, the filters are read once for the whole table, and
+  with both ``radius`` and ``distance`` the magnitudes are apparent.
+  ``sed-tools photometry STARS.csv --grid G --filters F ... [--system AB ST
+  Vega] [--json]`` runs it on a CSV file and prints CSV or JSON.
+- **ST magnitudes.** ``EvaluatedSED.photometry(system="ST")`` and
+  ``photometry_table`` give ST magnitudes (f_λ against 3.631e-9
+  erg/s/cm²/Å); the system is matched ignoring case. AB, ST and Vega
+  magnitudes now come from one function,
+  ``sed_tools.photometry.band_magnitude``, which the flux cube tool also
+  uses; the AB and Vega numbers are unchanged (golden).
+- **JSON output for pipelines.** ``--json`` on ``photometry``, ``filters``,
+  ``filters-compose``, ``filters-combine``, ``filters-detector``, ``vega``,
+  ``mesa-path``, ``coverage``, ``import`` and ``config`` (beside
+  ``filters-info`` and ``filters-inventory``, which had it) prints the result
+  as one JSON document on stdout and every progress line on stderr. NaN and
+  infinite numbers are written as ``null``, so a strict JSON parser reads
+  them.
 - **NJM's Vega spectrum for MESA.** ``sed-tools vega [--out DIR]`` and
   ``Filters.fetch_vega(out_dir=None, *, filter_root=None, refresh=False)``
   download NJM's ``vega/vega_flam.csv`` (Å, f_λ in erg/s/cm²/Å), the file
@@ -243,6 +267,16 @@ Added
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
 
+- **A command never waits for an answer without a terminal.** A
+  subcommand that reaches a question with no terminal attached (a pipeline, a
+  cron job, ``subprocess`` with stdin left open) now stops at once with exit
+  status 2 and ``sed-tools <command>: error: it asked a question with no
+  terminal attached ...``. Before, it waited on stdin for ever (``filters``
+  with no set, ``grids`` with no ``--grids``, ``ml_completer`` and
+  ``ml_generator``), or ended with ``sed-tools: error: EOFError`` and exit
+  status 1 when stdin was closed. The menu (``sed-tools`` alone) is unchanged.
+- **The photometric-system error** now reads "Photometric system must be
+  'AB', 'ST' or 'Vega'" (it was "must be either 'AB' or 'Vega'").
 - **Misuse is not pre-checked (PR #67).** SED_Tools no longer checks
   arguments only to word a user's mistake. A misused name or value now fails
   where Python or the library fails (``KeyError``, ``ValueError``,
