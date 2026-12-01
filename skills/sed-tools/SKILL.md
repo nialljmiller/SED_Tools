@@ -1,6 +1,6 @@
 ---
 name: sed-tools
-description: Computes synthetic photometry (AB, ST and Vega magnitudes and colours) of model stars with the SED_Tools Python package, its sed-tools command or its sed-tools-mcp server; fetches and searches filter transmission curves (passbands of Gaia, 2MASS, Johnson, SDSS, HST, JWST, LSST and any SVO filter), interpolates stellar model spectra (SEDs) in atmosphere grids (Kurucz, PHOENIX, BT-Settl, BOSZ, MSG and others) at a given Teff, log g and [M/H], gives filter zero points and properties, and writes the inlist lines for MESA's colors module. Use whenever a task needs synthetic magnitudes or colours, filter curves, stellar spectra or SEDs, photometric zero points, photon- or energy-counting detector weighting, or MESA colors data, instead of writing integration, unit-conversion or zero-point code.
+description: Computes synthetic photometry (AB, ST and Vega magnitudes and colours) of model stars with the SED_Tools Python package, its sed-tools command or its sed-tools-mcp server; fetches and searches filter transmission curves (passbands of Gaia, 2MASS, Johnson, SDSS, HST, JWST, LSST and any SVO filter), interpolates stellar model spectra (SEDs) in atmosphere grids (Kurucz, BT-Settl, BOSZ, TLUSTY, Coelho, MSG and others) at a given Teff, log g and [M/H], gives filter zero points and properties, and writes the inlist lines for MESA's colors module. Use whenever a task needs synthetic magnitudes or colours, filter curves, stellar spectra or SEDs, photometric zero points, photon- or energy-counting detector weighting, or MESA colors data, instead of writing integration, unit-conversion or zero-point code.
 ---
 
 # SED_Tools
@@ -46,6 +46,7 @@ Each line names what SED_Tools already does. Call it; do not write it.
 ```bash
 pip install sed-tools                 # Python >= 3.10; add [mcp] for the MCP server
 sed-tools filters GAIA/GAIA           # a filter set
+sed-tools filters Generic/Johnson
 sed-tools vega                        # the Vega spectrum
 sed-tools grids --source njm --grids Kurucz2003all --teff 4000 8000 --logg 3 5   # part of a grid
 ```
@@ -66,7 +67,7 @@ test: `bbody` and `Husfeld`.
 | Install a filter set | `Filters.fetch("GAIA", "GAIA")` | `sed-tools filters GAIA/GAIA` |
 | A set's contents and provenance | `Filters.available(...)`, `Filters.info(...)` | `sed-tools filters-info GAIA/GAIA --json` |
 | Zero points, pivot, FWHM | `Filters.properties("2MASS", "2MASS")["bands"]["Ks"]` | |
-| List grids | `SED.query(include_remote=False)` (installed), `SED.query()` (all) | `sed-tools grids` |
+| List grids | `SED.query(include_remote=False)` (installed), `SED.query()` (every source) | `sed-tools grids` (a picker, in a terminal) |
 | Download a grid | `SED.fetch(name, teff_min=..., ...)` | `sed-tools grids --grids NAME --teff LO HI` |
 | MESA `&colors` lines | `sed_tools.mesa_inlist_lines(path)` | `sed-tools mesa-path PATH [--json]` |
 | Citations for the data | `Filters.cite("GAIA/GAIA")` | |
@@ -129,7 +130,7 @@ stated. Prefer them to running Python when they are available:
 
 - `--json` prints the result as JSON on stdout, and messages on stderr.
 - Exit codes: 0 done, 1 failed (`sed-tools: error: <message>` on stderr),
-  2 usage error.
+  2 usage error, or a question asked with no terminal to answer it.
 - `SED_TOOLS_DEBUG=1` shows the traceback of an error.
 
 ## More
