@@ -202,12 +202,12 @@ Added
 - **An MCP server for AI assistants.** The optional extra ``sed-tools[mcp]``
   (the official MCP Python SDK, ``mcp`` 2.3 or later) adds the command
   ``sed-tools-mcp``, a Model Context Protocol server over stdio that Claude
-  Desktop, Claude Code, ChatGPT and other assistants start. Its six tools
-  search the filter catalogue, fetch a filter set, list the grids, compute
-  synthetic photometry for a table of stars (``photometry_table``), give an
-  interpolated spectrum and give the MESA colors inlist lines; each returns
-  JSON with its units, a non-finite number as null. The core install is
-  unchanged.
+  Desktop, Claude Code, ChatGPT and other assistants start. Its seven tools
+  search the filter catalogue, fetch a filter set, list the grids, fetch a
+  grid (within given ranges, stating its size), compute synthetic photometry
+  for a table of stars (``photometry_table``), give an interpolated spectrum
+  and give the MESA colors inlist lines; each returns JSON with its units, a
+  non-finite number as null. The core install is unchanged.
 - **NJM's Vega spectrum for MESA.** ``sed-tools vega [--out DIR]`` and
   ``Filters.fetch_vega(out_dir=None, *, filter_root=None, refresh=False)``
   download NJM's ``vega/vega_flam.csv`` (Å, f_λ in erg/s/cm²/Å), the file

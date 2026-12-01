@@ -1,9 +1,9 @@
 """``sed-tools-mcp``: SED_Tools as a Model Context Protocol server, for AI assistants (Claude, ChatGPT and others).
 
-It serves six tools over stdio: search filters, fetch a filter set, list grids, synthetic photometry, get a spectrum,
-and the MESA colors inlist lines. Each is a plain function here that returns JSON (non-finite numbers as null) with
-its units stated; ``server()`` registers them with the official MCP Python SDK (the ``mcp`` package, the optional
-extra ``sed-tools[mcp]``), which is imported only there, so the rest of SED_Tools never needs it.
+It serves seven tools over stdio: search filters, fetch a filter set, list grids, fetch a grid, synthetic photometry,
+get a spectrum and the MESA colors inlist lines. Each is a plain function here that returns JSON (non-finite numbers
+as null) with its units stated; ``server()`` registers them with the official MCP Python SDK (the ``mcp`` package,
+the optional extra ``sed-tools[mcp]``), which is imported only there, so the rest of SED_Tools never needs it.
 """
 
 import math
@@ -19,8 +19,9 @@ with consistent units, detector conventions (energy or photon counting) and prov
 MESA's colors module reads. Use these tools instead of writing your own photometry whenever a task needs synthetic
 magnitudes or colours of stars, filter curves or their properties (pivot wavelength, FWHM, zero points), stellar
 model spectra (SEDs) at a given Teff, log g and [M/H], or MESA colors setup. A typical sequence: list_grids for the
-installed grids; search_filters, then fetch_filter_set to install a set; synthetic_photometry for a table of stars;
-get_spectrum for one spectrum; mesa_inlist for the &colors lines. Wavelengths are in Angstrom, f_lambda in
+installed grids (or a remote source, then fetch_grid to install one); search_filters, then fetch_filter_set to
+install a set; synthetic_photometry for a table of stars; get_spectrum for one spectrum; mesa_inlist for the &colors
+lines. Wavelengths are in Angstrom, f_lambda in
 erg/s/cm^2/A, f_nu in erg/s/cm^2/Hz, Teff in K, log g in dex (cgs) and [M/H] in dex."""
 
 
@@ -98,14 +99,14 @@ def list_grids(
     metallicity_min: float | None = None,
     metallicity_max: float | None = None,
 ) -> dict[str, Any]:
-    """List stellar atmosphere model grids (grids of stellar spectra, SEDs), such as Kurucz, PHOENIX or MARCS.
+    """List stellar atmosphere model grids (grids of stellar spectra, SEDs), such as Kurucz2003all, NextGen2 or bbody.
 
     Use it before synthetic_photometry or get_spectrum, which take an installed ("local") grid's name, or to see
     which grids cover a star's Teff, log g and [M/H].
 
     Args:
         source: "local" (installed, the default), "njm", "svo", "msg", "mast", or "all". The remote sources list what
-            can be downloaded (with the command `sed-tools grids`); asking them takes longer.
+            can be downloaded with fetch_grid; asking them takes longer.
         teff_min, teff_max: K. logg_min, logg_max: dex (cgs). metallicity_min, metallicity_max: [M/H] in dex.
             Installed grids that overlap these ranges are kept. A remote source states no ranges, so all its grids
             are listed whatever the ranges.
@@ -122,6 +123,47 @@ def list_grids(
     return _json({"grids": [{key: getattr(grid, key) for key in keys} for grid in grids],
                   "units": {"teff_range": "K", "logg_range": "dex (cgs)", "metallicity_range": "dex ([M/H])",
                             "wavelength_range": "Angstrom"}})
+
+
+def fetch_grid(
+    name: str,
+    source: str | None = None,
+    teff_min: float | None = None,
+    teff_max: float | None = None,
+    logg_min: float | None = None,
+    logg_max: float | None = None,
+    metallicity_min: float | None = None,
+    metallicity_max: float | None = None,
+) -> dict[str, Any]:
+    """Download a stellar atmosphere model grid and install it, so synthetic_photometry, get_spectrum and MESA can
+    use it. Take the name from list_grids with a remote source, e.g. "Kurucz2003all", "NextGen2" or "bbody".
+
+    A whole grid can hold thousands of spectra and several GB, and the download can take minutes: give the ranges
+    the task needs, and tell the user the size the result reports.
+
+    Args:
+        name: the grid's name.
+        source: "njm", "svo", "msg" or "mast"; by default NJM first, then the others.
+        teff_min, teff_max: K. logg_min, logg_max: dex (cgs). metallicity_min, metallicity_max: [M/H] in dex.
+            Only the spectra within these ranges are downloaded from NJM or MSG (SVO downloads the whole grid).
+
+    Returns the installed folder, the source used, the number of spectra and their Teff, log g and [M/H] ranges,
+    the size on disk, and the MESA colors inlist line(s).
+    """
+    from .api import SED
+    from .mesa_inlist import mesa_inlist_lines
+
+    grid = SED.fetch(name, source=source, teff_min=teff_min, teff_max=teff_max, logg_min=logg_min,
+                     logg_max=logg_max, metallicity_min=metallicity_min, metallicity_max=metallicity_max).grid
+    folder = SED._model_root / name
+    size_mb = sum(path.stat().st_size for path in folder.rglob("*") if path.is_file()) / 1e6
+    ranges = {key: [min(values), max(values)] for key, values in (
+        ("teff_range", grid.teff_grid), ("logg_range", grid.logg_grid), ("metallicity_range", grid.metallicity_grid))}
+    return _json({"folder": str(folder), "source": grid.source, "n_spectra": len(grid.spectra), **ranges,
+                  "size_mb": round(size_mb, 1), "mesa_inlist_lines": mesa_inlist_lines(folder),
+                  "note": f"{len(grid.spectra)} spectra, {size_mb:.1f} MB on disk",
+                  "units": {"teff_range": "K", "logg_range": "dex (cgs)", "metallicity_range": "dex ([M/H])",
+                            "size_mb": "MB (10^6 bytes)"}})
 
 
 def synthetic_photometry(
@@ -210,7 +252,7 @@ def mesa_inlist(name: str) -> dict[str, Any]:
     return {"folder": str(folder), "lines": mesa_inlist_lines(folder)}
 
 
-TOOLS = (search_filters, fetch_filter_set, list_grids, synthetic_photometry, get_spectrum, mesa_inlist)
+TOOLS = (search_filters, fetch_filter_set, list_grids, fetch_grid, synthetic_photometry, get_spectrum, mesa_inlist)
 
 
 def server():

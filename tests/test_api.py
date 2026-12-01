@@ -333,6 +333,31 @@ def the_mcp_server_answers_every_tool_in_json_with_units(t):
 
 
 @row
+def the_mcp_server_fetches_a_grid_and_says_its_size(t):
+    # fetch_grid (Nill, 1 Dec 2026): SED.fetch with the ranges given; the result gives the folder, what was fetched,
+    # its size and the MESA inlist line.
+    from sed_tools import mcp_server
+
+    asked = []
+
+    def fetch(name, **ranges):
+        asked.append(ranges)
+        shutil.copytree(KURUCZ, t.tmp / name)
+        return SED(catalog=SED._load_catalog_from_dir(t.tmp / name, name, "njm"))
+
+    t.mp.setattr(SED, "_model_root", t.tmp)
+    t.mp.setattr(SED, "fetch", fetch)
+    fetched, = _mcp_calls(mcp_server.server(), ("fetch_grid", {"name": GRID, "teff_max": 6000}))
+    size = sum(path.stat().st_size for path in KURUCZ.iterdir()) / 1e6
+    assert asked == [{"source": None, "teff_min": None, "teff_max": 6000, "logg_min": None, "logg_max": None,
+                      "metallicity_min": None, "metallicity_max": None}]
+    assert fetched == {"folder": str(t.tmp / GRID), "source": "njm", "n_spectra": 12, "teff_range": [5750.0, 6250.0],
+                       "logg_range": [4.0, 4.5], "metallicity_range": [-0.5, 0.0], "size_mb": round(size, 1),
+                       "mesa_inlist_lines": [f"stellar_atm = '{t.tmp / GRID}'"],
+                       "note": f"12 spectra, {size:.1f} MB on disk", "units": fetched["units"]}
+
+
+@row
 def the_mcp_server_runs_over_stdio(t):
     # What Claude Desktop, Claude Code and the others do: start sed-tools-mcp and talk to it over stdin and stdout.
     # What SED_Tools prints goes to standard error: a line left in the buffer was written to the protocol at exit.
