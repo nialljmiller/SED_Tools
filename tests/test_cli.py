@@ -12,6 +12,8 @@ import contextlib
 import importlib
 import importlib.util
 import inspect
+import io
+import json
 import re
 import shutil
 import subprocess
@@ -146,6 +148,64 @@ def cli_config_subcommand_show(t):
     t.mp.setenv("SED_DATA_DIR", str(t.tmp / "env"))
     assert run_cli(t.mp, "config") == 0
     assert f"Data directory : {t.tmp / 'env'}  [environment variable SED_DATA_DIR]" in t.capsys.readouterr().out
+
+
+@row
+def photometry_prints_the_table_as_csv_or_as_json_with_null_for_inf(t):
+    # Nill, 11 Nov 2026 (P1): sed-tools photometry runs sed_tools.photometry_table on a CSV of stars.
+    import pandas as pd
+
+    wave = np.arange(3000.0, 8001.0, 100.0)
+    write_flux_cube(t.tmp / "stellar" / "tiny" / "flux_cube.bin", [4000.0, 6000.0], [4.0, 5.0], [-0.5, 0.5], wave,
+                    np.ones((2, 2, 2, wave.size)) * np.exp(-((wave - 5500.0) / 2000.0) ** 2))
+    for band, edges in (("V", "4900 0\n5000 1\n6000 1\n6100 0\n"), ("Far", "9000 0\n9100 1\n9400 1\n9500 0\n")):
+        (t.tmp / f"{band}.dat").write_text(f"# WavelengthUnit = Angstrom\n{edges}")
+    (t.tmp / "stars.csv").write_text("id,teff,logg,metallicity\na,5000,4.5,0\nb,5500,4.2,0.1\n")
+    argv = ["photometry", str(t.tmp / "stars.csv"), "--grid", "tiny", "--base", str(t.tmp / "stellar"),
+            "--filters", str(t.tmp / "V.dat"), str(t.tmp / "Far.dat"), "--system", "ab", "ST"]
+    assert run_cli(t.mp, *argv) == 0
+    table = pd.read_csv(io.StringIO(t.capsys.readouterr().out))
+    assert list(table.columns) == ["id", "teff", "logg", "metallicity", "V_AB", "V_ST", "Far_AB", "Far_ST"]
+    assert np.isfinite(table["V_AB"]).all() and np.isinf(table["Far_AB"]).all()  # Far is beyond the spectra
+    assert run_cli(t.mp, *argv, "--json") == 0
+    records = json.loads(t.capsys.readouterr().out)
+    assert [r["id"] for r in records] == ["a", "b"] and records[0]["Far_ST"] is None
+    assert records[0]["V_AB"] == table["V_AB"][0]
+
+
+@row
+def json_puts_only_the_result_on_stdout_and_the_progress_on_stderr(t):
+    t.mp.delenv("SED_DATA_DIR", raising=False)
+    assert run_cli(t.mp, "config", "--json") == 0
+    captured = t.capsys.readouterr()
+    assert json.loads(captured.out)["source"] == "default" and "Data directory :" in captured.err
+    summary = {"name": "G", "axes": {"teff": {"unique": np.array([4000.0, 5000.0]), "min": np.float64(4000.0)}},
+               "fill_fraction": float("nan"), "_df": object()}
+    t.mp.setattr(SED, "coverage", classmethod(lambda cls, name, **kw: print("Coverage: G") or summary))
+    assert run_cli(t.mp, "coverage", "--grids", "G", "--no-plot", "--json") == 0
+    captured = t.capsys.readouterr()
+    assert json.loads(captured.out) == {"grids": [{"name": "G", "axes": {"teff": {"unique": [4000.0, 5000.0],
+                                                                                  "min": 4000.0}},
+                                                   "fill_fraction": None}], "errors": []}
+    assert captured.err == "Coverage: G\n"
+    (t.tmp / "U").mkdir()
+    (t.tmp / "U" / "lookup_table.csv").write_text("#file_name,teff\na.txt,5000\n")
+    assert run_cli(t.mp, "mesa-path", str(t.tmp / "U"), "--json") == 0
+    assert json.loads(t.capsys.readouterr().out)["inlist_lines"] == [f"stellar_atm = '{t.tmp / 'U'}'"]
+
+
+@row
+def a_subcommand_that_asks_without_a_terminal_exits_2_at_once(t):
+    # A pipeline runs sed-tools without a terminal: a question it cannot answer used to wait on an open stdin, or
+    # end as "sed-tools: error: EOFError". In a terminal the question is asked as before.
+    t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: input("Which grid? "))
+    t.mp.setattr("sys.stdin", Stdin(False))
+    assert run_cli(t.mp, "coverage") == 2
+    assert "sed-tools coverage: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+    terminal = Stdin(True)
+    t.mp.setattr("sys.stdin", terminal)
+    t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: 0 if sys.stdin is terminal else 1)
+    assert run_cli(t.mp, "coverage") == 0
 
 
 @row
@@ -737,6 +797,13 @@ def building_all_components_runs_every_builder_and_lists_the_failures(t):
     from sed_tools.component_sources import skycalc
 
     assert inspect.signature(skycalc.build).parameters["sites"].default == ("paranal", "lasilla")  # NJM's two
+    # A source that needs an option says so (exit 2); without --instrument, tabular ended in a TypeError traceback.
+    from sed_tools.component_sources import get_builder
+
+    t.mp.setattr(cli, "get_builder", get_builder)
+    with pytest.raises(SystemExit) as stop:
+        run_cli(t.mp, "filters-build-components", "tabular", "--base", str(t.tmp))
+    assert stop.value.code == 2 and "error: tabular needs --instrument" in t.capsys.readouterr().err
 
 
 @main_row

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sed-tools"
 version = "0.6.0"
-description = "Programmatic access to SED Tools stellar spectral grids and photometry helpers."
+description = "Stellar spectra, filter curves and synthetic photometry from one library: consistent units, detector conventions and provenance, ready for pipelines and MESA"
 readme = "README.md"
 authors = [{ name = "Niall Miller" }]
 requires-python = ">=3.10"

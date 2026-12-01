@@ -226,14 +226,21 @@ def set_data_dir(path: str, move: bool | None = None, interactive: bool = False)
         print("Note: SED_DATA_DIR is set and overrides the config file until unset.")
 
 
-def show_config() -> None:
+def config_info() -> dict:
+    """The data directory, where its setting comes from, the grid and filter directories in it, and the config file."""
     data_dir = get_data_dir()
     source = "default"
     if os.environ.get("SED_DATA_DIR"):
         source = "environment variable SED_DATA_DIR"
     elif _CONFIG_FILE.exists():
         source = f"config file ({_CONFIG_FILE})"
-    print(f"Data directory : {data_dir}  [{source}]")
-    print(f"Spectral grids : {data_dir / 'stellar_models'}")
-    print(f"Filters        : {data_dir / 'filters'}")
-    print(f"Config file    : {_CONFIG_FILE}")
+    return {"data_dir": str(data_dir), "source": source, "stellar_models": str(data_dir / "stellar_models"),
+            "filters": str(data_dir / "filters"), "config_file": str(_CONFIG_FILE)}
+
+
+def show_config() -> None:
+    info = config_info()
+    print(f"Data directory : {info['data_dir']}  [{info['source']}]")
+    print(f"Spectral grids : {info['stellar_models']}")
+    print(f"Filters        : {info['filters']}")
+    print(f"Config file    : {info['config_file']}")

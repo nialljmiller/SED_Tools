@@ -72,7 +72,8 @@ every axis.
 
 The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
 `metallicity` and `photometry(*filters, system="AB", vega_spectrum=None)`
-([Photometry and zero points](photometry.md)). `save(path)` writes it in
+([Photometry and zero points](photometry.md)); for a table of stars,
+`sed_tools.photometry_table` does the same in one call. `save(path)` writes it in
 SED_Tools' text format, in which a grid's spectra are stored: `# key = value`
 lines for Teff, log g, [M/H], the units and any extra axis (alpha...),
 followed by wavelength (Å) and flux (erg/s/cm²/Å) on each line.
@@ -250,6 +251,7 @@ combined = SED.combine(["Husfeld_hot", "bbody_warm"], output="bb_husfeld_hot")
 | `sed-tools import --path P --name N` | `SED.import_grid("P", name="N")` |
 | `sed-tools coverage --grids X` | `SED.coverage("X")` |
 | `sed-tools mesa-path PATH` | `sed_tools.mesa_inlist_lines(PATH)` |
+| `sed-tools photometry STARS.csv --grid G --filters F --system AB` | `sed_tools.photometry_table(pd.read_csv("STARS.csv"), "G", ["F"], "AB")` |
 | `sed-tools ml_completer` (menu: train, extend) | `SED.ml_completer().train(...)`, `.extend(...)` |
 | `sed-tools ml_generator` (menu: train, generate) | `SED.ml_generator().train(...)`, `.generate(...)` |
 | `sed-tools ml_generator --auto --library L --output O` | `sed_tools.ml.tuning.AutoTrainer().train_best(L, O, n_trials=20, epochs=100)` |

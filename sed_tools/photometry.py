@@ -25,6 +25,7 @@ PC_TO_M = 3.085677581e16
 RSUN_TO_M = 6.957e8
 SPEED_OF_LIGHT_ANG_PER_S = 2.99792458e18  # speed of light in Angstrom/s
 AB_ZERO_FLUX = 3.631e-20  # 3631 Jy expressed in erg s^-1 cm^-2 Hz^-1
+ST_FLAM = 3.631e-9  # the ST zero point, erg s^-1 cm^-2 Å^-1 (m_ST = -2.5 log10 f_λ - 21.10)
 UNIT_TO_ANGSTROM: Dict[str, float] = {name: factor for factor, names in (
     (1.0, ("angstrom", "angstroms", "\u00e5", "ang", "a", "aa")),
     (10.0, ("nanometer", "nanometre", "nm")),
@@ -553,23 +554,40 @@ def _published_vega_zero_point(path: Path) -> float | None:
     return None if value is None else float(value)
 
 
-def _band_magnitude(wl, flux, curve, photometric_system, find_vega, given_vega: bool = False):
-    """Return (flux label, band-averaged flux, magnitude) for one filter.
+def photometric_system(name: str) -> str:
+    """The system ``name`` names, ignoring case: "AB", "ST" or "Vega"; ValueError for any other."""
+    systems = {"AB": "AB", "ST": "ST", "VEGA": "Vega"}
+    if name.upper() not in systems:
+        raise ValueError("Photometric system must be 'AB', 'ST' or 'Vega'")
+    return systems[name.upper()]
 
-    In both systems the magnitude of a zero band flux is ``inf`` and of a
-    negative one NaN; a zero or negative Vega zero point gives ``-inf`` or NaN.
+
+def band_magnitude(wl, flux, curve: FilterCurve, system: str, vega_zero: float | None = None) -> Tuple[float, float]:
+    """(band-averaged flux density, magnitude) of a spectrum in ``curve``, the one rule of every magnitude:
+
+    - AB: f_ν (erg/s/cm²/Hz) against 3631 Jy (:data:`AB_ZERO_FLUX`);
+    - ST: f_λ (erg/s/cm²/Å) against 3.631e-9 (:data:`ST_FLAM`);
+    - Vega: f_λ against ``vega_zero``, the band's Vega zero point (:func:`vega_zero_point`).
+
+    A band flux of zero gives an infinite magnitude and a negative one NaN; a zero or negative zero point gives
+    ``-inf`` or NaN, as computed, with no error.
+    """
+    if system == "AB":
+        flux_density, zero = band_average_flux_nu(wl, flux, curve), AB_ZERO_FLUX
+    else:
+        flux_density, zero = band_average_flux_lambda(wl, flux, curve), ST_FLAM if system == "ST" else vega_zero
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return float(flux_density), float(-2.5 * np.log10(np.divide(flux_density, zero)))
+
+
+def _band_magnitude(wl, flux, curve, photometric_system, find_vega, given_vega: bool = False):
+    """Return (flux label, band-averaged flux, magnitude) for one filter, by :func:`band_magnitude`.
+
     The Vega zero point is :func:`vega_zero_point`'s: *find_vega* is called for
     a Vega spectrum only when the curve states no zero point, or first when
     ``given_vega`` (it returns a spectrum the user supplied, which wins).
     """
     if photometric_system == "AB":
-        flux_density = band_average_flux_nu(wl, flux, curve)
-        # A zero or negative band flux gives inf or NaN, as computed; no error.
-        with np.errstate(divide="ignore", invalid="ignore"):
-            return "f_nu", flux_density, float(-2.5 * np.log10(flux_density / AB_ZERO_FLUX))
-
-    flux_density = band_average_flux_lambda(wl, flux, curve)
+        return ("f_nu", *band_magnitude(wl, flux, curve, "AB"))
     vega_zero = vega_zero_point(curve, find_vega() if given_vega else None, find_vega)
-    # A zero or negative band flux or zero point gives inf, -inf or NaN, as computed; no error.
-    with np.errstate(divide="ignore", invalid="ignore"):
-        return "f_lambda", flux_density, float(-2.5 * np.log10(np.divide(flux_density, vega_zero)))
+    return ("f_lambda", *band_magnitude(wl, flux, curve, "Vega", vega_zero))

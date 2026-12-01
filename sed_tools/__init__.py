@@ -19,6 +19,7 @@ from .api import (
     SpectralGridInfo,
     fetch,
     local,
+    photometry_table,
     query,
 )
 from .cli import menu
@@ -111,6 +112,7 @@ __all__ = [
     "local",
     "menu",
     "mesa_inlist_lines",
+    "photometry_table",
     "precompute_flux_cube",
     "query",
     "regenerate_lookup_table",

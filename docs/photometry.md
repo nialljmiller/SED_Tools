@@ -19,10 +19,12 @@ vega = sun.photometry("Generic/Johnson", system="Vega", vega_spectrum=Filters.fe
 print(vega["V"].magnitude)
 ```
 
-- `system` is `"AB"` (the default) or `"Vega"`. AB magnitudes use the AB zero
-  point, 3631 Jy; `flux_density` is then the band-averaged f_ν in
-  erg/s/cm²/Hz. Vega magnitudes use the Vega zero point; `flux_density` is
-  then the band-averaged f_λ in erg/s/cm²/Å.
+- `system` is `"AB"` (the default), `"ST"` or `"Vega"`, in any case. AB
+  magnitudes use the AB zero point, 3631 Jy; `flux_density` is then the
+  band-averaged f_ν in erg/s/cm²/Hz. ST magnitudes use 3.631e-9
+  erg/s/cm²/Å (m_ST = −2.5 log₁₀ f_λ − 21.10), and Vega magnitudes the Vega
+  zero point; `flux_density` is then the band-averaged f_λ in erg/s/cm²/Å.
+  All three come from one function, `sed_tools.photometry.band_magnitude`.
 - A Vega magnitude needs a Vega zero point, which is taken in this order:
   (i) from a Vega spectrum given as `vega_spectrum=` (a path or a loaded
   spectrum), which always wins; (ii) otherwise, the one the filter file's
@@ -67,6 +69,40 @@ gaia = Path.home() / ".sed_tools/data/filters/GAIA/GAIA"
 mags = {name: r.magnitude for name, r in spec.photometry(gaia / "Gbp.dat", gaia / "Grp.dat").items()}
 print(mags["Gbp"] - mags["Grp"])
 ```
+
+## Magnitudes for a table of stars
+
+`photometry_table` takes a table of stars and returns their magnitudes in one
+call. It is the call for pipelines, and `sed-tools photometry` runs it on a
+CSV file ([Command line](cli.md)).
+
+```python
+import pandas as pd
+from sed_tools import photometry_table
+
+# Kurucz2003all is split by [alpha/M], so each star needs an alpha column too
+stars = pd.DataFrame({"id": ["Sun", "K dwarf"], "teff": [5777, 4500], "logg": [4.44, 4.6],
+                      "metallicity": [0.0, -0.2], "alpha": [0.0, 0.0],
+                      "radius": [1.0, 0.7], "distance": [10.0, 25.0]})
+mags = photometry_table(stars, "Kurucz2003all", ["GAIA", "Generic/Johnson"], ["AB", "Vega"])
+print(mags[["id", "G_AB", "V_Vega"]])
+```
+
+- `stars` is a DataFrame, a list of dicts or a dict of columns, with a row
+  per star: `teff` (K), `logg` and `metallicity` ([M/H]). A grid split by an
+  extra axis (alpha, ...) needs a column for each, named as `SED.local`'s
+  keywords are (`alpha` or `alpha_fe` finds `[alpha/Fe]`).
+- With both `radius` (R☉) and `distance` (pc), the magnitudes are apparent,
+  with −5 log₁₀(R/d) added; otherwise they are those of the surface flux.
+- Every other column (an ID, a survey's own columns) is kept as it is. The
+  result is the input table followed by one column of magnitudes per band and
+  system, named `<band>_<system>`: `G_AB`, `V_Vega`, or `Johnson/J_AB` where
+  two sets share a band name.
+- `grid` is a local grid's name, `<grid>/<variant>`, or its folder; `filters`
+  takes what `photometry` takes (see "Naming the filters" above), read once
+  for the whole table.
+- `vega_spectrum=` works as for `photometry`. A star outside the grid is
+  clamped to its edge; with `fill_gaps=False` it raises ValueError instead.
 
 ## How a band is integrated
 

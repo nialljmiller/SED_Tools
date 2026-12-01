@@ -10,10 +10,11 @@ layout (`api/`, `cli/`, `filters/`, `component_sources/`, `grids/`, `cube/`,
 ```bash
 git clone https://github.com/nialljmiller/SED_Tools.git
 cd SED_Tools
-pip install -e ".[full]" "pytest>=9"
+pip install -e ".[full,mcp]" "pytest>=9"
 ```
 
-The tests use pytest's built-in subtests, which require pytest 9 or newer.
+The tests use pytest's built-in subtests, which require pytest 9 or newer;
+the `mcp` extra is what the MCP server's tests need.
 
 ## Running the tests
 
