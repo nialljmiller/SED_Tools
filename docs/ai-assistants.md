@@ -37,7 +37,7 @@ in the result and NaN or infinite values as `null`:
 |---|---|---|
 | `search_filters` | `text`, `facility`, `instrument`, `band`, `wavelength` (Å, one value or a range), `pivot` and `fwhm` (Å ranges), `detector_type`, `limit` | The matching bands and their properties (pivot, FWHM, zero points, detector type), and the total number of matches |
 | `fetch_filter_set` | `facility`, `instrument` | The installed folder, its bands and its MESA `instrument` line |
-| `list_grids` | `source` (`"local"`, the default, or `"njm"`, `"svo"`, `"msg"`, `"mast"`, `"all"`), Teff, log g and [M/H] ranges | Each grid's name, source and parameter and wavelength ranges |
+| `list_grids` | `source` (`"local"`, the default, or `"njm"`, `"svo"`, `"msg"`, `"mast"`, `"all"`), Teff, log g and [M/H] ranges (applied to installed grids; a remote source states none) | Each grid's name and source, and for an installed grid its parameter and wavelength ranges |
 | `synthetic_photometry` | `grid`, `stars` (one object per star, as `photometry_table` reads a row), `filters`, `systems` | One row per star with a magnitude per band and system, `<band>_<system>` ([Pipelines](pipelines.md)) |
 | `get_spectrum` | `grid`, `teff`, `logg`, `metallicity`, `extra_axes`, `wavelength_min`, `wavelength_max` | The wavelengths (Å) and surface f_λ (erg/s/cm²/Å), and the parameters used |
 | `mesa_inlist` | `name`: a grid, `"Facility/Instrument"` or a folder | The `stellar_atm` or `instrument` line(s) for the `&colors` inlist |
@@ -50,11 +50,15 @@ runs `list_grids`, then `search_filters` and `fetch_filter_set`, then
 
 ### Adding it to an assistant
 
-**Claude Code:**
+**Claude Code** (`--scope user` makes it available in every project;
+without it, only in the current one):
 
 ```bash
-claude mcp add sed-tools -- sed-tools-mcp
+claude mcp add --scope user sed-tools -- sed-tools-mcp
 ```
+
+`claude mcp list`, or `/mcp` inside Claude Code, shows whether it is
+connected.
 
 **Claude Desktop:** add the server to `claude_desktop_config.json` (Settings,
 Developer, Edit Config; on macOS the file is
@@ -69,12 +73,28 @@ restart the application:
 }
 ```
 
-If `sed-tools-mcp` is not on the application's `PATH` (e.g. it is installed in
-a virtual environment), the absolute path is given instead, as
-`which sed-tools-mcp` prints it.
+A desktop application does not see the `PATH` of a shell or a virtual
+environment. Hence, if SED_Tools is installed in one, the command is given as
+the absolute path that `which sed-tools-mcp` prints. A data directory other
+than the configured one is set in the server's environment:
 
-**Codex (the CLI, the IDE extension and the ChatGPT desktop app, which share
-one configuration):**
+```json
+{
+  "mcpServers": {
+    "sed-tools": {
+      "command": "/home/you/venvs/astro/bin/sed-tools-mcp",
+      "env": {"SED_DATA_DIR": "/data/sed_tools"}
+    }
+  }
+}
+```
+
+The server's messages (a download's progress) go to its standard error, which
+Claude Desktop writes to `mcp-server-sed-tools.log` (on macOS in
+`~/Library/Logs/Claude/`).
+
+**Codex** (the CLI and the IDE extension; OpenAI's Codex documentation says
+the ChatGPT desktop app shares this configuration):
 
 ```bash
 codex mcp add sed-tools -- sed-tools-mcp
@@ -88,8 +108,9 @@ command = "sed-tools-mcp"
 ```
 
 Other clients that start local stdio servers (Cursor, VS Code and others)
-take the same command. We note that ChatGPT on the web does not start local
-servers.
+take the same command. We note that ChatGPT on the web connects only to
+remote MCP servers; a local server reaches it through OpenAI's Secure MCP
+Tunnel, which OpenAI's documentation describes.
 
 ## The skill
 
