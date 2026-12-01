@@ -1,3 +1,6 @@
 {
-  "short_description": "ROTSE-III approximate response (Robotic Optical Transient Search)"
+  "short_description": "ROTSE-III approximate response (Robotic Optical Transient Search)",
+  "references": [
+    "doi:10.1086/345490"
+  ]
 }

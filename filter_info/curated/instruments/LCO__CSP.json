@@ -1,16 +1,17 @@
 {
   "description": "Carnegie Supernova Project I (CSP-I) natural-system passbands from the CSP team: TAMU monochromator scans of the Swope telescope with the SITe CCD (u g r i B and three V filters) and with RetroCam (Y, two J filters, H), and of the du Pont telescope with WIRC (Y J H). The final passbands include the atmosphere at airmass 1.2.",
   "short_description": "Carnegie Supernova Project I (CSP-I) natural-system passbands",
-  "notes": "Curves are the final passbands of CSP_filter_package.tgz (README updated 03/16/2018), built by sed_tools.component_sources.csp; manifest.json describes the components (raw optical scans, Telescope.txt, Telescope+Camera.txt) and the atmosphere site lco_csp. The band names are the package's own: three V filters (V_LC3014, V_LC3009, V_LC9844; the original LC-3014 was damaged on 2006-01-14 per the CSP page) and two RetroCam J filters (Jrc1, Jrc2). They are original-source curves, so no SVO record is attached to them (svo_filterID null); SVO's own LCO/CSP keys use other names (V, J_old, J for V_LC9844, Jrc1, Jrc2, going by the CSP page's file links). No licence, usage terms or acknowledgement request was found on the CSP filters page or in the README.",
+  "notes": "Curves are the final passbands of CSP_filter_package.tgz (README updated 03/16/2018), built by sed_tools.component_sources.csp; manifest.json describes the components (raw optical scans, Telescope.txt, Telescope+Camera.txt) and the atmosphere site lco_csp. The band names are the package's own: three V filters (V_LC3014, V_LC3009, V_LC9844; the original LC-3014 was damaged on 2006-01-14 per the CSP page) and two RetroCam J filters (Jrc1, Jrc2). They are original-source curves, so no SVO record is attached to them (svo_filterID null); SVO's own LCO/CSP keys use other names (V, J_old, J for V_LC9844, Jrc1, Jrc2, going by the CSP page's file links). No licence, usage terms or acknowledgement request was found on the CSP filters page or in the README. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"unknown\", \"terms\": \"No licence or usage terms are stated on the CSP filters page or in the CSP_filter_package.tgz README (checked 2026-10-26); the page's footer covers only the Plone software.\", \"url\": \"https://csp.obs.carnegiescience.edu/data/filters\", \"scope\": \"No statement (category d). The Carnegie Supernova Project observed at Las Campanas Observatory (Carnegie Science); Las Cumbres Observatory's CC BY-NC 4.0 (the LCO records' namesake) does not apply. The filters page footer covers only the site software: 'The Plone® Open Source CMS/WCM is © 2000-2026 by the Plone Foundation and friends. Distributed under the GNU GPL license.'\"}.",
   "licence": {
-    "redistribution": "unknown",
-    "terms": "No licence or usage terms are stated on the CSP filters page or in the CSP_filter_package.tgz README (checked 2026-10-26); the page's footer covers only the Plone software.",
-    "url": "https://csp.obs.carnegiescience.edu/data/filters",
-    "scope": "No statement (category d). The Carnegie Supernova Project observed at Las Campanas Observatory (Carnegie Science); Las Cumbres Observatory's CC BY-NC 4.0 (the LCO records' namesake) does not apply. The filters page footer covers only the site software: 'The Plone® Open Source CMS/WCM is © 2000-2026 by the Plone Foundation and friends. Distributed under the GNU GPL license.'"
+    "redistribution": "attribution",
+    "terms": "\"Note that all data are published under a Creative Commons BY license, granting right to distribute, remix and build upon the work provided the authors are credited for the original creation.\"",
+    "url": "https://csp.obs.carnegiescience.edu/data",
+    "scope": "CC BY: the Carnegie Supernova Project's data page, read as covering its filter curves (the filters page states no terms)."
   },
   "references": [
     "doi:10.1088/0004-6256/142/5/156",
-    "doi:10.3847/1538-3881/aa8df0"
+    "doi:10.3847/1538-3881/aa8df0",
+    "doi:10.1088/1538-3873/aae8bd"
   ],
   "links": [
     {
@@ -91,5 +92,14 @@
       "svo_filterID": null,
       "Comments": "du Pont WIRC; in use 01/01/2003 - 07/2011 (CSP filters page table)."
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "Carnegie Supernova Project (CSP)",
+      "text": "Note that all data are published under a Creative Commons BY license, granting right to distribute, remix and build upon the work provided the authors are credited for the original creation.",
+      "url": "https://csp.obs.carnegiescience.edu/data",
+      "references": [],
+      "applies_to": "credit to the CSP authors; stated on the CSP data-products page for its data releases and read here to cover the CSP filter curves (the filters page itself states no terms)"
+    }
+  ]
 }

@@ -1,3 +1,13 @@
 {
-  "short_description": "IRTF iSHELL 1.1-5.3 um high-resolution spectrograph, 5.1 um filter"
+  "short_description": "IRTF iSHELL 1.1-5.3 um high-resolution spectrograph, 5.1 um filter",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://irtfweb.ifa.hawaii.edu/~ishell/",
+    "scope": "No statement found on the iSHELL pages or the IRTF site."
+  },
+  "references": [
+    "bibcode:2022PASP..134a5002R"
+  ],
+  "notes": "NASA Infrared Telescope Facility (IRTF) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Observers must add the following footnote to any publications which incorporate data obtained at the IRTF: \"Astronomer observing with the Infrared Telescope Facility, which is operated by the University of Hawaii under contract 80HQTR24DA010 with the National Aeronautics and Space Administration.\"\" (https://irtfweb.ifa.hawaii.edu/research/acknowledge.php) iSHELL instrument paper (IRTF instrument-paper rule) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Observers publishing results obtained with iSHELL are requested to reference the following paper:\" (https://irtfweb.ifa.hawaii.edu/~ishell/observer)"
 }

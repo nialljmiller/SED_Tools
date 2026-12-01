@@ -1,3 +1,30 @@
 {
-  "short_description": "UVEX northern Galactic plane survey U, g, r, HeI (Groot et al. 2009)"
+  "short_description": "UVEX northern Galactic plane survey U, g, r, HeI (Groot et al. 2009)",
+  "licence": {
+    "redistribution": "restricted",
+    "terms": "\"the reproduction, distribution and public communication, including the method of making available, of all or part of the contents of this website on any medium and by any technical means, without the authorisation of UNITED KINGDOM RESEARCH AND INNOVATION and/or its respective authors or rights holders, is expressly prohibited.\" \"The user may view, print, copy and store the elements of this website provided that it is solely and exclusively for personal and private use.\"",
+    "url": "https://www.ing.iac.es/legal-notice.html",
+    "scope": "Isaac Newton Group (ING) site-wide Legal Notice, level 3, applied by analogy as for INT/IPHAS, INT/WFC and INT/OASIS: UVEX images the INT with the Wide Field Camera (same ING owner). The notice covers the ING website and does not name the curves. The UVEX survey pages (https://www.astro.ru.nl/uvex/, Data.html) and the IGAPS pages state no licence; www.uvex.org now redirects to an unrelated company (uvex.de). The curves follow Groot et al. 2009 (MNRAS 399, 323)."
+  },
+  "references": [
+    "bibcode:2009MNRAS.399..323G"
+  ],
+  "links": [
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/2009MNRAS.399..323G/",
+      "label": "Groot et al. 2009, MNRAS 399, 323 (UVEX survey paper)",
+      "source": "SVO link"
+    },
+    {
+      "url": "https://www.astro.ru.nl/uvex/",
+      "label": "UVEX survey home (Radboud University)",
+      "source": "owner"
+    },
+    {
+      "url": "http://www.star.ucl.ac.uk/IGAPS/data.shtml",
+      "label": "IGAPS data page",
+      "source": "owner"
+    }
+  ],
+  "notes": "UVEX / IGAPS (INT Galactic Plane Surveys) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications making use of IGAPS data should cite and acknowledge, as appropriate, the merged surveys and/or their data products, as follows: The primary references defining IPHAS and UVEX respectively are: Drew et al 2005 [bibtex], and Groot et al 2009 [bibtex]. ... As appropriate, some or all of the following text can be included in the acknowledgement sections of citing papers: This paper makes use of data obtained as part of the IGAPS merger of the IPHAS and UVEX surveys (www.igapsimages.org) carried out at the Isaac Newton Telescope (INT). The INT is operated on the island of La Palma by the Isaac Newton Group in the Spanish Observatorio del Roque de los Muchachos of the Instituto de Astrofisica de Canarias. All IGAPS data were processed by the Cambridge Astronomical Survey Unit, at the Institute of Astronomy in Cambridge.\" (http://www.star.ucl.ac.uk/IGAPS/data.shtml)"
 }

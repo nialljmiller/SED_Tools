@@ -1,4 +1,13 @@
 {
   "short_description": "LBT Multi-Object Double Spectrographs (MODS): SDSS u, g, r, i, z",
-  "notes": "DetectorType of sdss_g, sdss_i, sdss_r, sdss_u, sdss_z set to photon, DetectorTypeSource inferred (2026-11-11), the label every served copy of the same curve now carries: R. Pogge (OSU) publishes these curves as the filter vendor's raw transmission: they 'do not include the CCD quantum efficiency, atmospheric absorption, or any of the telescope or instrument optics' (Y4KCam Filters page, https://www.astronomy.ohio-state.edu/Y4KCam/filters.html; the MODS Filters page gives the same curves as 'Raw Tx', 'measured in parallel light by the filter vendor'). Y4KCam is 'a 4Kx4K CCD camera' and the MODS detectors are 'monolithic E2V CCDs'. A filter-only transmission used with a CCD counts photons. SVO's DetectorType is not used."
+  "notes": "DetectorType of sdss_g, sdss_i, sdss_r, sdss_u, sdss_z set to photon, DetectorTypeSource inferred (2026-11-11), the label every served copy of the same curve now carries: R. Pogge (OSU) publishes these curves as the filter vendor's raw transmission: they 'do not include the CCD quantum efficiency, atmospheric absorption, or any of the telescope or instrument optics' (Y4KCam Filters page, https://www.astronomy.ohio-state.edu/Y4KCam/filters.html; the MODS Filters page gives the same curves as 'Raw Tx', 'measured in parallel light by the filter vendor'). Y4KCam is 'a 4Kx4K CCD camera' and the MODS detectors are 'monolithic E2V CCDs'. A filter-only transmission used with a CCD counts photons. SVO's DetectorType is not used. Large Binocular Telescope Observatory (LBTO) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The LBT is an international collaboration among institutions in the United States and Europe. At the time data were acquired for this research, LBT Corporation Members were the University of Arizona on behalf of the Arizona Board of Regents; Istituto Nazionale di Astrofisica, Italy; and The Ohio State University, representing The Ohio State University, University of Notre Dame, University of Minnesota, and University of Virginia. This research used the facilities of the Italian Center for Astronomical Archives (IA2) operated by INAF at the Astronomical Observatory of Trieste.\" (https://scienceops.lbto.org/observing-with-the-lbt/policies-and-guidelines/)",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://www.astronomy.ohio-state.edu/MODS/Filters/",
+    "scope": "No statement on the OSU MODS pages that serve the curves. The LBTO science-operations site footer reads 'Large Binocular Telescope Observatory (LBTO). All rights reserved.' (verified), but it covers the LBTO site, not the OSU pages."
+  },
+  "references": [
+    "doi:10.1117/12.857215"
+  ]
 }

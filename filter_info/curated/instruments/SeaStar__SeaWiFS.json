@@ -9,7 +9,12 @@
       "source": "NASA GSFC Ocean Biology Processing Group"
     }
   ],
-  "references": [],
+  "references": [
+    "url:https://oceancolor.gsfc.nasa.gov/docs/rsr/rsr_tables/",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1016/j.dsr2.2003.11.001",
+    "doi:10.1016/S0079-6611(00)00012-4"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "public",
@@ -19,5 +24,5 @@
   },
   "bands": {},
   "evidence": [],
-  "notes": "OBPG's columns are not peak-normalised (peaks 8.2-26.2); each band is divided by its maximum. Rows with -999 dropped. Pivots agree with SVO's archived SeaWiFS records to <= 0.16 % except band865 (-0.76 %). DetectorType energy assumed. Components filter+optics+qe for every band and for the set (corrected 27 Nov 2026, Nill): OBPG's table gives whole-instrument relative spectral responses, which Barnes et al. 1994 (SeaWiFS Technical Report Series Vol. 23, NASA TM 104566) built from measurements of the parts of the instrument's optical train (interference filter, mirrors, dichroics, broadband filters, photodiode). SVO's copies band490_norm, band670_norm and band765_norm are the same responses (SVO's records: 'RSR', citing OBPG's RSR tables). No filter-only curve is published as data."
+  "notes": "OBPG's columns are not peak-normalised (peaks 8.2-26.2); each band is divided by its maximum. Rows with -999 dropped. Pivots agree with SVO's archived SeaWiFS records to <= 0.16 % except band865 (-0.76 %). DetectorType energy assumed. Components filter+optics+qe for every band and for the set (corrected 27 Nov 2026, Nill): OBPG's table gives whole-instrument relative spectral responses, which Barnes et al. 1994 (SeaWiFS Technical Report Series Vol. 23, NASA TM 104566) built from measurements of the parts of the instrument's optical train (interference filter, mirrors, dichroics, broadband filters, photodiode). SVO's copies band490_norm, band670_norm and band765_norm are the same responses (SVO's records: 'RSR', citing OBPG's RSR tables). No filter-only curve is published as data. NASA OBPG / OB.DAAC asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"If OB.DAAC data is used in your work, please include a general statement af acknowlegemenet giving credit to the OBPG/OB.DAAC for data, assistance, and/or review at the end of the published work, prior to the reference list.\" (https://oceancolor.gsfc.nasa.gov/resources/how-to-cite/)"
 }

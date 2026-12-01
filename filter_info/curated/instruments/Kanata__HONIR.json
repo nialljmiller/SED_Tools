@@ -3,12 +3,13 @@
   "description": "HONIR is the optical and near-infrared imager, spectrograph and polarimeter on the 1.5 m Kanata telescope (Akitaya et al. 2014). The owner page lists the optical filters as Asahi 'Modified Johnson-Cousins' (transmittance provided by the vendor) and J, H, Ks as BARR MKO filters (transmittance measured at room temperature).",
   "licence": {
     "redistribution": "unknown",
-    "terms": "",
+    "terms": "\"© HONIR Development Team since 2007\" (footer of HONIR: Filters; https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html)",
     "url": "https://hasc.hiroshima-u.ac.jp/instruments/honir/filters-e.html",
-    "scope": "The owner page (footer '© HONIR Development Team since 2007') states no terms for its numerical data."
+    "scope": "Copyright notice only; permission to redistribute is not stated. Bare copyright footer on the page that links the numerical filter data; no terms of use are stated."
   },
   "references": [
-    "doi:10.1117/12.2054577"
+    "doi:10.1117/12.2054577",
+    "doi:10.1117/12.926425"
   ],
   "links": [
     {
@@ -17,5 +18,5 @@
       "source": "Hiroshima University"
     }
   ],
-  "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no HONIR set. The page says the B and V response is also affected by the dichroic mirror below 550 nm (its Fig. 3); the served curves are the filters' transmittance (Fig. 1), without the dichroic. The owner files hold measurement noise from 400 to 2800 nm, with negative values down to -7 %; these are set to 0 by the general rule for negative transmissions (Nill, 30 Nov 2026). With them, the J pivot was 11280 A; without them it is about 12480 A, beside the owner pages effective wavelength for J of 1248.5 nm. The owners files are kept in source_evidence/beyond-svo/downloads/honir/."
+  "notes": "Added 30 Nov 2026 (Nill: NJM holds every SVO filter and more). SVO has no HONIR set. The page says the B and V response is also affected by the dichroic mirror below 550 nm (its Fig. 3); the served curves are the filters' transmittance (Fig. 1), without the dichroic. The owner files hold measurement noise from 400 to 2800 nm, with negative values down to -7 %; these are set to 0 by the general rule for negative transmissions (Nill, 30 Nov 2026). With them, the J pivot was 11280 A; without them it is about 12480 A, beside the owner pages effective wavelength for J of 1248.5 nm. The owners files are kept in source_evidence/beyond-svo/downloads/honir/. HONIR Development Team asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Please cite the following paper(s) when you refer to HONIR in a publication.\" (https://hasc.hiroshima-u.ac.jp/instruments/honir/citation.html)"
 }

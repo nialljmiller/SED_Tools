@@ -1,3 +1,15 @@
 {
-  "short_description": "SPECULOOS DUET_VIS g, r, i, z, iz, clear, incl. atmosphere"
+  "short_description": "SPECULOOS DUET_VIS g, r, i, z, iz, clear, incl. atmosphere",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Share — copy and redistribute the material in any medium or format for any purpose, even commercially.\" \"You must give appropriate credit\" (Creative Commons Attribution 4.0 International deed, the licence the arXiv:2607.14772 abstract page names as 'Rights to this article'; https://creativecommons.org/licenses/by/4.0/)",
+    "url": "https://arxiv.org/abs/2607.14772",
+    "scope": "CC BY 4.0 licence of the arXiv preprint SVO/NJM cite as the DUET curve source; covers the paper's content, including its filter curves."
+  },
+  "references": [
+    "url:https://arxiv.org/html/2607.14772v1",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1117/12.3103648",
+    "doi:10.1117/12.2312475"
+  ]
 }

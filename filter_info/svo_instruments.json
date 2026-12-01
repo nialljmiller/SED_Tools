@@ -5,7 +5,7 @@
   "partial": 24,
   "split": 11
  },
- "generated": "2026-12-01T19:38:33Z",
+ "generated": "2026-12-01T21:32:47Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -20505,7 +20505,7 @@
      "njm": {
       "Teide/COSMO15/13GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -20517,7 +20517,7 @@
      "njm": {
       "Teide/COSMO15/15GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -20529,7 +20529,7 @@
      "njm": {
       "Teide/COSMO15/17GHz": {
        "compared": "as published",
-       "how": "FilterID",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true

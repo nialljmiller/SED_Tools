@@ -1,4 +1,22 @@
 {
   "short_description": "JWST/NIRCam2025 as SVO lists it: 29 bands",
-  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry. James Webb Space Telescope (MAST) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This work is based [in part] on observations made with the NASA/ESA/CSA James Webb Space Telescope. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-03127 for JWST. These observations are associated with program #____.\" (https://archive.stsci.edu/publishing/mission-acknowledgements)",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless otherwise specifically stated, no claim to copyright is being asserted by STScI and material on this site may be freely used as in the public domain in accordance with NASA's contract.\" (STScI Content Use Policy / Copyright; https://www.stsci.edu/copyright)",
+    "url": "https://www.stsci.edu/copyright",
+    "scope": "Site-wide copyright policy of www.stsci.edu; the curves are on jwst-docs.stsci.edu (JDox), which the policy does not name explicitly."
+  },
+  "acknowledgements": [
+    {
+      "for": "NASA and STScI (reuse of STScI material)",
+      "text": "However, it is requested that in any subsequent use of this work, NASA and STScI be given appropriate acknowledgement.",
+      "url": "https://www.stsci.edu/copyright",
+      "references": [],
+      "applies_to": "all bands"
+    }
+  ],
+  "references": [
+    "doi:10.1088/1538-3873/acac53"
+  ]
 }

@@ -6,5 +6,11 @@
       "label": "SVO Filter Profile Service, Generic/Stromgren: source of the one-line description (SVO's instrument, facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
-  ]
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "",
+    "scope": "searched; none stated. No owner identified: the SVO records for Generic/Stromgren (u, v, b, y) carry no ProfileReference in NJM's captured info.json, and the curated record has only the SVO browse link. No paper or source could be searched for terms."
+  }
 }

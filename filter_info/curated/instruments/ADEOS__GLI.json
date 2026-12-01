@@ -20,5 +20,14 @@
       "label": "JAXA general website terms; curve-specific scope unresolved",
       "source": "JAXA"
     }
+  ],
+  "acknowledgements": [
+    {
+      "for": "JAXA",
+      "text": "When you use the Materials on the Site, you are requested to indicate their source in such a manner as designated by JAXA, for example, \"Provided by Japan Aerospace Exploration Agency (JAXA)\" or \"Courtesy of JAXA\".",
+      "url": "https://global.jaxa.jp/policy.html",
+      "references": [],
+      "applies_to": "all bands; JAXA website terms for materials on JAXA sites (the curve page on suzaku.eorc.jaxa.jp could not be opened)"
+    }
   ]
 }

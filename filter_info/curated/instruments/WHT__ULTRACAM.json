@@ -5,5 +5,9 @@
     "terms": "\"Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files\" \"The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\"",
     "url": "https://raw.githubusercontent.com/StuartLittlefair/ucam_thruput/master/LICENSE",
     "scope": "MIT licence in the repository SVO cites (https://github.com/StuartLittlefair/ucam_thruput, step 1: the repository that serves the throughput models); the licence file has 'Copyright (c) 2016' with no holder named. It covers the repository's software and associated documentation files; the data files are not named separately. The README (README.rst) asks for no citation or acknowledgement. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+  },
+  "references": [
+    "doi:10.1111/j.1365-2966.2007.11881.x"
+  ],
+  "notes": "Isaac Newton Group of Telescopes (ING), William Herschel Telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations made with the (name of the telescope) operated on the island of La Palma by the Isaac Newton Group of Telescopes in the Spanish Observatorio del Roque de los Muchachos of the Instituto de Astrofísica de Canarias.\" (https://www.ing.iac.es/astronomy/observing/INGinfo_ack.html)"
 }

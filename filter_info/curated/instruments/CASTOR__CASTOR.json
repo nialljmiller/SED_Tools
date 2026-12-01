@@ -10,7 +10,8 @@
     "scope": "Article licence; it does not address the published numbers."
   },
   "references": [
-    "doi:10.1093/mnras/stac265"
+    "doi:10.1093/mnras/stac265",
+    "doi:10.1117/1.JATIS.11.4.042202"
   ],
   "links": [
     {
@@ -27,6 +28,16 @@
       "url": "https://ar5iv.labs.arxiv.org/html/2104.00017",
       "label": "Scott et al. 2022 ar5iv HTML",
       "source": "arXiv"
+    },
+    {
+      "url": "https://github.com/CASTOR-telescope/ETC",
+      "label": "CASTOR exposure time calculator (FORECASTOR) repository, acknowledgements section",
+      "source": "CASTOR team"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CASTOR-telescope/ETC/master/docs/acknowledgement.md",
+      "label": "CASTOR ETC acknowledgement.md with BibTeX for the CASTOR mission paper (Cote et al. 2025, JATIS 11, 042202)",
+      "source": "CASTOR team"
     }
   ],
   "bands": {
@@ -35,5 +46,16 @@
         "doi:10.1093/mnras/stac265"
       ]
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "CASTOR mission team",
+      "text": "If you are making reference to the CASTOR Telescope, please cite the CASTOR summary paper in SPIE JATIS",
+      "url": "https://github.com/CASTOR-telescope/ETC",
+      "references": [
+        "doi:10.1117/1.JATIS.11.4.042202"
+      ],
+      "applies_to": "all bands"
+    }
+  ]
 }

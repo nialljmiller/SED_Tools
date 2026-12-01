@@ -15,5 +15,14 @@
       "label": "AATSR instrument design and calibration",
       "source": "ATSR sensor team"
     }
+  ],
+  "acknowledgements": [
+    {
+      "for": "ESA (Earth Online)",
+      "text": "Copyright in the material must be recognised by an appropriate on-screen credit in a form such as \"European Space Agency - ESA\".",
+      "url": "https://earth.esa.int/eogateway/terms-and-conditions",
+      "references": [],
+      "applies_to": "all bands"
+    }
   ]
 }

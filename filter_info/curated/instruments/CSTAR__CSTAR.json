@@ -17,7 +17,7 @@
   "references": [
     "bibcode:2010RAA....10..279Z"
   ],
-  "notes": "CSTAR uses four 14.5 cm telescopes with Andor 1k x 1k frame-transfer CCDs.",
+  "notes": "CSTAR uses four 14.5 cm telescopes with Andor 1k x 1k frame-transfer CCDs. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"permission\", \"terms\": \"\\\"The photometry is available on request.\\\"\", \"url\": \"http://mcba11.phys.unsw.edu.au/~plato-a/cstar.html\"}.",
   "bands": {
     "g": {
       "Description": "CSTAR g passband"
@@ -30,8 +30,9 @@
     }
   },
   "licence": {
-    "redistribution": "permission",
-    "terms": "\"The photometry is available on request.\"",
-    "url": "http://mcba11.phys.unsw.edu.au/~plato-a/cstar.html"
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://mcba11.phys.unsw.edu.au/~plato-a/cstar.html",
+    "scope": "searched; none stated for the curves. 'The photometry is available on request.' concerns CSTAR's photometry, not its filter curves (as for CSTAR2 and CSTAR4)."
   }
 }

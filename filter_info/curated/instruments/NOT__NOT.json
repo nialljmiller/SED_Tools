@@ -6,5 +6,15 @@
       "label": "SVO Filter Profile Service, NOT/NOT: source of the one-line description (SVO's instrument, facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
-  ]
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "\"©2005 Nordic Optical Telescope, Apartado 474, E-38700 S/C de La Palma, Spain\" (footer of the NOT home page; https://www.not.iac.es/)",
+    "url": "https://www.not.iac.es/",
+    "scope": "Copyright notice only; permission to redistribute is not stated. Copyright line in the NOT website footer; no licence or reuse terms. The filter pages (filters.php, /instruments/filters/) carry no statement. Same statement as the sibling NOT/ALFOSC record."
+  },
+  "references": [
+    "doi:10.1007/978-3-642-11250-8_21"
+  ],
+  "notes": "Nordic Optical Telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations made with the Nordic Optical Telescope, owned in collaboration by the University of Turku and Aarhus University, and operated jointly by Aarhus University, the University of Turku and the University of Oslo, representing Denmark, Finland and Norway, the University of Iceland and Stockholm University at the Observatorio del Roque de los Muchachos, La Palma, Spain, of the Instituto de Astrofisica de Canarias.\" (https://www.not.iac.es/news/publications/)"
 }

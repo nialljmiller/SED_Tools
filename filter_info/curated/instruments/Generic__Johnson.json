@@ -6,10 +6,20 @@
   "licence": {
     "redistribution": "unknown",
     "terms": "",
-    "url": "https://ui.adsabs.harvard.edu/abs/1953ApJ...117..313J",
-    "scope": "Published paper; no statement."
+    "url": "https://ui.adsabs.harvard.edu/abs/1965ApJ...141..923J",
+    "scope": "searched; none stated. Owner is the publishing paper. The existing notes identify the curves as Johnson 1965, ApJ 141, 923, Appendix, Tables A1-A3 (doi:10.1086/148186, confirmed on Crossref); the 1953 Johnson & Morgan paper defines the UBV system. Neither paper carries a reuse statement that could be read: ui.adsabs.harvard.edu returned HTTP 202 with an empty body, and iopscience.iop.org/article/10.1086/148186 returned 404 (pre-1996 ApJ is not on IOPscience)."
   },
   "references": [
-    "bibcode:1953ApJ...117..313J"
+    "bibcode:1953ApJ...117..313J",
+    "bibcode:1965ApJ...141..923J",
+    "doi:10.1086/148186",
+    "doi:10.1086/145697"
+  ],
+  "links": [
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/1965ApJ...141..923J",
+      "label": "Johnson 1965, ApJ 141, 923 (Appendix: The Photometer Response Functions)",
+      "source": "existing notes"
+    }
   ]
 }

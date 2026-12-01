@@ -5,5 +5,18 @@
     "terms": "\"it is expressly forbidden to reproduce, distribute, or publicly communicate, in whatever form, the totality or part of the contents of this website for commercial purposes\" \"without the express permission of the IAC.\"",
     "url": "https://www.iac.es/en/legal-notice",
     "scope": "IAC website legal notice (site-wide, level 3); it forbids commercial reproduction without IAC permission and allows personal use. Same statement as IAC80/CAMELOT, which was followed. The page SVO cites (http://vivaldi.ll.iac.es/OOCC/iac-managed-telescopes/iac80/tcp/) did not answer. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+  },
+  "links": [
+    {
+      "url": "https://ocan.iac.es/iac-managed-telescopes/acknowledgments-for-the-use-of-the-telescopic-installations-of-the-canarian-observatories/",
+      "label": "Acknowledgments for the use of the telescopic installations of the Observatorio del Teide",
+      "source": "owner"
+    },
+    {
+      "url": "https://ocan.iac.es/iac-managed-telescopes/iac80/iac80-filters/",
+      "label": "IAC80 available filters",
+      "source": "owner"
+    }
+  ],
+  "notes": "IAC80 telescope, Observatorio del Teide (Instituto de Astrofísica de Canarias) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The International Scientific Committee (CCI) of the Canarian Observatories requests the users of telescopic installations sited at the Roque de los Muchachos and/or Teide Observatories to make the corresponding acknowledgement in articles resulting from the observations carried out on these telescopes. This acknowledgement should be made either with a title foot note or, if the editors do not allow foot notes, by quoting the following text in the corresponding section: \"This article is based on observations made with the [telescope] operated on the island of Tenerife by the [name owner institution] in the Spanish Observatorio del Teide.\"\" (https://ocan.iac.es/iac-managed-telescopes/acknowledgments-for-the-use-of-the-telescopic-installations-of-the-canarian-observatories/)"
 }

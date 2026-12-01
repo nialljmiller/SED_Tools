@@ -1,3 +1,12 @@
 {
-  "short_description": "OGLE-IV V and I, filter only and with average CCD response"
+  "short_description": "OGLE-IV V and I, filter only and with average CCD response",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://ogle.astrouw.edu.pl/main/OGLEIV/mosaic.html",
+    "scope": "No statement on the OGLE-IV mosaic page (which links the QE and filter transmission data) or the OGLE main pages."
+  },
+  "references": [
+    "arxiv:1504.05966"
+  ]
 }

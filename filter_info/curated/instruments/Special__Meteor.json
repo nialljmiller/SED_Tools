@@ -1,4 +1,33 @@
 {
   "short_description": "Special/Meteor as SVO lists it: 19 bands",
-  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry.",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Este trabajo se encuentra bajo licencia CC BY-NC-SA 3.0\" (Ocaña González 2011, 'Optimización de técnicas de detección de bólidos y meteoros', Trabajo Académicamente Dirigido, UCM, Introducción; https://docta.ucm.es/bitstreams/26822818-1ade-42d3-a248-02ab58c71ed7/download)",
+    "url": "https://docta.ucm.es/bitstreams/26822818-1ade-42d3-a248-02ab58c71ed7/download",
+    "scope": "Licence statement inside the thesis SVO cites (eprints.ucm.es/13292, now Docta Complutense handle 20.500.14352/46126) for the meteor filter curves. The sentence continues that images and figures taken from other authors keep their authors' copyright; the filter curves are the author's own work."
+  },
+  "references": [
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.A1",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.BFeO",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Bb",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Bm",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.Br",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.C1",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.C2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.D1",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F1a",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F1b",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.F2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.H2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.M1",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.M2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.N2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.O2",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.R1a",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.R1b",
+    "url:https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Special/Meteor.S2",
+    "bibcode:2024A&A...689A..93R",
+    "url:https://hdl.handle.net/20.500.14352/46126"
+  ]
 }

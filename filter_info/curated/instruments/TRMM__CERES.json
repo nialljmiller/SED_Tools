@@ -1,3 +1,12 @@
 {
-  "short_description": "TRMM CERES shortwave and total channel spectral responses"
+  "short_description": "TRMM CERES shortwave and total channel spectral responses",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero\" ... \"There are no restrictions on the usage of these data.\" (NASA Science Data, About: License; https://science.data.nasa.gov/about/license)",
+    "url": "https://science.data.nasa.gov/about/license",
+    "scope": "NASA Science Data licence for data from NASA-led missions (TRMM was a joint NASA/NASDA mission; CERES is a NASA LaRC instrument). The curves reached SVO via the AMS journal article; whether the CC0 statement covers numbers taken from that article is not stated."
+  },
+  "references": [
+    "doi:10.1175/1520-0450(2001)040<0822:DOURFT>2.0.CO;2"
+  ]
 }

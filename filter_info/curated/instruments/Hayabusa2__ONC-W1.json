@@ -1,3 +1,42 @@
 {
-  "short_description": "Hayabusa2 ONC-W1 nadir wide-angle camera: total and optics responses"
+  "short_description": "Hayabusa2 ONC-W1 nadir wide-angle camera: total and optics responses",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"RIGHTS, CREDITS, LICENSES ISAS Data Policy Government of Japan Standard Terms of Use (Version 2.0) Creative Commons Attribution 4.0 International License (CC BY 4.0)\" \"In principle, open data can be used free of charge, either for commercial or non-commercial purposes. They may be copied, forwarded or modified.\" \"These rules follow Government of Japan Standard Terms of Use (Version 2.0)\" \"and are compatible with Creative Commons BY 4.0\"",
+    "url": "https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html",
+    "scope": "CC BY 4.0. Quote 1 is from the JAXA DARTS landing page of the Hayabusa2 Optical Navigation Camera (ONC) Bundle (https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html, doi:10.17597/isas.darts/hyb2-00200); quotes 2 to 4 are from the ISAS Data Policy (https://www.isas.jaxa.jp/en/researchers/data-policy/), which 'applies to data obtained or processed by ISAS' and covers engineering data on instruments. Level 2 (the instrument's data archive and the institute's data policy): it was not checked whether the ONC bundle contains the ONC-W1/W2 filter responses, which SVO takes from Suzuki et al. 2018 (Icarus 300, 341)."
+  },
+  "acknowledgements": [
+    {
+      "for": "ISAS/JAXA (Hayabusa2)",
+      "text": "When using data, please indicate origin of the data as \"ISAS/JAXA\".",
+      "url": "https://www.isas.jaxa.jp/en/researchers/data-policy/",
+      "references": [
+        "doi:10.17597/isas.darts/hyb2-00200"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "references": [
+    "bibcode:2018Icar..300..341S",
+    "bibcode:2019Icar..325..153T",
+    "doi:10.17597/isas.darts/hyb2-00200"
+  ],
+  "links": [
+    {
+      "url": "https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html",
+      "label": "Hayabusa2 ONC Bundle (JAXA DARTS)",
+      "source": "owner"
+    },
+    {
+      "url": "https://www.isas.jaxa.jp/en/researchers/data-policy/",
+      "label": "ISAS Data Policy",
+      "source": "owner"
+    },
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/2018Icar..300..341S/abstract",
+      "label": "Suzuki et al. 2018, Icarus 300, 341",
+      "source": "SVO link"
+    }
+  ]
 }

@@ -14,7 +14,9 @@
       "source": "EUMETSAT NWP SAF"
     }
   ],
-  "references": [],
+  "references": [
+    "doi:10.1109/tgrs.2020.3041455"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "unknown",

@@ -1,3 +1,7 @@
 {
-  "short_description": "U', J, F passbands of the photometric system of Wevers et al. 1986"
+  "short_description": "U', J, F passbands of the photometric system of Wevers et al. 1986",
+  "references": [
+    "bibcode:1986A&AS...66..505W",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

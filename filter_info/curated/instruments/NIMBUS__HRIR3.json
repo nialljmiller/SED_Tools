@@ -1,3 +1,18 @@
 {
-  "short_description": "Nimbus-3 High Resolution Infrared Radiometer (HRIR) channel 1"
+  "short_description": "Nimbus-3 High Resolution Infrared Radiometer (HRIR) channel 1",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0). While there are no restrictions on the use of these data, data users are very strongly urged to cite the data used in their work products.\" (NASA Earthdata, Data Use and Citation Guidance, section Licensing and Copyright; https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance)",
+    "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "scope": "NASA ESDIS (EOSDIS) data-use guidance covering content from all EOSDIS data centers, including GES DISC and OB.DAAC."
+  },
+  "acknowledgements": [
+    {
+      "for": "NASA (ESDIS / EOSDIS)",
+      "text": "NASA should be acknowledged as the source of the material where applicable.",
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "references": [],
+      "applies_to": "all bands (NASA Earthdata's general request, section 'Citations and Acknowledgments' of the Data Use and Citation Guidance; the same section asks: \"NASA data are freely accessible; however, when you publish these data or works based on the data, we request that you cite the datasets within the text of the publication and include a reference to them in your reference list.\")"
+    }
+  ]
 }

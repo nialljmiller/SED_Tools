@@ -1,3 +1,12 @@
 {
-  "short_description": "OSIRIS-REx PolyCam camera panchromatic response (Rizk et al. 2018)"
+  "short_description": "OSIRIS-REx PolyCam camera panchromatic response (Rizk et al. 2018)",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero\" … \"There are no restrictions on the usage of these data.\" (NASA Science Data Portal, Science Data Licenses; https://science.data.nasa.gov/about/license)",
+    "url": "https://science.data.nasa.gov/about/license",
+    "scope": "NASA science data licence for data from NASA-led missions (agency-wide); it does not cover files marked with a restrictive notice."
+  },
+  "references": [
+    "doi:10.1007/s11214-017-0460-7"
+  ]
 }

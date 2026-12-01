@@ -1,3 +1,13 @@
 {
-  "short_description": "Mars 2020 SHERLOC WATSON camera RGB and cutoff filters (Edgett+ 2019)"
+  "short_description": "Mars 2020 SHERLOC WATSON camera RGB and cutoff filters (Edgett+ 2019)",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero\" (NASA Science Data Licenses; https://science.data.nasa.gov/about/license)",
+    "url": "https://science.data.nasa.gov/about/license",
+    "scope": "NASA statement for data from NASA-led missions, applied by analogy: the WATSON curves come from a pre-delivery calibration report posted on ResearchGate, which was not fetched and whose own terms are unknown."
+  },
+  "references": [
+    "doi:10.1007/s11214-021-00812-z"
+  ],
+  "notes": "NASA science data repositories asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Regardless of the license, users are encouraged to cite the original source of the data and the usage of the repository when appropriate.\" (https://science.data.nasa.gov/about/license)"
 }

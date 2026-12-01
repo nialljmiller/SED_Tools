@@ -18,9 +18,18 @@
     "bibcode:2011ApJ...743...90S",
     "bibcode:2012ivoa.rept.1015R",
     "bibcode:2020sea..confE.182R",
-    "bibcode:2024A&A...689A..93R"
+    "bibcode:2024A&A...689A..93R",
+    "url:https://lambda.gsfc.nasa.gov/product/spt/dr1/bands_info.cfm"
   ],
-  "acknowledgements": [],
+  "acknowledgements": [
+    {
+      "for": "LAMBDA (NASA HEASARC)",
+      "text": "We acknowledge the use of the Legacy Archive for Microwave Background Data Analysis (LAMBDA), part of the High Energy Astrophysics Science Archive Center (HEASARC). HEASARC/LAMBDA is a service of the Astrophysics Science Division at the NASA Goddard Space Flight Center.",
+      "url": "https://lambda.gsfc.nasa.gov/contact",
+      "references": [],
+      "applies_to": "all bands (LAMBDA's general request for material used from the LAMBDA website, section 'Acknowledgement Statement')"
+    }
+  ],
   "licence": {
     "redistribution": "unknown",
     "terms": "No terms of use are stated on the LAMBDA product pages (bands_info.html, bands_get.html) or in the files.",

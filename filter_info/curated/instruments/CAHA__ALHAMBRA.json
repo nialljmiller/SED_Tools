@@ -5,6 +5,26 @@
       "url": "https://svo2.cab.inta-csic.es/theory/fps/index.php?mode=browse&gname=CAHA&gname2=ALHAMBRA",
       "label": "SVO Filter Profile Service, CAHA/ALHAMBRA: source of the one-line description (SVO's instrument, facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
+    },
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.441.2891M",
+      "label": "Molino et al. (2014) ALHAMBRA Bayesian photometric redshifts (filter curves source per SVO)",
+      "source": "ADS"
+    },
+    {
+      "url": "https://web.archive.org/web/20141216193549/http://alhambrasurvey.com/",
+      "label": "ALHAMBRA survey website (Internet Archive copy, 2014)",
+      "source": "ALHAMBRA survey"
     }
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://web.archive.org/web/20141216193549/http://alhambrasurvey.com/",
+    "scope": "searched; none stated. ALHAMBRA survey site (archived 2014 copy; live domain blocked) states no terms."
+  },
+  "references": [
+    "bibcode:2014MNRAS.441.2891M",
+    "bibcode:2010AJ....139.1242A"
   ]
 }

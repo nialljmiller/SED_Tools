@@ -1,4 +1,13 @@
 {
   "short_description": "IRTF MORIS fast visible camera on SpeX: g r i z V VR OG590, dichroics",
-  "notes": "Since 25 Nov 2026 the nine curves are re-digitised from Gulbis et al. 2011, PASP 123, 461, Fig. 4 (Nill: \"Re-digitise the figure\"): they describe MORIS as it was in 2011 (IRTF's 2020 manual lists a changed filter wheel). Four curves, both dichroics, OG590 and z, end where the figure ends, at about 1000 nm, while still transmitting, and are incomplete. The dichroic curves hold no filter (panel (a), \"Response with no filter\"). SVO's earlier records, whose wavelengths were a digitiser axis and not Angstrom, are kept in source_evidence/moris/svo-originals/."
+  "notes": "Since 25 Nov 2026 the nine curves are re-digitised from Gulbis et al. 2011, PASP 123, 461, Fig. 4 (Nill: \"Re-digitise the figure\"): they describe MORIS as it was in 2011 (IRTF's 2020 manual lists a changed filter wheel). Four curves, both dichroics, OG590 and z, end where the figure ends, at about 1000 nm, while still transmitting, and are incomplete. The dichroic curves hold no filter (panel (a), \"Response with no filter\"). SVO's earlier records, whose wavelengths were a digitiser axis and not Angstrom, are kept in source_evidence/moris/svo-originals/. NASA Infrared Telescope Facility (IRTF) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Observers must add the following footnote to any publications which incorporate data obtained at the IRTF: \"Astronomer observing with the Infrared Telescope Facility, which is operated by the University of Hawaii under contract 80HQTR24DA010 with the National Aeronautics and Space Administration.\"\" (https://irtfweb.ifa.hawaii.edu/research/acknowledge.php) MORIS (IRTF instrument-paper rule) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"If IRTF facility instruments have been used (iSHELL, SpeX, MORIS, MIRSI, MOC, `Opihi), the instrument paper listed in the observer documentation on the instrument webpage must be cited, or the instrument webpage cited in cases where no paper is listed on the relevant instrument webpage.\" (https://irtfweb.ifa.hawaii.edu/research/acknowledge.php)",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "\"Copyright © 2009 MORIS on the IRTF\" (footer of the MIT MORIS documentation page; http://occult.mit.edu/instrumentation/MORIS/Documentation.html)",
+    "url": "http://occult.mit.edu/instrumentation/MORIS/Documentation.html",
+    "scope": "Copyright notice only; permission to redistribute is not stated. Bare copyright footer on the MIT page that links the MORIS filter curves; no terms of use are stated. No statement on the IRTF MORIS page."
+  },
+  "references": [
+    "bibcode:2011PASP..123..461G"
+  ]
 }

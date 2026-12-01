@@ -25,5 +25,19 @@
       "label": "NASA science data licences",
       "source": "NASA"
     }
+  ],
+  "acknowledgements": [
+    {
+      "for": "LAMBDA (HEASARC, NASA GSFC)",
+      "text": "We acknowledge the use of the Legacy Archive for Microwave Background Data Analysis (LAMBDA), part of the High Energy Astrophysics Science Archive Center (HEASARC). HEASARC/LAMBDA is a service of the Astrophysics Science Division at the NASA Goddard Space Flight Center.",
+      "url": "https://lambda.gsfc.nasa.gov/contact",
+      "references": [],
+      "applies_to": "all bands; LAMBDA general request \"if your research benefits from its use\""
+    }
+  ],
+  "references": [
+    "doi:10.1086/346080",
+    "doi:10.1086/377221",
+    "doi:10.1086/513697"
   ]
 }

@@ -14,7 +14,10 @@
       "source": "ESO"
     }
   ],
-  "references": [],
+  "references": [
+    "bibcode:1986SPIE..627..339D",
+    "doi:10.1117/12.968108"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "attribution",
@@ -22,7 +25,7 @@
     "url": "https://www.eso.org/sci/software/esomidas.html",
     "scope": "Statement about the ESO-MIDAS system on ESO's MIDAS page; applied here to the filter tables shipped in the MIDAS calibration tarball. Hosted under Nill's 2026-10-26 'host everything' decision."
   },
-  "notes": "ESO numbers from SVO's descriptions, checked against the data: SVO's EMMI.Spec_472 and EMMI.Spec_489 carry the wrong numbers (data = ESO #672 and #765). #795/#796 from the EMMI page archive (www.ls.eso.org/lasilla/sciops/ntt/emmi/archive/filters/), whose footer has no licence.",
+  "notes": "ESO numbers from SVO's descriptions, checked against the data: SVO's EMMI.Spec_472 and EMMI.Spec_489 carry the wrong numbers (data = ESO #672 and #765). #795/#796 from the EMMI page archive (www.ls.eso.org/lasilla/sciops/ntt/emmi/archive/filters/), whose footer has no licence. ESO (European Southern Observatory) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications making use of ESO raw data must include the following statement in a footnote or in the acknowledgement: Based on observations collected at the European Southern Observatory under ESO programme(s) TP.C-NNNN(R)\" (https://archive.eso.org/cms/eso-data-access-policy.html)",
   "bands": {},
   "evidence": []
 }

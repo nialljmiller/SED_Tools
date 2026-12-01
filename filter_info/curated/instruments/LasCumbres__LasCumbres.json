@@ -6,5 +6,15 @@
       "label": "SVO Filter Profile Service, LasCumbres/LasCumbres: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
-  ]
+  ],
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"All images and data derived from observations made at LCO facilities are made available for scientific or educational use, subject to the Creative Commons license BY-NC 4.0 and in the case of science data, subject to an additional proprietary period.\" \"Any use of LCO images and data not for scientific or educational purposes, e.g. for commercial purposes, is not permitted unless through an explicit arrangement.\" (Las Cumbres Observatory, Acknowledgments: Licensing of images and data; https://lco.global/observatory/acknowledgments/)",
+    "url": "https://lco.global/observatory/acknowledgments/",
+    "scope": "CC BY-NC 4.0 (non-commercial), written for images and data derived from LCO observations; the filters page (https://lco.global/observatory/filters/, which serves lco_filter_curves.zip) carries only the footer 'Copyright © Las Cumbres Observatory. All rights reserved.'"
+  },
+  "references": [
+    "bibcode:2013PASP..125.1031B"
+  ],
+  "notes": "Las Cumbres Observatory asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Any scientific publication which results from the use of LCO facilities should include an acknowledgment of this resource: \"This work makes use of observations from the Las Cumbres Observatory global telescope network.\"\" (https://lco.global/observatory/acknowledgments/)"
 }

@@ -34,5 +34,16 @@
     "*": {
       "Comments": "The prelaunch response release includes left, nadir and right VNR telescope variants; telescope identity must be preserved when using VL, VN and VR bands."
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "JAXA",
+      "text": "When you use the Materials on the Site, you are requested to indicate their source in such a manner as designated by JAXA, for example, \"Provided by Japan Aerospace Exploration Agency (JAXA)\" or \"Courtesy of JAXA\". If space is limited, shorter versions of the indication such as \"Provided by JAXA\" or \"JAXA\" are acceptable.",
+      "url": "https://global.jaxa.jp/policy.html",
+      "references": [
+        "doi:10.1117/12.2068558"
+      ],
+      "applies_to": "all bands"
+    }
+  ]
 }

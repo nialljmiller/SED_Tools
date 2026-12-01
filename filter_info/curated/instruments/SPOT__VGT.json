@@ -1,3 +1,15 @@
 {
-  "short_description": "SPOT VEGETATION instrument Blue, Red, NIR, SWIR spectral responses"
+  "short_description": "SPOT VEGETATION instrument Blue, Red, NIR, SWIR spectral responses",
+  "licence": {
+    "redistribution": "restricted",
+    "terms": "\"You are entitled to view, copy and download the information on the Website, on condition that: you do not make any changes and/or additions to the Information you have copied; you only make use of the Information for personal and non-commercial purposes; you do not copy or distribute the Information on any computer network or by means of any other media; you include the references relating to copyright and all other statements relating to the property and ownership of all reproductions and/or copies. All rights not explicitly referred to here will require the prior written permission of VITO.\" (VITO Terms and conditions of use; https://vito.be/en/terms-and-conditions-use)",
+    "url": "https://vito.be/en/terms-and-conditions-use",
+    "scope": "Website terms linked from the footer of www.spot-vegetation.com ('Copyright 2010 - 2026 VITO NV'), the site SVO cites; a website statement, not a data licence. The spectral page SVO cites (pages/VegetationSystem/spectral.htm) now returns 404."
+  },
+  "references": [
+    "url:http://www.spot-vegetation.com/pages/VegetationSystem/spectral.htm",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1080/0143116031000115265",
+    "doi:10.1016/0094-5765(96)00019-7"
+  ]
 }

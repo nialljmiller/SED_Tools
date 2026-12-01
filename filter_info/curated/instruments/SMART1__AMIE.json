@@ -1,3 +1,13 @@
 {
-  "short_description": "SMART-1 AMIE lunar imager 750-965 nm filters (Shkuratov+ 2003)"
+  "short_description": "SMART-1 AMIE lunar imager 750-965 nm filters (Shkuratov+ 2003)",
+  "licence": {
+    "redistribution": "restricted",
+    "terms": "\"The contents of the ESA Science & Technology website are intended for the personal and non-commercial use of its users. ESA grants permission to users to visit the site, and to download and copy information, images, documents and materials from the website for users' personal non-commercial use. ESA does not grant the right to resell or redistribute any information, documents, images or material from its website or to compile or create derivative works from material on its website.\" (ESA Science & Technology website, Terms and Conditions, section 'Copyrights', last update 1 September 2019; https://sci.esa.int/terms-and-conditions)",
+    "url": "https://sci.esa.int/terms-and-conditions",
+    "scope": "Site-wide terms of the ESA Science & Technology website (sci.esa.int), which serves the SMART-1 instruments page SVO cites; a website statement, not a data licence. The page describes AMIE but does not itself show the filter curves."
+  },
+  "references": [
+    "bibcode:2003JGRE..108.5020S",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

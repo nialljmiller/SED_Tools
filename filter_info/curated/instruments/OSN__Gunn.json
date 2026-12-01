@@ -1,3 +1,15 @@
 {
-  "short_description": "Observatorio de Sierra Nevada Gunn v, g, r interference filters"
+  "short_description": "Observatorio de Sierra Nevada Gunn v, g, r interference filters",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"Personal use of text, data and information contained in these pages is permitted. However, permission of CSIC is required for publication in any form or for use, distribution or inclusion in other contexts accessible to third parties.\" (Observatorio de Sierra Nevada home page, site footer; https://www.osn.iaa.csic.es/en)",
+    "url": "https://www.osn.iaa.csic.es/en",
+    "scope": "Site-wide footer of the OSN (IAA-CSIC) website, which serves the 'Available filters' page SVO cites; a website statement, not a data licence. Same statement as recorded for the sibling OSN sets."
+  },
+  "references": [
+    "url:http://www.osn.iaa.es/content/available-filters",
+    "bibcode:2024A&A...689A..93R",
+    "url:https://www.osn.iaa.csic.es/en/page/available-filters"
+  ],
+  "notes": "Observatorio de Sierra Nevada (IAA-CSIC) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations collected at the Observatorio de Sierra Nevada, operated by the Instituto de Astrofísica de Andalucía (IAA-CSIC)\" (https://www.osn.iaa.csic.es/en/observing/call-for-proposals)"
 }

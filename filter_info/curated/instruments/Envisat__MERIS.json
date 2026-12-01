@@ -14,6 +14,25 @@
       "url": "https://www.esa.int/Applications/Observing_the_Earth/Envisat/Envisat_instruments",
       "label": "Envisat instruments including MERIS",
       "source": "ESA"
+    },
+    {
+      "url": "https://doi.org/10.1080/014311699212416",
+      "label": "Rast, Bezy & Bruzzi 1999, The ESA Medium Resolution Imaging Spectrometer MERIS: a review of the instrument and its mission",
+      "source": "International Journal of Remote Sensing"
     }
+  ],
+  "acknowledgements": [
+    {
+      "for": "ESA (Earth Online)",
+      "text": "Copyright in the material must be recognised by an appropriate on-screen credit in a form such as \"European Space Agency - ESA\".",
+      "url": "https://earth.esa.int/eogateway/terms-and-conditions",
+      "references": [
+        "doi:10.1080/014311699212416"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "references": [
+    "doi:10.1080/014311699212416"
   ]
 }

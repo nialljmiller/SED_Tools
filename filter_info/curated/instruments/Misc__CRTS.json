@@ -1,3 +1,12 @@
 {
-  "short_description": "Catalina Survey (CRTS) clear-filter passband"
+  "short_description": "Catalina Survey (CRTS) clear-filter passband",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "\"CRTS has made the entire CSS photometric dataset public as a service to the astronomical community.\" (CRTS home page, section Open Data; http://crts.caltech.edu/)",
+    "url": "http://crts.caltech.edu/",
+    "scope": "CRTS open-data statement for the CSS photometric dataset; it does not mention the filter curve. The page SVO cites (https://catalina.lpl.arizona.edu/) carries only the University of Arizona footer '© 2026 The Arizona Board of Regents on behalf of The University of Arizona'."
+  },
+  "references": [
+    "bibcode:2009ApJ...696..870D"
+  ]
 }

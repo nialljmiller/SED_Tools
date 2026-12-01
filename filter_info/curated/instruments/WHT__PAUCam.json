@@ -2,8 +2,12 @@
   "short_description": "PAUCam optical camera filters (NB505-NB845, g), WHT prime focus",
   "licence": {
     "redistribution": "unknown",
-    "terms": "",
-    "url": "https://web.archive.org/web/2024/https://www.pausurvey.org/paucam/filters/",
-    "scope": "No owner statement found. The page SVO cites (https://www.pausurvey.org/paucam/filters/) did not answer from the live site on 2026-10-26 (connection timed out; same for pausurvey.org and its IP); the Internet Archive capture of 2025-01-16 shows only the footer 'The PAU Survey © 2015' with no terms, no acknowledgement and no licence, and the capture of the home page (2024-12-07) is the same. The WHT host terms (ING legal notice) were not applied because PAUCam is the PAU Survey's instrument. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+    "terms": "\"The PAU Survey © 2015\" (PAUCam Filters page footer; https://www.pausurvey.org/paucam/filters/)",
+    "url": "https://www.pausurvey.org/paucam/filters/",
+    "scope": "Copyright notice only; permission to redistribute is not stated. Copyright footer only, on the page that links the throughput files; no licence or reuse terms on the filters, home, public-data-release or EDR pages."
+  },
+  "references": [
+    "doi:10.3847/1538-3881/ab0412"
+  ],
+  "notes": "Isaac Newton Group of Telescopes (ING), William Herschel Telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations made with the (name of the telescope) operated on the island of La Palma by the Isaac Newton Group of Telescopes in the Spanish Observatorio del Roque de los Muchachos of the Instituto de Astrofísica de Canarias.\" (https://www.ing.iac.es/astronomy/observing/INGinfo_ack.html)"
 }

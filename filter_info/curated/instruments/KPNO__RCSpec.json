@@ -1,3 +1,10 @@
 {
-  "short_description": "KPNO 4-m R.C. Spectrograph glass filters (NOIRLab filter list)"
+  "short_description": "KPNO 4-m R.C. Spectrograph glass filters (NOIRLab filter list)",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "\"Also note that music, scientific papers, code, and text other than press releases, announcements, images of the week and captions on this site are not released under the Creative Commons Attribution 4.0 International License and can not be used for non-NOIRLab products.\" (NOIRLab Copyright page; https://noirlab.edu/public/copyright/)",
+    "url": "https://noirlab.edu/public/copyright/",
+    "scope": "Outreach-site licence of NOIRLab; the NOIRLab science pages (RC Spectrograph manual scidoc0285 and the filter pages) carry no statement on the curve files."
+  },
+  "notes": "NSF Kitt Peak National Observatory (NSF NOIRLab) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations at NSF Kitt Peak National Observatory, NSF NOIRLab (NOIRLab Prop. ID XXXXX-XXXX; PI: first initial last name), which is managed by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the U.S. National Science Foundation. The authors are honored to be permitted to conduct astronomical research on I'oligam Du’ag (Kitt Peak), a mountain with particular significance to the Tohono O’odham.\" (https://noirlab.edu/science/about/scientific-acknowledgments)"
 }

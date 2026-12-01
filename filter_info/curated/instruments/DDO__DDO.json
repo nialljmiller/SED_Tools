@@ -4,13 +4,16 @@
   "facility_description": "The David Dunlap Observatory (DDO) in Richmond Hill, Ontario, was the optical research observatory of the University of Toronto Department of Astronomy and Astrophysics.",
   "notes": "The DDO system was developed by McClure & van den Bergh (1968) and standardized by McClure (1976). The ADPS band variations are compiled in the Asiago Database on Photometric Systems (Moro & Munari 2000). No specific digital redistribution license is stated on the archived observatory page.",
   "licence": {
-    "redistribution": "unknown",
-    "url": "http://www.astro.utoronto.ca/DDO/"
+    "redistribution": "attribution",
+    "terms": "\"We would appreciate that you mention the use of the database in your papers if it has been useful.\"",
+    "url": "https://gcpd.physics.muni.cz/",
+    "scope": "GCPD (General Catalogue of Photometric Data) citation request; no explicit licence. Classed 'attribution' to match the existing GCPD__* records. The University of Toronto DDO page is an archive page with no statement."
   },
   "references": [
     "bibcode:1968AJ.....73..313M",
     "bibcode:1976AJ.....81..182M",
-    "bibcode:2000A&AS..147..361M"
+    "bibcode:2000A&AS..147..361M",
+    "bibcode:1997A&AS..124..349M"
   ],
   "links": [
     {
@@ -22,6 +25,22 @@
       "url": "https://www.astro.utoronto.ca/about/history/",
       "label": "U of T Department History and DDO",
       "source": "University of Toronto"
+    },
+    {
+      "url": "https://gcpd.physics.muni.cz/ph12.html",
+      "label": "GCPD: The DDO photometric system",
+      "source": "GCPD"
+    }
+  ],
+  "acknowledgements": [
+    {
+      "for": "General Catalogue of Photometric Data (GCPD)",
+      "text": "We would appreciate that you mention the use of the database in your papers if it has been useful.",
+      "url": "https://gcpd.physics.muni.cz/",
+      "references": [
+        "bibcode:1997A&AS..124..349M"
+      ],
+      "applies_to": "all bands"
     }
   ]
 }

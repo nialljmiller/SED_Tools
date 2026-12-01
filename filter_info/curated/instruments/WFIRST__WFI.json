@@ -1,4 +1,14 @@
 {
   "short_description": "WFIRST/WFI as SVO lists it: 9 bands",
-  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry. NASA Nancy Grace Roman Space Telescope / MAST asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This work is based [in part] on observations made with the NASA Nancy Grace Roman Space Telescope.\" (https://archive.stsci.edu/publishing/mission-acknowledgements)",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero\" ... \"There are no restrictions on the usage of these data.\" (NASA Science Data, About: License; https://science.data.nasa.gov/about/license)",
+    "url": "https://science.data.nasa.gov/about/license",
+    "scope": "NASA Science Data licence for NASA-led missions. The page SVO cites (wfirst.gsfc.nasa.gov) no longer resolves (DNS failure); the successor page https://roman.gsfc.nasa.gov/science/WFI_technical.html publishes current effective-area tables without terms. The Roman technical-information repository used for NJM Roman/WFI_SCA* is CC0 (permissions_review_extension.md row 16), but WFIRST/WFI curves are the older SVO records."
+  },
+  "references": [
+    "doi:10.1117/12.3020622",
+    "bibcode:2024SPIE13092E..0SS"
+  ]
 }

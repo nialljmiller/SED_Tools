@@ -6,5 +6,9 @@
       "label": "SVO Filter Profile Service, NIRT/NSFCAM: source of the one-line description (SVO's instrument, facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
-  ]
+  ],
+  "references": [
+    "doi:10.1117/12.176769"
+  ],
+  "notes": "NASA Infrared Telescope Facility (IRTF) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Observers must add the following footnote to any publications which incorporate data obtained at the IRTF: \"Astronomer observing with the Infrared Telescope Facility, which is operated by the University of Hawaii under contract 80HQTR24DA010 with the National Aeronautics and Space Administration.\"\" (https://irtfweb.ifa.hawaii.edu/research/acknowledge.php)"
 }

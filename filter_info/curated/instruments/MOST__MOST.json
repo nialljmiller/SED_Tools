@@ -1,3 +1,21 @@
 {
-  "short_description": "MOST (Microvariability and Oscillation of Stars) passband, digitised"
+  "short_description": "MOST (Microvariability and Oscillation of Stars) passband, digitised",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007\" (LICENSE file of the pycheops repository; https://raw.githubusercontent.com/pmaxted/pycheops/master/LICENSE)",
+    "url": "https://github.com/pmaxted/pycheops/blob/master/LICENSE",
+    "scope": "Repository licence of pycheops (GitHub reports it as GPL-3.0), which distributes the MOST response function in pycheops/data/response_functions/response_functions.fits (column 'MOST', checked 2026-12-01). The GPL is a software licence applied to the whole repository; it permits redistribution with the licence notice kept."
+  },
+  "acknowledgements": [
+    {
+      "for": "Canadian Space Agency",
+      "text": "You acknowledge the CSA as the source of the material (\"© Canadian Space Agency\", \"Credit: Canadian Space Agency\", \"@csa_asc\", etc.).",
+      "url": "https://www.asc-csa.gc.ca/eng/terms.asp",
+      "references": [],
+      "applies_to": "CSA's general credit condition for reproducing material from asc-csa.gc.ca (Terms, 'Copyright / Permission to reproduce'); the MOST curve itself is not published on the CSA site"
+    }
+  ],
+  "references": [
+    "bibcode:2022MNRAS.514...77M"
+  ]
 }

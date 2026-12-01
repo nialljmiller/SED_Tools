@@ -9,7 +9,10 @@
       "source": "Apollo Mapping (reseller)"
     }
   ],
-  "references": [],
+  "references": [
+    "url:https://apollomapping.com/about-us/whitepapers",
+    "doi:10.1117/12.2308229"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "restricted",

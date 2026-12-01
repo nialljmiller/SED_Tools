@@ -1,3 +1,30 @@
 {
-  "short_description": "LRO LROC Wide Angle Camera, 7 filters 320-690 nm (Robinson+ 2010)"
+  "short_description": "LRO LROC Wide Angle Camera, 7 filters 320-690 nm (Robinson+ 2010)",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"Images available on the LROC website, including but not limited to Featured Images, Featured Sites, curated products, downloads and non-PDS interfaces listed above, are copyrighted.\" \"All commercial use of LROC images not downloaded from the LROC PDS archive require prior permission.\" \"Data products available through the LROC Data Node of the PDS or through NASA PDS interfaces are in the public domain\" (LROC Terms of Use & Citation Policy; https://lroc.im-ldi.com/about/terms)",
+    "url": "https://lroc.im-ldi.com/about/terms",
+    "scope": "LROC team terms for images and PDS data products; the WAC filter curves come from the instrument paper (Robinson et al. 2010) and are not named."
+  },
+  "acknowledgements": [
+    {
+      "for": "LROC",
+      "text": "NASA/GSFC/Arizona State University",
+      "url": "https://lroc.im-ldi.com/about/terms",
+      "references": [],
+      "applies_to": "credit tag the page asks for LROC images in news media or educational use"
+    },
+    {
+      "for": "LROC (research citation)",
+      "text": "For the utilization of PDS-delivered data in research, please cite with the following: Robinson, M.S., et. al. (2010). Lunar Reconnaissance Orbiter Camera (LROC) Instrument Overview, Space Science Reviews",
+      "url": "https://lroc.im-ldi.com/about/terms",
+      "references": [
+        "bibcode:2010SSRv..150...81R"
+      ],
+      "applies_to": "all bands; citation request (the page also lists Mahanti et al. 2015, WAC in-flight calibration)"
+    }
+  ],
+  "references": [
+    "bibcode:2010SSRv..150...81R"
+  ]
 }

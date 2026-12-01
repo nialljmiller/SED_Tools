@@ -2,12 +2,12 @@
   "description": "The Geostationary Ocean Color Imager (GOCI) observed ocean colour in eight bands between 412 and 865 nm. Its repeated daytime observations support studies of sediment, water properties and coastal ocean changes.",
   "short_description": "COMS Geostationary Ocean Color Imager (GOCI) bands, 412-865 nm",
   "facility_description": "COMS was a South Korean communications, ocean and meteorological satellite carrying GOCI.",
-  "notes": "The KIOST repository describes mission and band coverage but its article copyright notice is not a licence for the filter curves. Existing NJM curve source is an IOCCG spreadsheet; redistribution permission and requested provider acknowledgement remain unverified.",
+  "notes": "The KIOST repository describes mission and band coverage but its article copyright notice is not a licence for the filter curves. Existing NJM curve source is an IOCCG spreadsheet; redistribution permission and requested provider acknowledgement remain unverified. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"unknown\", \"terms\": \"\\\"© 2026 IOCCG. All Rights Reserved.\\\"\", \"url\": \"https://ioccg.org/\", \"scope\": \"Host-site footer; KIOST terms not checked.\"}.",
   "licence": {
-    "redistribution": "unknown",
-    "terms": "\"© 2026 IOCCG. All Rights Reserved.\"",
-    "url": "https://ioccg.org/",
-    "scope": "Host-site footer; KIOST terms not checked."
+    "redistribution": "permission",
+    "terms": "\"Copyright Korea Ocean Satellite Center. All Rights Reserved.\"",
+    "url": "https://kosc.kiost.ac.kr/index.nm",
+    "scope": "KIOST Korea Ocean Satellite Center site footer: all rights reserved."
   },
   "references": [
     "doi:10.1364/OE.21.003835"

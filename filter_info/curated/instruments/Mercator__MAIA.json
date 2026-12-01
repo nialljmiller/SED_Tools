@@ -2,9 +2,9 @@
   "short_description": "Mercator Advanced Imager for Asteroseismology (MAIA) u filter",
   "licence": {
     "redistribution": "unknown",
-    "terms": "",
-    "url": "https://www.mercator.iac.es/",
-    "scope": "No owner statement found. Checked https://www.mercator.iac.es/ and /instruments/maia/ and /observing/acknowledgment (all 200): only a bare footer '© Mercator Observatory', which states no terms. The Mercator acknowledgement is recorded. Source page SVO cites: http://www.mercator.iac.es/static/doc/maia-aa.pdf (Raskin et al. 2013). The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
+    "terms": "\"© Mercator Observatory\" (footer of the MAIA instrument page; https://www.mercator.iac.es/instruments/maia/)",
+    "url": "https://www.mercator.iac.es/instruments/maia/",
+    "scope": "Copyright notice only; permission to redistribute is not stated. Bare copyright footer (same on the home page); no terms of use stated."
   },
   "acknowledgements": [
     {

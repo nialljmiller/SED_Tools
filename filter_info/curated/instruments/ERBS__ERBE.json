@@ -2,7 +2,7 @@
   "description": "The Earth Radiation Budget Experiment (ERBE) measured Earth radiation using scanning and nonscanning instruments. Its scanner used longwave, shortwave and total-energy detectors to study outgoing thermal and reflected solar radiation.",
   "short_description": "Earth Radiation Budget Experiment (ERBE) longwave, shortwave, total",
   "facility_description": "The Earth Radiation Budget Satellite (ERBS) carried the first ERBE instruments, launched aboard Space Shuttle Challenger in 1984.",
-  "notes": "NJM LW/SW/TOT names are consistent with scanner channel categories, but the exact response-curve source and scanner configuration have not been established. No curve-specific requested acknowledgement or redistribution terms found on the overview page.",
+  "notes": "NJM LW/SW/TOT names are consistent with scanner channel categories, but the exact response-curve source and scanner configuration have not been established. No curve-specific requested acknowledgement or redistribution terms found on the overview page. NASA Langley Research Center Atmospheric Science Data Center (ASDC) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"When data from the ASDC are used in a publication, we request this acknowledgment be included: \"These data were obtained from the NASA Langley Research Center Atmospheric Science Data Center.\"\" (https://asdc.larc.nasa.gov/citing-data) NASA (Science Data Licenses) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Regardless of the license, users are encouraged to cite the original source of the data and the usage of the repository when appropriate.\" (https://science.data.nasa.gov/about/license)",
   "licence": {
     "redistribution": "public",
     "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero. There are no restrictions on the usage of these data.\"",
@@ -14,6 +14,14 @@
       "url": "https://science.larc.nasa.gov/erbe/",
       "label": "ERBE instrument and mission overview",
       "source": "NASA Langley"
+    },
+    {
+      "url": "https://asdc.larc.nasa.gov/citing-data",
+      "label": "Citing ASDC data (archived copy at Wayback Machine)",
+      "source": "NASA LaRC ASDC"
     }
+  ],
+  "references": [
+    "doi:10.1175/1520-0450(2001)040<0822:DOURFT>2.0.CO;2"
   ]
 }

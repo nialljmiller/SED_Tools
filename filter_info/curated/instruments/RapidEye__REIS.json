@@ -12,7 +12,9 @@
   "references": [
     "bibcode:2012ivoa.rept.1015R",
     "bibcode:2020sea..confE.182R",
-    "bibcode:2024A&A...689A..93R"
+    "bibcode:2024A&A...689A..93R",
+    "url:https://apollomapping.com/about-us/whitepapers",
+    "doi:10.1016/j.actaastro.2004.09.029"
   ],
   "acknowledgements": [],
   "licence": {
@@ -23,5 +25,5 @@
   },
   "bands": {},
   "evidence": [],
-  "notes": "Pivots agree with SVO's archived records to <= 0.3 %. DetectorType energy assumed."
+  "notes": "Pivots agree with SVO's archived records to <= 0.3 %. DetectorType energy assumed. Planet Labs PBC asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Image © 20xx Planet Labs PBC\" (https://support.planet.com/hc/en-us/articles/115006038627)"
 }

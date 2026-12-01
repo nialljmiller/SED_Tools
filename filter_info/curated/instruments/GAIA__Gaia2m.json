@@ -11,5 +11,32 @@
   },
   "references": [
     "bibcode:2018A&A...619A.180M"
+  ],
+  "acknowledgements": [
+    {
+      "for": "ESA Gaia, DPAC (ESA Space Science Archives credit line)",
+      "text": "Credit: ESA, Gaia DPAC",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [
+        "bibcode:2018A&A...619A.180M"
+      ],
+      "applies_to": "all bands"
+    },
+    {
+      "for": "Gaia (Gaia Users credits page)",
+      "text": "When using Gaia data, please acknowledge the people and institutes that were involved in making the data available to you.",
+      "url": "https://www.cosmos.esa.int/web/gaia-users/credits",
+      "references": [
+        "bibcode:2018A&A...619A.180M"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://www.cosmos.esa.int/web/gaia-users/license",
+      "label": "Gaia data licence (CC BY-NC 3.0 IGO)",
+      "source": "ESA"
+    }
   ]
 }

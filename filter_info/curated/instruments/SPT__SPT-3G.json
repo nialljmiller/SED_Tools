@@ -10,7 +10,11 @@
     }
   ],
   "references": [
-    "doi:10.3847/1538-4365/ac374f"
+    "doi:10.3847/1538-4365/ac374f",
+    "url:https://pole.uchicago.edu/public/data/sobrin22/spt3g_bandpass_150GHz_2019.txt",
+    "url:https://pole.uchicago.edu/public/data/sobrin22/",
+    "url:https://pole.uchicago.edu/public/data/sobrin22/spt3g_bandpass_95GHz_2019.txt",
+    "url:https://pole.uchicago.edu/public/data/sobrin22/spt3g_bandpass_220GHz_2019.txt"
   ],
   "acknowledgements": [],
   "licence": {

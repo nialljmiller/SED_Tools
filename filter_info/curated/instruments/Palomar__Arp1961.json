@@ -1,3 +1,8 @@
 {
-  "short_description": "Palomar photographic 103a-O plate sensitivity (Arp 1961)"
+  "short_description": "Palomar photographic 103a-O plate sensitivity (Arp 1961)",
+  "references": [
+    "bibcode:1961ApJ...133..869A",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1086/147089"
+  ]
 }

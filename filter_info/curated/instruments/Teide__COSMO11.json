@@ -22,7 +22,7 @@
   "references": [
     "bibcode:2007MNRAS.382..594H"
   ],
-  "notes": "COSMO11 uses two orthogonal linear-polarisation total-power channels with matched square-law (direct) detectors and a 2 GHz bandwidth (Hildebrandt et al. 2007, whose Fig. 3 shows the receiver response).",
+  "notes": "COSMO11 uses two orthogonal linear-polarisation total-power channels with matched square-law (direct) detectors and a 2 GHz bandwidth (Hildebrandt et al. 2007, whose Fig. 3 shows the receiver response). Instituto de Astrofísica de Canarias (IAC) / CCI of the Canarian Observatories, Observatorio del Teide asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This article is based on observations made with the [telescope] operated on the island of Tenerife by the [name owner institution] in the Spanish Observatorio del Teide.\" (https://ocan.iac.es/?p=2366)",
   "bands": {
     "Ch1": {
       "Description": "COSMO11 channel 1 (North-South linear polarisation; mean weighted frequency 10.89 GHz)",

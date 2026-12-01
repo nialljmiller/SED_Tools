@@ -5,7 +5,9 @@
   "notes": "SPP operates on the 2.5-m telescope at CMO SAI MSU. No explicit data redistribution terms or user acknowledgement requests were found on the instrument pages or SAI website.",
   "licence": {
     "redistribution": "unknown",
-    "url": "http://lnfm1.sai.msu.ru/kgo/mfc_en.php"
+    "terms": "\"©Кавказская Горная обсерватория ГАИШ МГУ им.М.В.Ломоносова - 2006-2009.\"",
+    "url": "http://lnfm1.sai.msu.ru/kgo/mfc_en.php",
+    "scope": "Copyright notice only; permission to redistribute is not stated. searched; none stated. Site footer only (translation: Caucasus Mountain Observatory of SAI MSU named after M.V. Lomonosov); the SPP page and the curve papers (Strakhov et al. 2023, arXiv non-exclusive licence) carry no statement on the filter curves."
   },
   "references": [
     "bibcode:2017AstL...43..344S",

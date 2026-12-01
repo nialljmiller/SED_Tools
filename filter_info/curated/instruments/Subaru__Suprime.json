@@ -6,5 +6,19 @@
       "label": "SVO Filter Profile Service, Subaru/Suprime: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
-  ]
+  ],
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Among works copyrighted solely by NAOJ, those that are not subject to the portrait and publicity rights of identifiable individuals can be used without prior permission within the following scope:\" \"Academic research, education, and learning activities\" \"We only ask you to give appropriate credit whenever you use these works.\" (NAOJ, Usage of Copyrighted Material; https://www.nao.ac.jp/en/terms/copyright.html)",
+    "url": "https://www.nao.ac.jp/en/terms/copyright.html",
+    "scope": "NAOJ free-use scope for NAOJ-copyrighted works, to which the Subaru Telescope site policy (https://subarutelescope.org/en/sitepolicy/) defers; owner's website terms, not a statement on filter curves. Same statement as the sibling Subaru records (CIAO, OHS, SuprimeCam)."
+  },
+  "references": [
+    "url:http://cosmos.astro.caltech.edu/page/filterset",
+    "url:http://subarutelescope.org/Observing/Instruments/SCam/sensitivity.html",
+    "url:https://www.subarutelescope.org/Observing/Instruments/SCam/sensitivity.html",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1093/pasj/54.6.833"
+  ],
+  "notes": "Subaru Telescope (NAOJ) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This research is based [in part] on data collected at the Subaru Telescope, which is operated by the National Astronomical Observatory of Japan. We are honored and grateful for the opportunity of observing the Universe from Maunakea, which has the cultural, historical, and natural significance in Hawaii.\" (https://subarutelescope.org/Science/Publish/)"
 }

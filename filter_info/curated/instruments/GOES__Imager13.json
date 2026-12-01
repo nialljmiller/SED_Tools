@@ -7,6 +7,16 @@
       "url": "https://www.ospo.noaa.gov/Operations_/GOES/goes-imager-srfs.html",
       "label": "OSPO GOES-8 through GOES-15 Imager Spectral Response Functions",
       "source": "NOAA NESDIS OSPO"
+    },
+    {
+      "url": "https://www.ospo.noaa.gov/Operations_/GOES/goes-sounder-srfs.html",
+      "label": "GOES-8 to GOES-15 Sounder Spectral Response Functions (NOAA NESDIS OSPO)",
+      "source": "owner"
+    },
+    {
+      "url": "https://web.archive.org/web/20240627103226/https://www.ospo.noaa.gov/Organization/About/use.html",
+      "label": "OSPO: Use of Data and Products (archived 2024-06-27)",
+      "source": "owner"
     }
   ],
   "references": [
@@ -16,9 +26,20 @@
   "evidence": [],
   "notes": "OSPO: 'All of them were provided by ITT (the instruments' manufacturer), except those noted as modified by STAR.' GOES-13 channel 6 uses Version 3 ('STAR Updated - Currently Operational'). Band names follow SVO's GOES/Imager IDs (VIS_dK, IR<ch>_d<det>s<side>); pivots agree with SVO's archived records to <=0.01 %. DetectorType energy is assumed.",
   "licence": {
-    "redistribution": "unknown",
-    "terms": "",
-    "url": "https://www.ospo.noaa.gov/Operations_/GOES/goes-imager-srfs.html",
-    "scope": "No owner statement verified. The NOAA NESDIS OSPO page that distributes the SRF archives carries no terms; its footer only links NOAA's disclaimer (https://www.noaa.gov/disclaimer), which refused the request (CloudFront 403) and was not verified. The page says the SRFs 'were provided by ITT (the instruments' manufacturer), except those noted as modified by STAR'; the archived imager bundles (goes8_img.tar to GOES-15_img_operational_srf.zip) carry no notice. Bands taken from SVO rather than OSPO: The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json. The NOAA STAR disclaimer used for GOES ABI covers STAR/NCC pages, not OSPO."
-  }
+    "redistribution": "public",
+    "terms": "\"The information on government servers are in the public domain, unless specifically annotated otherwise, and may be used freely by the public so long as you do not: Claim it is your own (e.g., by claiming copyright for NOAA information — see below); Use it in a manner that implies an endorsement or affiliation with NOAA / NESDIS / OSPO; or Modify it in content and then present it as official government material.\" \"As required by 17 U.S.C. 403, third parties producing copyrighted works consisting predominantly of the material appearing in NOAA Web pages must provide notice with such work(s) identifying the NOAA material incorporated and stating that such material is not subject to copyright protection.\"",
+    "url": "https://www.ospo.noaa.gov/Organization/About/use.html",
+    "scope": "NOAA NESDIS Office of Satellite and Product Operations (OSPO) page 'OSPO: Use of Data and Products', site-wide for www.ospo.noaa.gov, the server that distributes the GOES Imager and Sounder SRF archives (goes-imager-srfs.html, goes-sounder-srfs.html). The live URL now returns 404 after OSPO's site redesign; the text was read from the Internet Archive capture of 2024-06-27 (https://web.archive.org/web/20240627103226/https://www.ospo.noaa.gov/Organization/About/use.html). The SRF pages state the SRFs 'were provided by ITT (the instruments' manufacturer), except those noted as modified by STAR'; no file or page annotation restricting them was found. The current footer link https://www.noaa.gov/disclaimer (fetched 2026-12-01) is only an external-links disclaimer with no data terms."
+  },
+  "acknowledgements": [
+    {
+      "for": "NOAA (NESDIS OSPO, distributor of the GOES SRFs)",
+      "text": "Attribution of data and images to NOAA is requested.",
+      "url": "https://www.ospo.noaa.gov/Organization/About/use.html",
+      "references": [
+        "doi:10.1175/1520-0477(1994)075<0757:IGITFO>2.0.CO;2"
+      ],
+      "applies_to": "all bands"
+    }
+  ]
 }

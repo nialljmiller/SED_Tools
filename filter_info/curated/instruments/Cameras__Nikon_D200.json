@@ -2,12 +2,12 @@
   "description": "Nikon D200 digital camera: normalized R, G and B channel spectral sensitivities (400-720 nm, 10 nm steps) from the RIT Camera Spectral Sensitivity Database (Jiang et al. 2013); plus the transmission of the camera's internal UV/IR-cut ('hot mirror') filter as measured by Kolari Vision on filters removed during full-spectrum conversions.",
   "short_description": "Nikon D200 RGB sensitivities (Jiang et al. 2013), UV/IR-cut filter",
   "facility_description": "Digital cameras (DSLRs, mirrorless, compact, industrial, cinema and phone cameras) whose RGB channel spectral sensitivities or internal IR/UV-cut filter transmissions have been measured.",
-  "notes": "RGB curves checked this session: NJM values are identical (max abs diff 0) to the 'Nikon D200' entry of http://www.gujinwei.org/research/camspec/camspec_database.txt. Block band: Kolari page has a chart titled 'Nikon D200 ICF Transmission' (image chart only; the NJM curve is a digitization). Licence set to the stricter source (Kolari: no redistribution grant) because the Block band comes from Kolari; the RGB bands alone are CC BY-NC-SA 4.0 (RIT).",
+  "notes": "RGB curves checked this session: NJM values are identical (max abs diff 0) to the 'Nikon D200' entry of http://www.gujinwei.org/research/camspec/camspec_database.txt. Block band: Kolari page has a chart titled 'Nikon D200 ICF Transmission' (image chart only; the NJM curve is a digitization). Licence set to the stricter source (Kolari: no redistribution grant) because the Block band comes from Kolari; the RGB bands alone are CC BY-NC-SA 4.0 (RIT). Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"permission\", \"terms\": \"\\\"We have started measuring the transmission of some of the filters we have removed during conversions and are providing them for general reference.\\\" \\\"We make no garuntees on the accuracy of this data, provided as a reference only.\\\" \\\"© Kolari Vision 2026\\\"\", \"url\": \"https://kolarivision.com/articles/internal-cut-filter-transmission/\", \"scope\": \"Vendor page with chart images only; NJM curves are SVO digitisations; site T&C cover user submissions only.\"}.",
   "licence": {
-    "redistribution": "permission",
-    "terms": "\"We have started measuring the transmission of some of the filters we have removed during conversions and are providing them for general reference.\" \"We make no garuntees on the accuracy of this data, provided as a reference only.\" \"© Kolari Vision 2026\"",
-    "url": "https://kolarivision.com/articles/internal-cut-filter-transmission/",
-    "scope": "Vendor page with chart images only; NJM curves are SVO digitisations; site T&C cover user submissions only."
+    "redistribution": "attribution",
+    "terms": "\"Copyright (C) Rochester Institute of Technology. All rights reserved. Licensed under the Creative Commons BY-NC-SA 4.0 license\"",
+    "url": "http://www.gujinwei.org/research/camspec/db.html",
+    "scope": "CC BY-NC-SA 4.0: the RIT Camera Spectral Sensitivity Database, the source of the RGB bands. The Block band is Kolari Vision's (offered 'for general reference')."
   },
   "references": [
     "doi:10.1109/WACV.2013.6475015"

@@ -1,3 +1,13 @@
 {
-  "short_description": "VisAO camera filters, Magellan Clay telescope"
+  "short_description": "VisAO camera filters, Magellan Clay telescope",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://xwcl.science/magao/visao/group__reduction__users__guide.html",
+    "scope": "No statement on the VisAO reduction user's guide (a Doxygen-generated page dated 1 December 2015 with no copyright or terms line)."
+  },
+  "references": [
+    "doi:10.1117/12.858062"
+  ],
+  "notes": "Magellan Council / Las Campanas Observatory (Carnegie Science) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The following text (adopted September 21, 2005 by the Magellan Council) should be included as a footnote to the title of papers that contain any data taken with the Magellan telescopes: This paper includes data gathered with the 6.5 meter Magellan Telescopes located at Las Campanas Observatory, Chile.\" (https://www.lco.cl/?p=4409)"
 }

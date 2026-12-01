@@ -1,3 +1,8 @@
 {
-  "short_description": "SPECULOOS Southern Observatory g, r, i, z, iz, clear, incl. atmosphere"
+  "short_description": "SPECULOOS Southern Observatory g, r, i, z, iz, clear, incl. atmosphere",
+  "references": [
+    "doi:10.1117/12.3018320",
+    "bibcode:2018SPIE10700E..1ID",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

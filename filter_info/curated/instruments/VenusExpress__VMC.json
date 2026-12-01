@@ -1,3 +1,21 @@
 {
-  "short_description": "Venus Express Venus Monitoring Camera UV, VIS, NIR1, NIR2 filters"
+  "short_description": "Venus Express Venus Monitoring Camera UV, VIS, NIR1, NIR2 filters",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence.\" ... \"Prior to any commercial use by the User of any Data or Data Product, including any use or application that directly or indirectly generates a financial gain, a detailed request for authorisation/licence shall be made by the User by sending email to data.licences@esa.int .\" (ESA ESDC, Terms and Conditions for the use of data in the ESA Space Science Archives; https://www.cosmos.esa.int/web/esdc/terms-and-conditions)",
+    "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+    "scope": "ESA Space Science Archives data licence (PSA hosts Venus Express data); the VMC filter curves reached SVO from MPS documentation (VMC-Dokumentation.pdf), not a PSA file, so applicability is by mission."
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA / VMC PI (Venus Express VMC)",
+      "text": "Credit: ESA, W. Markiewicz",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [],
+      "applies_to": "all bands; ESDC mission credit line for Venus Express VMC data"
+    }
+  ],
+  "references": [
+    "doi:10.1016/j.pss.2007.01.004"
+  ]
 }

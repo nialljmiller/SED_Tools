@@ -17,12 +17,19 @@
       "url": "https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html",
       "label": "NSFCam filter transmission profiles (incl. Mauna Kea set)",
       "source": "IRTF"
+    },
+    {
+      "url": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_jmk_trans.dat",
+      "label": "IRTF NSFCam MKO J transmission (one of the source files)",
+      "source": "non-SVO curve source"
     }
   ],
   "references": [
     "bibcode:2002PASP..114..180T",
     "doi:10.1086/429382",
-    "bibcode:2002PASP..114..169S"
+    "bibcode:2002PASP..114..169S",
+    "doi:10.1086/338544",
+    "doi:10.1086/338545"
   ],
   "notes": "Filter-only transmission profiles (no detector QE or atmosphere) for the MKO-NIR set; the IRTF profiles page lists the Mauna Kea filters as needing no PK50 blocker. Tokunaga & Vacca (2005) give the Vega-based calibration of the set.",
   "bands": {
@@ -116,6 +123,6 @@
     "redistribution": "unknown",
     "terms": "",
     "url": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters.html",
-    "scope": "No statement."
+    "scope": "searched; none stated. The MKO-NIR filter set is defined by Simons & Tokunaga 2002 (PASP 114, 169; doi:10.1086/338544) and Tokunaga, Simons & Vacca 2002 (PASP 114, 180; doi:10.1086/338545), DOIs confirmed on Crossref. The curves are the IRTF NSFCam MKO transmission files (nsfcam_jmk_trans.dat etc.); the .dat file fetched on 2026-12-01 has only a header line and data, no notice. The NSFCam filters page now returns HTTP 401 (login required) at irtf.ifa.hawaii.edu, so its text could not be re-read; the earlier review found no statement there."
   }
 }

@@ -1,3 +1,13 @@
 {
-  "short_description": "LMT AzTEC 144-pixel 1.1 mm camera passband (Wilson et al. 2008)"
+  "short_description": "LMT AzTEC 144-pixel 1.1 mm camera passband (Wilson et al. 2008)",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://lmtgtm.org/",
+    "scope": "No statement from the curve owners (AzTEC paper / TolTEC site). The telescope site lmtgtm.org has the footer 'All rigths reserved © Large Millimeter Telescope.' ('rigths' sic, verified), which covers the observatory site, not the instrument teams' passbands, so it is not taken as the owner's statement (same rule as LBT/MODS and MMIRS)."
+  },
+  "references": [
+    "bibcode:2008MNRAS.386..807W"
+  ],
+  "notes": "Large Millimeter Telescope Alfonso Serrano (LMT/GTM) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This work would not have been possible without the long-term financial support from the Mexican Humanities, Science and Technology Funding Agency, CONAHCYT (Consejo Nacional de Humanidades, Ciencias y Tecnologías), and the US National Science Foundation (NSF), as well as the Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE) and the University of Massachusetts, Amherst (UMass). The operation of the LMT is currently funded by CONAHCYT grant #297324 and NSF grant #2034318.\" (https://sites.google.com/umass.edu/lmthelpdesk/faq/acknowledgement-statement)"
 }

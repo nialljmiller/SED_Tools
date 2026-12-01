@@ -7,6 +7,11 @@
       "url": "https://apollomapping.com/about-us/whitepapers",
       "label": "Apollo Mapping technical documents (Maxar Constellation Spectral Response Values, January 2023)",
       "source": "Apollo Mapping (reseller)"
+    },
+    {
+      "url": "https://web.archive.org/web/20201022035153/https://www.maxar.com/legal/website-terms-of-use",
+      "label": "Maxar Website Terms of Use (archived 2020-10-22)",
+      "source": "owner (archived)"
     }
   ],
   "references": [
@@ -18,9 +23,9 @@
   "evidence": [],
   "notes": "File RSR_GE1.txt in Maxar_Spectral_Response_2023.zip, distributed by the reseller Apollo Mapping (not hosted by Maxar). SVO's archived records cite the same page. No instrument paper reference verified. DetectorType energy assumed.",
   "licence": {
-    "redistribution": "unknown",
-    "terms": "",
-    "url": "https://wp-cdn.apollomapping.com/web_assets/user_uploads/2023/04/21154742/Maxar_Spectral_Response_2023.zip",
-    "scope": "Owner Maxar Technologies. Blue, Green, Red, NIR and Pan are Maxar's 'Constellation Spectral Response Values (January 2023)' (RSR_GE1.txt in this zip, on the CDN of the reseller Apollo Mapping); no file in the zip carries a notice. The reseller page that links it (https://apollomapping.com/about-us/whitepapers) served a Cloudflare bot challenge and was not verified; Maxar's own terms were not checked. SVO's Green and Pan records, recovered from Internet Archive captures (SVO states no licence), were removed on 2026-11-02 as near copies of these curves."
+    "redistribution": "restricted",
+    "terms": "\"We own all intellectual property rights in and to the Website and its contents.\" \"These Terms of Use permit you to use the Website for your personal, non-commercial use only. You must not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store or transmit any of the material on the Website, except as follows:\"",
+    "url": "https://www.maxar.com/legal/website-terms-of-use",
+    "scope": "Maxar Technologies Website Terms of Use, level 3 (owner's website terms, not about the curves), read from the Internet Archive capture of 2020-10-22 (https://web.archive.org/web/20201022035153/https://www.maxar.com/legal/website-terms-of-use); www.maxar.com now redirects to vantor.com, whose current Website Terms of Use page is rendered by JavaScript and could not be read, so this is the newest readable Maxar statement and may be superseded. The curves are RSR_GE1.txt in Maxar's 'Constellation Spectral Response Values (January 2023)' zip on the reseller Apollo Mapping's CDN; on 2026-12-01 the live zip URL returned HTTP 403 and apollomapping.com is behind a Cloudflare bot challenge, so no in-file notice was checked. The listed exceptions (browser cache, printing a reasonable number of pages for personal non-commercial use) do not cover redistribution."
   }
 }

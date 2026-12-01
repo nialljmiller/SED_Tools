@@ -14,6 +14,20 @@
       "url": "https://atsrsensors.org/atsr-2.htm",
       "label": "ATSR-2 instrument history and added channels",
       "source": "ATSR sensor team"
+    },
+    {
+      "url": "https://artefacts.ceda.ac.uk/frozen_sites/www.atsr.rl.ac.uk/",
+      "label": "RAL ATSR project site (frozen copy at CEDA)",
+      "source": "RAL / CEDA"
+    }
+  ],
+  "acknowledgements": [
+    {
+      "for": "ESA (Earth Online)",
+      "text": "Copyright in the material must be recognised by an appropriate on-screen credit in a form such as \"European Space Agency - ESA\".",
+      "url": "https://earth.esa.int/eogateway/terms-and-conditions",
+      "references": [],
+      "applies_to": "all bands"
     }
   ]
 }

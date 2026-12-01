@@ -6,7 +6,24 @@
   "licence": {
     "redistribution": "unknown",
     "terms": "",
-    "url": "https://www.researchgate.net/publication/2263571_Digital_color_cameras_-_2_-_Spectral_response",
-    "scope": "Published paper; no statement."
-  }
+    "url": "https://web.archive.org/web/20060312225818/http://www.hpl.hp.com/techreports/97/HPL-97-54.html",
+    "scope": "searched; none stated. HP Labs technical report HPL-97-54 (Vora, Farrell, Tietz, Brainard 1997): neither the archived HP abstract page nor the 6-page report PDF carries a copyright, licence or reuse statement; the live hpl.hp.com host no longer answers."
+  },
+  "links": [
+    {
+      "url": "https://web.archive.org/web/20060312225818/http://www.hpl.hp.com/techreports/97/HPL-97-54.html",
+      "label": "HP Labs technical report HPL-97-54 abstract (Internet Archive copy)",
+      "source": "Hewlett-Packard Laboratories"
+    },
+    {
+      "url": "https://web.archive.org/web/20060321025428id_/http://www.hpl.hp.com/techreports/97/HPL-97-54.pdf",
+      "label": "HPL-97-54 full text PDF (Internet Archive copy)",
+      "source": "Hewlett-Packard Laboratories"
+    },
+    {
+      "url": "https://www2.seas.gwu.edu/~poorvi/Color.shtml",
+      "label": "P. Vora publications page listing HPL-97-54",
+      "source": "George Washington University"
+    }
+  ]
 }

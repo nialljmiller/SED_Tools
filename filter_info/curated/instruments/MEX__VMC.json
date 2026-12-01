@@ -1,3 +1,22 @@
 {
-  "short_description": "Mars Express Visual Monitoring Camera (VMC): B&W and colour"
+  "short_description": "Mars Express Visual Monitoring Camera (VMC): B&W and colour",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence.\" … \"Prior to any commercial use by the User of any Data or Data Product, including any use or application that directly or indirectly generates a financial gain, a detailed request for authorisation/licence shall be made by the User by sending email to data.licences@esa.int\" (ESDC Terms and Conditions for the use of data in the ESA Space Science Archives; https://www.cosmos.esa.int/web/esdc/terms-and-conditions)",
+    "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+    "scope": "Data policy of the ESA Space Science Archives, which include the PSA that hosts the VMC Flight Manual (MEX-M-VMC-3-RDR-V1.0/DOCUMENT) SVO cites."
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA / Mars Express VMC",
+      "text": "Credit: ESA, A. Sanchez-Lavega",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [],
+      "applies_to": "all bands (mission-specific credit line for Mars Express VMC in the ESDC credit-line table; the terms say: \"The Terms and Conditions for the use of data in the ESA Space Science Archives require users to acknowledge ESA and other providers of the data by means of mission-specific credit lines as indicated below.\")"
+    }
+  ],
+  "references": [
+    "doi:10.1016/j.actaastro.2011.04.015",
+    "doi:10.1016/j.icarus.2017.07.026"
+  ]
 }

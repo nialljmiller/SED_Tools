@@ -6,5 +6,14 @@
       "label": "SVO Filter Profile Service, BICEP/BICEP1: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://arxiv.org/abs/0808.1763",
+    "scope": "searched; none stated. Curve source is Takahashi et al. 2008 (SPIE 7020; arXiv:0808.1763); the only terms are arXiv's non-exclusive distribution licence for the article. LAMBDA's BICEP1 product table lists no bandpass file and the collaboration's BICEP1 release pages on bicep.rc.fas.harvard.edu return HTTP 401."
+  },
+  "references": [
+    "bibcode:2008SPIE.7020E..1DT"
   ]
 }

@@ -1,18 +1,19 @@
 {
   "description": "BLAST, the Balloon-borne Large Aperture Submillimeter Telescope, was a stratospheric 2 m survey telescope with a three-band bolometer camera at 250, 350 and 500 microns.",
-  "short_description": "BLAST balloon submillimetre telescope bands at 250, 350, 500 \u03bcm",
+  "short_description": "BLAST balloon submillimetre telescope bands at 250, 350, 500 μm",
   "facility_description": "BLAST flew on long-duration stratospheric balloons, including flights from Kiruna in 2005 and McMurdo Station in 2006.",
-  "notes": "The abstract says microns. NJM's keys are 250mic, 350mic and 500mic. No requested acknowledgement was found. The only reuse terms opened for the article are the arXiv non-exclusive licence, which does not grant further reuse and says to contact the author. That is not a grant to redistribute a separate numeric curve. No magnitude system was recorded.",
+  "notes": "The abstract says microns. NJM's keys are 250mic, 350mic and 500mic. No requested acknowledgement was found. The only reuse terms opened for the article are the arXiv non-exclusive licence, which does not grant further reuse and says to contact the author. That is not a grant to redistribute a separate numeric curve. No magnitude system was recorded. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"unknown\", \"terms\": \"\\\"I grant arXiv.org a perpetual, non-exclusive license to distribute this article.\\\"\", \"url\": \"https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html\", \"scope\": \"Article licence; it does not address the published numbers.\"}.",
   "licence": {
     "redistribution": "unknown",
-    "terms": "\"I grant arXiv.org a perpetual, non-exclusive license to distribute this article.\"",
-    "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
-    "scope": "Article licence; it does not address the published numbers."
+    "terms": "",
+    "url": "https://irsa.ipac.caltech.edu/data/BLAST/",
+    "scope": "searched; IRSA states no licence. The earlier quote came from arXiv's nonexclusive-distrib licence, but the paper's abstract page (arXiv:0711.3465) links arXiv's assumed-1991-2003 licence."
   },
   "references": [
     "bibcode:2008ApJ...681..400P",
     "doi:10.1086/588541",
-    "arxiv:0711.3465"
+    "arxiv:0711.3465",
+    "doi:10.26131/IRSA13"
   ],
   "links": [
     {
@@ -24,6 +25,11 @@
       "url": "https://info.arxiv.org/help/license/reuse.html",
       "label": "arXiv permissions and reuse",
       "source": "arXiv"
+    },
+    {
+      "url": "https://irsa.ipac.caltech.edu/data/BLAST/overview.html",
+      "label": "IRSA BLAST overview (DOI and filter profiles)",
+      "source": "IRSA / BLAST"
     }
   ],
   "bands": {
@@ -41,5 +47,16 @@
     "500mic": {
       "Description": "BLAST spectral window at 500 microns."
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "BLAST collaboration / IRSA",
+      "text": "If you use BLAST data, please cite the dataset Digital Object Identifier (DOI): 10.26131/IRSA13",
+      "url": "https://irsa.ipac.caltech.edu/data/BLAST/overview.html",
+      "references": [
+        "doi:10.26131/IRSA13"
+      ],
+      "applies_to": "all bands; the IRSA BLAST release (DOI 10.26131/IRSA13) includes the 2005 and 2006 filter transmission profiles (https://irsa.ipac.caltech.edu/data/BLAST/images/blast06/filter/)"
+    }
+  ]
 }

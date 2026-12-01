@@ -6,5 +6,25 @@
       "label": "SVO Filter Profile Service, TYCHO/TYCHO: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
+  ],
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence.\" ... \"Prior to any commercial use by the User of any Data or Data Product, including any use or application that directly or indirectly generates a financial gain, a detailed request for authorisation/licence shall be made by the User by sending email to data.licences@esa.int .\" (ESA ESDC, Terms and Conditions for the use of data in the ESA Space Science Archives; https://www.cosmos.esa.int/web/esdc/terms-and-conditions)",
+    "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+    "scope": "ESA Space Science Archives data licence (CC BY-NC 3.0 IGO; non-commercial use with credit, commercial use needs ESA authorisation). Hipparcos data are listed with credit line \"Credit: ESA\". The Tycho passband curves themselves are from the literature (Bessell 2000), not an ESA archive file, so applicability is by mission, not by file."
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA (Hipparcos)",
+      "text": "Credit: ESA",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [],
+      "applies_to": "all bands; ESDC mission credit line for Hipparcos data (\"Hipparcos Credit: ESA\" in the ESDC credit table)"
+    }
+  ],
+  "references": [
+    "bibcode:1995A&A...304..110G",
+    "bibcode:2000PASP..112..961B",
+    "bibcode:2015PASP..127..102M"
   ]
 }

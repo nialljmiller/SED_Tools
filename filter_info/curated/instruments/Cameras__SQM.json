@@ -12,12 +12,22 @@
       "url": "https://arxiv.org/abs/1701.05019",
       "label": "Sanchez de Miguel et al. (2017) Sky Quality Meter measurements in a colour-changing world",
       "source": "arXiv"
+    },
+    {
+      "url": "https://unihedron.com/projects/darksky/",
+      "label": "Unihedron Sky Quality Meter page",
+      "source": "Unihedron"
+    },
+    {
+      "url": "https://unihedron.com/projects/darksky/sqmreport_v1p4.pdf",
+      "label": "Cinzano (2005) Night Sky Photometry with Sky Quality Meter, ISTIL report 9 v1.4",
+      "source": "Unihedron / ISTIL"
     }
   ],
   "references": [
     "bibcode:2017MNRAS.467.2966S"
   ],
-  "notes": "Sanchez de Miguel et al. (2017) describe the SQM sensor as a TAOS TSL237S light-to-frequency converter partly covered by a HOYA CM-500 near-infrared cut-off filter, and work in AB magnitudes for SQM readings (not Vega); they compare SQM with Johnson B and V and the scotopic/photopic eye responses.",
+  "notes": "Sanchez de Miguel et al. (2017) describe the SQM sensor as a TAOS TSL237S light-to-frequency converter partly covered by a HOYA CM-500 near-infrared cut-off filter, and work in AB magnitudes for SQM readings (not Vega); they compare SQM with Johnson B and V and the scotopic/photopic eye responses. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"unknown\", \"terms\": \"\\\"I grant arXiv.org a perpetual, non-exclusive license to distribute this article.\\\"\", \"url\": \"https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html\", \"scope\": \"Article licence; it does not address the published numbers.\"}.",
   "bands": {
     "V": {},
     "B": {},
@@ -46,8 +56,8 @@
   },
   "licence": {
     "redistribution": "unknown",
-    "terms": "\"I grant arXiv.org a perpetual, non-exclusive license to distribute this article.\"",
-    "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
-    "scope": "Article licence; it does not address the published numbers."
+    "terms": "\"© 2005 ISTIL, Thiene\"",
+    "url": "http://unihedron.com/projects/darksky/NightSkyPhotometry-Cinzano.pdf",
+    "scope": "Copyright notice only (Cinzano 2005, ISTIL Internal Report 9, the curve source); permission to redistribute is not stated."
   }
 }

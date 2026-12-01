@@ -1,3 +1,14 @@
 {
-  "short_description": "Palomar Observatory Sky Atlas (POSS) blue and red passbands"
+  "short_description": "Palomar Observatory Sky Atlas (POSS) blue and red passbands",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"The copyright for the Atlas is held by the National Geographic Society. Permission to reproduce prints or any part of them should be requested: for scientific publications from the Director of the Mount Wilson and Palomar Observatories, for general publications from the National Geographic Society.\" \"No commercial reproduction, distribution, display or performance rights in this work are provided.\" (CaltechAUTHORS record 'National Geographic Society - Palomar Observatory Sky Atlas', abstract and Rights field; https://authors.library.caltech.edu/31250/)",
+    "url": "https://authors.library.caltech.edu/31250/",
+    "scope": "Copyright and rights statement of the 1954 Sky Atlas report that NJM's reference cites (Palomar_Observatory_Sky_Atlas.pdf); covers the report, from which the POSS passbands come."
+  },
+  "references": [
+    "url:https://authors.library.caltech.edu/31250/1/Palomar_Observatory_Sky_Atlas.pdf",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1086/126494"
+  ]
 }

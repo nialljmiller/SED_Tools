@@ -1,3 +1,12 @@
 {
-  "short_description": "TJO MEIA2 optical imager U, B, V, Rc, Ic filters (filter only)"
+  "short_description": "TJO MEIA2 optical imager U, B, V, Rc, Ic filters (filter only)",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"Therefore, if you want to carry out acts of exploitation of the Website or its contents (reproducing, transforming, communicating, etc., beyond the activities authorized by the Intellectual Property Law) you need to obtain our prior written consent (contact details at the head of this Legal Notice), regardless of the purposes.\" (IEEC Legal notice, section 7 \"Intellectual and industrial property\"; https://www.ieec.cat/en/legal-notice/)",
+    "url": "https://www.ieec.cat/en/legal-notice/",
+    "scope": "Site-wide legal notice of www.ieec.cat; the MEIA filter page SVO cites (www.ieec.cat/en/content/231/meia) now returns 404, so the notice is the closest owner statement; it does not mention filter curves."
+  },
+  "references": [
+    "doi:10.1002/asna.200410315"
+  ]
 }

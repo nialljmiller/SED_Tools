@@ -1,3 +1,25 @@
 {
-  "short_description": "INSAT-1B visible (0.64 um) and infrared (11.4 um) channels (ISCCP)"
+  "short_description": "INSAT-1B visible (0.64 um) and infrared (11.4 um) channels (ISCCP)",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Material featured on this site belongs to the DOS/ISRO and the same may be reproduced free of charge in any format or media without requiring specific permission.\" \"This is subject to the material being reproduced accurately and not being used in a derogatory manner or in a misleading context.\" \"Wherever the material is being published or issued to others, the source must be prominently acknowledged\"",
+    "url": "https://www.isro.gov.in/Website_Policy.html",
+    "scope": "ISRO (DOS) website copyright policy, level 2 (owner's website terms), same statement as the existing INSAT/INSAT-3D-SND record: it covers material on isro.gov.in and does not name the INSAT response functions; third-party material is excluded. The curves for INSAT-1B came via the NASA GISS ISCCP page (https://isccp.giss.nasa.gov/docs/response.html), which lists 'INSAT-1B Channels 1,2' with no terms (footer links only NASA's privacy policy); ISRO's policy is applied as the satellite owner's terms by analogy with INSAT-3D-SND."
+  },
+  "acknowledgements": [
+    {
+      "for": "ISRO (Department of Space, Government of India)",
+      "text": "Wherever the material is being published or issued to others, the source must be prominently acknowledged",
+      "url": "https://www.isro.gov.in/Website_Policy.html",
+      "references": [],
+      "applies_to": "all bands"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://www.isro.gov.in/Website_Policy.html",
+      "label": "ISRO website policy",
+      "source": "owner"
+    }
+  ]
 }

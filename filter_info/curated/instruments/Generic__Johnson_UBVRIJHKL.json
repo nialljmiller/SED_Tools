@@ -1,4 +1,28 @@
 {
   "short_description": "Generic/Johnson_UBVRIJHKL as SVO lists it: 12 bands",
-  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry.",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://ui.adsabs.harvard.edu/abs/1968ApJ...152..465J",
+    "scope": "searched; none stated. Two published sources: Johnson, MacArthur & Mitchell 1968, ApJ 152, 465 (doi:10.1086/149563, SVO's reference for 6 bands) and Bessell & Brett 1988, PASP 100, 1134 (doi:10.1086/132281, the non-SVO bands); DOIs confirmed on Crossref. No reuse statement was found for either; ADS could not be read (HTTP 202, empty body)."
+  },
+  "references": [
+    "bibcode:1968ApJ...152..465J",
+    "doi:10.1086/149563",
+    "bibcode:1988PASP..100.1134B",
+    "doi:10.1086/132281"
+  ],
+  "links": [
+    {
+      "url": "http://adsabs.harvard.edu/abs/1968ApJ...152..465J",
+      "label": "Johnson, MacArthur & Mitchell 1968, ApJ 152, 465",
+      "source": "SVO ProfileReference"
+    },
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/1988PASP..100.1134B",
+      "label": "Bessell & Brett 1988, PASP 100, 1134",
+      "source": "non-SVO curve source"
+    }
+  ]
 }

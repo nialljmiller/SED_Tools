@@ -1,3 +1,7 @@
 {
-  "short_description": "SEOSAT/INGENIO Primary Payload push-broom imager, Green and NIR"
+  "short_description": "SEOSAT/INGENIO Primary Payload push-broom imager, Green and NIR",
+  "references": [
+    "bibcode:2017SPIE10563E..2MM",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

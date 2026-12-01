@@ -28,6 +28,22 @@
       "url": "https://www.cfa.harvard.edu/news/image-use-policy",
       "label": "CfA Open Access and Image Use Policy",
       "source": "CfA"
+    },
+    {
+      "url": "https://lweb.cfa.harvard.edu/MEarth/DataDR11.html",
+      "label": "MEarth Data Release 11 (acknowledgement statement)",
+      "source": "MEarth Project"
+    }
+  ],
+  "acknowledgements": [
+    {
+      "for": "MEarth Project",
+      "text": "This paper makes use of data from the MEarth Project, which is a collaboration between Harvard University and the Smithsonian Astrophysical Observatory. The MEarth Project acknowledges funding from the David and Lucile Packard Fellowship for Science and Engineering, the National Science Foundation under grants AST-0807690, AST-1109468, AST-1616624 and AST-1004488 (Alan T. Waterman Award), the National Aeronautics and Space Administration under Grant No. 80NSSC18K0476 issued through the XRP Program, and the John Templeton Foundation.",
+      "url": "https://lweb.cfa.harvard.edu/MEarth/DataDR11.html",
+      "references": [
+        "bibcode:2012AJ....144..145B"
+      ],
+      "applies_to": "all bands"
     }
   ]
 }

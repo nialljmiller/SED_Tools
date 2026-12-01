@@ -1,3 +1,25 @@
 {
-  "short_description": "UCM standard RGB system for commercial cameras (Cardiel et al. 2021)"
+  "short_description": "UCM standard RGB system for commercial cameras (Cardiel et al. 2021)",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://guaix.ucm.es/rgbphot",
+    "scope": "searched; none stated. Owner is the publishing paper, Cardiel et al. 2021, MNRAS 504, 3730, 'Synthetic RGB photometry of bright stars: definition of the standard photometric system and UCM library of spectrophotometric spectra' (doi:10.1093/mnras/stab997, confirmed on Crossref). The authors' project page (guaix.ucm.es/rgbphot, fetched 2026-12-01) states no licence or reuse terms. Crossref lists the article licence URL as OUP's 'standard_publication_model' (not an open licence); the OUP article page itself was not read."
+  },
+  "references": [
+    "bibcode:2021MNRAS.504.3730C",
+    "doi:10.1093/mnras/stab997"
+  ],
+  "links": [
+    {
+      "url": "https://guaix.ucm.es/rgbphot",
+      "label": "UCM RGB photometry project page (Cardiel et al.)",
+      "source": "owner"
+    },
+    {
+      "url": "https://arxiv.org/abs/2103.17009",
+      "label": "arXiv:2103.17009 (Cardiel et al. 2021)",
+      "source": "web search"
+    }
+  ]
 }

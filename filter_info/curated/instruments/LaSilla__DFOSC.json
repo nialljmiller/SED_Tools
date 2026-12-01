@@ -17,7 +17,7 @@
     "url": "https://www.eso.org/sci/software/esomidas.html",
     "scope": "Statement about the ESO-MIDAS system on ESO's MIDAS page; applied here to the filter tables shipped in the MIDAS calibration tarball. Hosted under Nill's 2026-10-26 'host everything' decision."
   },
-  "notes": "Only SVO's '_filter' DFOSC IDs are built (ESO numbers from SVO's descriptions; pivots agree within 0.12 % on SVO's window). ESO #799 and #835-840 are not in the MIDAS database.",
+  "notes": "Only SVO's '_filter' DFOSC IDs are built (ESO numbers from SVO's descriptions; pivots agree within 0.12 % on SVO's window). ESO #799 and #835-840 are not in the MIDAS database. ESO (European Southern Observatory) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications making use of ESO raw data must include the following statement in a footnote or in the acknowledgement: Based on observations collected at the European Southern Observatory under ESO programme(s) TP.C-NNNN(R)\" (https://archive.eso.org/cms/eso-data-access-policy.html)",
   "bands": {},
   "evidence": []
 }

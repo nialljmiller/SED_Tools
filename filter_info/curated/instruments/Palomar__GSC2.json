@@ -1,3 +1,8 @@
 {
-  "short_description": "GSC-II northern photographic passbands Bj, Rf, In (Lasker et al. 2008)"
+  "short_description": "GSC-II northern photographic passbands Bj, Rf, In (Lasker et al. 2008)",
+  "references": [
+    "bibcode:2008AJ....136..735L",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1088/0004-6256/136/2/735"
+  ]
 }

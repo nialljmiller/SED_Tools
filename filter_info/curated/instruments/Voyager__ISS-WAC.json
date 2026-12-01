@@ -1,3 +1,13 @@
 {
-  "short_description": "Voyager ISS Wide Angle Camera (WAC) 5 filters (Smith et al. 1977)"
+  "short_description": "Voyager ISS Wide Angle Camera (WAC) 5 filters (Smith et al. 1977)",
+  "licence": {
+    "redistribution": "public",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero\" ... \"There are no restrictions on the usage of these data.\" (NASA Science Data, About: License; https://science.data.nasa.gov/about/license)",
+    "url": "https://science.data.nasa.gov/about/license",
+    "scope": "NASA Science Data licence for data from NASA-led missions; covers Voyager calibration data in general. The curves reached NJM via SVO; no file-level notice is known."
+  },
+  "references": [
+    "bibcode:1977SSRv...21..103S",
+    "doi:10.1007/BF00200847"
+  ]
 }

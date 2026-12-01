@@ -5,6 +5,26 @@
       "url": "https://svo2.cab.inta-csic.es/theory/fps/index.php?mode=browse&gname=ADEOS&gname2=POLDER-2",
       "label": "SVO Filter Profile Service, ADEOS/POLDER-2: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
+    },
+    {
+      "url": "https://www.icare.univ-lille.fr/parasol/?p=74",
+      "label": "ICARE POLDER/PARASOL data access and data policy",
+      "source": "AERIS/ICARE"
+    }
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://www.icare.univ-lille.fr/parasol/?p=74",
+    "scope": "searched; none stated. ICARE pages state only a data-use policy for POLDER Level-1/science products (free of charge, credit required) and the footer '© Copyright AERIS/ICARE Data and Services Center 2021'; nothing addresses the filter curves."
+  },
+  "acknowledgements": [
+    {
+      "for": "CNES / AERIS-ICARE Data and Services Center (POLDER)",
+      "text": "POLDER/PARASOL Level-1 data originally provided by CNES. Products and images produced and distributed by ICARE Data and Services Center (https://web-backend.icare.univ-lille.fr)",
+      "url": "https://www.icare.univ-lille.fr/parasol/?p=74",
+      "references": [],
+      "applies_to": "required sentence for publications using POLDER/PARASOL Level-1 data (POLDER1, POLDER2 and PARASOL archives); short credit on the same page: \"Credit: CNES/ICARE\". Not shown to cover the filter curves"
     }
   ]
 }

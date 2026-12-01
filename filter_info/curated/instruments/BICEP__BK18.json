@@ -12,19 +12,36 @@
       "url": "http://bicepkeck.org/",
       "label": "BICEP/Keck collaboration",
       "source": "BICEP/Keck"
+    },
+    {
+      "url": "http://bicepkeck.org/bk18_2021_release.html",
+      "label": "BICEP/Keck October 2021 Data Products (BK18)",
+      "source": "BICEP/Keck"
     }
   ],
   "references": [
-    "doi:10.1103/PhysRevLett.127.151301"
+    "doi:10.1103/PhysRevLett.127.151301",
+    "bibcode:2021PhRvL.127o1301A"
   ],
-  "acknowledgements": [],
+  "acknowledgements": [
+    {
+      "for": "BICEP/Keck Collaboration (BK18 data release)",
+      "text": "Users of these data are requested to cite the paper corresponding to the data release.",
+      "url": "http://bicepkeck.org/bk18_2021_release.html",
+      "references": [
+        "bibcode:2021PhRvL.127o1301A",
+        "doi:10.1103/PhysRevLett.127.151301"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
   "licence": {
-    "redistribution": "unknown",
-    "terms": "No terms of use are stated on the LAMBDA product page or in the files.",
-    "url": "https://lambda.gsfc.nasa.gov/product/bicepkeck/bicep2k_bandpass21_get.html",
-    "scope": "NASA LAMBDA distribution of a collaboration data release; LAMBDA's About page states no data terms. Hosted under Nill's 2026-10-26 'host everything' decision."
+    "redistribution": "attribution",
+    "terms": "\"These data are released under a Creative Commons Attribution 4.0 International Public License\"",
+    "url": "http://bicepkeck.org/bk18_2021_release.html",
+    "scope": "CC BY 4.0: the BICEP/Keck BK18 release page, which lists the four bandpass files."
   },
   "bands": {},
   "evidence": [],
-  "notes": "Column 2 ('response to a source with uniform spectra radiance', Planck RIMO convention) is used. BK18_220 column 2 peaks at 0.01281 although the header says 'peak-normalized' (column 3 peaks at 1): scaled to peak 1 here. DetectorType energy assumed."
+  "notes": "Column 2 ('response to a source with uniform spectra radiance', Planck RIMO convention) is used. BK18_220 column 2 peaks at 0.01281 although the header says 'peak-normalized' (column 3 peaks at 1): scaled to peak 1 here. DetectorType energy assumed. Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"unknown\", \"terms\": \"No terms of use are stated on the LAMBDA product page or in the files.\", \"url\": \"https://lambda.gsfc.nasa.gov/product/bicepkeck/bicep2k_bandpass21_get.html\", \"scope\": \"NASA LAMBDA distribution of a collaboration data release; LAMBDA's About page states no data terms. Hosted under Nill's 2026-10-26 'host everything' decision.\"}."
 }

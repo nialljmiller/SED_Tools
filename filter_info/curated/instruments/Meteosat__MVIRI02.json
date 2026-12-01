@@ -1,3 +1,28 @@
 {
-  "short_description": "Meteosat-2 Visible and InfraRed Imager (MVIRI) VIS channel"
+  "short_description": "Meteosat-2 Visible and InfraRed Imager (MVIRI) VIS channel",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"Unless otherwise noted, you may download and copy content from the EUMETSAT website(s) for your own personal and non-commercial use. For any other use of the content, you must request authorisation from EUMETSAT.\" (EUMETSAT Terms of use, section Copyright; https://www.eumetsat.int/about-us/terms-use)",
+    "url": "https://www.eumetsat.int/about-us/terms-use",
+    "scope": "EUMETSAT website terms of use (site-wide), covering content downloaded from eumetsat.int such as the MFG calibration pages; not the EUMETSAT Data Policy, which the same page says governs satellite data and products."
+  },
+  "acknowledgements": [
+    {
+      "for": "EUMETSAT",
+      "text": "When using content of the EUMETSAT website(s), you are required to credit it appropriately as EUMETSAT property or the property of the credited provider. For EUMETSAT property, the copyright credit should read “©EUMETSAT [year]”.",
+      "url": "https://www.eumetsat.int/about-us/terms-use",
+      "references": [],
+      "applies_to": "all bands (EUMETSAT's general credit requirement for content of its website, Terms of use, section Copyright)"
+    },
+    {
+      "for": "EUMETSAT",
+      "text": "Users are required to include the following attribution to EUMETSAT in relation to EUMETSAT Data and Products, adapted as appropriate: “[Contains modified] EUMETSAT [Meteosat/Metop] [data/product] [Year of publication or distribution]”.",
+      "url": "https://www-cdn.eumetsat.int/files/2026-01/45173%20-%20Data_Policy.pdf",
+      "references": [],
+      "applies_to": "EUMETSAT Data Policy (last amended 25 November 2025), Article 6.3; it covers 'EUMETSAT Data and Products' (defined in the policy as 'all Meteosat Data and Metop Data, all Derived Products and all Advanced Image Products'); whether instrument spectral response functions fall under that definition is not stated"
+    }
+  ],
+  "references": [
+    "bibcode:2010RemS....2..957L"
+  ]
 }

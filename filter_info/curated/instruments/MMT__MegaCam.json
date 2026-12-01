@@ -14,5 +14,8 @@
       "references": [],
       "applies_to": "all bands"
     }
+  ],
+  "references": [
+    "doi:10.1086/680687"
   ]
 }

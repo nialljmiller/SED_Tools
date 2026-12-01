@@ -2,7 +2,7 @@
   "description": "HFI, the Planck High Frequency Instrument, was a bolometer instrument for the temperature and polarisation of the cosmic microwave background and Galactic foregrounds in six wide bands from 100 to 857 GHz.",
   "short_description": "Planck High Frequency Instrument (HFI) bands, 100 to 857 GHz",
   "facility_description": "Planck is ESA's mission to observe the first light in the Universe, designed to image the temperature and polarisation anisotropies of the cosmic microwave background over the whole sky.",
-  "notes": "The acknowledgement is the footnote ESA asks for papers that use Planck data. The licence sentence is the ESA archive terms. Those terms do not name the filter curves. The instrument papers are also on arXiv under the non-exclusive licence, which does not grant further reuse. Commercial use of ESA archive data needs a separate authorisation. No magnitude system was recorded.",
+  "notes": "The acknowledgement is the footnote ESA asks for papers that use Planck data. The licence sentence is the ESA archive terms. Those terms do not name the filter curves. The instrument papers are also on arXiv under the non-exclusive licence, which does not grant further reuse. Commercial use of ESA archive data needs a separate authorisation. No magnitude system was recorded. ESA Planck asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada.\" (https://www.cosmos.esa.int/web/planck/planck-data-use)",
   "licence": {
     "redistribution": "attribution",
     "terms": "\"Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence.\" … \"Prior to any commercial use by the User of any Data or Data Product, including any use or application that directly or indirectly generates a financial gain, a detailed request for authorisation/licence shall be made by the User by sending email to data.licences@esa.int.\"",
@@ -10,7 +10,10 @@
     "scope": "CC BY-NC 3.0 IGO: non-commercial reuse with the mission credit line (Gaia: 'Credit: ESA, Gaia DPAC'; Euclid: 'Credit: ESA Euclid, Euclid Consortium, NASA'); commercial use needs ESA authorisation. Gaia also: https://www.cosmos.esa.int/web/gaia-users/license"
   },
   "references": [
-    "arxiv:1101.2039"
+    "arxiv:1101.2039",
+    "url:https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_Products.html",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1051/0004-6361/201116487"
   ],
   "links": [
     {

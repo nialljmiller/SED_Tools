@@ -12,7 +12,8 @@
   "references": [
     "bibcode:2012ivoa.rept.1015R",
     "bibcode:2020sea..confE.182R",
-    "bibcode:2024A&A...689A..93R"
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1117/12.185256"
   ],
   "acknowledgements": [],
   "licence": {
@@ -23,5 +24,5 @@
   },
   "bands": {},
   "evidence": [],
-  "notes": "Filed under SVO's PRIRODA/MOS IDs; pivots agree with SVO's archived records to <= 0.001 %, so SVO used the same table. DetectorType energy assumed."
+  "notes": "Filed under SVO's PRIRODA/MOS IDs; pivots agree with SVO's archived records to <= 0.001 %, so SVO used the same table. DetectorType energy assumed. NASA OBPG / OB.DAAC asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"If OB.DAAC data is used in your work, please include a general statement af acknowlegemenet giving credit to the OBPG/OB.DAAC for data, assistance, and/or review at the end of the published work, prior to the reference list.\" (https://oceancolor.gsfc.nasa.gov/resources/how-to-cite/)"
 }

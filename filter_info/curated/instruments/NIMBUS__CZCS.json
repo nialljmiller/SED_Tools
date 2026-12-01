@@ -9,8 +9,18 @@
       "source": "NASA GSFC OB.DAAC"
     }
   ],
-  "references": [],
-  "acknowledgements": [],
+  "references": [
+    "doi:10.1126/science.210.4465.60"
+  ],
+  "acknowledgements": [
+    {
+      "for": "NASA (ESDIS / EOSDIS)",
+      "text": "NASA should be acknowledged as the source of the material where applicable.",
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "references": [],
+      "applies_to": "all bands (NASA Earthdata's general request, section 'Citations and Acknowledgments' of the Data Use and Citation Guidance; the same section asks: \"NASA data are freely accessible; however, when you publish these data or works based on the data, we request that you cite the datasets within the text of the publication and include a reference to them in your reference list.\")"
+    }
+  ],
   "licence": {
     "redistribution": "public",
     "terms": "\"Mission data are released as soon as possible, and unrestricted mission software is developed openly.\" (NASA Science Mission Directorate, Scientific Information Policy page, linked as 'Data & Information Policy' from the OB.DAAC directory page that lists CZCS_RSRs.txt)",

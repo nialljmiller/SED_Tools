@@ -14,8 +14,32 @@
       "source": "EUMETSAT NWP SAF"
     }
   ],
-  "references": [],
-  "acknowledgements": [],
+  "references": [
+    "doi:10.1109/microrad.2014.6878946"
+  ],
+  "acknowledgements": [
+    {
+      "for": "EUMETSAT (NWP SAF)",
+      "text": "All intellectual property rights of the NWP SAF data, products and software packages belong to EUMETSAT. The use of these data, products and software packages is granted to every user, free of charge. If users wish to use these data, products and software packages, EUMETSAT’s copyright credit must be shown by displaying the words \"© EUMETSAT” under each of the data and products and in the header of modules in the case of software packages.",
+      "url": "https://nwp-saf.eumetsat.int/oldsite/request_forms/index.html",
+      "references": [],
+      "applies_to": "all bands (NWP SAF's general statement for its data, products and software, on the NWP SAF request-forms page of the old site)"
+    },
+    {
+      "for": "EUMETSAT (NWP SAF)",
+      "text": "Material on this page is © EUMETSAT 2026",
+      "url": "https://nwp-saf.eumetsat.int/site/software/rttov/download/coefficients/spectral-response-functions/",
+      "references": [],
+      "applies_to": "footer of the NWP SAF spectral-response-functions index page"
+    },
+    {
+      "for": "EUMETSAT",
+      "text": "Users are required to include the following attribution to EUMETSAT in relation to EUMETSAT Data and Products, adapted as appropriate: “[Contains modified] EUMETSAT [Meteosat/Metop] [data/product] [Year of publication or distribution]”.",
+      "url": "https://www-cdn.eumetsat.int/files/2026-01/45173%20-%20Data_Policy.pdf",
+      "references": [],
+      "applies_to": "EUMETSAT Data Policy (last amended 25 November 2025), Article 6.3; it covers 'EUMETSAT Data and Products' (defined in the policy as 'all Meteosat Data and Metop Data, all Derived Products and all Advanced Image Products'); whether instrument spectral response functions fall under that definition is not stated"
+    }
+  ],
   "licence": {
     "redistribution": "unknown",
     "terms": "No terms of use are stated on the NWP SAF SRF pages or in the files. The NWP SAF SRF index lists sensors whose 'SRFs cannot be published due to licence restrictions' separately; this sensor's SRFs are published there.",

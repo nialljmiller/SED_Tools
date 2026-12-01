@@ -1,3 +1,14 @@
 {
-  "short_description": "Wide Field Infrared Camera (WIRC) filters, Palomar 200-inch Hale"
+  "short_description": "Wide Field Infrared Camera (WIRC) filters, Palomar 200-inch Hale",
+  "licence": {
+    "redistribution": "restricted",
+    "terms": "\"The images, video, and data in this website are protected by copyright and may be covered by other restrictions as well. Palomar Observatory and the California Institute of Technology retain all rights, including copyright, in data, images, audiovisuals, software, documentation, text, and other information contained in these files.\" \"Copying or redistribution in any manner for commercial use, including commercial publication or for personal gain, without prior permission, is strictly prohibited.\" \"The images, video, and data in the Palomar Observatory website are provided for non-commercial, educational, and personal use or for fair use as defined in the United States copyright laws, subject to any additional terms or restrictions which may be applicable to the individual image.\" \"Cite the source of the content as they would material from any printed work.\" \"None of the content may be altered or modified without written permission from the Observatory\" (Palomar Observatory, Conditions of Media Use; https://sites.astro.caltech.edu/palomar/media/conditionsofuse.html)",
+    "url": "https://sites.astro.caltech.edu/palomar/media/conditionsofuse.html",
+    "scope": "Site-wide Conditions of Media Use of the Palomar Observatory website, which serves the LFC and WIRC pages SVO cites; a website statement, not a data licence. The LFC cookbook URL SVO cites now returns only a stub page; the WIRC filter page says it is a recreation of an original University of Virginia page."
+  },
+  "references": [
+    "url:http://www.astro.caltech.edu/palomar/observer/200inchResources/WIRC/wirc_filters.html",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1117/12.460336"
+  ]
 }

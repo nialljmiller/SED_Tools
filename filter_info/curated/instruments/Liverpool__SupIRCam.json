@@ -1,3 +1,13 @@
 {
-  "short_description": "Liverpool Telescope SupIRCam near-IR camera J, H, K filters"
+  "short_description": "Liverpool Telescope SupIRCam near-IR camera J, H, K filters",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"In accessing the University webpages, you agree that any content you download is for personal, non-commercial use only.\" (LJMU Copyright notice; https://www.ljmu.ac.uk/legal/copyright-notice)",
+    "url": "https://www.ljmu.ac.uk/legal/copyright-notice",
+    "scope": "LJMU website terms (owner's site-wide notice), as for NJM Liverpool/RINGO and RATCam; the SupIRCam page (source of the curves) carries only a footer beginning 'Copyright © 2004-2026 Astrophysics Research Institute' (followed by the names of LJMU and the UK)."
+  },
+  "references": [
+    "bibcode:2004SPIE.5489..679S"
+  ],
+  "notes": "Liverpool Telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The Liverpool Telescope is operated on the island of La Palma by Liverpool John Moores University in the Spanish Observatorio del Roque de los Muchachos of the Instituto de Astrofisica de Canarias with financial support from the UK Science and Technology Facilities Council.\" (https://telescope.livjm.ac.uk/Ack/) Liverpool Telescope (citation requested) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"We would also appreciate a citation to the following paper: The Liverpool Telescope: performance and first results\" (https://telescope.livjm.ac.uk/Ack/)"
 }

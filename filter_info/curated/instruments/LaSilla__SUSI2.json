@@ -22,7 +22,7 @@
     "url": "https://www.ls.eso.org/sci/facilities/lasilla/instruments/susi/docs/SUSIfilters.html",
     "scope": "Nothing found. Hosted under Nill's 2026-10-26 'host everything' decision."
   },
-  "notes": "The reference is the SUSI2 commissioning paper linked from the SUSI2 home page (esoads bibcode 1998SPIE.3355..507D). SVO's broad-band SUSI2 curves are not filter-only (0.2-1.1 % pivot difference); narrow-band ones match.",
+  "notes": "The reference is the SUSI2 commissioning paper linked from the SUSI2 home page (esoads bibcode 1998SPIE.3355..507D). SVO's broad-band SUSI2 curves are not filter-only (0.2-1.1 % pivot difference); narrow-band ones match. ESO (European Southern Observatory) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications making use of ESO raw data must include the following statement in a footnote or in the acknowledgement: Based on observations collected at the European Southern Observatory under ESO programme(s) TP.C-NNNN(R)\" (https://archive.eso.org/cms/eso-data-access-policy.html)",
   "bands": {},
   "evidence": []
 }

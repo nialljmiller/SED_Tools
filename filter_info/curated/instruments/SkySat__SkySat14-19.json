@@ -9,7 +9,11 @@
       "source": "Planet Labs support"
     }
   ],
-  "references": [],
+  "references": [
+    "url:https://support.planet.com/hc/article_attachments/360017615218",
+    "url:https://support.planet.com/hc/en-us/articles/360014290293",
+    "doi:10.1117/12.2074163"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "restricted",
@@ -19,5 +23,5 @@
   },
   "bands": {},
   "evidence": [],
-  "notes": "SVO has no ID for this set; the instrument name is NJM's, band names from the file header. Attachment read through the Zendesk Help Center API. DetectorType energy assumed."
+  "notes": "SVO has no ID for this set; the instrument name is NJM's, band names from the file header. Attachment read through the Zendesk Help Center API. DetectorType energy assumed. Planet Labs PBC asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Image © 20xx Planet Labs PBC\" (https://support.planet.com/hc/en-us/articles/115006038627)"
 }

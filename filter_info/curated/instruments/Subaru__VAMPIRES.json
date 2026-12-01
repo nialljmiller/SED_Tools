@@ -1,3 +1,17 @@
 {
-  "short_description": "Subaru SCExAO VAMPIRES H-alpha and continuum filters (Uyama+ 2020)"
+  "short_description": "Subaru SCExAO VAMPIRES H-alpha and continuum filters (Uyama+ 2020)",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Among works copyrighted solely by NAOJ, those that are not subject to the portrait and publicity rights of identifiable individuals can be used without prior permission within the following scope:\" \"Academic research, education, and learning activities\" \"We only ask you to give appropriate credit whenever you use these works.\" (NAOJ, Usage of Copyrighted Material; https://www.nao.ac.jp/en/terms/copyright.html)",
+    "url": "https://www.nao.ac.jp/en/terms/copyright.html",
+    "scope": "NAOJ free-use scope for NAOJ-copyrighted works, to which the Subaru Telescope site policy (https://subarutelescope.org/en/sitepolicy/) defers; owner's website terms, not a statement on filter curves. Same statement as the sibling Subaru records (CIAO, OHS, SuprimeCam)."
+  },
+  "references": [
+    "bibcode:2020JATIS...6d5004U",
+    "arxiv:2008.10780",
+    "bibcode:2024A&A...689A..93R",
+    "bibcode:2015MNRAS.447.2894N",
+    "bibcode:2024PASP..136k4504L"
+  ],
+  "notes": "Subaru Telescope (NAOJ) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This research is based [in part] on data collected at the Subaru Telescope, which is operated by the National Astronomical Observatory of Japan. We are honored and grateful for the opportunity of observing the Universe from Maunakea, which has the cultural, historical, and natural significance in Hawaii.\" (https://subarutelescope.org/Science/Publish/)"
 }

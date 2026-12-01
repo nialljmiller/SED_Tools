@@ -15,7 +15,22 @@
     }
   ],
   "references": [],
-  "acknowledgements": [],
+  "acknowledgements": [
+    {
+      "for": "EUMETSAT (NWP SAF)",
+      "text": "All intellectual property rights of the NWP SAF data, products and software packages belong to EUMETSAT. The use of these data, products and software packages is granted to every user, free of charge. If users wish to use these data, products and software packages, EUMETSAT’s copyright credit must be shown by displaying the words \"© EUMETSAT” under each of the data and products and in the header of modules in the case of software packages.",
+      "url": "https://nwp-saf.eumetsat.int/oldsite/request_forms/index.html",
+      "references": [],
+      "applies_to": "all bands (NWP SAF's general statement for its data, products and software, on the NWP SAF request-forms page of the old site)"
+    },
+    {
+      "for": "EUMETSAT (NWP SAF)",
+      "text": "Material on this page is © EUMETSAT 2026",
+      "url": "https://nwp-saf.eumetsat.int/site/software/rttov/download/coefficients/spectral-response-functions/",
+      "references": [],
+      "applies_to": "footer of the NWP SAF spectral-response-functions index page"
+    }
+  ],
   "licence": {
     "redistribution": "unknown",
     "terms": "No terms of use are stated on the NWP SAF SRF pages or in the files. The NWP SAF SRF index lists sensors whose 'SRFs cannot be published due to licence restrictions' separately; this sensor's SRFs are published there.",

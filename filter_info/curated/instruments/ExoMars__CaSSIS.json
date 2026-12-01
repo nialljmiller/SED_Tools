@@ -57,5 +57,16 @@
     "NIR": {
       "Description": "CaSSIS filter called IR in Thomas et al. (2017) Table 2, stored here as NIR. The table columns are nominal value and latest measured value. The system effective wavelength and equivalent bandwidth are 985 nm / 220 nm (nominal) and 936.7 nm / 113.7 nm (measured). The paper's Fig. 12 caption says a central wavelength defined from the 50% transmission edges is not defined for the NIR filter because the long-wavelength edge is set by the detector silicon cut-off; the numbers here are the Table 2 system effective wavelength and equivalent bandwidth, not that undefined filter-edge centre."
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA / Roscosmos / CaSSIS PI (ESA Space Science Archives credit line)",
+      "text": "Credit: ESA, Roscosmos, N. Thomas",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [
+        "bibcode:2017SSRv..212.1897T"
+      ],
+      "applies_to": "all bands"
+    }
+  ]
 }

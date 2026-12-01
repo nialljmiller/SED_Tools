@@ -1,3 +1,7 @@
 {
-  "short_description": "SPECULOOS SPIRIT zYJ, J, H, clear, incl. atmosphere (Pedersen+ 2024)"
+  "short_description": "SPECULOOS SPIRIT zYJ, J, H, clear, incl. atmosphere (Pedersen+ 2024)",
+  "references": [
+    "doi:10.1117/12.3018320",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

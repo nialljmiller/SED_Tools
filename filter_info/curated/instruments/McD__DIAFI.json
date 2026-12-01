@@ -2,8 +2,9 @@
   "short_description": "McDonald Observatory DIAFI direct-imaging filters (B, I, SDSS, Halpha)",
   "licence": {
     "redistribution": "unknown",
-    "terms": "",
-    "url": "https://mcdonaldobservatory.org/",
-    "scope": "No owner statement found. Checked: https://mcdonaldobservatory.org/ and /legal (403 to curl), https://mcdonaldobservatory.org/for-researchers/observer-tools/telescope-scheduling-policies-procedures/publication-credits (403), the SVO-cited mcdonald.utexas.edu DIAFI page (404), http://www.as.utexas.edu/mcdonald/mcdonald.html (no response). The only credit text found (UT Mt Locke wiki 'Publication Credits') is for the Otto Struve Telescope, not the 2.7 m Harlan J. Smith Telescope that hosted DIAFI, so no acknowledgement is recorded. Source page SVO cites: http://www.as.utexas.edu/mcdonald/facilities/2.7m/diafi_filters.html. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+    "terms": "\"© The University of Texas at Austin 2026\" (footer of McDonald Observatory \"Access to McDonald Observatory by Non-UT Austin Researchers\"; https://mcdonald.utexas.edu/observing/policies)",
+    "url": "https://mcdonald.utexas.edu/observing/policies",
+    "scope": "Copyright notice only; permission to redistribute is not stated. Bare university copyright footer; the linked UT site-policies page (https://www.utexas.edu/site-policies) gives no reuse terms. No statement on any DIAFI page (the SVO-cited DIAFI pages are gone)."
+  },
+  "notes": "McDonald Observatory (The University of Texas at Austin) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"All McDonald observers are required to include a footnote in any published papers which use McDonald Observatory data: \"This paper includes data taken at The McDonald Observatory of The University of Texas at Austin\".\" (https://mcdonald.utexas.edu/observing/policies) Harlan J. Smith Telescope (McDonald Observatory) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"authors who publish papers wholly or partially based on data collected at the HJST are required to credit the use of the telescope with the following acknowledgement: \"Based on observations made with the Harlan J. Smith Telescope, owned by the University of Texas at Austin at the McDonald Observatory, Texas\"\" (https://cloud.wikis.utexas.edu/wiki/spaces/mtlocke/pages/34799691)"
 }

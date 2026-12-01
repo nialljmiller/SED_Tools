@@ -2,12 +2,12 @@
   "description": "The Ocean Color and Temperature Scanner (OCTS) is a twelve-band optical radiometer measuring ocean colour and sea-surface temperature. Its visible and near-infrared channels probe phytoplankton and dissolved material in ocean water.",
   "short_description": "ADEOS Ocean Color and Temperature Scanner (OCTS) visible/NIR bands",
   "facility_description": "ADEOS was a Japanese Earth-observation satellite carrying OCTS.",
-  "notes": "NJM contains eight visible/near-infrared bands, not all twelve OCTS channels. No curve-specific redistribution grant or requested acknowledgement was located on this instrument page; JAXA general site policy requires further scope review. General site-policy credit example is “Courtesy of JAXA”; commercial use requires prior permission and modifications are limited. No assumption is made that low-resolution standard satellite product terms cover instrument characterization tables.",
+  "notes": "NJM contains eight visible/near-infrared bands, not all twelve OCTS channels. No curve-specific redistribution grant or requested acknowledgement was located on this instrument page; JAXA general site policy requires further scope review. General site-policy credit example is “Courtesy of JAXA”; commercial use requires prior permission and modifications are limited. No assumption is made that low-resolution standard satellite product terms cover instrument characterization tables. NASA Ocean Biology DAAC (OB.DAAC) / Ocean Biology Processing Group asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Please provide acknowledgement to NASA Ocean Biology Distributed Active Archive Center (OB.DAAC) for the use of data, imagery, and web resources for educational and informational purposes.\" (https://oceancolor.gsfc.nasa.gov/resources/how-to-cite/) Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"permission\", \"terms\": \"\\\"…you may use the Materials without obtaining permission of the copyright holder (JAXA) to the extent that your use is for the purpose of press (media) activity/scientific research/educational activity/ and/or private use…\\\" \\\"No modification is allowed to any of the Materials, except for a modification needed for indicating their source.\\\"\", \"url\": \"https://global.jaxa.jp/policy.html\", \"scope\": \"JAXA site terms; research use allowed; commercial use prohibited without permission; unit conversion may count as modification (uncertain).\"}.",
   "licence": {
-    "redistribution": "permission",
-    "terms": "\"…you may use the Materials without obtaining permission of the copyright holder (JAXA) to the extent that your use is for the purpose of press (media) activity/scientific research/educational activity/ and/or private use…\" \"No modification is allowed to any of the Materials, except for a modification needed for indicating their source.\"",
-    "url": "https://global.jaxa.jp/policy.html",
-    "scope": "JAXA site terms; research use allowed; commercial use prohibited without permission; unit conversion may count as modification (uncertain)."
+    "redistribution": "public",
+    "url": "https://science.data.nasa.gov/about/license",
+    "terms": "\"Unless the data file is marked with a restrictive notice or license, data that is provided from a NASA-led mission including observations, engineering, calibration, and auxiliary data are licensed as Creative Commons Zero.\"",
+    "scope": "NASA's science-data licence: the curves are NASA OBPG's RSR tables, which carry no notice (OCTS itself is a JAXA instrument)."
   },
   "links": [
     {
@@ -19,6 +19,11 @@
       "url": "https://global.jaxa.jp/policy.html",
       "label": "JAXA general website terms; curve-specific scope unresolved",
       "source": "JAXA"
+    },
+    {
+      "url": "https://oceancolor.gsfc.nasa.gov/resources/how-to-cite/",
+      "label": "OB.DAAC How to Cite (Internet Archive capture 2026-07-26)",
+      "source": "NASA OB.DAAC"
     }
   ]
 }

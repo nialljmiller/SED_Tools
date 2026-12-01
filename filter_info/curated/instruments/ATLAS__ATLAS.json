@@ -1,7 +1,7 @@
 {
   "description": "ATLAS is a University of Hawaii survey funded by NASA that scans the sky for moving objects.",
   "short_description": "ATLAS (Asteroid Terrestrial-impact Last Alert System) c and o filters",
-  "notes": "Owner page opened in this session. No numerical-filter redistribution licence or requested acknowledgement established. No per-band fields or paper references inferred. Public download access is not redistribution permission. ATLAS data policy requires offering co-authorship for non-public data; no applicability to public numerical filter curves was established. Homepage links the Tonry et al. (2018) system definition paper, but paper-level reference validation was not completed.",
+  "notes": "Owner page opened in this session. No numerical-filter redistribution licence or requested acknowledgement established. No per-band fields or paper references inferred. Public download access is not redistribution permission. ATLAS data policy requires offering co-authorship for non-public data; no applicability to public numerical filter curves was established. Homepage links the Tonry et al. (2018) system definition paper, but paper-level reference validation was not completed. ATLAS Project asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"This work has made use of data from the Asteroid Terrestrial-impact Last Alert System (ATLAS) project. The Asteroid Terrestrial-impact Last Alert System (ATLAS) project is primarily funded to search for near earth asteroids through NASA grants NN12AR55G, 80NSSC18K0284, and 80NSSC18K1575; byproducts of the NEO search include images and catalogs from the survey area. This work was partially funded by Kepler/K2 grant J1944/80NSSC19K0112 and HST GO-15889, and STFC grants ST/T000198/1 and ST/S006109/1. The ATLAS science products have been made possible through the contributions of the University of Hawaii Institute for Astronomy, the Queen’s University Belfast, the Space Telescope Science Institute, the South African Astronomical Observatory, and The Millennium Institute of Astrophysics (MAS), Chile.\" (https://fallingstar-data.com/forcedphot/)",
   "licence": {
     "redistribution": "unknown",
     "terms": "\"Copyright © 2010-2026, The ATLAS Project, All Rights Reserved.\"",
@@ -17,6 +17,11 @@
       "url": "https://fallingstar.com/datause.php",
       "label": "ATLAS data use policy",
       "source": "ATLAS Project"
+    },
+    {
+      "url": "https://fallingstar-data.com/forcedphot/",
+      "label": "ATLAS forced photometry server (citation and acknowledgement request)",
+      "source": "ATLAS Project"
     }
   ],
   "bands": {
@@ -26,5 +31,19 @@
     "o": {
       "DetectorType_note": "SVO's Misc/Atlas.orange array is not archived here, so the curves were not compared; SVO labels it energy with no stated basis. NJM's curve is Tonry et al. (2018, PASP 130, 064505) Table 1, a product of transmissions and detector QE with no wavelength factor, which integrates as photon (inferred in the phase-3 review)."
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "ATLAS Project (Tonry et al. 2018, which defines the c and o passbands)",
+      "text": "If you use these data in a publication you must cite Tonry et al. (2018)",
+      "url": "https://fallingstar-data.com/forcedphot/",
+      "references": [
+        "bibcode:2018PASP..130f4505T"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "references": [
+    "bibcode:2018PASP..130f4505T"
+  ]
 }

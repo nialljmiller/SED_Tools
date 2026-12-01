@@ -3,7 +3,15 @@
   "licence": {
     "redistribution": "unknown",
     "terms": "",
-    "url": "https://astro.uni-bonn.de/~bertoldi/projects/mambo/",
-    "scope": "No owner statement found. Checked on 2026-10-26: the MAMBO page SVO cites (https://astro.uni-bonn.de/~bertoldi/projects/mambo/, MPIfR Bonn) serves no visible text to curl and only a meta tag 'copyright: MPIfR'; the IRAM institute site (https://www.iram-institute.org/) footer says only 'Copyright IRAM 2026' with no terms. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+    "url": "https://iram-institute.org/science-portal/30-meter-telescope/data-publication-policies/",
+    "scope": "searched; none stated. Re-checked 2026-12-01: the IRAM data publication policy page (https://iram-institute.org/science-portal/30-meter-telescope/data-publication-policies/) asks for an acknowledgement but states no reuse terms; its footer says only 'Copyright IRAM 2026'. Earlier (2026-10-26) checks of https://astro.uni-bonn.de/~bertoldi/projects/mambo/ found no terms."
+  },
+  "links": [
+    {
+      "url": "https://iram-institute.org/science-portal/30-meter-telescope/data-publication-policies/",
+      "label": "IRAM data publication policies",
+      "source": "owner"
+    }
+  ],
+  "notes": "IRAM (Institut de Radioastronomie Millimétrique) 30-meter telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications resulting from NOEMA or 30-meter telescope observations should mention this in an acknowledgment: \"This work is based on observations carried out under project number XYYZZ [XXX-YY] with the IRAM NOEMA Interferometer [30-meter telescope]. IRAM is supported by INSU/CNRS (France), MPG (Germany) and IGN (Spain).\"\" (https://iram-institute.org/science-portal/30-meter-telescope/data-publication-policies/)"
 }

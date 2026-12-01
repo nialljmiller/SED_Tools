@@ -1,4 +1,14 @@
 {
   "short_description": "Sentinel/MSI as SVO lists it: 26 bands",
-  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry."
+  "notes": "Served as its own instrument (Nill, 30 Nov 2026: every SVO instrument is served by NJM as its own instrument). Each band is NJM's own curve where NJM holds the same curve as SVO's record, else SVO's archived record; the provenance of each band is in its info.json entry. Copernicus (European Commission) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Contains modified Copernicus Sentinel data [Year]\" (https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"The contents of ESA's SentiWiki website are intended for non-commercial use. ESA grants permission to users to visit the site, and to download and copy information, images, documents and materials from the website for non-commercial use. ESA does not grant the right to resell or redistribute any information, documents, images or material from its website or to compile or create derivative works from material on its website.\" \"Users may not modify, publish, transmit, participate in the transfer or sale of, reproduce, create derivative works from, distribute, perform, display or in any way exploit any of the content, software, material or services, in whole or in part, without obtaining prior written authorisation.\" (SentiWiki Terms and Conditions; https://sentiwiki.copernicus.eu/web/terms-and-conditions)",
+    "url": "https://sentiwiki.copernicus.eu/web/terms-and-conditions",
+    "scope": "Website terms of SentiWiki, where ESA publishes the Sentinel-2 spectral response workbook; same statement as the sibling Sentinel MSI-2A/2B/2C records. Alternative reading (unresolved, as in the earlier permissions review): if the SRFs count as Copernicus Sentinel data, the Commission legal notice applies instead: \"EU law grants free access to Copernicus Sentinel Data and Service Information for the purpose of the following use in so far as it is lawful\" (https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)."
+  },
+  "references": [
+    "url:https://earth.esa.int/web/sentinel/user-guides/sentinel-2-msi/document-library/-/asset_publisher/Wk0TKajiISaR/content/sentinel-2a-spectral-responses",
+    "doi:10.1016/j.rse.2011.11.026"
+  ]
 }

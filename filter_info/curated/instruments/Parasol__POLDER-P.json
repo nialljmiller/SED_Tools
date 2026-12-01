@@ -17,9 +17,19 @@
   "references": [
     "bibcode:2012ivoa.rept.1015R",
     "bibcode:2020sea..confE.182R",
-    "bibcode:2024A&A...689A..93R"
+    "bibcode:2024A&A...689A..93R",
+    "url:https://www.icare.univ-lille.fr/parasol/mission/",
+    "doi:10.1364/AO.46.005435"
   ],
-  "acknowledgements": [],
+  "acknowledgements": [
+    {
+      "for": "CNES / ICARE Data and Services Center",
+      "text": "POLDER/PARASOL Level-1 data originally provided by CNES. Products and images produced and distributed by ICARE Data and Services Center (https://web-backend.icare.univ-lille.fr)",
+      "url": "https://www.icare.univ-lille.fr/parasol/data-access/",
+      "references": [],
+      "applies_to": "all bands (ICARE's Data Policy sentence required for publications using POLDER/PARASOL Level-1 data; short credit 'Credit: CNES/ICARE')"
+    }
+  ],
   "licence": {
     "redistribution": "restricted",
     "url": "https://www.icare.univ-lille.fr/parasol/?p=76",

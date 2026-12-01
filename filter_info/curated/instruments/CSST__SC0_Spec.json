@@ -5,6 +5,25 @@
       "url": "https://svo2.cab.inta-csic.es/theory/fps/index.php?mode=browse&gname=CSST&gname2=SC0-Spec",
       "label": "SVO Filter Profile Service, CSST/SC0-Spec: source of the one-line description (SVO's instrument and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
+    },
+    {
+      "url": "http://www.cosmostat.org/wp-content/uploads/2018/10/CSS-OS20181004.pdf",
+      "label": "Zhan 2018, CSS-OS presentation (CEA Paris)",
+      "source": "cosmostat.org"
+    },
+    {
+      "url": "https://www.issibern.ch/teams/weakgravlense/wp-content/uploads/2019/11/H.-Zhan.pdf",
+      "label": "Zhan 2019, ISSI presentation",
+      "source": "ISSI Bern"
     }
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://www.cosmostat.org/wp-content/uploads/2018/10/CSS-OS20181004.pdf",
+    "scope": "searched; none stated. The curves come from Hu Zhan's CSS-OS presentations (CEA Paris, 4 Oct 2018, hosted by cosmostat.org; ISSI Bern 2019); the slides carry no copyright or licence statement."
+  },
+  "references": [
+    "doi:10.1360/TB-2021-0016"
   ]
 }

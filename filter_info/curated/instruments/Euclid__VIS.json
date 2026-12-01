@@ -58,5 +58,16 @@
       "Description": "Single broad VIS band I_E. Cropper et al. give the passband as 550–920 nm and describe it as approximately r+i+z. Figure 7 shows optical-element throughput, CCD detective quantum efficiency, and the total throughput.",
       "MagSys": "AB"
     }
-  }
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA Euclid (ESA Space Science Archives credit line)",
+      "text": "Credit: ESA Euclid, Euclid Consortium, NASA",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [
+        "bibcode:2025A&A...697A...2E"
+      ],
+      "applies_to": "all bands"
+    }
+  ]
 }

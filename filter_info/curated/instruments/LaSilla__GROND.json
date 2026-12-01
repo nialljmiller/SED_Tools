@@ -27,7 +27,7 @@
     "url": "https://www.mpe.mpg.de/~jcg/GROND/",
     "scope": "No data licence found. Hosted under Nill's 2026-10-26 'host everything' decision."
   },
-  "notes": "GROND home page: 'GROND has been built by the high-energy group of MPE in collaboration with the LSW Tautenburg and ESO. GROND is operated as a PI-instrument at the MPI/ESO 2.2m telescope on La Silla (Chile).' The curve file's first column is labelled 'A' but is in nm.",
+  "notes": "GROND home page: 'GROND has been built by the high-energy group of MPE in collaboration with the LSW Tautenburg and ESO. GROND is operated as a PI-instrument at the MPI/ESO 2.2m telescope on La Silla (Chile).' The curve file's first column is labelled 'A' but is in nm. ESO (European Southern Observatory) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Publications making use of ESO raw data must include the following statement in a footnote or in the acknowledgement: Based on observations collected at the European Southern Observatory under ESO programme(s) TP.C-NNNN(R)\" (https://archive.eso.org/cms/eso-data-access-policy.html) GROND team (MPE) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Also, a reference to the GROND instrument paper should be made: Greiner J., Bornemann W., Clemens C., et al. 2008, PASP 120, 405\" (http://www.mpe.mpg.de/~jcg/GROND/mpi_rules.html)",
   "bands": {},
   "evidence": []
 }

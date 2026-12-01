@@ -3,9 +3,10 @@
   "short_description": "OGLE-IV mosaic camera I and V interference filters (Asahi Spectra)",
   "notes": "Owner page opened in this session. No numerical-filter redistribution licence or requested acknowledgement established. No per-band fields or paper references inferred. Public download access is not redistribution permission. Camera page explicitly identifies Asahi commercial filters and links I- and V-filter transmissions. Manufacturer redistribution permission remains unresolved.",
   "licence": {
-    "redistribution": "unknown",
-    "terms": "",
-    "url": "https://ogle.astrouw.edu.pl/main/OGLEIV/mosaic.html"
+    "redistribution": "permission",
+    "terms": "\"The OGLE EWS photometry is provided here for informative purposes only to facilitate the microlensing community monitoring the on-going events and follow up observations. Please contact us if you want to use the data for publication.\" (OGLE-IV Early Warning System page; https://ogle.astrouw.edu.pl/ogle4/ews/ews.html)",
+    "url": "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+    "scope": "OGLE's usage condition for EWS microlensing photometry; it does not mention the filter or QE curves. The OGLE-IV camera page that links the curve files (https://ogle.astrouw.edu.pl/main/OGLEIV/mosaic.html), the directory listing at www.astrouw.edu.pl/~jskowron/pub/ogle/OGLE-IV/ and the I-band file header state no terms."
   },
   "links": [
     {
@@ -13,5 +14,8 @@
       "label": "OGLE/OGLE-IV owner instrument documentation",
       "source": "OGLE"
     }
+  ],
+  "references": [
+    "bibcode:2015AcA....65....1U"
   ]
 }

@@ -4,6 +4,21 @@
     "redistribution": "unknown",
     "terms": "",
     "url": "https://ui.adsabs.harvard.edu/abs/1986ehac....2..347K",
-    "scope": "Published paper (Keller et al. 1986, ESA SP-250 vol. 2, p. 347); no statement found. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+    "scope": "searched; none stated. Owner is the publishing paper, Keller et al. 1986, ESA SP-250 vol. 2, p. 347 (Halley Multicolour Camera). No reuse statement found; ADS could not be read (HTTP 202, empty body). ESA archive terms (CC BY-NC 3.0 IGO) were not applied because nothing shows the curves come from an ESA archive."
+  },
+  "references": [
+    "bibcode:1986ehac....2..347K"
+  ],
+  "links": [
+    {
+      "url": "https://ui.adsabs.harvard.edu/abs/1986ehac....2..347K",
+      "label": "Keller et al. 1986, ESA SP-250",
+      "source": "existing record"
+    },
+    {
+      "url": "https://sci.esa.int/web/giotto",
+      "label": "ESA Giotto mission page",
+      "source": "SVO link"
+    }
+  ]
 }

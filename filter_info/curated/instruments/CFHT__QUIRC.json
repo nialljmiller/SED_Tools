@@ -2,15 +2,16 @@
   "description": "QUIRC (Quick Infrared Camera) was a near-infrared imager utilizing a 1024 by 1024 pixel HAWAII HgCdTe detector array, deployed at CFHT with the Hokupaʻa adaptive optics system and at the UH 2.2-meter telescope.",
   "short_description": "QUIRC near-infrared camera filters (CFHT and UH 2.2-m)",
   "facility_description": "The Canada-France-Hawaii Telescope (CFHT) is a 3.6-meter optical and infrared telescope operated by NRC (Canada), CNRS/INSU (France), and the University of Hawaii, located on Maunakea in Hawaii.",
-  "notes": "QUIRC was developed by Klaus Hodapp and the University of Hawaii Institute for Astronomy (IfA) around the Rockwell 1024x1024 HAWAII focal plane array, operating in the 1 to 2.5 micron near-infrared window (J, H, K, Kp, Ks, and narrowband lines). At CFHT, it served as science camera behind the Hokupaʻa curvature adaptive optics system.",
+  "notes": "QUIRC was developed by Klaus Hodapp and the University of Hawaii Institute for Astronomy (IfA) around the Rockwell 1024x1024 HAWAII focal plane array, operating in the 1 to 2.5 micron near-infrared window (J, H, K, Kp, Ks, and narrowband lines). At CFHT, it served as science camera behind the Hokupaʻa curvature adaptive optics system. The QUIRC curves belong to the University of Hawaii Institute for Astronomy (QUIRC was an IfA camera used at the UH 2.2 m, 0.6 m and CFHT); the CFHT and CADC credits above concern CFHT data.",
   "licence": {
     "redistribution": "unknown",
     "terms": "",
-    "url": "https://www.cfht.hawaii.edu/Instruments/Filters/",
-    "scope": "No statement on the CFHT filter pages; MegaCam curves via CADC MegaPipe (Canada.ca terms not verified)."
+    "url": "http://legacy.ifa.hawaii.edu/instrumentation/quirc/quirc.html",
+    "scope": "searched; none stated. The curves come from the University of Hawaii Institute for Astronomy QUIRC page (legacy site), which has no copyright or licence statement."
   },
   "references": [
-    "bibcode:2024A&A...689A..93R"
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.1016/S1384-1076(96)00013-9"
   ],
   "links": [
     {
@@ -27,6 +28,11 @@
       "url": "https://www.cfht.hawaii.edu/hawaiianstarlight/CFHT_WWW_Copyright.html",
       "label": "CFHT Copyright Policy",
       "source": "CFHT"
+    },
+    {
+      "url": "http://legacy.ifa.hawaii.edu/instrumentation/quirc/quirc.html",
+      "label": "QUIRC: Quick Near-Infrared Camera (UH IfA, legacy site)",
+      "source": "UH IfA"
     }
   ],
   "acknowledgements": [
@@ -43,6 +49,15 @@
       "url": "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/credits.html",
       "applies_to": "all bands",
       "references": []
+    },
+    {
+      "for": "QUIRC (University of Hawaii Institute for Astronomy)",
+      "text": "For papers that include QUIRC data, the Hodapp et al. 1996 paper should be referenced.",
+      "url": "http://legacy.ifa.hawaii.edu/instrumentation/quirc/quirc.html",
+      "references": [
+        "doi:10.1016/S1384-1076(96)00013-9"
+      ],
+      "applies_to": "all bands"
     }
   ]
 }

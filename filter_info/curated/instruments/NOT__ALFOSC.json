@@ -32,7 +32,7 @@
   "references": [
     "doi:10.1007/978-3-642-11250-8_21"
   ],
-  "notes": "Filter-only transmissions from the NOT filter database (filter numbers as listed there for the ALFOSC set-ups). Telescope, detector and atmosphere are not included.",
+  "notes": "Filter-only transmissions from the NOT filter database (filter numbers as listed there for the ALFOSC set-ups). Telescope, detector and atmosphere are not included. Nordic Optical Telescope asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Based on observations made with the Nordic Optical Telescope, owned in collaboration by the University of Turku and Aarhus University, and operated jointly by Aarhus University, the University of Turku and the University of Oslo, representing Denmark, Finland and Norway, the University of Iceland and Stockholm University at the Observatorio del Roque de los Muchachos, La Palma, Spain, of the Instituto de Astrofisica de Canarias.\" (https://www.not.iac.es/news/publications/) ALFOSC (Instituto de Astrofisica de Andalucia, University of Copenhagen, NOT) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The data presented here were obtained [in part] with ALFOSC, which is provided by the Instituto de Astrofisica de Andalucia (IAA) under a joint agreement with the University of Copenhagen and NOT.\" (https://www.not.iac.es/instruments/alfosc/alfosc-acknowledgement.html)",
   "bands": {
     "B": {
       "Description": "ALFOSC Bessell B filter (#74)",

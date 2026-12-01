@@ -9,7 +9,10 @@
       "source": "Planet Labs support"
     }
   ],
-  "references": [],
+  "references": [
+    "url:https://apollomapping.com/about-us/whitepapers",
+    "doi:10.1117/12.2074163"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "restricted",
@@ -19,5 +22,5 @@
   },
   "bands": {},
   "evidence": [],
-  "notes": "Planet's SkySat-1..13 values are not peak-normalised (peaks about 0.27-0.44) and are kept as published. Attachments read through the Zendesk Help Center API (the HTML article answers 403 to scripts). Pivots agree with SVO's archived records to <= 0.3 % where available. DetectorType energy assumed."
+  "notes": "Planet's SkySat-1..13 values are not peak-normalised (peaks about 0.27-0.44) and are kept as published. Attachments read through the Zendesk Help Center API (the HTML article answers 403 to scripts). Pivots agree with SVO's archived records to <= 0.3 % where available. DetectorType energy assumed. Planet Labs PBC asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"Image © 20xx Planet Labs PBC\" (https://support.planet.com/hc/en-us/articles/115006038627)"
 }

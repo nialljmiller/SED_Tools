@@ -14,7 +14,9 @@
       "source": "NASA GSFC OBPG"
     }
   ],
-  "references": [],
+  "references": [
+    "doi:10.1109/36.700992"
+  ],
   "acknowledgements": [],
   "licence": {
     "redistribution": "public",

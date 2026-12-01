@@ -1,3 +1,25 @@
 {
-  "short_description": "INSAT-3DR Sounder channel spectral responses (NWP SAF)"
+  "short_description": "INSAT-3DR Sounder channel spectral responses (NWP SAF)",
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Material featured on this site belongs to the DOS/ISRO and the same may be reproduced free of charge in any format or media without requiring specific permission.\" \"This is subject to the material being reproduced accurately and not being used in a derogatory manner or in a misleading context.\" \"Wherever the material is being published or issued to others, the source must be prominently acknowledged\"",
+    "url": "https://www.isro.gov.in/Website_Policy.html",
+    "scope": "ISRO (DOS) website copyright policy, level 2 (owner's website terms), same statement as the existing INSAT/INSAT-3D-SND record: it covers material on isro.gov.in and does not name the INSAT response functions; third-party material is excluded. No statement was found on the NWP SAF RTTOV spectral-response-function page that lists the INSAT-3D/3DR files (https://nwp-saf.eumetsat.int/site/software/rttov/download/coefficients/spectral-response-functions/)."
+  },
+  "acknowledgements": [
+    {
+      "for": "ISRO (Department of Space, Government of India)",
+      "text": "Wherever the material is being published or issued to others, the source must be prominently acknowledged",
+      "url": "https://www.isro.gov.in/Website_Policy.html",
+      "references": [],
+      "applies_to": "all bands"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://www.isro.gov.in/Website_Policy.html",
+      "label": "ISRO website policy",
+      "source": "owner"
+    }
+  ]
 }

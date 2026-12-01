@@ -5,6 +5,43 @@
       "url": "https://svo2.cab.inta-csic.es/theory/fps/index.php?mode=browse&gname=Euclid&gname2=NISP0",
       "label": "SVO Filter Profile Service, Euclid/NISP0: source of the one-line description (SVO's facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
+    },
+    {
+      "url": "https://euclid.esac.esa.int/msp/refdata/nisp/NISP-PHOTO-PASSBANDS-V1",
+      "label": "Euclid NISP photometric passbands V1.0 (Euclid Mission Reference Data)",
+      "source": "ESA / Euclid Consortium"
     }
+  ],
+  "licence": {
+    "redistribution": "attribution",
+    "terms": "\"Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence.\" \"Raw and Calibrated Data (hereafter Data) deriving from satellites flown in the framework of an Agency Programme and contained in the ESA Space Science Archives, as well as analysed data and higher-level science products (hereafter Data Products) contained in the ESA Space Science Archives, are open and free to use by the User subject to proper acknowledgment to be given in accordance with the credit lines provided below.\" \"Prior to any commercial use by the User of any Data or Data Product, including any use or application that directly or indirectly generates a financial gain, a detailed request for authorisation/licence shall be made by the User by sending email to data.licences@esa.int.\"",
+    "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+    "scope": "CC BY-NC 3.0 IGO. ESA Space Science Archives terms; credit line for Euclid: 'Credit: ESA Euclid, Euclid Consortium, NASA'; commercial use needs ESA authorisation. Consistent with permissions_review.md row 2 recommendation (one class for all ESA science sets)."
+  },
+  "acknowledgements": [
+    {
+      "for": "ESA Euclid (ESA Space Science Archives credit line)",
+      "text": "Credit: ESA Euclid, Euclid Consortium, NASA",
+      "url": "https://www.cosmos.esa.int/web/esdc/terms-and-conditions",
+      "references": [
+        "bibcode:2016SPIE.9904E..0TM"
+      ],
+      "applies_to": "all bands"
+    },
+    {
+      "for": "Euclid Consortium (NISP photometric passbands data product)",
+      "text": "This work has made use of data from the Euclid Consortium. Funding for the Euclid Consortium has been provided by national institutions, in particular the institutions participating in the Euclid Multilateral Agreement.",
+      "url": "https://euclid.esac.esa.int/msp/refdata/nisp/NISP-PHOTO-PASSBANDS-V1",
+      "references": [
+        "doi:10.5270/esa-kx8w57c",
+        "doi:10.1051/0004-6361/202142897"
+      ],
+      "applies_to": "all bands"
+    }
+  ],
+  "references": [
+    "bibcode:2016SPIE.9904E..0TM",
+    "doi:10.5270/esa-kx8w57c",
+    "doi:10.1051/0004-6361/202142897"
   ]
 }

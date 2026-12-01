@@ -6,5 +6,14 @@
       "label": "SVO Filter Profile Service, ARCHEOPS/Trapani: source of the one-line description (SVO's instrument, facility and band descriptions, captured 2026-10-28)",
       "source": "SVO Filter Profile Service"
     }
+  ],
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "https://arxiv.org/abs/astro-ph/0106152",
+    "scope": "searched; none stated. Curve source is Benoît et al. 2002 (arXiv:astro-ph/0106152); the only terms are arXiv's assumed pre-2004 distribution licence for the article, which does not address the published numbers."
+  },
+  "references": [
+    "bibcode:2002APh....17..101B"
   ]
 }

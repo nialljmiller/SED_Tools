@@ -1,3 +1,13 @@
 {
-  "short_description": "Magellan Instant Camera (MagIC II) filters: SDSS, R and Mould I"
+  "short_description": "Magellan Instant Camera (MagIC II) filters: SDSS, R and Mould I",
+  "licence": {
+    "redistribution": "unknown",
+    "terms": "",
+    "url": "http://occult.mit.edu/instrumentation/magIC.php",
+    "scope": "No licence, copyright or terms statement on the MIT MagIC page (source of the curves); the LCO site footer 'Copyright © 2020 Carnegie Science. All rights reserved.' covers www.lco.cl only."
+  },
+  "references": [
+    "doi:10.1117/12.790011"
+  ],
+  "notes": "Magellan Council / Las Campanas Observatory (Carnegie Science) asks (a general credit, not about the curves; Nill, 1 Dec 2026): \"The following text (adopted September 21, 2005 by the Magellan Council) should be included as a footnote to the title of papers that contain any data taken with the Magellan telescopes: This paper includes data gathered with the 6.5 meter Magellan Telescopes located at Las Campanas Observatory, Chile.\" (https://www.lco.cl/?p=4409)"
 }

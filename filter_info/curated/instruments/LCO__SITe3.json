@@ -1,9 +1,24 @@
 {
   "short_description": "Swope SITe3 CCD passbands: u, r, i, B and V",
   "licence": {
-    "redistribution": "restricted",
-    "terms": "\"Copyright © 2020 Carnegie Science. All rights reserved.\"",
-    "url": "https://www.lco.cl/",
-    "scope": "Site-wide footer (rule 3) of the Las Campanas Observatory website, operated by Carnegie Science, the owner of the observatory; the footer is the only terms statement found there (https://www.lco.cl/ is the LCO page cited or linked for SITe3). It says nothing specific about filter curves, so the class is restricted. SVO's cited source page: http://csp.obs.carnegiescience.edu/data/filters. The sibling record LCO/CSP records 'unknown' for the Carnegie Supernova Project filters page itself, which states nothing; this record uses the Carnegie Science footer on lco.cl instead because Carnegie Science owns the instrument. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json."
-  }
+    "redistribution": "attribution",
+    "terms": "\"Note that all data are published under a Creative Commons BY license, granting right to distribute, remix and build upon the work provided the authors are credited for the original creation.\"",
+    "url": "https://csp.obs.carnegiescience.edu/data",
+    "scope": "CC BY: the Carnegie Supernova Project's data page, read as covering its filter curves (the filters page states no terms)."
+  },
+  "acknowledgements": [
+    {
+      "for": "Carnegie Supernova Project (CSP)",
+      "text": "Note that all data are published under a Creative Commons BY license, granting right to distribute, remix and build upon the work provided the authors are credited for the original creation.",
+      "url": "https://csp.obs.carnegiescience.edu/data",
+      "references": [],
+      "applies_to": "credit to the CSP authors; stated on the CSP data-products page for its data releases and read here to cover the CSP filter curves (the filters page itself states no terms)"
+    }
+  ],
+  "references": [
+    "doi:10.1088/0004-6256/142/5/156",
+    "doi:10.3847/1538-3881/aa8df0",
+    "doi:10.1088/1538-3873/aae8bd"
+  ],
+  "notes": "Licence corrected (Nill, 1 Dec 2026); it was {\"redistribution\": \"restricted\", \"terms\": \"\\\"Copyright © 2020 Carnegie Science. All rights reserved.\\\"\", \"url\": \"https://www.lco.cl/\", \"scope\": \"Site-wide footer (rule 3) of the Las Campanas Observatory website, operated by Carnegie Science, the owner of the observatory; the footer is the only terms statement found there (https://www.lco.cl/ is the LCO page cited or linked for SITe3). It says nothing specific about filter curves, so the class is restricted. SVO's cited source page: http://csp.obs.carnegiescience.edu/data/filters. The sibling record LCO/CSP records 'unknown' for the Carnegie Supernova Project filters page itself, which states nothing; this record uses the Carnegie Science footer on lco.cl instead because Carnegie Science owns the instrument. The curves are SVO Filter Profile Service records recovered from Internet Archive captures (svo2.cab.inta-csic.es did not answer on 2026-10-26); SVO states no licence (page footer '© SVO') and asks for the acknowledgement listed in info.json.\"}."
 }

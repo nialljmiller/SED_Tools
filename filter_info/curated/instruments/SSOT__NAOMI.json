@@ -1,3 +1,7 @@
 {
-  "short_description": "NAOMI high-resolution pushbroom imager Red band, SSOT (Fasat-C)"
+  "short_description": "NAOMI high-resolution pushbroom imager Red band, SSOT (Fasat-C)",
+  "references": [
+    "bibcode:2014JPRS...92...16M",
+    "bibcode:2024A&A...689A..93R"
+  ]
 }

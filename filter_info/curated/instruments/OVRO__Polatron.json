@@ -1,3 +1,14 @@
 {
-  "short_description": "OVRO 5.5 m Polatron CMB polarimeter, 100 GHz (Philhour et al. 2001)"
+  "short_description": "OVRO 5.5 m Polatron CMB polarimeter, 100 GHz (Philhour et al. 2001)",
+  "licence": {
+    "redistribution": "permission",
+    "terms": "\"arXiv.org has a perpetual, non-exclusive license to distribute this article.\" (arXiv.org - Assumed non-exclusive license to distribute, the licence shown on the arXiv:astro-ph/0106543 abstract page; http://arxiv.org/licenses/assumed-1991-2003/)",
+    "url": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "scope": "arXiv distribution licence of the Polatron paper SVO cites (arXiv:astro-ph/0106543); it grants rights to arXiv only, not to third parties. The OVRO website states no terms."
+  },
+  "references": [
+    "arxiv:astro-ph/0106543",
+    "bibcode:2024A&A...689A..93R",
+    "doi:10.48550/arXiv.astro-ph/0106543"
+  ]
 }
