@@ -239,6 +239,15 @@ Added
 - ``sed-tools mesa_prepare --variant NAME`` exports the variant whose subgrid
   folder is NAME (as ``variants_index.csv`` lists it) without asking; a name
   the grid has none of exits with status 1 and lists the names.
+- **Files for AI assistants and coding agents.** A Claude skill,
+  ``skills/sed-tools/SKILL.md`` in Anthropic's skill format, whose
+  description makes Claude use SED_Tools for synthetic photometry, filter
+  curves, stellar spectra and MESA colours, and whose instructions name the
+  call for each task and the conventions (units, zero points, detector
+  weighting, surface flux) not to re-derive. ``AGENTS.md`` and ``CLAUDE.md``
+  at the top of the repository say where to start when using SED_Tools and
+  give the rules for changing it; ``docs/llms.txt`` indexes the documentation
+  in the llms.txt format.
 
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
@@ -953,6 +962,19 @@ Documentation
 - ``scripts/run_notebooks.py`` runs every notebook against the checkout in a
   scratch HOME and exits 1 if any cell fails: a manual check before a release
   (needs ``nbclient`` and ``ipykernel``, which are not dependencies).
+- Two pages: ``pipelines`` ("Synthetic photometry in pipelines":
+  ``photometry_table``, ``sed-tools photometry``, ``--json`` and exit codes)
+  and ``ai-assistants`` ("Using SED_Tools with AI assistants": the MCP
+  server, the skill and the files above), with the notebook
+  ``08_pipeline_photometry`` (a table of stars to magnitudes, checked against
+  the spectrum-by-spectrum route, NJM's offsets and the command line).
+- The README opens with one sentence on what SED_Tools is for: stellar
+  spectra, filter curves and synthetic photometry from one library, with
+  consistent units, detector conventions and provenance, ready for pipelines
+  and MESA.
+- Authorship: Niall J. Miller is the sole author of SED_Tools, with his ORCID
+  (0000-0002-3780-0592) in ``CITATION.cff``; ``paper/paper.md`` no longer
+  lists Meridith Joyce.
 
 Version 0.6.0 (November 2026)
 -----------------------------

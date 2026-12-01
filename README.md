@@ -101,6 +101,8 @@ gives the details.
 | [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md) | Inlist lines, `mesa-path`, `mesa_prepare`, Vega, what not to copy |
 | [Machine learning](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md) | SED completer and generator |
 | [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md) | Every `sed-tools` command, the menu, exit codes |
+| [Pipelines](https://github.com/nialljmiller/SED_Tools/blob/main/docs/pipelines.md) | A table of stars to a table of magnitudes in one call or one command, `--json`, exit codes |
+| [AI assistants](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ai-assistants.md) | The MCP server, the Claude skill, `AGENTS.md`, `CLAUDE.md` and `llms.txt` |
 | [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md) | `SED`, `SpectralGrid`, `Spectrum`, `Filters`, examples, the CLI-to-API table |
 | [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md) | What [the mirror](https://data.nialljmiller.com/sed_tools/) serves, its catalogue and cache, working without it |
 | [Developing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/developing.md) | Package layout, tests, golden tests, releases |
