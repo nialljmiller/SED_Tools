@@ -8,7 +8,7 @@ holds a different curve from SVO's newest archived record, the record is classed
 - an in-band cut: SVO's wavelength range lies inside NJM's and is under 80 % of it; served beside the band as
   <band>_inband (the 29 Oct naming), outside the MESA index (manifest archived_bands);
 - any other difference: served beside the band as <band>_<year SVO added the record> (from the band's SVO record in
-  info.json), outside the MESA index;
+  info.json; where none is recorded, the year of the archived capture, Nill 1 Dec 2026), outside the MESA index;
 - one filter_info/curated/svo_rejected.json names as shown wrong: not served.
 SVO's rows are cleaned first (svo_own_folders.clean_rows: duplicate rows dropped, repeated wavelengths averaged).
 
@@ -33,7 +33,7 @@ from .compose import _samples
 from .curated_sets import _backup, _manifest
 from .svo_archive import decode, parse_votable
 from .svo_instruments import _key, newest_votables, read_svo_lists
-from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, clean_rows, svo_fields
+from .svo_own_folders import CLAIMS, DECISION, LISTS, PROVENANCE, ROOT, clean_rows, column_names, svo_fields
 
 REJECTED = Path(__file__).with_name("curated") / "svo_rejected.json"  # SVO records shown wrong, with the reason
 
@@ -55,11 +55,14 @@ def plan(data_dir):
         for g in gs or []:
             claim[g].append(folder)
     lists = read_svo_lists(LISTS)
+    columns = column_names(groups)
     votables = newest_votables(ROOT / "source_evidence" / "svo-archive")
     filters = Path(data_dir).resolve() / "filters"
     out = []
     for group in sorted(groups):
         targets = [named[_key(group)]] if _key(group) in named else sorted(claim.get(group, []))
+        if not targets:  # N4: the NJM folder named in SVO's own Facility/Instrument columns
+            targets = sorted({named[_key(c)] for c in columns.get(group, ()) if _key(c) in named})
         if len(targets) != 1:
             continue
         folder = filters / targets[0]
@@ -95,7 +98,8 @@ def plan(data_dir):
             else:
                 added = (((json.loads((folder / "info.json").read_text()).get("bands") or {}).get(njm.stem) or {}).get("svo") or {}).get("added") \
                     if (folder / "info.json").is_file() else None
-                dest = folder / f"{njm.stem}_{added[:4]}.dat" if added else None
+                year = added[:4] if added else votables[fid][0][:4]  # no added-date: the archived capture's year
+                dest = folder / f"{njm.stem}_{year}.dat"
             out.append((group, fid, njm, dest, kind, record, votables[fid], ratio, sw, nw))
     return out
 
@@ -147,7 +151,8 @@ def main(argv=None):
             else:
                 what = (f"a different curve from the one NJM serves as {njm.stem} from its publisher: SVO's covers "
                         f"{sw[0]:g}-{sw[1]:g} A against {nw[0]:g}-{nw[1]:g} A, and its pivot is {ratio:.4f} times NJM's; the "
-                        f"name gives the year SVO added the record")
+                        f"name gives the year SVO added the record, or, where NJM holds no date SVO added it, the year of the "
+                        f"archived capture ({stamp[:4]})")
             note = (f"SVO's record {fid} as archived on {stamp[:8]} ({Path(path).relative_to(ROOT)}): {what}; served "
                     f"beside it ({N3}). Not in the MESA index." + (f" {cleaned}" if cleaned else ""))
             doc.setdefault("bands", {})[dest.stem] = {"sources": read_filter_header(dest).get("Sources", ""), "cleaning": note}

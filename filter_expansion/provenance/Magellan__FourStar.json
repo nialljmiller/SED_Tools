@@ -55,7 +55,7 @@
    "detector_source": "original",
    "components": "filter+optics",
    "components_source": "original",
-   "cleaning": "",
+   "cleaning": "Line 1: FilterID Magellan/FourStar.J1 -> LCO/FourStar.J1, SVO's ID of the same curve (Nill, 30 Nov 2026: line 1 complete).",
    "ref_pivot": [
     10550.0,
     "FourStar OPTICS/curves/HST_STD/output.txt (fwhm.sm)"

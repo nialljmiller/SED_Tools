@@ -1,11 +1,11 @@
 {
  "counts": {
-  "held": 608,
-  "not held": 7,
+  "held": 609,
+  "not held": 6,
   "partial": 24,
   "split": 11
  },
- "generated": "2026-11-30T23:34:45Z",
+ "generated": "2026-12-01T19:38:33Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -2108,7 +2108,9 @@
   "Teide/COSMO11": [
    "COSMOSOMAS/COSMO11"
   ],
-  "Teide/COSMO15": [],
+  "Teide/COSMO15": [
+   "COSMOSOMAS/COSMO15"
+  ],
   "Terra/MISR": [
    "Terra/MISR"
   ],
@@ -20497,10 +20499,50 @@
    "status": "held"
   },
   "COSMOSOMAS/COSMO15": {
-   "held_ids": 0,
+   "bands": {
+    "COSMOSOMAS/COSMO15.13GHz": {
+     "capture": "20261027190243",
+     "njm": {
+      "Teide/COSMO15/13GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "COSMOSOMAS/COSMO15.15GHz": {
+     "capture": "20261027190246",
+     "njm": {
+      "Teide/COSMO15/15GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    },
+    "COSMOSOMAS/COSMO15.17GHz": {
+     "capture": "20261027190248",
+     "njm": {
+      "Teide/COSMO15/17GHz": {
+       "compared": "as published",
+       "how": "FilterID",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      }
+     }
+    }
+   },
+   "held_ids": 3,
    "ids": 3,
-   "njm": [],
-   "status": "not held"
+   "njm": [
+    "Teide/COSMO15"
+   ],
+   "status": "held"
   },
   "CSST/MCI": {
    "bands": {

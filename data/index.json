@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-11-30T23:36:13.512758",
+  "generated": "2026-12-01T19:40:05.268771",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -21970,8 +21970,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 112165,
-            "size_human": "109.54 KB",
+            "size_bytes": 112295,
+            "size_human": "109.66 KB",
             "description": "FourStar near-IR imager, Magellan Baade: broad, medium, narrow bands",
             "svo_instruments": [
               "LCO/FourStar"
@@ -31348,7 +31348,7 @@
               "17GHz"
             ],
             "published_paths": {
-              "unspecified": 3
+              "filter+instrument": 3
             },
             "detector_types": {
               "energy": 3
@@ -31357,10 +31357,12 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 11815,
-            "size_human": "11.54 KB",
+            "size_bytes": 22778,
+            "size_human": "22.24 KB",
             "description": "COSMOSOMAS COSMO15 13-17 GHz radiometer channels, Teide Observatory",
-            "svo_instruments": []
+            "svo_instruments": [
+              "COSMOSOMAS/COSMO15"
+            ]
           }
         },
         "instrument_count": 2
@@ -33541,7 +33543,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-11-30T23:34:45Z",
+        "generated": "2026-12-01T19:38:33Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

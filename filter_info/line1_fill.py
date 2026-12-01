@@ -7,7 +7,8 @@ from the recorded evidence by one rule each:
   Description), as ComponentsSource=svo;
 - FilterID: the band's SVO match in info.json, else <Facility>/<Instrument>.<band>;
 - a FilterID that SVO does not list, on a band whose curve is the same as one SVO ID of the set's own SVO instrument
-  that no other band carries (filter_info/svo_instruments.json), becomes that ID; the old ID goes into the band note.
+  that no other band carries (filter_info/svo_instruments.json, or the band of SVO's name holding SVO's values to 1e-3
+  of the peak), becomes that ID; the old ID goes into the band note.
 
 A key the evidence cannot fill is reported and left as it is. ``problems`` is the guard filter_info.check_manifests runs.
 
@@ -21,6 +22,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from sed_tools.filters.curve_metadata import read_filter_header, svo_components_header, write_filter_header
+from sed_tools.filters.svo import _clean_filename
 
 from .curated_sets import _backup
 from .svo_archive import decode, parse_votable
@@ -43,6 +45,17 @@ def problems(filters):
             yield f"{p}: line 1 lacks {', '.join(lacking)}"
 
 
+def _same_values(path, svo):
+    import numpy as np
+    from .compose import _samples
+    mine, sv = np.asarray(_samples(path), float), np.asarray(svo, float)
+    if len(mine) < 2 or len(sv) < 2:
+        return False
+    mine = mine[np.argsort(mine[:, 0])]
+    on = np.interp(sv[:, 0], mine[:, 0], mine[:, 1])
+    return bool(np.max(np.abs(on - sv[:, 1])) <= 1e-3 * max(sv[:, 1].max(), mine[:, 1].max()))
+
+
 def plan(data_dir):
     filters = Path(data_dir).resolve() / "filters"
     votables = newest_votables(ROOT / "source_evidence" / "svo-archive")
@@ -58,8 +71,13 @@ def plan(data_dir):
         if not folder:
             continue
         carried = {(read_filter_header(p).get("FilterID") or "").lower() for p in (filters / folder).glob("*.dat")}
-        for fid, e in (g.get("bands") or {}).items():
+        for fid in sorted(lists.get(group, ())):
+            e = (g.get("bands") or {}).get(fid, {})
             same = [p for p, x in (e.get("njm") or {}).items() if x.get("same") and p.startswith(folder + "/")]
+            if not same and fid in votables:  # the band named as SVO names it, holding SVO's values (to 1e-3 of the peak)
+                own = filters / folder / f"{_clean_filename(fid[len(group) + 1:])}.dat"
+                if own.is_file() and _same_values(own, parse_votable(decode(Path(votables[fid][1]).read_bytes()))["samples"]):
+                    same = [f"{folder}/{own.stem}"]
             if fid.lower() in carried or len(same) != 1:
                 continue
             renames.setdefault(same[0], fid)
