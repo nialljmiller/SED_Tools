@@ -9,7 +9,7 @@ Conventions that hold everywhere in SED_Tools:
 - Wavelength in Å; spectra as f_λ in erg/s/cm²/Å at the stellar surface. Magnitudes of a model spectrum are those of the surface flux; add −5 log10(R/d) for a star of radius R at distance d.
 - AB magnitudes use 3631 Jy on the band-averaged f_ν; ST uses 3.631e-9 erg/s/cm²/Å on f_λ; Vega uses the band's Vega zero point (a given Vega spectrum, else the one the curve states).
 - Each filter curve records whether it is energy-counting (weight T) or photon-counting (weight T·λ) in `DetectorType`, and every band integral uses it.
-- `sed_tools.photometry_table` and `sed-tools photometry` compute a table of magnitudes in one call; `sed-tools-mcp` (the extra `sed-tools[mcp]`) serves the same as MCP tools.
+- `sed_tools.photometry_table` and `sed-tools photometry` compute a table of magnitudes in one call; `sed-tools-mcp` (the extra `sed-tools[mcp]`) serves the same as MCP tools, with others that search and fetch filter sets, list and fetch grids, give a spectrum and give the MESA lines.
 
 ## Guides
 
