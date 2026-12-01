@@ -12,9 +12,6 @@ authors:
   - name: Niall J. Miller
     orcid: 0000-0002-3780-0592
     affiliation: 1
-  - name: Meridith Joyce
-    orcid: 0000-0002-8717-127X
-    affiliation: 1
 affiliations:
   - name: "University of Wyoming, 1000 E University Ave, Laramie, WY, United States"
     index: 1
@@ -103,7 +100,7 @@ Consequently, users of the standard atmosphere products distributed for the MESA
 # AI usage disclosure
 
 Claude assisted with construction of portions of the automated test suite in `tests/`.
-All generated code was reviewed by the authors and checked using the automated test suite and relevant numerical validation procedures before merging.
+All generated code was reviewed by the author and checked using the automated test suite and relevant numerical validation procedures before merging.
 OpenAI Codex assisted with revisions to this manuscript and the README and changelog describing optical-path components and detector-response conventions.
 
 # Acknowledgements
