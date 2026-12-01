@@ -5,6 +5,7 @@ The menu flows are in cli/grids.py (spectral grids, ML and tools) and cli/filter
 
 import argparse
 import contextlib
+import inspect
 import io
 import json
 import logging
@@ -493,11 +494,18 @@ def _cmd_filters_inventory(args, parser):
 
 
 def _cmd_filters_build_components(args, parser):
-    options = (("raw", args.raw), ("instrument", args.instrument), ("sites", args.sites),
-               ("airmasses", args.airmass), ("pwvs", args.pwv), ("archive_dir", args.archive))
-    kwargs = {key: value for key, value in options if value}
+    options = (("raw", "--raw", args.raw), ("instrument", "--instrument", args.instrument),
+               ("sites", "--sites", args.sites), ("airmasses", "--airmass", args.airmass),
+               ("pwvs", "--pwv", args.pwv), ("archive_dir", "--archive", args.archive))
+    kwargs = {key: value for key, _, value in options if value}
     if args.source != "all":
-        print(f"[filters] Built {get_builder(args.source)(args.base, **kwargs)}")
+        builder = get_builder(args.source)
+        parameters = inspect.signature(builder).parameters
+        needed = [option for key, option, _ in options
+                  if key not in kwargs and key in parameters and parameters[key].default is inspect.Parameter.empty]
+        if needed:  # the source says what it needs, as --instrument's help promises
+            parser.error(f"{args.source} needs {' and '.join(needed)}")
+        print(f"[filters] Built {builder(args.base, **kwargs)}")
         return 0
     if kwargs:
         parser.error("'all' runs every builder with its own defaults; give --raw, --instrument, --sites, "

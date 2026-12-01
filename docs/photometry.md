@@ -80,8 +80,10 @@ CSV file ([Command line](cli.md)).
 import pandas as pd
 from sed_tools import photometry_table
 
+# Kurucz2003all is split by [alpha/M], so each star needs an alpha column too
 stars = pd.DataFrame({"id": ["Sun", "K dwarf"], "teff": [5777, 4500], "logg": [4.44, 4.6],
-                      "metallicity": [0.0, -0.2], "radius": [1.0, 0.7], "distance": [10.0, 25.0]})
+                      "metallicity": [0.0, -0.2], "alpha": [0.0, 0.0],
+                      "radius": [1.0, 0.7], "distance": [10.0, 25.0]})
 mags = photometry_table(stars, "Kurucz2003all", ["GAIA", "Generic/Johnson"], ["AB", "Vega"])
 print(mags[["id", "G_AB", "V_Vega"]])
 ```

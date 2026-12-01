@@ -556,6 +556,13 @@ Changed behaviour
 Fixed
 ~~~~~
 
+- **A component source that needs** ``--instrument`` **says so.**
+  ``sed-tools filters-build-components tabular`` (or ``cassini``, ``csp``,
+  ``gmos``, ``observatories``, ``space``, ``standards``, ``surveys``,
+  ``swift``) without ``--instrument`` now stops with "tabular needs
+  --instrument" and exit status 2, as the option's help says; it ended in a
+  Python ``TypeError`` traceback. The check reads each builder's required
+  parameters, so it holds for any source.
 - ``export_variant`` (and ``mesa_prepare``) finds a grid's file column by
   any recognised name (``file_name``, ``filename``, ``file``), as
   ``list_variants`` and MESA do; a grid listed by ``filename`` was listed but

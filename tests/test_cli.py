@@ -797,6 +797,13 @@ def building_all_components_runs_every_builder_and_lists_the_failures(t):
     from sed_tools.component_sources import skycalc
 
     assert inspect.signature(skycalc.build).parameters["sites"].default == ("paranal", "lasilla")  # NJM's two
+    # A source that needs an option says so (exit 2); without --instrument, tabular ended in a TypeError traceback.
+    from sed_tools.component_sources import get_builder
+
+    t.mp.setattr(cli, "get_builder", get_builder)
+    with pytest.raises(SystemExit) as stop:
+        run_cli(t.mp, "filters-build-components", "tabular", "--base", str(t.tmp))
+    assert stop.value.code == 2 and "error: tabular needs --instrument" in t.capsys.readouterr().err
 
 
 @main_row
