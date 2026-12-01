@@ -60,7 +60,7 @@ test: `bbody` and `Husfeld`.
 
 | Task | Python | Command line |
 |---|---|---|
-| Magnitudes for a table of stars | `sed_tools.photometry_table(stars, grid, filters, systems)` | `sed-tools photometry stars.csv --grid G --filters F ... --system AB Vega [--json]` |
+| Magnitudes for a table of stars | `sed_tools.photometry_table(stars, grid, filters, systems)`; MCP `sed-tools:synthetic_photometry` | `sed-tools photometry stars.csv --grid G --filters F ... --system AB Vega [--json]` |
 | Magnitudes of one spectrum | `SED.local(grid)(teff, logg, metallicity).photometry(*filters, system=...)` | |
 | A model spectrum | `SED.local(grid)(teff, logg, metallicity)`: `.wavelength`, `.flux`, `.save(path)` | |
 | Find a band | `Filters.search(wavelength=..., facility=..., pivot=(lo, hi))` | `sed-tools filters-inventory --json` |
@@ -68,7 +68,7 @@ test: `bbody` and `Husfeld`.
 | A set's contents and provenance | `Filters.available(...)`, `Filters.info(...)` | `sed-tools filters-info GAIA/GAIA --json` |
 | Zero points, pivot, FWHM | `Filters.properties("2MASS", "2MASS")["bands"]["Ks"]` | |
 | List grids | `SED.query(include_remote=False)` (installed), `SED.query()` (every source) | `sed-tools grids` (a picker, in a terminal) |
-| Download a grid | `SED.fetch(name, teff_min=..., ...)` | `sed-tools grids --grids NAME --teff LO HI` |
+| Download a grid | `SED.fetch(name, teff_min=..., ...)`; MCP `sed-tools:fetch_grid` | `sed-tools grids --grids NAME --teff LO HI` |
 | MESA `&colors` lines | `sed_tools.mesa_inlist_lines(path)` | `sed-tools mesa-path PATH [--json]` |
 | Citations for the data | `Filters.cite("GAIA/GAIA")` | |
 
@@ -121,6 +121,9 @@ stated. Prefer them to running Python when they are available:
   the search);
 - `sed-tools:list_grids`: installed (`source="local"`) or downloadable grids,
   and their parameter ranges;
+- `sed-tools:fetch_grid`: download and install a grid by name, cut to the
+  Teff, log g and [M/H] ranges the task needs (a whole grid can be several
+  GB); it reports the size;
 - `sed-tools:synthetic_photometry`: `photometry_table` for a list of stars;
 - `sed-tools:get_spectrum`: an interpolated spectrum, optionally cut to a
   wavelength range;

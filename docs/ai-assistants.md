@@ -30,7 +30,7 @@ assistant starts it as a child process and talks to it through its standard
 input and output). It needs no options and uses the configured data directory
 (`sed-tools config`).
 
-It offers six tools. Each returns JSON, with the units of its numbers stated
+It offers seven tools. Each returns JSON, with the units of its numbers stated
 in the result and NaN or infinite values as `null`:
 
 | Tool | Arguments | Returns |
@@ -38,14 +38,17 @@ in the result and NaN or infinite values as `null`:
 | `search_filters` | `text`, `facility`, `instrument`, `band`, `wavelength` (Å, one value or a range), `pivot` and `fwhm` (Å ranges), `detector_type`, `limit` | The matching bands and their properties (pivot, FWHM, zero points, detector type), and the total number of matches |
 | `fetch_filter_set` | `facility`, `instrument` | The installed folder, its bands and its MESA `instrument` line |
 | `list_grids` | `source` (`"local"`, the default, or `"njm"`, `"svo"`, `"msg"`, `"mast"`, `"all"`), Teff, log g and [M/H] ranges (applied to installed grids; a remote source states none) | Each grid's name and source, and for an installed grid its parameter and wavelength ranges |
+| `fetch_grid` | `name` (from `list_grids` with a remote source), `source`, Teff, log g and [M/H] ranges (applied by NJM and MSG; SVO grids are downloaded whole) | The installed folder, the source used, the number of spectra and their parameter ranges, the size on disk (MB) and the MESA `stellar_atm` line(s) |
 | `synthetic_photometry` | `grid`, `stars` (one object per star, as `photometry_table` reads a row), `filters`, `systems` | One row per star with a magnitude per band and system, `<band>_<system>` ([Pipelines](pipelines.md)) |
 | `get_spectrum` | `grid`, `teff`, `logg`, `metallicity`, `extra_axes`, `wavelength_min`, `wavelength_max` | The wavelengths (Å) and surface f_λ (erg/s/cm²/Å), and the parameters used |
 | `mesa_inlist` | `name`: a grid, `"Facility/Instrument"` or a folder | The `stellar_atm` or `instrument` line(s) for the `&colors` inlist |
 
 `synthetic_photometry` and `get_spectrum` use installed grids, which
-`list_grids` lists. A grid is downloaded beforehand with `sed-tools grids`, as
-a grid can be large ([Spectral grids](grids.md)). Hence, a session typically
-runs `list_grids`, then `search_filters` and `fetch_filter_set`, then
+`list_grids` lists. `fetch_grid` installs one; as a whole grid can hold
+thousands of spectra and several GB, it should be given the ranges the task
+needs, and it reports the size it downloaded ([Spectral grids](grids.md)).
+Hence, a session typically runs `list_grids` (and, for a grid not yet
+installed, `fetch_grid`), then `search_filters` and `fetch_filter_set`, then
 `synthetic_photometry`.
 
 ### Adding it to an assistant
