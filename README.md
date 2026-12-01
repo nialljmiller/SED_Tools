@@ -124,6 +124,8 @@ gives the details.
 - [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md)
 - [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md): the inlist lines, Vega and what not to copy
 - [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md) and [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md)
+- [Pipelines](https://github.com/nialljmiller/SED_Tools/blob/main/docs/pipelines.md): a table of stars to a table of magnitudes in one call or one command
+- [AI assistants](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ai-assistants.md): the Claude skill, `AGENTS.md`, `CLAUDE.md` and `llms.txt`
 - [All pages](https://github.com/nialljmiller/SED_Tools/blob/main/docs/README.md), including machine learning, the NJM mirror, developing and citing, with the [changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst) and the [example notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks)
 
 ## Citation
