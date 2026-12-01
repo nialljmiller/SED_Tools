@@ -1016,6 +1016,10 @@ Documentation
   spectra, filter curves and synthetic photometry from one library, with
   consistent units, detector conventions and provenance, ready for pipelines
   and MESA.
+- The MESA page gives the usable length of a ``stellar_atm`` path as 239
+  characters, not 256: MESA appends ``/lookup_table.csv`` to it in a
+  256-character variable (``lookup_file`` in ``colors_lib.f90``), so a longer
+  path is cut short.
 - Authorship: Niall J. Miller is the sole author of SED_Tools, with his ORCID
   (0000-0002-3780-0592) in ``CITATION.cff``; ``paper/paper.md`` no longer
   lists Meridith Joyce.
