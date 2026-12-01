@@ -335,17 +335,21 @@ def the_mcp_server_answers_every_tool_in_json_with_units(t):
 @row
 def the_mcp_server_runs_over_stdio(t):
     # What Claude Desktop, Claude Code and the others do: start sed-tools-mcp and talk to it over stdin and stdout.
+    # What SED_Tools prints goes to standard error: a line left in the buffer was written to the protocol at exit.
+    import matplotlib
     from mcp import StdioServerParameters
     from mcp.client.stdio import stdio_client
 
     write_flux_cube(t.tmp / "data" / "stellar_models" / "g" / "flux_cube.bin", [5000.0, 6000.0], [4.0], [0.0],
                     [1000.0, 2000.0], np.ones((2, 1, 1, 2)))
-    server = StdioServerParameters(command=sys.executable,
-                                   args=["-c", "from sed_tools.mcp_server import main; main()"],
-                                   env=dict(os.environ, HOME=str(t.tmp), SED_DATA_DIR=str(t.tmp / "data")))
+    printing = ("from sed_tools.api import SED; from sed_tools import mcp_server; query = SED.query; "
+                "SED.query = lambda **k: (print('printed by a query'), query(**k))[1]; mcp_server.main()")
+    server = StdioServerParameters(command=sys.executable, args=["-c", printing], env=dict(
+        os.environ, HOME=str(t.tmp), SED_DATA_DIR=str(t.tmp / "data"), MPLCONFIGDIR=matplotlib.get_configdir()))
     with open(t.tmp / "stderr", "w") as errlog:  # the server's own; pytest's capture has no file descriptor
         grids, = _mcp_calls(stdio_client(server, errlog=errlog), ("list_grids", {}))
     assert [(g["name"], g["teff_range"]) for g in grids["grids"]] == [("g", [5000.0, 6000.0])]
+    assert "printed by a query" in (t.tmp / "stderr").read_text()
 
 
 @row

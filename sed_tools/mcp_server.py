@@ -107,7 +107,8 @@ def list_grids(
         source: "local" (installed, the default), "njm", "svo", "msg", "mast", or "all". The remote sources list what
             can be downloaded (with the command `sed-tools grids`); asking them takes longer.
         teff_min, teff_max: K. logg_min, logg_max: dex (cgs). metallicity_min, metallicity_max: [M/H] in dex.
-            Grids that overlap these ranges are kept.
+            Installed grids that overlap these ranges are kept. A remote source states no ranges, so all its grids
+            are listed whatever the ranges.
 
     Returns one entry per grid: its name, source and, for an installed grid, its Teff, log g, [M/H] and wavelength
     ranges and its number of spectra.
