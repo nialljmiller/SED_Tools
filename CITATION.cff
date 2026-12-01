@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Miller"
     given-names: "Niall J."
+    orcid: "https://orcid.org/0000-0002-3780-0592"
 repository-code: "https://github.com/nialljmiller/SED_Tools"
 url: "https://github.com/nialljmiller/SED_Tools"
 license: MIT

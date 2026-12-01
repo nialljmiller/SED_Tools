@@ -42,8 +42,12 @@ absolute. A complete `&colors` section looks like this:
 
 MESA's own defaults are in `$MESA_DIR/colors/defaults/colors.defaults`
 (`distance` is 10 pc, so magnitudes are absolute; `mag_system` is `'Vega'`).
-MESA declares `stellar_atm` with 256 characters, whereas the default data
-directory gives paths of about 100.
+A `stellar_atm` path can be at most 239 characters long. MESA declares
+`stellar_atm` with 256 characters, but it appends `/lookup_table.csv`
+(17 characters) to it in a variable that also holds 256
+(`lookup_file`, `colors/public/colors_lib.f90`), so a longer path is cut
+short and the lookup table is not found. The default data directory gives
+paths of about 100 characters.
 
 ## Printing the lines again
 
