@@ -197,7 +197,8 @@ Added
   ``filters-info`` and ``filters-inventory``, which had it) prints the result
   as one JSON document on stdout and every progress line on stderr. NaN and
   infinite numbers are written as ``null``, so a strict JSON parser reads
-  them.
+  them; ``filters-info --json`` and ``filters-inventory --json`` wrote them as
+  ``NaN`` and ``Infinity`` before.
 - **NJM's Vega spectrum for MESA.** ``sed-tools vega [--out DIR]`` and
   ``Filters.fetch_vega(out_dir=None, *, filter_root=None, refresh=False)``
   download NJM's ``vega/vega_flam.csv`` (Å, f_λ in erg/s/cm²/Å), the file
@@ -274,7 +275,9 @@ Changed behaviour
   terminal attached ...``. Before, it waited on stdin for ever (``filters``
   with no set, ``grids`` with no ``--grids``, ``ml_completer`` and
   ``ml_generator``), or ended with ``sed-tools: error: EOFError`` and exit
-  status 1 when stdin was closed. The menu (``sed-tools`` alone) is unchanged.
+  status 1 when stdin was closed. It follows that a subcommand no longer
+  reads answers piped to it (``printf 'q\n' | sed-tools ml_completer``); the
+  menu (``sed-tools`` alone) still does.
 - **The photometric-system error** now reads "Photometric system must be
   'AB', 'ST' or 'Vega'" (it was "must be either 'AB' or 'Vega'").
 - **Misuse is not pre-checked (PR #67).** SED_Tools no longer checks
