@@ -4,6 +4,8 @@ The menu flows are in cli/grids.py (spectral grids, ML and tools) and cli/filter
 """
 
 import argparse
+import contextlib
+import io
 import json
 import logging
 import os
@@ -12,18 +14,20 @@ import traceback
 from collections import Counter
 from typing import Dict, List, Optional, Tuple
 
+import pandas as pd
 from requests import RequestException
 
-from ..api import SED, Filters
+from ..api import SED, Filters, photometry_table
 from ..api.filters import _listing_failures
 from ..component_sources import AUTOMATIC_BUILDERS, BUILDERS, get_builder
-from ..config import set_data_dir, show_config
+from ..config import config_info, set_data_dir, show_config
 from ..cube.model import FILTER_DIR_DEFAULT, STELLAR_DIR_DEFAULT
 from ..filters.manifest import ComponentError
 from ..filters.njm_catalogue import CatalogueError
 from ..grids.units import FLUX_UNITS
 from ..grids.pipeline import local_grids
 from ..mesa_inlist import _print_mesa_inlist, mesa_inlist_lines
+from ..photometry import photometric_system
 from ..terminal_plots import terminal_color_enabled
 from ..ui_utils import _ansi, missing_package_error, ordered_range, refused_without
 from .filters import (
@@ -104,6 +108,7 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_filter_component_parsers(sub)
     _add_grid_build_parsers(sub)
     _add_grid_tool_parsers(sub)
+    _add_photometry_parser(sub)
     for command_parser in sub.choices.values():
         command_parser.set_defaults(command_parser=command_parser)
     return parser
@@ -111,6 +116,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _add_base_option(parser, default, help: str) -> None:
     parser.add_argument("--base", default=str(default), help=help)
+
+
+def _add_json_option(parser, what: str = "the result") -> None:
+    parser.add_argument("--json", action="store_true",
+                        help=f"Print {what} as JSON on stdout (NaN and infinities as null), and progress on stderr")
 
 
 def _add_flux_unit_option(parser) -> None:
@@ -141,6 +151,7 @@ def _add_filter_product_options(parser, *, components=None):
                         help="One of the instrument's own atmosphere sites (default: its default site)")
     parser.add_argument("--allow-heavy", action="store_true", help="Permit large original-source downloads")
     parser.add_argument("--allow-partial", action="store_true", help="Use zero outside component wavelength coverage")
+    _add_json_option(parser, "the product's folder")
 
 
 def _add_grid_download_parser(sub) -> None:
@@ -181,6 +192,7 @@ def _add_filter_download_parsers(sub) -> None:
                      help="Output instrument folder name; an absolute output path ignores it")
     fcp.add_argument("--on-conflict", choices=["rename", "overwrite", "error"], default="rename",
                      help="How duplicate filter filenames are handled")
+    _add_json_option(fcp, "the combined set's folder")
 
     fdp = sub.add_parser("filters-detector",
                          help="Tag filter files as photon- or energy-counting (DetectorType header), "
@@ -200,6 +212,7 @@ def _add_filter_download_parsers(sub) -> None:
                       help="Convert the curves at PATH to this type, in place: T_E = T_P*lambda or "
                            "T_P = T_E/lambda, rescaled to the same peak")
     fdp.add_argument("--bands", nargs="+", help="With --correct or --convert: only these bands of the set")
+    _add_json_option(fdp, "a row per file")
 
 
 def _add_filter_catalogue_parsers(sub) -> None:
@@ -209,11 +222,12 @@ def _add_filter_catalogue_parsers(sub) -> None:
     _add_base_option(fip, FILTER_DIR_DEFAULT, "Base filter directory")
 
     fip.add_argument("--offline", action="store_true", help="Inspect local data without contacting sources")
-    fip.add_argument("--json", action="store_true", help="Emit availability as JSON")
+    _add_json_option(fip, "the availability and NJM's catalogue entry")
 
     vp = sub.add_parser("vega", help="Download NJM's Vega spectrum, which MESA colors needs for Vega magnitudes")
     vp.add_argument("--out", default=None, metavar="DIR",
                     help="Folder to write vega_flam.csv to (default: vega/ in the data directory)")
+    _add_json_option(vp, "the spectrum's path")
 
 
 def _add_filter_component_parsers(sub) -> None:
@@ -225,7 +239,7 @@ def _add_filter_component_parsers(sub) -> None:
     _add_base_option(finv, FILTER_DIR_DEFAULT, "Base filter directory")
     finv.add_argument("--facility", help="Limit discovery to this facility")
     finv.add_argument("--offline", action="store_true", help="List local and registered instruments only")
-    finv.add_argument("--json", action="store_true", help="Emit inventory and source errors as JSON")
+    _add_json_option(finv, "the inventory and the source errors")
 
     fbp = sub.add_parser("filters-build-components",
                          help="(Mirror curation) populate components/atmospheres from a published source")
@@ -297,10 +311,12 @@ def _add_grid_tool_parsers(sub) -> None:
                                            "filter set")
     mpp.add_argument("path", help="The grid's folder (e.g. ~/.sed_tools/data/stellar_models/Kurucz2003all) or the "
                                   "filter set's (e.g. ~/.sed_tools/data/filters/Generic/Johnson)")
+    _add_json_option(mpp, "the line(s)")
 
     cfg_p = sub.add_parser("config", help="Show or set the data directory")
     cfg_p.add_argument("--set", metavar="PATH", default=None, help="Set data directory to PATH")
     cfg_p.add_argument("--move", action="store_true", help="With --set: move existing data to the new path")
+    _add_json_option(cfg_p, "the directories")
 
     covp = sub.add_parser("coverage", help="Report parameter-space coverage of a local grid")
     _add_base_option(covp, STELLAR_DIR_DEFAULT, "Base spectral grid dir")
@@ -311,6 +327,7 @@ def _add_grid_tool_parsers(sub) -> None:
     covp.add_argument("--filters", nargs="+", default=None, metavar="FILTERS",
                       help="Filter curves or instrument folders (e.g. JWST/MIRI) to check the grid's wavelengths "
                            "against; exits 1 if the grid does not sample one of the bands")
+    _add_json_option(covp, "each grid's summary")
 
     imp = sub.add_parser("import", help="Ingest a local grid of .txt spectra into the pipeline")
     imp.add_argument("--path", required=True, help="Directory of .txt spectra (or a single .txt file)")
@@ -322,11 +339,40 @@ def _add_grid_tool_parsers(sub) -> None:
     imp.add_argument("--dry-run", action="store_true",
                      help="Report parseable headers and whether the flux unit is declared, without importing")
     _add_flux_unit_option(imp)
+    _add_json_option(imp, "the summary")
+
+
+def _add_photometry_parser(sub) -> None:
+    php = sub.add_parser("photometry", help="Synthetic magnitudes for a table of stars (sed_tools.photometry_table)")
+    php.add_argument("stars", help="CSV file, one row per star: teff, logg, metallicity, a column per extra axis of a "
+                                   "split grid, optionally radius (Rsun) and distance (pc); other columns are kept")
+    php.add_argument("--grid", required=True, help="Local spectral grid: its name (or <grid>/<variant>) or folder")
+    php.add_argument("--filters", nargs="+", required=True,
+                     help="Filter sets (e.g. GAIA, Generic/Johnson), band names or curve files")
+    php.add_argument("--system", nargs="+", default=["AB"], type=photometric_system, choices=("AB", "ST", "Vega"),
+                     help="Photometric system(s), case ignored; a column per band and system, <band>_<system> "
+                          "(default: AB)")
+    php.add_argument("--vega-sed", default=None,
+                     help="Vega spectrum for Vega magnitudes; it wins over the zero points the curves state")
+    _add_base_option(php, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
+    php.add_argument("--filter-base", default=str(FILTER_DIR_DEFAULT), help="Base filter directory")
+    php.add_argument("--no-fill-gaps", action="store_true",
+                     help="Stop with an error for a star outside the grid, instead of taking the grid's edge")
+    _add_json_option(php, "a record per star")
 
 
 # ------------ Command handlers ------------
 # Each takes the parsed arguments and its subcommand's parser (for .error)
 # and returns the process exit status: 0 done, 1 failed, 2 usage error.
+# With --json, main() sends what a handler prints to stderr; _print_json writes the result to stdout.
+
+def _print_json(args, result) -> None:
+    """With --json, ``result`` as JSON on the real stdout: NaN and infinities as null, numpy values as numbers,
+    anything else (a path) as text."""
+    if args.json:
+        text = json.dumps(result, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+        print(json.dumps(json.loads(text, parse_constant=lambda _: None), indent=2), file=args.stdout)
+
 
 def _range(values) -> Optional[Tuple[float, float]]:
     """A ``--NAME LOW HIGH`` cut as ``(low, high)``, or None when not given; reversed, ValueError."""
@@ -360,13 +406,15 @@ def _cmd_filters(args, parser):
                    allow_heavy=args.allow_heavy, allow_partial=args.allow_partial)
     try:
         if args.cmd == "filters-compose":
-            Filters.compose(args.target, **options)
+            path = Filters.compose(args.target, **options)
         else:
             facility, instrument = args.target.strip("/").split("/")
-            print(Filters.fetch(facility, instrument, **options))
+            path = Filters.fetch(facility, instrument, **options)
+            print(path)
     except (ComponentError, RequestException, OSError, RuntimeError) as exc:
         print(f"[filters] {exc}")
         return 1
+    _print_json(args, {"path": path})
     return 0
 
 
@@ -377,6 +425,7 @@ def _cmd_filters_combine(args, parser):
                               instrument=args.instrument, on_conflict=args.on_conflict)
     print(f"[filters] Combined filter set written to {out}")
     _print_mesa_inlist(out)
+    _print_json(args, {"path": out})
     return 0
 
 
@@ -387,6 +436,7 @@ def _cmd_filters_detector(args, parser):
         edit = Filters.convert_detector_type if args.convert else Filters.correct_detector_type
         rows = edit(args.path, args.convert or args.correct, bands=args.bands)
         print(f"\n[filters] {len(rows)} files, {sum(r['changed'] for r in rows)} changed")
+        _print_json(args, rows)
         return 0
     # Each file is printed as it is tagged, so on failure main() has only the error left to say.
     rows = Filters.tag_detector_types(args.path, facility=args.facility, force=args.force, dry_run=args.dry_run)
@@ -404,6 +454,7 @@ def _cmd_filters_detector(args, parser):
               f"their DetectorTypeSource and was not written ({differ} of them resolve to the other type)")
         for r in kept:
             print(f"  {r['path']}: {r['note']}")
+    _print_json(args, rows)
     return 0
 
 
@@ -412,7 +463,7 @@ def _cmd_filters_info(args, parser):
     info = Filters.available(facility, instrument, filter_root=args.base, include_remote=not args.offline)
     catalogue = _catalogue_entry(facility, instrument, args.base, offline=args.offline)
     if args.json:
-        print(json.dumps(dict(info, catalogue=catalogue), indent=2))
+        _print_json(args, dict(info, catalogue=catalogue))
     else:
         _print_filter_set(f"{facility}/{instrument}", info, catalogue)
     # NJM's catalogue (description, licence, band properties) is an extra: without it the
@@ -423,6 +474,7 @@ def _cmd_filters_info(args, parser):
 def _cmd_vega(args, parser):
     path = Filters.fetch_vega(args.out)
     print(f"[vega] Wrote {path}\n  MESA colors inlist: vega_sed = '{path}'")
+    _print_json(args, {"path": path})
     return 0
 
 
@@ -430,7 +482,7 @@ def _cmd_filters_inventory(args, parser):
     result = Filters.inventory(filter_root=args.base, include_remote=not args.offline, facility=args.facility)
     failures = _listing_failures(result["errors"])  # NJM down leaves the listing complete; it is warned once
     if args.json:
-        print(json.dumps(result, indent=2))
+        _print_json(args, result)
     else:
         for row in result["instruments"]:
             status = row["component_availability"]["status"]
@@ -514,8 +566,9 @@ def _cmd_mesa_prepare(args, parser):
 
 
 def _cmd_mesa_path(args, parser):
-    mesa_inlist_lines(args.path)  # a folder MESA cannot read: ValueError, so exit status 1 and the reason
+    lines = mesa_inlist_lines(args.path)  # a folder MESA cannot read: ValueError, so exit status 1 and the reason
     _print_mesa_inlist(args.path)
+    _print_json(args, {"path": args.path, "inlist_lines": lines})
     return 0
 
 
@@ -524,6 +577,7 @@ def _cmd_config(args, parser):
         set_data_dir(args.set, move=args.move or None)
     else:
         show_config()
+    _print_json(args, config_info())
     return 0
 
 
@@ -532,7 +586,7 @@ def _cmd_coverage(args, parser):
     if not names:
         print(f"No local grids found under {args.base}")
         return 1
-    failed = []
+    failed, summaries = [], []
     for nm in names:
         try:
             summary = SED.coverage(nm, model_root=args.base, plot=not args.no_plot,
@@ -540,9 +594,11 @@ def _cmd_coverage(args, parser):
         except (ValueError, OSError, RuntimeError) as exc:
             failed.append(f"{nm}: {exc}")
             continue
+        summaries.append({key: value for key, value in summary.items() if not key.startswith("_")})
         if summary.get("bands_not_sampled"):
             failed.append(f"{nm}: does not sample {len(summary['bands_not_sampled'])} band(s): "
                           + ", ".join(summary["bands_not_sampled"]))
+    _print_json(args, {"grids": summaries, "errors": failed})
     return _failure_status("coverage", failed)
 
 
@@ -555,6 +611,18 @@ def _cmd_import(args, parser):
         _report_import_flux_unit(args.path, args.name, args.flux_unit)
     elif not args.no_cube:
         _print_mesa_inlist(result["dest"])
+    _print_json(args, result)
+    return 0
+
+
+def _cmd_photometry(args, parser):
+    table = photometry_table(pd.read_csv(args.stars), args.grid, args.filters, args.system, model_root=args.base,
+                             filter_root=args.filter_base, vega_spectrum=args.vega_sed,
+                             fill_gaps=not args.no_fill_gaps)
+    if args.json:
+        _print_json(args, table.to_dict("records"))
+    else:
+        table.to_csv(sys.stdout, index=False)
     return 0
 
 
@@ -579,6 +647,7 @@ _COMMANDS = {
     "config": _cmd_config,
     "coverage": _cmd_coverage,
     "import": _cmd_import,
+    "photometry": _cmd_photometry,
 }
 
 
@@ -664,13 +733,43 @@ def _print_error(exc: BaseException) -> None:
 
 # ------------ Main CLI ------------
 
+class NoAnswer(EOFError):
+    """A subcommand asked a question with no terminal attached to answer it."""
+
+
+class _NoTerminal(io.StringIO):
+    """A subcommand's stdin without a terminal: input() raises NoAnswer at once instead of waiting."""
+
+    def readline(self, *args):
+        raise NoAnswer("it asked a question with no terminal attached to answer it; give the answer as an option "
+                       "(see --help), or run it in a terminal")
+
+
+@contextlib.contextmanager
+def _unattended(args):
+    """Run a subcommand as a pipeline runs it: without a terminal, a question fails at once (NoAnswer, exit 2);
+    with --json, what it prints goes to stderr and ``args.stdout`` is the real stdout, for the result."""
+    stdin, args.stdout = sys.stdin, sys.stdout
+    if not stdin.isatty():
+        sys.stdin = _NoTerminal()
+    try:
+        with contextlib.redirect_stdout(sys.stderr if getattr(args, "json", False) else sys.stdout):
+            yield
+    finally:
+        sys.stdin = stdin
+
+
 def main():
     parser = _build_parser()
     args = parser.parse_args()
     try:
         if args.cmd is None:
             return _run_menu()
-        return _COMMANDS[args.cmd](args, args.command_parser)
+        with _unattended(args):
+            return _COMMANDS[args.cmd](args, args.command_parser)
+    except NoAnswer as exc:
+        print(f"sed-tools {args.cmd}: error: {exc}", file=sys.stderr)
+        return 2
     except EXPECTED_ERRORS as exc:
         _print_error(exc)
         return 1

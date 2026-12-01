@@ -64,12 +64,11 @@ from typing import Dict, Optional, Tuple, Union
 import numpy as np
 
 from .curve_metadata import read_filter_header
-from ..photometry import (SPEED_OF_LIGHT_ANG_PER_S, band_average_flux_lambda_from_arrays, band_grid,
+from ..photometry import (SPEED_OF_LIGHT_ANG_PER_S, ST_FLAM, band_average_flux_lambda_from_arrays, band_grid,
                           band_integral,
                           load_filter_curve, load_spectrum, on_band_grid, pivot_wavelength)
 
 AB_JY = 3631.0
-ST_FLAM = 3.631e-9  # erg/s/cm²/Å
 JY = 1e-23  # erg/s/cm²/Hz
 
 UNITS = {

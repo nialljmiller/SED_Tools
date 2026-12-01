@@ -149,6 +149,7 @@
  "local": "(*args, **kwargs) -> 'SED'",
  "menu": "() -> str",
  "mesa_inlist_lines": "(path: 'Union[str, os.PathLike]') -> 'List[str]'",
+ "photometry_table": "(stars: 'Any', grid: 'Union[str, os.PathLike]', filters: 'Union[str, os.PathLike, Sequence[Any]]', systems: 'Union[str, Sequence[str]]' = ('AB',), *, model_root: 'Optional[Union[str, os.PathLike]]' = None, filter_root: 'Optional[Union[str, os.PathLike]]' = None, vega_spectrum: 'Union[None, Spectrum, str, os.PathLike]' = None, fill_gaps: 'bool' = True) -> 'pd.DataFrame'",
  "precompute_flux_cube": "(model_dir: str, output_file: str, root_dir: str | None = None, override_dict: Dict[str, Any] | None = None) -> None",
  "query": "(*args, **kwargs) -> 'List[SpectralGridInfo]'",
  "regenerate_lookup_table": "(model: str | None = None, files: Iterable[str] | None = None, output_dir: str | None = None)",

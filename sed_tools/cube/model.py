@@ -15,9 +15,8 @@ import numpy as np
 
 from ..config import get_data_dir
 from ..filters.manifest import is_auxiliary_path
-from ..photometry import (AB_ZERO_FLUX, FILTER_EXTENSIONS, FilterCurve, Spectrum, _warn_outside_sed,
-                          band_average_flux_lambda, band_average_flux_nu, load_filter_curve, load_spectrum,
-                          save_spectrum, vega_zero_point)
+from ..photometry import (FILTER_EXTENSIONS, FilterCurve, Spectrum, _warn_outside_sed, band_magnitude,
+                          load_filter_curve, load_spectrum, photometric_system, save_spectrum, vega_zero_point)
 from ..ui_utils import ordered_range
 from .collision import _normalise_key
 from .fileio import ALL_AXES_NAME, read_header
@@ -112,11 +111,12 @@ class EvaluatedSED:
             filter repository), a path to a transmission file, or a pre-loaded
             :class:`FilterCurve`. ``(name, path)`` tuples are also accepted.
         system:
-            Photometric system to use. "AB" (default) computes magnitudes using
-            the AB zero-point. "Vega" uses the Vega spectrum given as
+            Photometric system to use, ignoring case (photometry.band_magnitude):
+            "AB" (default) against 3631 Jy, "ST" against 3.631e-9 erg/s/cm²/Å, or
+            "Vega". "Vega" uses the Vega spectrum given as
             ``vega_spectrum``; without one, the zero point the curve states (its
             header, or ``ZeroPointVega_flam`` in the ``properties.json`` beside
-            it; see photometry.vega_zero_point). In both, a band flux of zero
+            it; see photometry.vega_zero_point). In each, a band flux of zero
             gives an infinite magnitude and a negative one NaN. A Vega zero
             point of zero gives ``-inf``, and a negative one NaN.
         vega_spectrum:
@@ -126,31 +126,18 @@ class EvaluatedSED:
         """
 
         resolved = self._model._resolve_filters(filters)
-        results: Dict[str, PhotometryResult] = {}
-
-        system = system.upper()
-        if system not in {"AB", "VEGA"}:
-            raise ValueError("Photometric system must be either 'AB' or 'Vega'")
-
+        system = photometric_system(system)
         vega_curve: Optional[Spectrum] = vega_spectrum
         if vega_spectrum is not None and not isinstance(vega_spectrum, Spectrum):
             vega_curve = load_spectrum(os.fspath(vega_spectrum))
 
         _warn_outside_sed(self.wavelength, resolved.values())
+        results: Dict[str, PhotometryResult] = {}
         for name, curve in resolved.items():
-            # A zero or negative band flux or Vega zero point gives inf, -inf or NaN, as computed; no error.
-            if system == "AB":
-                flux_density = band_average_flux_nu(self.wavelength, self.flux, curve)
-                with np.errstate(divide="ignore", invalid="ignore"):
-                    magnitude = float(-2.5 * np.log10(flux_density / AB_ZERO_FLUX))
-            else:
-                flux_density = band_average_flux_lambda(self.wavelength, self.flux, curve)
-                vega_zero = vega_zero_point(curve, vega_curve)
-                with np.errstate(divide="ignore", invalid="ignore"):
-                    magnitude = float(-2.5 * np.log10(np.divide(flux_density, vega_zero)))
-            results[name] = PhotometryResult(magnitude=magnitude, flux_density=float(flux_density),
-                                             system="AB" if system == "AB" else "Vega", filter_name=name)
-
+            vega_zero = vega_zero_point(curve, vega_curve) if system == "Vega" else None
+            flux_density, magnitude = band_magnitude(self.wavelength, self.flux, curve, system, vega_zero)
+            results[name] = PhotometryResult(magnitude=magnitude, flux_density=flux_density, system=system,
+                                             filter_name=name)
         return results
 
 
