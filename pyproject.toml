@@ -42,6 +42,8 @@ full = [
 extinction = ["dust_extinction>=1.6"]
 # Hyperparameter search for `sed-tools ml_generator --auto` (with torch and scikit-learn from [full]).
 ml-tune = ["optuna>=3"]
+# The MCP server for AI assistants, `sed-tools-mcp` (sed_tools.mcp_server): the official MCP Python SDK, version 2.
+mcp = ["mcp>=2.3"]
 
 [project.urls]
 "Homepage" = "https://github.com/nialljmiller/SED_Tools"
@@ -58,6 +60,7 @@ sed_tools = ["sed_tools.defaults", "cie/*.csv", "instrument_catalogue.json"]
 
 [project.scripts]
 sed-tools = "sed_tools.cli:main"
+sed-tools-mcp = "sed_tools.mcp_server:main"
 
 # For `coverage run -m pytest tests/` (docs/developing.md). coverage is a tool you install yourself, not a dependency.
 [tool.coverage.run]

@@ -25,7 +25,7 @@ jobs:
       - name: Install package and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[full]"
+          pip install -e ".[full,mcp]"
           pip install "pytest>=9"  # the tests use pytest's built-in subtests
 
       - name: Run test suite

@@ -413,6 +413,17 @@ sed\_tools.ml.tuning module
    :show-inheritance:
    :undoc-members:
 
+MCP server for AI assistants
+----------------------------
+
+sed\_tools.mcp\_server module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: sed_tools.mcp_server
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Shared helpers
 --------------
 

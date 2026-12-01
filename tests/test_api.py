@@ -18,6 +18,7 @@ from types import SimpleNamespace
 
 import h5py
 import numpy as np
+import pandas as pd
 import pytest
 import requests
 
@@ -273,6 +274,78 @@ def _sloped_sed(t):
     write_flux_cube(t.tmp / "g" / "flux_cube.bin", [5000.0, 6000.0], [4.0, 4.5], [0.0], wl,
                     np.ones((2, 2, 1, 1)) * (wl / 5000.0) ** -2)
     return SED.local("g", model_root=t.tmp, filter_root=t.tmp / "filters")(5500.0, 4.25, 0.0)
+
+
+def _mcp_calls(server, *calls):
+    """Each ``(tool, arguments)`` called through an MCP client (the official SDK's ``Client``); their structured
+    results, after checking that no call failed."""
+    import anyio
+    from mcp import Client
+
+    async def call():
+        async with Client(server) as client:
+            return [await client.call_tool(name, arguments) for name, arguments in calls]
+
+    results = anyio.run(call)
+    assert not [r for r in results if r.is_error], [r.content for r in results if r.is_error]
+    return [r.structured_content for r in results]
+
+
+@row
+def the_mcp_server_answers_every_tool_in_json_with_units(t):
+    # sed-tools-mcp, the optional extra sed-tools[mcp] (0.7.0, Nill's P2): its six tools through an MCP client,
+    # in-process. A band beyond the spectrum gives an infinite magnitude and a missing property NaN; JSON has null.
+    from sed_tools import mcp_server
+
+    filters = filters_api(t)
+    johnson = t.tmp / "filters" / "Generic" / "Johnson"
+    t.mp.setattr(filters, "fetch", classmethod(lambda cls, facility, instrument: (
+        print("printed by a fetch"), Path(shutil.copytree(KURUCZ.parent.parent / "filters" / facility / instrument,
+                                                           johnson)))[1]))
+    found = pd.DataFrame({"facility": ["Generic"] * 2, "instrument": ["Johnson"] * 2, "band": ["V", "M"],
+                          "ABminusVega": [0.02, math.nan]})
+    found.attrs["units"] = {"ABminusVega": "mag"}
+    t.mp.setattr(filters, "search", lambda *a, **k: found)
+    t.mp.setattr(SED, "_model_root", t.tmp)
+    t.mp.setattr(SED, "_filter_root", t.tmp / "filters")
+    search, fetched, *_ = _mcp_calls(mcp_server.server(), ("search_filters", {"text": "Johnson", "limit": 1}),
+                                     ("fetch_filter_set", {"facility": "Generic", "instrument": "Johnson"}))
+    assert search == {"n_matches": 2, "bands": [{"facility": "Generic", "instrument": "Johnson", "band": "V",
+                                                 "ABminusVega": 0.02}], "units": {"ABminusVega": "mag"}}
+    assert fetched == {"folder": str(johnson), "bands": ["B", "I", "J", "M", "R", "U", "V"],
+                       "mesa_inlist_lines": [f"instrument = '{johnson}'"]}
+    sed = _sloped_sed(t)  # the grid g, its spectrum 3000 to 9000 A
+    (t.tmp / "g" / "lookup_table.csv").write_text("file_name,teff,logg,metallicity\n")  # what MESA's inlist needs
+    grids, magnitudes, spectrum, grid_line, set_line = _mcp_calls(
+        mcp_server.server(), ("list_grids", {}),
+        ("synthetic_photometry", {"grid": "g", "stars": [{"id": "a", "teff": 5500, "logg": 4.25, "metallicity": 0}],
+                                  "filters": ["Generic/Johnson"], "systems": ["AB"]}),
+        ("get_spectrum", {"grid": "g", "teff": 5500, "logg": 4.25, "metallicity": 0, "wavelength_min": 4950,
+                          "wavelength_max": 5100}),
+        ("mesa_inlist", {"name": "g"}), ("mesa_inlist", {"name": str(johnson)}))
+    assert [g["name"] for g in grids["grids"]] == ["g"] and grids["units"]["teff_range"] == "K"
+    row = magnitudes["rows"][0]
+    assert row["id"] == "a" and row["M_AB"] is None and "mag" in magnitudes["units"]["magnitudes"]
+    assert math.isclose(row["V_AB"], sed.photometry(johnson / "V.dat")["V"].magnitude)
+    assert spectrum["wavelength"] == [5000.0, 5100.0] and spectrum["n_points"] == 2
+    assert np.allclose(spectrum["flux"], [1.0, (5100 / 5000) ** -2]) and spectrum["units"]["wavelength"] == "Angstrom"
+    assert grid_line["lines"] == [f"stellar_atm = '{t.tmp / 'g'}'"] and set_line["lines"] == fetched["mesa_inlist_lines"]
+
+
+@row
+def the_mcp_server_runs_over_stdio(t):
+    # What Claude Desktop, Claude Code and the others do: start sed-tools-mcp and talk to it over stdin and stdout.
+    from mcp import StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    write_flux_cube(t.tmp / "data" / "stellar_models" / "g" / "flux_cube.bin", [5000.0, 6000.0], [4.0], [0.0],
+                    [1000.0, 2000.0], np.ones((2, 1, 1, 2)))
+    server = StdioServerParameters(command=sys.executable,
+                                   args=["-c", "from sed_tools.mcp_server import main; main()"],
+                                   env=dict(os.environ, HOME=str(t.tmp), SED_DATA_DIR=str(t.tmp / "data")))
+    with open(t.tmp / "stderr", "w") as errlog:  # the server's own; pytest's capture has no file descriptor
+        grids, = _mcp_calls(stdio_client(server, errlog=errlog), ("list_grids", {}))
+    assert [(g["name"], g["teff_range"]) for g in grids["grids"]] == [("g", [5000.0, 6000.0])]
 
 
 @row

@@ -1,5 +1,5 @@
 """Packaging and version: sed_tools' version agrees with itself; psutil is no dependency; scipy, torch,
-scikit-learn and optuna are optional, and sed_tools imports and measures the RAM without them."""
+scikit-learn, optuna and mcp are optional, and sed_tools imports and measures the RAM without them."""
 
 import os
 import site
@@ -16,7 +16,7 @@ else:  # tomli is a dependency on Python 3.10
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-OPTIONAL = ("scipy", "torch", "sklearn", "optuna")
+OPTIONAL = ("scipy", "torch", "sklearn", "optuna", "mcp")
 
 
 def _project():
@@ -54,6 +54,9 @@ FACTS = {
     "scipy_is_in_the_full_extra": (lambda: any(d.startswith("scipy") for d in _deps("full")), True),
     "optuna_is_the_ml_tune_extra": (lambda: _project()["optional-dependencies"]["ml-tune"], ["optuna>=3"]),
     "optuna_is_neither_a_dependency_nor_in_full": (lambda: [d for d in _deps("full") if "optuna" in d], []),
+    "mcp_is_the_mcp_extra_and_no_dependency": (
+        lambda: (_project()["optional-dependencies"]["mcp"], [d for d in _deps() if d.startswith("mcp")]),
+        (["mcp>=2.3"], [])),
     "every_public_module_of_a_documented_subpackage_has_an_api_section": (_undocumented, []),
 }
 
