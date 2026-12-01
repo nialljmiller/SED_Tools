@@ -5,7 +5,7 @@
 <h1 align="center">SED_Tools</h1>
 
 <p align="center">
-  <strong>Stellar spectral grids and photometric filter curves, ready for MESA and for Python</strong>
+  <strong>Stellar spectra, filter curves and synthetic photometry from one library: consistent units, detector conventions and provenance, ready for pipelines and MESA</strong>
 </p>
 
 <p align="center">
