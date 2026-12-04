@@ -16,45 +16,72 @@
 
 SED_Tools downloads stellar spectral grids (model spectra indexed by Teff,
 log g and [M/H]) and photometric filter transmission curves, and converts them
-to one set of units. From these it writes the flux cubes, lookup tables and
-filter folders that [MESA](https://docs.mesastar.org/)'s `colors` module and
-[SED_Model](https://github.com/nialljmiller/SED_Model) read. The same work can
-be done from the command line (`sed-tools`) or through a Python API.
+to one set of units. It was written as the data-preparation pipeline for the
+`colors` module of [MESA](https://docs.mesastar.org/)
+([colors/README.rst](https://github.com/MESAHub/mesa/blob/main/colors/README.rst)),
+and so it writes the flux cubes, lookup tables and filter folders that MESA
+reads. [SED_Model](https://github.com/nialljmiller/SED_Model) reads the same
+files. Everything can be done from the command line (`sed-tools`) or from
+within Python.
 
-- **Spectral grids** from the NJM mirror, SVO, MSG and MAST (BOSZ): a grid may be
-  downloaded whole or in part, then rebuilt, combined, densified and interpolated.
-- **Filter curves** from the NJM mirror, the instrument teams' own files or SVO,
-  with the detector convention (photon or energy counting) recorded in each file.
-- **Optical-path components** (filter, optics, detector QE and the site's
-  atmosphere) are kept separate where the team publishes them separately, and
-  composed on request.
-- **Synthetic photometry**, filter properties and zero points, search and citations;
-  **ML tools** extend incomplete spectra or generate spectra from their parameters.
+The spectral grids come from the NJM mirror, SVO, MSG or MAST (in the case of
+BOSZ). A grid does not have to be downloaded whole, as only the spectra within
+a given range of Teff, log g, [M/H] or wavelength can be requested. Once on
+disk a grid can be rebuilt, combined with others, densified and interpolated.
 
-The NJM mirror is optional. Without it, SED_Tools falls back on installed
-copies, the original-source builders and SVO.
+The filter curves come from the NJM mirror, the instrument teams' own files or
+SVO. Care has been taken to record in each file whether the curve is for a
+photon-counting or an energy-counting detector, as confusing the two changes
+how the spectrum is weighted across the band. Where a team publishes the parts
+of the optical path separately (i.e. the filter, the optics, the detector QE
+and the site's atmosphere) SED_Tools keeps them separate and only multiplies
+them together when asked to.
+
+From these SED_Tools computes synthetic photometry, filter properties and zero
+points. It can also search the filters and print the citations that each data
+provider asks for. The machine learning tools extend spectra with incomplete
+wavelength coverage, or generate a spectrum from its parameters.
+
+The NJM mirror ([data.nialljmiller.com](https://data.nialljmiller.com/sed_tools/))
+is optional. Without it SED_Tools falls back on copies that are already
+installed, on builders that work from the original sources, and on SVO.
 
 ## Install
 
 ```bash
-pip install sed-tools                 # Python >= 3.10
-pip install "sed-tools[full]"         # adds scipy, scikit-learn, torch, xlrd, dust_extinction
+pip install sed-tools
+pip install "sed-tools[full]"
 ```
 
-Data are stored under `~/.sed_tools/data` by default. `sed-tools config` shows
-the location and changes it.
+Python 3.10 or newer is needed. The `full` extra adds scipy, scikit-learn,
+torch, xlrd and dust_extinction, which are needed for the machine learning
+tools and a few less common features (these are listed on the
+[install page](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md)).
+By default the data are stored under
+`~/.sed_tools/data`, and `sed-tools config` shows this location and can change
+it.
 
 ## Quick start: command line
 
+Running `sed-tools` with no arguments opens an interactive menu. Each step can
+also be run directly, for example:
+
 ```bash
-sed-tools                                     # interactive menu
-sed-tools filters GAIA/GAIA                   # download a filter set
-sed-tools grids --grids Kurucz2003all --teff 4000 8000 --logg 3 5   # part of a grid (about 110 MB)
-sed-tools filters-info GAIA/GAIA              # what a filter set contains and where it came from
-sed-tools --help                              # every command; `sed-tools <command> --help` for its options
+sed-tools filters GAIA/GAIA
+sed-tools grids --grids Kurucz2003all --teff 4000 8000 --logg 3 5
+sed-tools filters-info GAIA/GAIA
 ```
 
+The first line downloads the Gaia filter set. The second downloads the part of
+Kurucz2003all between 4000 and 8000 K and log g of 3 to 5 (about 110 MB), and
+the third shows what the filter set contains and where it came from.
+`sed-tools --help` lists every command, and `sed-tools <command> --help` gives
+the options of each.
+
 ## Quick start: Python
+
+The same download from Python, followed by the Gaia magnitudes of a solar
+model:
 
 ```python
 from sed_tools.api import SED, Filters
@@ -64,8 +91,11 @@ SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3, logg_max=5)
 sed = SED.local("Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s")
 mags = sed(teff=5777, logg=4.44, metallicity=0.0).photometry("GAIA", system="AB")
 print({name: round(result.magnitude, 2) for name, result in mags.items()})
-# Magnitudes of the surface flux (G is about -38.5 for the Sun); scale by (R/d)^2 for a star at distance d.
 ```
+
+We note that these are magnitudes of the flux at the stellar surface, which is
+why G comes out at about -38.5 for the Sun. For a star of radius R at a
+distance d the flux has to be scaled by (R/d)^2.
 
 ## Using the data in MESA
 
@@ -76,61 +106,68 @@ instrument  = '/home/you/.sed_tools/data/filters/GAIA/GAIA'
 stellar_atm = '/home/you/.sed_tools/data/stellar_models/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s'
 ```
 
-Paste them as printed. MESA reads the absolute paths, so nothing needs to be
-copied into MESA's own data folder. `sed-tools mesa-path PATH` prints the lines
-again for any installed grid or filter set, and `sed-tools vega` downloads the
-Vega spectrum that MESA uses for Vega magnitudes.
+Paste them as printed. MESA reads these absolute paths directly, hence there is
+no need to copy anything into MESA's own data folder. If the lines are needed
+again, `sed-tools mesa-path PATH` prints them for any installed grid or filter
+set. The Vega spectrum that MESA uses for Vega magnitudes is downloaded with
+`sed-tools vega`.
 
-A grid split into ‘variants’ (Kurucz2003all: [alpha/M] 0 and 0.4) has one folder
-per variant, and MESA reads one of them; the grid's top folder is for SED_Tools
-only. Do not copy a whole split grid into
-`$MESA_DIR/data/colors_data/stellar_models/`: its files mix with MESA's own
-Kurucz2003all, and it replaces MESA's lookup table. The
+Some grids are split into ‘variants’. Kurucz2003all, for example, comes with
+[alpha/M] of 0 and 0.4, and each of these has its own folder. MESA reads one
+variant at a time, and the top folder of the grid is only there for SED_Tools.
+Caution should be taken not to copy a whole split grid into
+`$MESA_DIR/data/colors_data/stellar_models/`, as its files would mix with
+MESA's own Kurucz2003all and its lookup table would replace MESA's. The
 [MESA guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md)
 gives the details.
 
 ## Documentation
 
-| Guide | Contents |
-|---|---|
-| [Install](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md) | Extras, installing from source, the data directory |
-| [Quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md) | A filter set, part of a grid, a spectrum and its magnitudes, the MESA lines |
-| [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md) | Sources, partial downloads, local grids, split grids and the all-axes cube, rebuild, combine, densify, import, coverage |
-| [Filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md) | Fetching, storage, detector types, components and atmospheres, composing, combining, `label_check` |
-| [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md) | AB and Vega magnitudes, band integration, filter properties, zero points, display colours |
-| [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md) | Inlist lines, `mesa-path`, `mesa_prepare`, Vega, what not to copy |
-| [Machine learning](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md) | SED completer and generator |
-| [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md) | Every `sed-tools` command, the menu, exit codes |
-| [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md) | `SED`, `SpectralGrid`, `Spectrum`, `Filters`, examples, the CLI-to-API table |
-| [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md) | What [the mirror](https://data.nialljmiller.com/sed_tools/) serves, its catalogue and cache, working without it |
-| [Developing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/developing.md) | Package layout, tests, golden tests, releases |
-| [Citing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/citing.md) | SED_Tools, the data providers, `Filters.cite` |
-| [Changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst) | Changes in each release |
-| [Notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks) | Worked examples |
+The full documentation is in
+[docs/](https://github.com/nialljmiller/SED_Tools/blob/main/docs/README.md).
+There are pages on
+[installing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md),
+a [quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md),
+[spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md),
+[filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md),
+[photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md),
+[MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md),
+the [machine learning tools](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md),
+the [command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md),
+the [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md),
+the [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md),
+[developing SED_Tools](https://github.com/nialljmiller/SED_Tools/blob/main/docs/developing.md)
+and [citing it](https://github.com/nialljmiller/SED_Tools/blob/main/docs/citing.md).
+The [changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst)
+records what changed in each release, and the
+[notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks)
+work through examples.
 
 ## Citation
 
-Please cite the archived release through Zenodo, using the concept DOI. It
-covers all versions and resolves to the latest:
-[10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943).
+If you use SED_Tools in published work, please cite the archived release on
+Zenodo. The concept DOI,
+[10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943), covers
+every version and always resolves to the latest one. Version 0.6.0 on its own
+is [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340), and the
+citation metadata are also given in
+[`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff).
 
-Version 0.6.0: [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)
-
-The metadata are in [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff).
-SED_Tools is the data-preparation pipeline for MESA's `colors` module
-([colors/README.rst](https://github.com/MESAHub/mesa/blob/main/colors/README.rst)).
-The filter curves and spectra belong to the teams that published them; please
-cite them as well. `Filters.cite("GAIA/GAIA")` prints the
-references and the acknowledgements each provider asks for.
+The filter curves and spectra themselves belong to the teams that published
+them, and they should be cited as well. `Filters.cite("GAIA/GAIA")` prints
+their references, along with any acknowledgement the provider asks for.
 
 ## Contributing and licence
 
-Bug reports and pull requests are welcome; see
+Bug reports and pull requests are welcome (see
 [CONTRIBUTING.md](https://github.com/nialljmiller/SED_Tools/blob/main/CONTRIBUTING.md),
-the [Code of Conduct](https://github.com/nialljmiller/SED_Tools/blob/main/CODE_OF_CONDUCT.md)
-and the [Security Policy](https://github.com/nialljmiller/SED_Tools/blob/main/SECURITY.md).
-We thank [@andysantarelli](https://github.com/andysantarelli), [@tianzhijia](https://github.com/tianzhijia)
-and [@rhdtownsend](https://github.com/rhdtownsend) for their issues and suggestions. We also thank MESA,
-the SVO Filter Profile Service, MAST and Rich Townsend's MSG grids for the data and services used.
+along with the [Code of Conduct](https://github.com/nialljmiller/SED_Tools/blob/main/CODE_OF_CONDUCT.md)
+and the [Security Policy](https://github.com/nialljmiller/SED_Tools/blob/main/SECURITY.md)).
+We thank [@andysantarelli](https://github.com/andysantarelli),
+[@tianzhijia](https://github.com/tianzhijia) and
+[@rhdtownsend](https://github.com/rhdtownsend) for the issues they raised and
+their suggestions. We also thank MESA, the SVO Filter Profile Service, MAST and
+Rich Townsend's MSG grids for the data and services that SED_Tools relies on.
 
-Released under the [MIT License](https://github.com/nialljmiller/SED_Tools/blob/main/LICENSE).
+SED_Tools is released under the
+[MIT License](https://github.com/nialljmiller/SED_Tools/blob/main/LICENSE).
