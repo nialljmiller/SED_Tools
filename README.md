@@ -149,10 +149,11 @@ work through examples.
 If you use SED_Tools in published work, please cite the archived release on
 Zenodo. The concept DOI,
 [10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943), covers
-every version and always resolves to the latest one. Version 0.6.0 on its own
-is [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340), and the
-citation metadata are also given in
+every version and always resolves to the latest one. The DOI of the current
+version is given below, and the citation metadata are also given in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff).
+
+Version 0.6.0: [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)
 
 The filter curves and spectra themselves belong to the teams that published
 them, and they should be cited as well. `Filters.cite("GAIA/GAIA")` prints
