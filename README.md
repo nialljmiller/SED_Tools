@@ -16,8 +16,8 @@
 
 SED_Tools downloads stellar spectral grids (model spectra indexed by Teff,
 log g and [M/H]) and photometric filter transmission curves, and converts them
-to one set of units. It was written as the data-preparation pipeline for the
-`colors` module of [MESA](https://docs.mesastar.org/)
+to one set of units. It is the data-preparation pipeline for the `colors`
+module of [MESA](https://docs.mesastar.org/)
 ([colors/README.rst](https://github.com/MESAHub/mesa/blob/main/colors/README.rst)),
 and so it writes the flux cubes, lookup tables and filter folders that MESA
 reads. [SED_Model](https://github.com/nialljmiller/SED_Model) reads the same
@@ -25,8 +25,9 @@ files. Everything can be done from the command line (`sed-tools`) or from
 within Python.
 
 The spectral grids come from the NJM mirror, SVO, MSG or MAST (in the case of
-BOSZ). A grid does not have to be downloaded whole, as only the spectra within
-a given range of Teff, log g, [M/H] or wavelength can be requested. Once on
+BOSZ). A grid does not have to be downloaded whole. Instead, the download can
+be limited to the spectra within a given range of Teff, log g, [M/H] or
+wavelength. Once on
 disk a grid can be rebuilt, combined with others, densified and interpolated.
 
 The filter curves come from the NJM mirror, the instrument teams' own files or
@@ -44,7 +45,7 @@ wavelength coverage, or generate a spectrum from its parameters.
 
 The NJM mirror ([data.nialljmiller.com](https://data.nialljmiller.com/sed_tools/))
 is optional. Without it SED_Tools falls back on copies that are already
-installed, on builders that work from the original sources, and on SVO.
+installed, on builders that work from the original sources and on SVO.
 
 ## Install
 
