@@ -23,7 +23,8 @@ command line (`sed-tools`) or from Python.
 ## Getting started
 
 ```bash
-pip install sed-tools
+pip install sed-tools            # Python 3.10 or newer
+pip install "sed-tools[full]"    # adds the machine learning tools
 ```
 
 Download the Gaia filters and part of the Kurucz grid, then see what the filter
@@ -61,8 +62,8 @@ instrument  = '/home/you/.sed_tools/data/filters/GAIA/GAIA'
 stellar_atm = '/home/you/.sed_tools/data/stellar_models/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s'
 ```
 
-Everything is stored under `~/.sed_tools/data`. `sed-tools config` shows this
-location and can move it.
+Data are stored under `~/.sed_tools/data` by default. `sed-tools config` shows
+this location and can move it.
 
 ## What it does
 
@@ -115,25 +116,15 @@ sources and on SVO.
 The [MESA guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md)
 gives the details.
 
-## Install options
-
-- Python 3.10 or newer.
-- `pip install "sed-tools[full]"` adds scipy, scikit-learn, torch, xlrd and
-  dust_extinction, for the machine learning tools and a few less common features.
-- The [install guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md)
-  covers the other extras, installing from source and the data directory.
-
 ## Documentation
 
-- [Quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md): a filter set, part of a grid, a spectrum, its magnitudes and the MESA lines
-- [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md): sources, partial downloads, split grids, and rebuilding, combining, densifying and importing
+- [Quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md) and [install guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md)
+- [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md): sources, partial downloads, split grids, rebuilding, combining and importing
 - [Filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md): fetching, detector types, components and atmospheres
-- [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md): how bands are integrated, filter properties and zero points
+- [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md)
 - [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md): the inlist lines, Vega and what not to copy
-- [Machine learning](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md): the spectrum completer and generator
-- [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md) and [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): every command, the main classes and examples
-- [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md): what it serves and working without it
-- [Developing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/developing.md), [Citing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/citing.md), the [changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst) and the [example notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks)
+- [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md) and [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md)
+- [All pages](https://github.com/nialljmiller/SED_Tools/blob/main/docs/README.md), including machine learning, the NJM mirror, developing and citing, with the [changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst) and the [example notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks)
 
 ## Citation
 
@@ -146,7 +137,7 @@ below, and the metadata are in
 Version 0.6.0: [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)
 
 The filter curves and spectra belong to the teams that published them, so
-please cite them as well (`Filters.cite` lists them).
+please cite them as well.
 
 ## Contributing and licence
 
