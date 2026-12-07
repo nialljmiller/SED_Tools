@@ -7,8 +7,9 @@ needs to be copied. Paste the lines that each download prints into your
 
 ## The inlist lines
 
-Every download, `rebuild`, `combine`, `filters-combine` and `mesa_prepare`
-prints the lines for the `&colors` namelist, for example:
+Every download, `rebuild`, `combine`, `import`, `filters-compose`,
+`filters-combine` and `mesa_prepare` prints the lines for the `&colors`
+namelist, for example:
 
 ```text
 The MESA colors inlist path for this is:
@@ -85,8 +86,9 @@ print(Filters.fetch_vega())
 ```
 
 Both download NJM's `vega_flam.csv`, the same file as MESA's own
-`data/colors_data/stellar_models/vega_flam.csv`, to `~/.sed_tools/data/vega/`
-(or `--out DIR`) and print the `vega_sed` line.
+`data/colors_data/stellar_models/vega_flam.csv`, to `~/.sed_tools/data/vega/`.
+The command (with `--out DIR` for another folder) prints the `vega_sed` line,
+and the Python call returns the file's path.
 
 ## Grids split into variants
 

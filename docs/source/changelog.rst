@@ -978,9 +978,9 @@ Packaging and scripts
 Documentation
 ~~~~~~~~~~~~~
 
-- The README is short (about 130 lines: what SED_Tools does, install, a
-  command-line and a Python quick start, the MESA lines, a table of guides,
-  citation and licence). The rest is in topic pages under ``docs/``:
+- The README is short (about 150 lines: what SED_Tools does, getting
+  started on the command line, in Python and in MESA, what it does, install
+  options, a list of guides, citation and licence). The rest is in topic pages under ``docs/``:
   ``install``, ``quickstart``, ``grids``, ``filters``, ``photometry``,
   ``mesa``, ``ml``, ``cli``, ``python-api``, ``njm``, ``developing`` and
   ``citing``, with ``docs/README.md`` as their index. They are plain Markdown
@@ -1033,6 +1033,20 @@ Documentation
 - Authorship: Niall J. Miller is the sole author of SED_Tools, with his ORCID
   (0000-0002-3780-0592) in ``CITATION.cff``; ``paper/paper.md`` no longer
   lists Meridith Joyce.
+- The README, the pages under ``docs/`` and the notebooks' text are rewritten
+  in the author's own voice for a tool: each page opens with what it is for
+  and its most common use, lists are used where the content is a list, and
+  repeated text is cut. Code, commands and numbers are unchanged.
+- Corrected in that rewrite: the ``Filters`` table gives each method's
+  argument order and which arguments are keyword-only, and names the two
+  methods without ``filter_root``; interpolation is cubic Hermite on numeric
+  axes and exact on a text axis; SkyCalc sites built by default are
+  ``paranal`` and ``lasilla``; the completer predicts the whole spectrum from
+  a window and fades into a blackbody only beyond the data; the test commands
+  run from the top of the clone; ``Filters.fetch_vega`` returns the path
+  (``sed-tools vega`` prints the ``vega_sed`` line); ``import`` and
+  ``filters-compose`` also print the inlist lines; notebook 03 notes
+  ``system="ST"`` and the folder labels of a shared band name.
 
 Version 0.6.0 (November 2026)
 -----------------------------
