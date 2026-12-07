@@ -76,7 +76,7 @@ The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
 ([Photometry and zero points](photometry.md)). For a table of stars,
 `sed_tools.photometry_table` does the same in one call.
 
-`save(path)` writes the spectrum in the text format a grid's spectra are
+Its `save(path)` writes the spectrum in the text format a grid's spectra are
 stored in. It starts with `# key = value` lines for Teff, log g, [M/H], the
 units and any extra axis (alpha...), then gives a wavelength (Å) and a flux
 (erg/s/cm²/Å) on each line.
@@ -138,8 +138,8 @@ grid.write(Path.home() / "husfeld_cool")
 Without a path, `write` writes into the grid's own folder and replaces its
 spectra and lookup table with the selection. Give a path to keep a split grid
 as it was. A selection of one variant written into the split grid's folder
-turns it into one grid, with the selection's lookup table and `flux_cube.bin`
-and without `variants_index.csv`. The variant folders, `flux_cube_nd.bin` and
+turns it into one grid with the selection's lookup table and `flux_cube.bin`,
+and removes `variants_index.csv`. The variant folders, `flux_cube_nd.bin` and
 the other spectra stay beside it.
 
 `SpectralGridInfo` (the rows of `SED.query()`) describes a grid without
