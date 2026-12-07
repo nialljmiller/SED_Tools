@@ -1,17 +1,18 @@
 # Citing
 
+If you use SED_Tools in your work, please cite both SED_Tools and the teams
+whose filter curves and spectra you used.
+
 ## SED_Tools
 
-If SED_Tools is used in your work, we ask that you cite the archived software
-through Zenodo. The concept DOI covers all versions and always resolves to the
-latest release:
-
-- all versions: [10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943)
+Cite the archived software on Zenodo. The concept DOI,
+[10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943), covers
+every version and always resolves to the latest release.
 
 Each release also has its own DOI, listed on the Zenodo record under
-‘Versions’. Cite that one to name the exact version used (e.g. 0.6.0:
+‘Versions’. Cite that one to name the exact version you used (e.g. 0.6.0 is
 [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)).
-Machine-readable metadata are given in
+Machine-readable metadata are in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff),
 which GitHub turns into a ‘Cite this repository’ entry.
 
@@ -22,9 +23,9 @@ in the MESA repository).
 ## The data
 
 The filter curves and spectral grids belong to the teams that published them.
-We ask that these are cited as well, with the acknowledgements each team
-requests. For filters, NJM's catalogue holds the references, the
-acknowledgement texts and the licence of each instrument:
+Cite them with the acknowledgements each team asks for. For filters, NJM's
+catalogue holds each instrument's references, acknowledgement texts and
+licence:
 
 ```python
 from sed_tools.api import Filters
@@ -38,15 +39,15 @@ refs = Filters.citations("Generic/Johnson")                     # the same as a 
 sed-tools filters-info GAIA/GAIA        # licence and the number of references
 ```
 
-For the services and grids that SED_Tools reads, please cite:
+For the services and grids that SED_Tools reads, please cite
 
 - the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
-  (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO;
+  (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO
 - the [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) and
-  each grid's own paper for SVO grids;
+  each grid's own paper for SVO grids
 - Rich Townsend's [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
-  grids and the papers of the underlying models;
+  grids and the papers of the underlying models
 - the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library (MAST) for BOSZ
-  grids;
+  grids
 - [dust_extinction](https://doi.org/10.21105/joss.07023) (Gordon 2024) and
-  Fitzpatrick (1999) when you use `AfAv`.
+  Fitzpatrick (1999) when you use `AfAv`

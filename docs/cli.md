@@ -1,7 +1,8 @@
 # Command line
 
-`sed-tools` is installed with the package. `sed-tools --help` lists the
-commands and `sed-tools <command> --help` gives the options of each.
+`sed-tools` is installed with the package. This page covers each of its
+commands. `sed-tools --help` lists them, and `sed-tools <command> --help` gives
+the options of each:
 
 ```bash
 sed-tools --help
@@ -39,11 +40,9 @@ sed-tools grids --help
   0/q) Quit
 ```
 
-Option 3 shows what `sed-tools filters-info` shows, for an instrument picked
+Option 3 gives the `sed-tools filters-info` output for an instrument picked
 from the lists. Option 4 asks the composition questions that follow a
-download.
-
-The menu is shown again once a workflow ends or fails, and Ctrl-C during a
+download. The menu comes back when a workflow ends or fails, and Ctrl-C in a
 workflow returns to it.
 
 ## Commands
@@ -56,7 +55,7 @@ workflow returns to it.
 | `densify` | Add Teff planes to a 3-axis flux cube | [Spectral grids](grids.md) |
 | `import` | Bring a folder of your own `.txt` spectra into the data directory and build it | [Spectral grids](grids.md) |
 | `coverage` | Report a grid's parameter-space coverage, optionally against filter bands | [Spectral grids](grids.md) |
-| `filters` | Download a filter set, or browse the pickers; with `--components`, compose | [Filters](filters.md) |
+| `filters` | Download a filter set or browse the pickers, or compose with `--components` | [Filters](filters.md) |
 | `filters-info` | Show what a filter set contains, its components, atmosphere sites, licence and bands | [Filters](filters.md) |
 | `filters-combine` | Combine filter sets into one MESA instrument folder | [Filters](filters.md) |
 | `filters-compose` | Compose an instrument's components and atmosphere into a product | [Filters](filters.md) |
@@ -67,23 +66,29 @@ workflow returns to it.
 | `mesa-path` | Print the MESA inlist line(s) for a local grid or filter set | [MESA](mesa.md) |
 | `mesa_prepare` | Export one variant of a split grid as a self-contained MESA folder | [MESA](mesa.md) |
 | `ml_completer` | Train and use the ML completer (in a terminal) | [Machine learning](ml.md) |
-| `ml_generator` | Train and use the ML generator; `--auto` for a hyperparameter search | [Machine learning](ml.md) |
+| `ml_generator` | Train and use the ML generator, with `--auto` for a hyperparameter search | [Machine learning](ml.md) |
 | `photometry` | Synthetic magnitudes for a CSV table of stars, in AB, ST and Vega | [Photometry](photometry.md) |
 | `config` | Show or set the data directory | [Install](install.md) |
 
-Two modules also run as commands: `python -m sed_tools.filters.label_check`
-([Filters](filters.md)) and `python -m sed_tools.cube.tool --flux-cube PATH`.
-The latter evaluates a spectrum from a flux cube, together with its bolometric
-magnitude and its magnitudes in the installed filters. It asks for anything
-not given and saves a plot to `plots/`.
+Two modules also run as commands.
 
-Commands that ask questions (the pickers, `combine`, `rebuild` without
-`--grids`, `mesa_prepare` without options and the flux-unit prompt) ask
-only in a terminal. Without one, the options must be given. We note that `grids`
-then needs `--grids`, and takes the whole grid unless a cut is given. A
-command that still reaches a question without a terminal (in a pipeline, a
-cron job or a script) stops at once with exit status 2 and says to give the
-answer as an option; it does not wait on stdin.
+- `python -m sed_tools.filters.label_check` ([Filters](filters.md)).
+- `python -m sed_tools.cube.tool --flux-cube PATH` evaluates a spectrum from a
+  flux cube, with its bolometric magnitude and its magnitudes in the installed
+  filters. It asks for anything not given and saves a plot to `plots/`.
+
+The following ask questions, but only in a terminal:
+
+- the pickers
+- `combine`
+- `rebuild` without `--grids`
+- `mesa_prepare` without options
+- the flux-unit prompt
+
+Without a terminal the options must be given, so `grids` needs `--grids` and
+takes the whole grid unless a cut is given. A command that still reaches a
+question (in a pipeline, a cron job or a script) stops at once, says to give
+the answer as an option and does not wait on stdin.
 
 ```bash
 sed-tools filters-inventory --facility Generic
@@ -96,7 +101,7 @@ sed-tools filters-inventory --offline --json > inventory.json
 |---|---|---|
 | `--base DIR` | grid and filter commands | Use this folder instead of the data directory's `stellar_models/` or `filters/` |
 | `--grids NAME ...` (`--models`) | `grids`, `rebuild`, `combine`, `coverage` | The grids to work on |
-| `--flux-unit UNIT` | `grids`, `rebuild`, `import` | Flux unit of spectra whose headers do not declare one: `flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um`, `normalized` |
+| `--flux-unit UNIT` | `grids`, `rebuild`, `import` | Flux unit of spectra whose headers do not declare one (`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or `normalized`) |
 | `--no-cube` | `grids`, `rebuild`, `import` | Skip the flux cube |
 | `--no-h5` | `rebuild`, `import` | Skip the HDF5 bundle (`grids` keeps a bundle that holds every spectrum and rebuilds any other) |
 | `--workers N` | `grids` | Parallel downloads |
@@ -107,10 +112,10 @@ sed-tools filters-inventory --offline --json > inventory.json
 ## Pipelines and JSON
 
 Every command runs without a terminal, and its exit status says how it ended
-(below). With `--json`, stdout holds only the result, as one JSON document;
-the progress lines go to stderr. NaN and infinite numbers (a band the
-spectrum does not reach has an infinite magnitude) are written as `null`, so
-any JSON parser reads the output.
+(below). With `--json`, stdout holds only the result as one JSON document,
+and the progress lines go to stderr. NaN and infinite numbers, such as the
+magnitude in a band the spectrum does not reach, are written as `null`, so any
+JSON parser reads the output.
 
 ```bash
 sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA Generic/Johnson \
@@ -120,11 +125,15 @@ sed-tools mesa-path ~/.sed_tools/data/filters/GAIA/GAIA --json
 sed-tools coverage --grids Kurucz2003all --no-plot --json
 ```
 
-`sed-tools photometry` reads a CSV with a row per star (`teff`, `logg`,
-`metallicity`, a column per extra axis of a split grid, and optionally
-`radius` in R☉ and `distance` in pc), and prints the same table with a
-magnitude column per band and system, `<band>_<system>`. It is
-`sed_tools.photometry_table` ([Photometry](photometry.md)).
+`sed-tools photometry` reads a CSV with a row per star and these columns:
+
+- `teff`, `logg` and `metallicity`
+- one per extra axis of a split grid
+- optionally `radius` in R☉ and `distance` in pc
+
+It prints the same table with a magnitude column, `<band>_<system>`, per band
+and system. It runs `sed_tools.photometry_table`
+([Photometry](photometry.md)).
 
 ## Errors and exit codes
 
@@ -142,8 +151,8 @@ SED_TOOLS_DEBUG=1 sed-tools config
 
 ## Environment variables
 
-These are read when `sed_tools` is imported. Hence, they must be set before
-starting Python or the command.
+These are read when `sed_tools` is imported, so set them before starting
+Python or the command.
 
 | Variable | Effect |
 |---|---|
@@ -154,8 +163,8 @@ starting Python or the command.
 | `SED_TOOLS_DEBUG=1` | Show tracebacks |
 
 SVO filter requests give up after a 10 s connect timeout. If the service is
-unreachable, either the NJM mirror or the original-source builders can be used
-instead, or SED_Tools can be pointed at another endpoint:
+unreachable, use the NJM mirror or the original-source builders instead, or
+point SED_Tools at another endpoint:
 
 ```bash
 export SED_SVO_FPS_URL=https://svo2.cab.inta-csic.es/theory/fps/fps.php
