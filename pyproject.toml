@@ -9,14 +9,21 @@ description = "Stellar spectra, filter curves and synthetic photometry from one 
 readme = "README.md"
 authors = [{ name = "Niall Miller" }]
 requires-python = ">=3.10"
-keywords = ["astronomy", "spectra", "photometry", "sed"]
+keywords = [
+    "astronomy", "astrophysics", "synthetic photometry", "photometry",
+    "stellar spectra", "spectra", "stellar atmospheres", "model atmospheres",
+    "spectral energy distribution", "sed", "filter curves", "passbands",
+    "zero points", "AB magnitudes", "Vega magnitudes", "MESA", "pipelines",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
     "numpy>=2.0",
@@ -46,6 +53,10 @@ ml-tune = ["optuna>=3"]
 [project.urls]
 "Homepage" = "https://github.com/nialljmiller/SED_Tools"
 "Documentation" = "https://github.com/nialljmiller/SED_Tools/tree/main/docs"
+"Changelog" = "https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst"
+"Issues" = "https://github.com/nialljmiller/SED_Tools/issues"
+"Data mirror" = "https://data.nialljmiller.com/sed_tools/"
+"Citation" = "https://doi.org/10.5281/zenodo.18321943"
 
 [tool.setuptools.packages.find]
 include = ["sed_tools*"]
