@@ -1,17 +1,17 @@
 # Synthetic photometry in pipelines
 
-This page is for scripts, survey pipelines and batch jobs: a table of stars
-in, a table of magnitudes out, with every command able to run unattended.
-The same work is done by one Python call, `photometry_table`, and by one
-command, `sed-tools photometry`. Both use the band integral, the zero points
-and each curve's detector convention that the rest of SED_Tools uses
+This page is for scripts, survey pipelines and batch jobs that turn a table
+of stars into a table of magnitudes. Every `sed-tools` command can run
+unattended. One Python call, `photometry_table`, or one command,
+`sed-tools photometry`, does the work. Both use the band integral, the zero points and each curve's
+detector convention that the rest of SED_Tools uses
 ([Photometry and zero points](photometry.md)), so a pipeline does not need its
 own.
 
 ## The data
 
-A pipeline needs a local spectral grid with its flux cube, and the filter sets.
-These are downloaded once (about 110 MB here):
+A pipeline needs a local spectral grid with its flux cube and the filter sets.
+Download them once (about 110 MB here):
 
 ```bash
 sed-tools filters GAIA/GAIA
@@ -45,37 +45,37 @@ mags.to_csv("magnitudes.csv", index=False)
 
 `photometry_table(stars, grid, filters, systems=("AB",), *, model_root=None,
 filter_root=None, vega_spectrum=None, fill_gaps=True)` returns a pandas
-DataFrame:
+DataFrame.
 
-- **`stars`** is a DataFrame, a list of dicts or a dict of columns, with one
+- `stars` is a DataFrame, a list of dicts or a dict of columns, with one
   row per star. It needs `teff` (K), `logg` (dex) and `metallicity` ([M/H],
   dex). A grid split by extra axes needs one column per axis, named as
-  `SED.local` names its keywords (`alpha` for Kurucz2003all); a variant
+  `SED.local` names its keywords (`alpha` for Kurucz2003all). A variant
   folder (`"Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"`)
   needs none. Every other column (a name, an ID) is passed through unchanged.
-- **`grid`** is a local grid's name under the grid directory, or its folder.
-- **`filters`** are filter sets (`"GAIA"`, `"Generic/Johnson"`), band names,
+- `grid` is a local grid's name under the grid directory, or its folder.
+- `filters` are filter sets (`"GAIA"`, `"Generic/Johnson"`), band names,
   curve files or `FilterCurve` objects, as `photometry` accepts them
   ([Photometry and zero points](photometry.md)).
-- **`systems`** are any of `"AB"` (3631 Jy, on the band-averaged f_ν),
+- `systems` are any of `"AB"` (3631 Jy, on the band-averaged f_ν),
   `"ST"` (3.631e-9 erg/s/cm²/Å, on f_λ) and `"Vega"` (the band's Vega zero
   point, on f_λ). For Vega, a `vega_spectrum` wins over the zero point the
-  curve states, which in turn is taken from its header or from the
-  `properties.json` that an NJM download saves; without any of them,
-  ValueError.
-- **The output** is the input columns, then one column of magnitudes per band
-  and system, named `<band>_<system>` (`G_AB`, `V_Vega`). A band name that
-  two of the given sets share is prefixed with its set (`Johnson/J_AB`).
-- **Surface or apparent.** With both `radius` and `distance` columns, the
-  magnitudes are apparent: `-5 log10(R/d)` is added to those of the surface
-  flux. Without them, they are the magnitudes of the surface flux, as the
-  grids store it (the Sun's is G ≈ −38.5).
-- **Outside the grid**, a star is clamped to the grid's edge
-  (`fill_gaps=True`, as `SED.local`). `fill_gaps=False` raises ValueError
-  instead.
+  curve states in its header or in the `properties.json` that an NJM download
+  saves. With none of them, the call raises ValueError.
+
+The output has the input columns, then one column of magnitudes per band and
+system, named `<band>_<system>` (`G_AB`, `V_Vega`). A band name that two of
+the given sets share is prefixed with its set (`Johnson/J_AB`).
+
+- With both `radius` and `distance` columns, the magnitudes are apparent,
+  with `-5 log10(R/d)` added to those of the surface flux.
+- Without them, they are the magnitudes of the surface flux, as the grids
+  store it (the Sun's is G ≈ −38.5).
+- A star outside the grid is clamped to the grid's edge (`fill_gaps=True`, as
+  `SED.local`). `fill_gaps=False` raises ValueError instead.
 - A band flux of zero gives an infinite magnitude and a negative one NaN.
 
-Hence, the Sun at 10 pc gives the absolute magnitude M_V ≈ 4.8:
+The Sun at 10 pc, for example, gives the absolute magnitude M_V ≈ 4.8:
 
 ```python
 from sed_tools import photometry_table
@@ -108,7 +108,7 @@ sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --system Vega
 | `--grid NAME` | Local grid: its name, `<grid>/<variant>` or its folder |
 | `--filters F ...` | Filter sets, band names or curve files |
 | `--system S ...` | `AB` (default), `ST` and/or `Vega`, case ignored |
-| `--vega-sed PATH` | Vega spectrum for Vega magnitudes; it wins over the curves' zero points |
+| `--vega-sed PATH` | Vega spectrum for Vega magnitudes, which wins over the curves' zero points |
 | `--base DIR`, `--filter-base DIR` | Grid and filter directories other than the configured ones |
 | `--no-fill-gaps` | Stop with an error for a star outside the grid |
 | `--json` | One JSON record per star on stdout |
@@ -134,9 +134,9 @@ sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --system XY; 
 With `--json`, stdout holds only the result, as one JSON document, and the
 progress lines go to stderr. NaN and infinite numbers (a band that the
 spectrum does not reach) are written as `null`, so any JSON parser reads the
-output. Every command that prints a result takes `--json`
-([Command line](cli.md)): among them `photometry`, `filters`, `filters-info`,
-`vega`, `mesa-path`, `coverage` and `config`.
+output. Every command that prints a result takes `--json`, among them
+`photometry`, `filters`, `filters-info`, `vega`, `mesa-path`, `coverage` and
+`config` ([Command line](cli.md)).
 
 ```bash
 sed-tools vega --json

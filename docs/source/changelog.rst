@@ -5,31 +5,41 @@ Changelog
 Version 0.7.0 (unreleased)
 --------------------------
 
-For MESA users, 0.7.0 prints the exact ``&colors`` inlist lines after every
-download and with ``sed-tools mesa-path`` (PR #71); keeps a split grid's
-all-axes cube at its top as ``flux_cube_nd.bin``, which SED_Tools reads and
-MESA does not, with each variant folder's ``flux_cube.bin`` unchanged (PR #72
-and the review); and computes every band quantity by one integration rule
-(PR #73). A ``flux_cube.bin`` that an earlier version left at a split grid's
-top is not moved: rename it and rebuild (Changed behaviour).
+For MESA users, 0.7.0:
 
-0.7.0 also removes what nothing needs any more: the 36 old import paths, the
-last 0.4.1 aliases, the modules' own command lines, and parameters and
-functions that did nothing or that only the tests used. It adds checks that a served
-filter tree and a grid are consistent with what MESA reads (PR #66), drops the
-checks that only reworded a user's mistake (PR #67), reads MSG grids as MSG
-defines them, stops combine from scaling one grid's spectra to another's and
-from placing or overwriting spectra wrongly, and fixes four other defects and
-those a review of the release found (band averages on coarsely sampled curves,
-combine's wavelength axis and empty nodes, split grids from NJM, and the
-others below). Valid use of the current API, and the files MESA reads, are
-unchanged except where a bullet below says otherwise.
+- prints the exact ``&colors`` inlist lines after every download and with
+  ``sed-tools mesa-path`` (PR #71);
+- keeps a split grid's all-axes cube at its top as ``flux_cube_nd.bin``,
+  which SED_Tools reads and MESA does not, and leaves each variant folder's
+  ``flux_cube.bin`` unchanged (PR #72 and the review);
+- computes every band quantity by one integration rule (PR #73).
+
+A ``flux_cube.bin`` an earlier version left at a split grid's top is not
+moved. Rename it and rebuild (Changed behaviour).
+
+0.7.0 also:
+
+- removes what nothing needs any more (parameters and functions that did
+  nothing or that only the tests used, the 36 old import paths, the last 0.4.1
+  aliases and the modules' own command lines);
+- adds checks that a served filter tree and a grid are consistent with what
+  MESA reads (PR #66);
+- drops checks that only reworded a user's mistake (PR #67);
+- reads MSG grids as MSG defines them;
+- stops combine from scaling one grid's spectra to another's and from placing
+  or overwriting spectra wrongly;
+- fixes four other defects and those a review of the release found
+  (combine's wavelength axis and empty nodes, band averages on coarsely
+  sampled curves, split grids from NJM and others below).
+
+Valid use of the current API and the files MESA reads are unchanged, except
+where stated below.
 
 Removed: the old import paths
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The modules below have only forwarded to the code's new home since 0.5.0. They
-are gone, with ``sed_tools._old_path``. Import from the current path instead:
+Since 0.5.0, the modules below have only forwarded to their new home. They
+and ``sed_tools._old_path`` are gone. Import from the current path:
 
 =========================================  ============================================================
 Old path                                   Current path
