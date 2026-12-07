@@ -68,7 +68,7 @@ Each source cuts differently:
   builds no flux cube.
 
 A whole grid from NJM comes with NJM's flux cube or, for a grid split into
-variants, with each variant's folder and cube. For a grid that `SED.fetch`
+‘variants’, with each variant's folder and cube. For a grid that `SED.fetch`
 took from SVO, or a whole grid from MSG, build the cube with
 `sed-tools rebuild --grids NAME`.
 
