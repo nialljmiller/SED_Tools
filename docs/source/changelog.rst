@@ -20,7 +20,7 @@ moved. Rename it and rebuild (Changed behaviour).
 0.7.0 also:
 
 - removes what nothing needs any more (parameters and functions that did
-  nothing or only the tests used, the 36 old import paths, the last 0.4.1
+  nothing or that only the tests used, the 36 old import paths, the last 0.4.1
   aliases and the modules' own command lines);
 - adds checks that a served filter tree and a grid are consistent with what
   MESA reads (PR #66);
