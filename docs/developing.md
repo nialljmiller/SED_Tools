@@ -43,8 +43,8 @@ is removed, not exempted. A new line gets a row in an existing table, not a
 new test function.
 
 To check this, install coverage.py yourself, since it is not a dependency of
-SED_Tools (on Python 3.10, `coverage[toml]`). Then run, from the top of the
-clone:
+SED_Tools (on Python 3.10, install `coverage[toml]`). Then run, from the top
+of the clone:
 
 ```bash
 pip install coverage
