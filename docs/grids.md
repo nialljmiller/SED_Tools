@@ -1,39 +1,13 @@
 # Spectral grids
 
-A **stellar spectral grid** is a collection of **model spectra** indexed by
-parameters such as effective temperature (Teff), surface gravity (log g) and
-metallicity ([M/H]). SED_Tools uses ‘spectral grid’ in its menus and commands.
-‘Spectral library’ is the broader term, which also covers observed templates,
-planetary spectra and stellar population spectra. The transmission models of
-Earth's atmosphere, used for ground-based filter curves, are a separate matter
-(see [Filters](filters.md)).
-
-Before 0.5.0, the command `sed-tools grids` and the option `--grids` were
-called `spectra` and `--models`; the old names still work. In Python, the
-preferred names are `SpectralGrid`, `SpectralGridInfo`, `sed.grid`,
-`sed.available_grids()` and `find_grids`; `Catalog`, `CatalogInfo` and
-`sed.cat` remain as aliases. Keyword arguments such as `catalog` and
-`model_root`, and the `stellar_models/` folder, keep their names.
-
-## Sources
-
-| Source | `--source` | What it offers |
-|---|---|---|
-| [NJM mirror](https://data.nialljmiller.com/sed_tools/) | `njm` | Grids already standardised and built, cut on the server; tried first |
-| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids; downloaded whole (no cuts) |
-| [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids) | `msg` | Rich Townsend's MSG grids; one HDF5 file per grid, from which the selection is extracted |
-| [MAST BOSZ](https://archive.stsci.edu/prepds/bosz/) | `mast` | The BOSZ library, including the BOSZ 2024 fixed-resolution and original-resolution grids |
-
-`--source all` uses every source. Without `--source`, NJM is tried first and
-then the others. When NJM does not answer, its grids are not offered, but
-those of the other sources are (see [NJM mirror](njm.md)).
-
-The BOSZ 2024 fixed-resolution products (`BOSZ-2024-r500` to
-`BOSZ-2024-r50000`) are resampled spectra. SED_Tools reads their wavelengths
-from the official STScI files in the archive's `bosz2024/wavelength_grids/`
-folder, and never constructs a wavelength axis from row counts. Thus, if those
-files cannot be reached, the download fails. `BOSZ-2024-rorig` carries its
-wavelength column in each file, and hence does not need them.
+A stellar spectral grid is a set of model spectra indexed by parameters such
+as effective temperature (Teff), surface gravity (log g) and metallicity
+([M/H]). This page shows how to download and load a grid, then covers the
+tools for grids on disk. SED_Tools uses ‘spectral grid’ in its menus and
+commands. ‘Spectral library’ is the broader term that also covers observed
+templates, planetary spectra and stellar population spectra. Transmission
+models of Earth's atmosphere, used for ground-based filter curves, are a
+separate matter (see [Filters](filters.md)).
 
 ## Downloading
 
@@ -44,21 +18,26 @@ sed-tools grids --source njm --grids Kurucz2003all --teff 4000 8000 --logg 3 5  
 ```
 
 Run in a terminal with no options, `sed-tools grids` lets you pick sources and
-grids from a list; for an NJM grid it then asks for cuts. Without a terminal,
-it needs `--grids` and takes the whole grid unless a cut option is given.
+grids, and for an NJM grid it asks for cuts. Without a
+terminal it needs `--grids`, and takes the whole grid unless a cut option
+is given.
 
-The download:
+Each download:
 
-1. downloads the spectrum files (only those within `--teff`, `--logg`,
-   `--meta` and `--wavelength`, when given);
-2. converts every spectrum to wavelength in Å and flux in erg/s/cm²/Å. Spectra
-   that declare their flux unit keep it. For those that do not, SED_Tools asks
-   in a terminal, and otherwise stops unless `--flux-unit` gives it
-   (`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or
-   `normalized`);
-3. writes `lookup_table.csv`, an HDF5 bundle (`<grid>.h5`) and the flux cube
-   (see Rebuilding below);
-4. prints the MESA `stellar_atm` line or lines.
+1. Fetches the spectrum files, or only those within `--teff`, `--logg`,
+   `--meta` and `--wavelength` when given.
+2. Converts every spectrum to wavelength in Å and flux in erg/s/cm²/Å.
+3. Writes `lookup_table.csv`, an HDF5 bundle (`<grid>.h5`) and the flux cube
+   (see Rebuilding below).
+4. Prints the MESA `stellar_atm` line or lines.
+
+Spectra that declare their flux unit keep it. For those that do not, SED_Tools
+asks in a terminal. Otherwise it stops unless `--flux-unit` gives the unit
+(`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or
+`normalized`).
+
+Before 0.5.0, `sed-tools grids` and `--grids` were called `spectra` and
+`--models`. The old names still work.
 
 ### Partial downloads
 
@@ -71,34 +50,41 @@ SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, logg_max=
 SED.fetch("bbody", source="njm", teff_min=3000, teff_max=12000)
 ```
 
-With any bound, only the spectra within the bounds are downloaded. A bound of
-0 is a bound, and a single bound leaves the other side open. The grid's folder
-(`~/.sed_tools/data/stellar_models/<grid>`) then holds those spectra, their
-lookup table, HDF5 bundle and flux cubes. Hence, `SED.local` and MESA use that
+Only the spectra within the bounds are downloaded. A bound of 0 is a bound,
+and a single bound leaves the other side open. The grid's folder
+(`~/.sed_tools/data/stellar_models/<grid>`) then holds those spectra with their
+lookup table, HDF5 bundle and flux cubes, so `SED.local` and MESA use that
 selection.
 
-- From NJM, the cut is made on the server, so NJM's cube and bundle of the
-  whole grid are not downloaded. MSG downloads its grid's single HDF5 file
-  whole and extracts the spectra within the bounds. SVO cannot select spectra.
-  Hence, `sed-tools grids` refuses a cut for an SVO grid, while `SED.fetch`
-  downloads the whole grid, with a warning, and cuts only the `sed.grid` it
-  returns. From SVO, with or without bounds, `SED.fetch` cuts nothing on disk
-  and builds no flux cube; build it with `sed-tools rebuild --grids NAME`.
+Each source cuts differently:
+
+- NJM cuts on the server, so NJM's cube and bundle of the whole grid are not
+  downloaded.
+- MSG downloads its grid's single HDF5 file whole and extracts the spectra
+  within the bounds.
+- SVO cannot select spectra. `sed-tools grids` refuses a cut for an SVO grid.
+  `SED.fetch` downloads the whole grid with a warning and cuts only the
+  `sed.grid` it returns. With or without bounds, it cuts nothing on disk and
+  builds no flux cube.
+
+A whole grid from NJM comes with NJM's flux cube or, for a grid split into
+‘variants’, with each variant's folder and cube. For a grid that `SED.fetch`
+took from SVO, or a whole grid from MSG, build the cube with
+`sed-tools rebuild --grids NAME`.
+
+Repeated fetches:
+
 - A folder that already holds every spectrum within the bounds, with a flux
-  cube that holds every spectrum there, is used as it stands; nothing is
-  downloaded or rewritten. This is judged from the cube and the lookup table,
-  not from file times. Thus, a grid copied without its times (`cp -R`, `scp`)
-  still counts as complete.
+  cube that holds every spectrum there, is used as it stands. Nothing is
+  downloaded or rewritten. SED_Tools judges this from the cube and the lookup
+  table, not from file times, so a grid copied without its times (`cp -R`,
+  `scp`) still counts as complete.
 - A later fetch without bounds, or with wider ones, downloads the rest and
   rebuilds the lookup table, bundle and cube from every spectrum in the folder.
-- Care must be taken with separate selections fetched into one folder (e.g.
-  Teff ≤ 5800 with log g ≤ 4.2, then Teff ≥ 6200 with log g ≥ 4.3). These leave
+- Be careful with separate selections fetched into one folder (e.g.
+  Teff ≤ 5800 with log g ≤ 4.2, then Teff ≥ 6200 with log g ≥ 4.3). They leave
   points of the cube's Teff × log g × [M/H] grid without a spectrum. The flux
-  at such points is zero, and pulls interpolation near them towards zero.
-- A whole grid from NJM comes with NJM's flux cube or, for a grid split into
-  variants, with each variant's folder and cube. For a grid that `SED.fetch`
-  took from SVO, or a whole grid from MSG, build the cube with
-  `sed-tools rebuild --grids NAME`.
+  at such points is zero and pulls interpolation near them towards zero.
 
 ## Local grids
 
@@ -112,8 +98,34 @@ spectrum = sed(teff=5777, logg=0.0, metallicity=0.0)
 ```
 
 A grid that is not split is loaded by its folder name. A grid without a log g
-or [M/H] axis (bbody has neither; Husfeld has no [M/H]) accepts any value for
-the missing axis.
+or [M/H] axis (bbody has neither, and Husfeld has no [M/H]) accepts any value
+for the missing axis.
+
+In Python the preferred names are `SpectralGrid`, `SpectralGridInfo`,
+`sed.grid`, `sed.available_grids()` and `find_grids`. `Catalog`,
+`CatalogInfo` and `sed.cat` remain as aliases. Keyword arguments such as
+`catalog` and `model_root` keep their names, as does the `stellar_models/`
+folder.
+
+## Sources
+
+| Source | `--source` | What it offers |
+|---|---|---|
+| [NJM mirror](https://data.nialljmiller.com/sed_tools/) | `njm` | Grids already standardised and built, cut on the server |
+| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids, downloaded whole (no cuts) |
+| [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids) | `msg` | Rich Townsend's MSG grids, with one HDF5 file per grid from which the selection is extracted |
+| [MAST BOSZ](https://archive.stsci.edu/prepds/bosz/) | `mast` | The BOSZ library, including the BOSZ 2024 fixed-resolution and original-resolution grids |
+
+`--source all` uses every source. Without `--source`, NJM is tried first and
+then the others. When NJM does not answer, only the other sources' grids are
+offered (see [NJM mirror](njm.md)).
+
+The BOSZ 2024 fixed-resolution products (`BOSZ-2024-r500` to
+`BOSZ-2024-r50000`) are resampled spectra. SED_Tools reads their wavelengths
+from the official STScI files in the archive's `bosz2024/wavelength_grids/`
+folder, and never constructs a wavelength axis from row counts. If those files
+cannot be reached, the download fails. `BOSZ-2024-rorig` carries its
+wavelength column in each file and does not need them.
 
 ## Split grids and the all-axes cube
 
@@ -122,11 +134,11 @@ has two [alpha/M] values, Husfeld has seven helium abundances (`yhe`) and MSG
 grids may have [alpha/Fe]. A lookup column is such an ‘extra axis’ when it
 distinguishes spectra at one (Teff, log g, [M/H]) node. The columns SED_Tools
 writes to describe a file (units, source, the provenance of combined and
-ML-extended grids) never are. Furthermore, a column that varies only between
-nodes labels the spectra and splits nothing.
+ML-extended grids) never are. A column that varies only between nodes labels
+the spectra and splits nothing.
 
 SED_Tools splits a grid with extra axes into one folder per combination of
-their values, which we call a ‘variant’:
+their values, called a ‘variant’:
 
 ```text
 ~/.sed_tools/data/stellar_models/Kurucz2003all/
@@ -144,9 +156,9 @@ their values, which we call a ‘variant’:
     ...
 ```
 
-The top folder holds no `flux_cube.bin` (unless an earlier version left one;
-see below). Each variant folder is a complete grid, which MESA and `SED.local`
-read:
+The top folder holds no `flux_cube.bin`, unless an earlier version left one
+(see below). Each variant folder is a complete grid, which MESA and
+`SED.local` read:
 
 ```python
 from sed_tools.api import SED
@@ -156,11 +168,11 @@ spectrum = sed(teff=40000, logg=4.0, metallicity=0.0)
 ```
 
 Loading the top folder loads the all-axes cube, `flux_cube_nd.bin`. It takes
-each extra axis by keyword and interpolates it as it does Teff, log g and [M/H]
-(cubic Hermite); a text-valued axis is matched exactly. A missing or unknown
-keyword raises ValueError naming the axes. The file stores each node's
-spectrum in one piece. Hence, an evaluation reads only the spectra of the nodes
-around the point, which is a small part of the file even for the largest grids.
+each extra axis by keyword and interpolates it as it does Teff, log g and
+[M/H] (cubic Hermite). A text-valued axis is matched exactly, and a missing or
+unknown keyword raises ValueError naming the axes. The file stores each node's
+spectrum in one piece, so an evaluation reads only the spectra of the nodes
+around the point. Even for the largest grids, that is a small part of the file.
 
 ```python
 from sed_tools.api import SED
@@ -169,18 +181,20 @@ spectrum = SED.local("Husfeld")(40000, 4.0, 0.0, yhe=0.3)
 spectrum = SED.local("Kurucz2003all")(5777, 4.44, 0.0, alpha=0.2)
 ```
 
-MESA cannot read `flux_cube_nd.bin`; give it a variant folder instead
+MESA cannot read `flux_cube_nd.bin`, so give it a variant folder instead
 ([MESA](mesa.md)).
 
 ### Split grids from earlier versions
 
 A grid split or downloaded with SED_Tools 0.6.0 or earlier, or with a build
-from 19–24 Nov 2026, can have a `flux_cube.bin` at its top. This is either a
-copy of one variant's cube or the all-axes cube under its old name. SED_Tools
-does not move or delete that file. While it is there: (i) `SED.local` on the
-top folder refuses the grid, names its variants and says to remove or rename
-the file; (ii) `sed-tools rebuild` and a new download leave it in place; and
-(iii) MESA reads it if `stellar_atm` names the top folder.
+from 19–24 Nov 2026, can have a `flux_cube.bin` at its top. That file is
+either a copy of one variant's cube or the all-axes cube under its old name.
+SED_Tools does not move or delete it. While it is there:
+
+- `SED.local` on the top folder refuses the grid, names its variants and says
+  to remove or rename the file.
+- `sed-tools rebuild` and a new download leave it in place.
+- MESA reads it if `stellar_atm` names the top folder.
 
 To upgrade such a grid, rename (or remove) the old file, then rebuild:
 
@@ -191,16 +205,16 @@ sed-tools rebuild --grids Husfeld
 
 The rebuild writes `flux_cube_nd.bin`. A split grid that has neither file
 (i.e. one split before the all-axes cube existed) needs only the rebuild or a
-new download of the grid.
+new download.
 
 A `flux_cube_nd.bin` written by an earlier build (header version 1 or 2) is
-still read and gives the same values. However, it stores the spectra one
-wavelength at a time, so an evaluation reads much of the file: up to 190 GB for
-the largest MSG grids. The next `sed-tools rebuild --grids NAME`, download or
-`SED.fetch` of the grid rewrites it in the current layout (version 3), with the
-same values to the bit. The new file is written in full beside the old one and
-then swapped in. We note that this applies to `flux_cube_nd.bin` only; an old
-top `flux_cube.bin` stays where it is, as described above.
+still read and gives the same values. It stores the spectra one wavelength at
+a time, though, so an evaluation reads much of the file, up to 190 GB for the
+largest MSG grids. The next `sed-tools rebuild --grids NAME`, download or
+`SED.fetch` of the grid rewrites it in the current layout (version 3), with
+the same values to the bit. The new file is written in full beside the old one
+and then swapped in. This applies to `flux_cube_nd.bin` only. An old top
+`flux_cube.bin` stays where it is.
 
 ## Rebuilding
 
@@ -214,9 +228,9 @@ sed-tools rebuild --grids Husfeld --no-h5
 
 | File | What it is |
 |---|---|
-| `lookup_table.csv` | one row per spectrum: file name and parameters |
+| `lookup_table.csv` | one row per spectrum (file name and parameters) |
 | `<grid>.h5` | HDF5 bundle with every spectrum (`--no-h5` skips it) |
-| `flux_cube.bin` | binary flux cube on the Teff × log g × [M/H] grid, read by MESA, [SED_Model](https://github.com/nialljmiller/SED_Model) and `SED.local`; for a split grid, one in each variant folder |
+| `flux_cube.bin` | binary flux cube on the Teff × log g × [M/H] grid, read by MESA, [SED_Model](https://github.com/nialljmiller/SED_Model) and `SED.local`. A split grid has one in each variant folder |
 | `flux_cube_nd.bin` | the all-axes cube at the top of a split grid |
 | `variants_index.csv` | the variants of a split grid |
 
@@ -225,6 +239,9 @@ local grids and asks which of them to rebuild (`all`, or numbers and ranges
 such as `1,3-6`).
 
 ## Combining grids
+
+Typical uses are extending the Teff coverage with a hot and a cool grid and
+filling gaps in parameter space with complementary grids.
 
 ```bash
 sed-tools combine --grids bbody Husfeld --output hot_and_bb
@@ -237,30 +254,29 @@ combined = SED.combine(["bbody", "Husfeld"], output="hot_and_bb_py")
 ```
 
 The combined cube's wavelengths are the union of the grids' own, so it keeps
-the whole coverage of each grid. Each spectrum keeps its own flux. Between its
-samples, it follows the rule photometry uses (log F linear in λ between
-positive samples, F linear next to a zero or negative one; see
+each grid's whole coverage. Each spectrum keeps its own flux. Between its
+samples it follows the rule photometry uses, with log F linear in λ between
+positive samples and F linear next to a zero or negative one (see
 [Photometry](photometry.md)). Every cube stores a spectrum's zero and negative
-samples as they are. A node that no spectrum fills stays at zero.
+samples as they are, and a node that no spectrum fills stays at zero.
 
-A grid that lacks an axis the others have (bbody has no log g) is used at every
-value of that axis. A combination whose extra axes vary is split into variants,
-and the command names the variant folders to give MESA. Combining again into
-the same output folder replaces the earlier combination's spectrum copies and
-its `variants_index.csv`. However, the earlier variant folders and
-`flux_cube_nd.bin` stay beside the new grid, which is read from the new
-`variants_index.csv` (or the new `flux_cube.bin`). The output may not be one
-of the grids combined.
-
-`sed-tools combine` with no options asks which grids to combine;
-`--non-interactive` without `--grids` combines every local grid except earlier
-combined ones. Typical uses are extending the Teff coverage with a hot and a
-cool grid, and filling gaps in parameter space with complementary grids.
+- A grid that lacks an axis the others have (bbody has no log g) is used at
+  every value of that axis.
+- A combination whose extra axes vary is split into variants, and the command
+  names the variant folders to give MESA.
+- Combining again into the same output folder replaces the earlier
+  combination's spectrum copies and its `variants_index.csv`. The earlier
+  variant folders and `flux_cube_nd.bin` stay beside the new grid, which is
+  read from the new `variants_index.csv` (or the new `flux_cube.bin`).
+- The output may not be one of the grids combined.
+- `sed-tools combine` with no options asks which grids to combine. With
+  `--non-interactive` and no `--grids`, it combines every local grid except
+  earlier combined ones.
 
 ## Densifying a flux cube
 
 A cube with coarse Teff steps gives step-like colours in MESA. `sed-tools
-densify` adds Teff planes to a 3-axis `flux_cube.bin`, and writes a new cube
+densify` adds Teff planes to a 3-axis `flux_cube.bin` and writes a new cube,
 with the source's `lookup_table.csv` beside it:
 
 ```bash
@@ -276,16 +292,16 @@ stays empty there. With `--ml-model PATH`, a trained ML generator
 ([ML](ml.md)) fills the points inside its training range instead.
 
 The source cube is read through a memory map, and the new one is built one
-block of wavelengths at a time, sized to half the available RAM. Hence, cubes
-larger than memory work. The all-axes cube cannot be densified; densify a
-variant's cube instead.
+block of wavelengths at a time, sized to half the available RAM. Cubes larger
+than memory therefore work. The all-axes cube cannot be densified, so densify
+a variant's cube instead.
 
 ## Importing your own spectra
 
-`sed-tools import` copies (or, with `--move`, moves) a folder of `.txt`
-spectra into the grid folder, and runs the same cleaning, lookup table, HDF5
-bundle and flux cube steps as a download. Each file needs a header that gives
-its parameters, for example:
+`sed-tools import` copies a folder of `.txt` spectra into the grid folder, or
+moves them with `--move`. It then cleans them and builds the lookup table,
+HDF5 bundle and flux cube, as a download does. Each file needs a header that
+gives its parameters, for example:
 
 ```text
 # teff = 5750.0
@@ -324,11 +340,15 @@ sed-tools coverage --grids bbody --out bbody_coverage.png
 sed-tools coverage --grids Husfeld/Husfeld_yhe_0p10 --no-plot --filters ~/.sed_tools/data/filters/Generic/Johnson/V.dat
 ```
 
-`coverage` prints each axis's range and number of values, the number of
-spectra and of distinct nodes, and the fill fraction of the full product of
-the axes. Without `--no-plot`, it also writes a Teff–log g and 3-D scatter
-plot. `--filters` checks that the grid's wavelengths sample each band, and
-exits 1 if one is not sampled. In Python:
+`coverage` prints:
+
+- Each axis's range and number of values.
+- The number of spectra and of distinct nodes.
+- The fill fraction of the full product of the axes.
+
+Without `--no-plot`, it also writes a Teff–log g and 3-D scatter plot.
+`--filters` checks that the grid's wavelengths sample each band, and exits 1
+if one is not sampled. In Python:
 
 ```python
 from sed_tools.api import SED
