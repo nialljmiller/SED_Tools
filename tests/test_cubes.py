@@ -1916,7 +1916,7 @@ def photometry_gives_st_magnitudes_and_refuses_another_system(t):
 
 @row
 def photometry_table_gives_each_star_the_magnitudes_photometry_gives_it(t):
-    # Nill, 11 Nov 2026 (P1): one call for a table of stars, for pipelines and the MCP server.
+    # Nill, 11 Nov 2026 (P1): one call for a table of stars, for pipelines.
     from sed_tools import photometry_table
 
     _evaluated(t)

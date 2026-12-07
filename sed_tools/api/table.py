@@ -1,4 +1,4 @@
-"""photometry_table: synthetic magnitudes for a table of stars in one call, for pipelines and for the MCP server."""
+"""photometry_table: synthetic magnitudes for a table of stars in one call, for pipelines."""
 
 from __future__ import annotations
 
