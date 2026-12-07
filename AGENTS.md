@@ -17,8 +17,8 @@ These are the places to start:
   each task, and the conventions that must not be re-derived;
 - [`docs/pipelines.md`](docs/pipelines.md): table photometry, `--json` output
   and exit codes, for scripts and pipelines;
-- [`docs/ai-assistants.md`](docs/ai-assistants.md): the MCP server
-  (`pip install "sed-tools[mcp]"`), the skill and these files;
+- [`docs/ai-assistants.md`](docs/ai-assistants.md): the skill and these
+  files;
 - [`docs/llms.txt`](docs/llms.txt): an index of the documentation.
 
 ## Changing SED_Tools
@@ -55,7 +55,7 @@ coverage run -m pytest tests/ && coverage combine && coverage report -m --skip-c
 
 - **No new required dependencies.** The standard library comes first. A
   third-party package goes in an optional extra (`[full]`, `[extinction]`,
-  `[ml-tune]`, `[mcp]`) and is imported where it is used.
+  `[ml-tune]`) and is imported where it is used.
 - **One generic rule, never a special case.** No code path, exception or
   fetch for one named instrument, grid or source. A bug is fixed at its root
   cause, for the whole class of cases, with a suite row that guards it.

@@ -1,6 +1,6 @@
 ---
 name: sed-tools
-description: Computes synthetic photometry (AB, ST and Vega magnitudes and colours) of model stars with the SED_Tools Python package, its sed-tools command or its sed-tools-mcp server; fetches and searches filter transmission curves (passbands of Gaia, 2MASS, Johnson, SDSS, HST, JWST, LSST and any SVO filter), interpolates stellar model spectra (SEDs) in atmosphere grids (Kurucz, BT-Settl, BOSZ, TLUSTY, Coelho, MSG and others) at a given Teff, log g and [M/H], gives filter zero points and properties, and writes the inlist lines for MESA's colors module. Use whenever a task needs synthetic magnitudes or colours, filter curves, stellar spectra or SEDs, photometric zero points, photon- or energy-counting detector weighting, or MESA colors data, instead of writing integration, unit-conversion or zero-point code.
+description: Computes synthetic photometry (AB, ST and Vega magnitudes and colours) of model stars with the SED_Tools Python package or its sed-tools command; fetches and searches filter transmission curves (passbands of Gaia, 2MASS, Johnson, SDSS, HST, JWST, LSST and any SVO filter), interpolates stellar model spectra (SEDs) in atmosphere grids (Kurucz, BT-Settl, BOSZ, TLUSTY, Coelho, MSG and others) at a given Teff, log g and [M/H], gives filter zero points and properties, and writes the inlist lines for MESA's colors module. Use whenever a task needs synthetic magnitudes or colours, filter curves, stellar spectra or SEDs, photometric zero points, photon- or energy-counting detector weighting, or MESA colors data, instead of writing integration, unit-conversion or zero-point code.
 ---
 
 # SED_Tools
@@ -44,7 +44,7 @@ Each line names what SED_Tools already does. Call it; do not write it.
 ## Setting up
 
 ```bash
-pip install sed-tools                 # Python >= 3.10; add [mcp] for the MCP server
+pip install sed-tools                 # Python >= 3.10
 sed-tools filters GAIA/GAIA           # a filter set
 sed-tools filters Generic/Johnson
 sed-tools vega                        # the Vega spectrum
@@ -60,7 +60,7 @@ test: `bbody` and `Husfeld`.
 
 | Task | Python | Command line |
 |---|---|---|
-| Magnitudes for a table of stars | `sed_tools.photometry_table(stars, grid, filters, systems)`; MCP `sed-tools:synthetic_photometry` | `sed-tools photometry stars.csv --grid G --filters F ... --system AB Vega [--json]` |
+| Magnitudes for a table of stars | `sed_tools.photometry_table(stars, grid, filters, systems)` | `sed-tools photometry stars.csv --grid G --filters F ... --system AB Vega [--json]` |
 | Magnitudes of one spectrum | `SED.local(grid)(teff, logg, metallicity).photometry(*filters, system=...)` | |
 | A model spectrum | `SED.local(grid)(teff, logg, metallicity)`: `.wavelength`, `.flux`, `.save(path)` | |
 | Find a band | `Filters.search(wavelength=..., facility=..., pivot=(lo, hi))` | `sed-tools filters-inventory --json` |
@@ -68,7 +68,7 @@ test: `bbody` and `Husfeld`.
 | A set's contents and provenance | `Filters.available(...)`, `Filters.info(...)` | `sed-tools filters-info GAIA/GAIA --json` |
 | Zero points, pivot, FWHM | `Filters.properties("2MASS", "2MASS")["bands"]["Ks"]` | |
 | List grids | `SED.query(include_remote=False)` (installed), `SED.query()` (every source) | `sed-tools grids` (a picker, in a terminal) |
-| Download a grid | `SED.fetch(name, teff_min=..., ...)`; MCP `sed-tools:fetch_grid` | `sed-tools grids --grids NAME --teff LO HI` |
+| Download a grid | `SED.fetch(name, teff_min=..., ...)` | `sed-tools grids --grids NAME --teff LO HI` |
 | MESA `&colors` lines | `sed_tools.mesa_inlist_lines(path)` | `sed-tools mesa-path PATH [--json]` |
 | Citations for the data | `Filters.cite("GAIA/GAIA")` | |
 
@@ -108,26 +108,6 @@ loaded whole, with the extra axis as a keyword or column
 (`SED.local("Kurucz2003all")(5777, 4.44, 0.0, alpha=0.2)`), or as one variant
 folder (`"Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"`).
 MESA reads one variant; `mesa-path` prints one line per variant.
-
-## MCP tools
-
-Where the `sed-tools-mcp` server is connected (registered under the name
-`sed-tools`), its tools do the same work and return JSON with the units
-stated. Prefer them to running Python when they are available:
-
-- `sed-tools:search_filters`: find bands by name, wavelength, pivot, FWHM or
-  detector type, with their properties;
-- `sed-tools:fetch_filter_set`: install a set (facility and instrument from
-  the search);
-- `sed-tools:list_grids`: installed (`source="local"`) or downloadable grids,
-  and their parameter ranges;
-- `sed-tools:fetch_grid`: download and install a grid by name, cut to the
-  Teff, log g and [M/H] ranges the task needs (a whole grid can be several
-  GB); it reports the size;
-- `sed-tools:synthetic_photometry`: `photometry_table` for a list of stars;
-- `sed-tools:get_spectrum`: an interpolated spectrum, optionally cut to a
-  wavelength range;
-- `sed-tools:mesa_inlist`: the `&colors` lines for a grid or filter set.
 
 ## Command line in scripts
 

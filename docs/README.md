@@ -16,7 +16,7 @@ command line (`sed-tools`) and the Python API.
 | [Machine learning](ml.md) | The SED completer and generator |
 | [Command line](cli.md) | Every `sed-tools` command, the menu, exit codes, environment variables |
 | [Pipelines](pipelines.md) | A table of stars to a table of magnitudes: `photometry_table`, `sed-tools photometry`, `--json`, exit codes |
-| [AI assistants](ai-assistants.md) | The MCP server `sed-tools-mcp`, the Claude skill, `AGENTS.md`, `CLAUDE.md` and `llms.txt` |
+| [AI assistants](ai-assistants.md) | The Claude skill, `AGENTS.md`, `CLAUDE.md` and `llms.txt` |
 | [Python API](python-api.md) | `SED`, `SpectralGrid`, `Spectrum`, `Filters`, examples, the command-to-API table |
 | [NJM mirror](njm.md) | What the mirror serves, its catalogue and cache, working without it, the builders |
 | [Developing](developing.md) | Tests, golden tests, these pages, releases |

@@ -147,8 +147,3 @@ sed-tools config --json
 In Python, the same data come from the calls in the
 [Python API](python-api.md) table (`Filters.fetch_vega()`,
 `sed_tools.mesa_inlist_lines(path)`, `SED.coverage(name)`).
-
-## From an AI assistant
-
-The MCP server's `synthetic_photometry` tool calls `photometry_table`, so an
-assistant gets the same numbers ([AI assistants](ai-assistants.md)).

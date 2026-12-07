@@ -1008,8 +1008,8 @@ Documentation
   (needs ``nbclient`` and ``ipykernel``, which are not dependencies).
 - Two pages: ``pipelines`` ("Synthetic photometry in pipelines":
   ``photometry_table``, ``sed-tools photometry``, ``--json`` and exit codes)
-  and ``ai-assistants`` ("Using SED_Tools with AI assistants": the MCP
-  server, the skill and the files above), with the notebook
+  and ``ai-assistants`` ("Using SED_Tools with AI assistants": the skill
+  and the files above), with the notebook
   ``08_pipeline_photometry`` (a table of stars to magnitudes, checked against
   the spectrum-by-spectrum route, NJM's offsets and the command line).
 - The README opens with one sentence on what SED_Tools is for: stellar
