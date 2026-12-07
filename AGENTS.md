@@ -34,7 +34,7 @@ plain Markdown under `docs/`; the changelog is `docs/source/changelog.rst`.
 ### Setting up and testing
 
 ```bash
-pip install -e ".[full,mcp]" "pytest>=9" coverage
+pip install -e ".[full]" "pytest>=9" coverage
 python -m pytest tests/
 coverage run -m pytest tests/ && coverage combine && coverage report -m --skip-covered
 ```
