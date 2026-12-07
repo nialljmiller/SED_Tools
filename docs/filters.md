@@ -289,7 +289,8 @@ By default, `filters-detector`:
 
 An existing type is replaced only by a resolution of equal or higher
 precedence, so SVO's label never overrides an `original` or `inferred` type.
-The run lists such a file as kept, with the SVO answer and the reason
+A file whose type is not replaced is listed as kept, with the SVO answer and
+the reason
 (`kept photon [original]: original outranks svo; svo gives energy (Generic/Bessell.B)`).
 The returned rows carry `kept`, `resolved_type` and `resolved_source`.
 
@@ -331,9 +332,10 @@ starts from the unconverted numbers.
 
 Both update the `info.json` and `properties.json` beside the curves for the
 edited bands. A conversion changes only their detector fields. A correction
-recomputes every property as NJM does, with NJM's Vega and Sun spectra, which
-are cached. If NJM cannot be reached and they are not cached, the Vega- and
-Sun-based values are left unknown and the reason is printed. Both take
+recomputes every property as NJM does, with NJM's Vega and Sun spectra
+(cached after the first fetch). If NJM cannot be reached and they are not
+cached, the Vega- and Sun-based values are left unknown and the reason is
+printed. Both take
 `filter_root=`, as the other `Filters` methods do. The interactive menu
 reports the detector type of each downloaded set and each new product, and
 asks whether to correct or convert it (default no).
@@ -413,10 +415,11 @@ Published curves remain the default, and photometry lookups by name skip
 
 ### Atmospheres
 
-For an atmosphere, only the airmass and PWV are yours to choose. Each site
-folder `atmospheres/<site>/` has a `manifest.json` that records the site's
-kind and observing conditions, the model with its version and parameters, the
-citation and any usage terms. `Filters.atmospheres()` lists them.
+The location is always the instrument's own, so only the airmass and PWV are
+yours to choose. Each site folder `atmospheres/<site>/` has a `manifest.json`
+that records the site's kind and observing conditions, the model with its
+version and parameters, the citation and any usage terms.
+`Filters.atmospheres()` lists them.
 
 - Team sites (`kind: team`) hold the standard atmosphere an instrument team
   published, kept as published (wavelengths converted to Å) unless the entry
