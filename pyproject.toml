@@ -33,7 +33,7 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "h5py>=3.10",
     "astropy>=6.1",
-    "matplotlib>=3.7",
+    "matplotlib>=3.10.9",
     "tomli>=2.0; python_version < '3.11'",
 ]
 
