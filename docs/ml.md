@@ -16,11 +16,13 @@ under `~/.sed_tools/data/stellar_models/models/`.
 
 ## The completer
 
-The completer is trained on a grid with complete wavelength coverage. A
-blackbody at each spectrum's Teff is taken as the baseline, and the network
-learns the corrections to it. Masked training handles grids with different
-wavelength sampling. Beyond the input spectrum's range, the prediction is
-blended into the blackbody towards the ends of the requested range.
+The completer is trained on a grid with complete wavelength coverage. Each
+training example is a random window cut from one of the grid's spectra, and
+the network learns to predict the whole spectrum (as normalised log flux) from
+that window. The loss counts only valid points outside the window, so grids
+with different wavelength sampling can be used. When a spectrum is extended,
+the prediction fades into a blackbody at the star's Teff over about half a
+decade in wavelength beyond the end of the data.
 
 To try it, download an optical-only part of Kurucz2003all into another
 folder, train the completer on the full-range variant and then extend the

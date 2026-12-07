@@ -69,7 +69,8 @@ spectrum = nd(5777, 4.44, 0.0, alpha=0.2)
 `local(catalog, model_root=None, filter_root=None, fill_gaps=True)` needs the
 grid's flux cube. With `fill_gaps=True` a value outside the grid is clamped to
 its edge, and with `False` it raises ValueError. Interpolation is cubic Hermite
-in every axis.
+in every numeric axis, and a text axis (such as a variant label) is matched
+exactly.
 
 The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
 `metallicity` and `photometry(*filters, system="AB", vega_spectrum=None)`
@@ -156,21 +157,22 @@ print(info.covers(teff=5777, logg=4.44), info.covers_range(teff_min=5000, teff_m
 
 ## `Filters`: filter sets
 
-All methods are class methods, and take `filter_root=` to use a folder other
-than `~/.sed_tools/data/filters`.
+All methods are class methods. Every method except `query` and
+`tag_detector_types` takes `filter_root=` to use a folder other than
+`~/.sed_tools/data/filters`. Arguments after `*` must be given by name.
 
 | Method | What it does |
 |---|---|
 | `query(facility=None, include_local=True, include_remote=True)` | Installed and remote filter sets |
-| `fetch(facility, instrument, components=None, bands=None, atmosphere=None, detector_type=None, ...)` | Install a set or compose a product, and return its folder |
-| `available(facility, instrument, include_remote=True)` | What the set provides (components, recipes per band and missing files) |
-| `inventory(facility=None, include_remote=True)` | Every SVO, NJM, local and registered instrument, and the discovery errors |
-| `atmospheres(include_remote=True)` | The atmosphere sites and their conditions |
-| `compose(instrument, components, atmosphere=None, bands=None, detector_type=None, ...)` | Compose components of an installed set |
+| `fetch(facility, instrument, filter_root=None, components=None, atmosphere=None, *, bands=None, detector_type=None, ...)` | Install a set or compose a product, and return its folder |
+| `available(facility, instrument, filter_root=None, *, include_remote=True)` | What the set provides (components, recipes per band and missing files) |
+| `inventory(*, facility=None, include_remote=True)` | Every SVO, NJM, local and registered instrument, and the discovery errors |
+| `atmospheres(filter_root=None, *, include_remote=True)` | The atmosphere sites and their conditions |
+| `compose(instrument, components, *, atmosphere=None, bands=None, detector_type=None, ...)` | Compose components of an installed set |
 | `combine(output, *inputs, facility=None, instrument=None, on_conflict="rename")` | Combine sets into one MESA instrument folder |
-| `tag_detector_types(path=None, force=False, dry_run=False)` | Tag `DetectorType` in place |
-| `correct_detector_type(path, detector_type, bands=None)` | Relabel curves |
-| `convert_detector_type(path, detector_type, bands=None)` | Relabel and convert curves |
+| `tag_detector_types(path=None, *, force=False, dry_run=False)` | Tag `DetectorType` in place |
+| `correct_detector_type(path, detector_type, *, bands=None)` | Relabel curves |
+| `convert_detector_type(path, detector_type, *, bands=None)` | Relabel and convert curves |
 | `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set |
 | `search(...)`, `cite(...)`, `citations(...)`, `plot(...)` | Search the catalogue, cite and plot |
 | `fetch_vega()` | Download NJM's Vega spectrum and return its path |

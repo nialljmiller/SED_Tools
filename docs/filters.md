@@ -427,7 +427,8 @@ version and parameters, the citation and any usage terms.
   `ComponentsSource=derived`.
 - Derived sites (`kind: derived`) are grids SED_Tools computes with the
   [ESO SkyCalc](https://www.eso.org/observing/etc/skycalc/) sky model
-  (`lasilla`, `paranal`, `armazones`, `highanddry`). These are fetched at
+  (`paranal` and `lasilla`; the builder also makes `armazones` and `highanddry`
+  when they are given to its `--sites`). These are fetched at
   R = 200000 and bin-averaged to R = 20000, so that unresolved lines are
   integrated correctly. SkyCalc models Cerro Paranal, so it is used only for
   ESO facilities there and at La Silla.
