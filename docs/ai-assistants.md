@@ -1,33 +1,34 @@
 # Using SED_Tools with AI assistants
 
-AI assistants (Claude, ChatGPT, Codex, Copilot, Cursor and others) are often
-asked for synthetic magnitudes, a filter curve or a model spectrum. Left to
-themselves, they write the integral, the unit conversions and the zero points
-again, and these hand-written versions differ from the published ones in ways
-that are hard to see: the wrong detector weighting alone shifts Gaia G by
-about 0.035 mag ([Filters](filters.md)). SED_Tools gives assistants two
-ways to use its own, tested, code instead:
+This page shows how to make AI assistants (Claude, ChatGPT, Codex, Copilot,
+Cursor and others) use SED_Tools' own tested code when asked for synthetic
+magnitudes, a filter curve or a model spectrum. Left to themselves, they write
+the integral, the unit conversions and the zero points again, and their
+versions differ from the published ones in ways that are hard to see. The
+wrong detector weighting alone shifts Gaia G by about 0.035 mag
+([Filters](filters.md)).
 
-1. **The skill**, `skills/sed-tools/SKILL.md`: instructions that tell Claude
-   when to reach for SED_Tools and which call answers which task;
-2. **The files** `AGENTS.md`, `CLAUDE.md` and `docs/llms.txt`: what a coding
-   agent reads in this repository, and an index of these pages.
+The SED_Tools ‘skill’ tells Claude when to reach for SED_Tools and which call
+answers which task, and for Claude Code it is one folder copied into
+`~/.claude/skills/` (below). Coding agents read `AGENTS.md` and `CLAUDE.md` in
+this repository, and `docs/llms.txt` indexes these pages.
 
 ## The skill
 
-A skill is a folder with a `SKILL.md` file: a name and a description, which
-Claude reads at the start of every conversation, and instructions, which it
-reads only when a task matches the description
+A skill is a folder with a `SKILL.md` file. The file holds a name and a
+description, which Claude reads at the start of every conversation, and
+instructions, which it reads only when a task matches the description
 ([Anthropic's documentation](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)).
-The SED_Tools skill is in this repository at
+
+The SED_Tools skill is at
 [`skills/sed-tools/SKILL.md`](https://github.com/nialljmiller/SED_Tools/blob/main/skills/sed-tools/SKILL.md).
 Its description makes Claude use SED_Tools whenever a task needs synthetic
-photometry, filter curves, stellar spectra or MESA colours, and its
-instructions list the call for each task and the conventions (units, zero
-points, detector weighting, surface flux) that must not be re-derived.
+photometry, filter curves, stellar spectra or MESA colours. Its instructions
+list the call for each task and the conventions that must not be re-derived
+(units, zero points, detector weighting and surface flux).
 
 Claude Code finds skills only in `~/.claude/skills/` (every project) and in a
-project's `.claude/skills/`. Hence, the folder is copied there from a clone:
+project's `.claude/skills/`. Copy the folder there from a clone:
 
 ```bash
 git clone https://github.com/nialljmiller/SED_Tools.git
@@ -35,16 +36,16 @@ mkdir -p ~/.claude/skills
 cp -r SED_Tools/skills/sed-tools ~/.claude/skills/
 ```
 
-For claude.ai, the folder is zipped and the zip file uploaded in claude.ai's
-settings, where custom skills are added (code execution must be enabled):
+For claude.ai, zip the folder and upload the zip file in claude.ai's
+settings, where custom skills are added. Code execution must be enabled.
 
 ```bash
 cd SED_Tools/skills && zip -r sed-tools.zip sed-tools
 ```
 
-The skill tells Claude to install and run SED_Tools. It therefore helps only
-where Claude can install a Python package and reach the data: in Claude Code
-on your own machine, and in claude.ai where the code-execution sandbox has
+The skill tells Claude to install and run SED_Tools, so it only helps where
+Claude can install a Python package and reach the data. That is Claude Code
+on your own machine, and claude.ai where the code-execution sandbox has
 network access. Through the Claude API, skills run in a container without
 network access or package installation, where SED_Tools cannot be installed.
 
@@ -52,7 +53,7 @@ network access or package installation, where SED_Tools cannot be installed.
 
 | File | For | What it holds |
 |---|---|---|
-| [`AGENTS.md`](https://github.com/nialljmiller/SED_Tools/blob/main/AGENTS.md) | Coding agents working in this repository (Codex, Cursor, Copilot and others read it) | Where to start when using SED_Tools; the layout, tests and rules for changing it |
+| [`AGENTS.md`](https://github.com/nialljmiller/SED_Tools/blob/main/AGENTS.md) | Coding agents working in this repository (Codex, Cursor, Copilot and others read it) | Where to start when using SED_Tools, and the layout, tests and rules for changing it |
 | [`CLAUDE.md`](https://github.com/nialljmiller/SED_Tools/blob/main/CLAUDE.md) | Claude Code in this repository | `AGENTS.md`, imported, and where the skill is |
 | [`docs/llms.txt`](https://github.com/nialljmiller/SED_Tools/blob/main/docs/llms.txt) | Any assistant reading the documentation | An index of these pages in the [llms.txt](https://llmstxt.org) format, with links to their Markdown |
 

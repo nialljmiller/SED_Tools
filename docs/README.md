@@ -1,9 +1,9 @@
 # SED_Tools documentation
 
 SED_Tools downloads stellar spectral grids and photometric filter curves,
-converts them to one set of units and writes the files that
-MESA's `colors` module and SED_Model read. These pages describe both the
-command line (`sed-tools`) and the Python API.
+converts them to one set of units and writes the files that MESA's `colors`
+module and SED_Model read. These pages cover the command line (`sed-tools`) and the
+Python API. New users should start with the [Quick start](quickstart.md).
 
 | Page | Contents |
 |---|---|
@@ -22,9 +22,8 @@ command line (`sed-tools`) and the Python API.
 | [Developing](developing.md) | Tests, golden tests, these pages, releases |
 | [Citing](citing.md) | SED_Tools, the data providers, `Filters.cite` |
 
-The changes made in each release are recorded in the
-[changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst),
-and worked examples are given in the
-[notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks).
-Throughout these pages, `~/.sed_tools/data` stands for the data directory
-(`sed-tools config` shows yours).
+The [changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst)
+lists each release's changes, and the
+[notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks)
+hold worked examples. Throughout these pages, `~/.sed_tools/data` stands for
+the data directory shown by `sed-tools config`.
