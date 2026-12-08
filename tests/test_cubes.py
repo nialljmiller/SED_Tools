@@ -21,9 +21,9 @@ import warnings
 import numpy as np
 import pytest
 
-from sed_tools import _constants
+from sed_tools import _constants, cli
 from sed_tools.api import _build_flux_cube, _flux_cube_shortfall
-from sed_tools.cube import fileio, mesa_export, tool
+from sed_tools.cube import fileio, mesa_export, tool, variants
 from sed_tools.cube.build import resample_to_grid, spectra_not_in_cube
 from sed_tools.cube.collision import CollisionConfig, copy_global_config_to_model, load_config, match_filter_value
 from sed_tools.cube.densify import densify_grid
@@ -35,7 +35,7 @@ from sed_tools.grids.clean import clean_model_dir
 from sed_tools.grids.lookup import regenerate_lookup_table
 from sed_tools.photometry import PC_TO_M, RSUN_TO_M
 
-from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, scenarios, wide_lines,
+from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, run_cli, scenarios, wide_lines,
                      write_flux_cube, write_lookup)
 
 SCENARIOS, row = scenarios()
@@ -389,11 +389,46 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
 
 
 @row
-def non_interactive_split_over_threshold_raises(t):
+def a_split_grid_keeps_the_users_own_links_and_sub_folders_and_refuses_only_names_that_escape(t):
+    # The rule for names from a listing (njm_mirror.inside, R9 S1) is about the name as written: where a user's own
+    # link leads, or a sub-folder in a user's own lookup table, is the user's choice and keeps working.
+    model = _build(_two_variant_grid(t.tmp / "models" / "Grid"))
+    moved = (model / "Grid_alpha_0p40").rename(t.tmp / "another_disk")  # a variant moved away and linked back
+    (model / "Grid_alpha_0p40").symlink_to(moved)
+    assert SED(model_root=t.tmp / "models").available_grids() == ["Grid/Grid_alpha_0p00", "Grid/Grid_alpha_0p40"]
+    assert fileio.read_header(variants.write_all_axes_cube(str(model))).all_axes
+
+    nested = t.tmp / "Nested"  # spectra in a sub-folder of the grid, named so in its lookup table
+    rows = [(f"sub/{name}", teff, 4.0, 0.0, alpha) for alpha in ("0.0", "0.4") for name, teff in
+            ((f"a{alpha}.txt", 5000.0), (f"b{alpha}.txt", 6000.0))]
+    (nested / "sub").mkdir(parents=True)
+    _build(_write_grid(nested, rows, (*COLUMNS, "alpha")))
+    link = nested / "Nested_alpha_0p40" / "sub" / "a0.4.txt"
+    assert link.is_symlink() and link.resolve() == (nested / "sub" / "a0.4.txt").resolve()
+    assert "Could not link" not in t.caplog.text
+
+    for name in ("../a.txt", "sub/../../a.txt", str(t.tmp / "a.txt")):  # a name that escapes is still refused
+        with pytest.raises(ValueError, match=re.escape(f"lookup_table.csv lists {name!r}")):
+            variants._link_spectra(str(model / "Grid_alpha_0p00"), ["a0.txt", name])
+    (model / "variants_index.csv").write_text("variant_name,alpha,n_spectra,path\nv,0.0,1,../another_disk\n")
+    with pytest.raises(ValueError, match="variants_index.csv lists '../another_disk'"):
+        SED(model_root=t.tmp / "models").available_grids()
+
+
+@row
+def a_split_over_the_threshold_without_a_terminal_exits_2_and_builds_nothing(t):
+    # R5 4.7 (8 Dec 2026): the question raised RuntimeError without a terminal, so the command exited 1 where
+    # docs/cli.md gives 2 for a question nobody can answer. It is asked like any other question now.
     model = _two_variant_grid(t.tmp / "Grid")
     t.mp.setattr(pcf, "SPLIT_THRESHOLD", 1)
     t.mp.setattr("sys.stdin", io.StringIO())
-    with pytest.raises(RuntimeError, match="exceed the auto-split threshold"):
+    t.mp.setitem(cli._COMMANDS, "rebuild", lambda args, parser: _build(model))
+    assert run_cli(t.mp, "rebuild") == 2
+    err = t.capsys.readouterr().err
+    assert "sed-tools rebuild: error: it asked a question with no terminal attached" in err
+    assert "2 extra-axis combinations exceed the auto-split threshold (1); no flux cube was built" in err
+    assert 'set strategy = "filter" or "mean" under [on_collision] in mesa_config.toml' in err
+    with pytest.raises(EOFError, match="exceed the auto-split threshold"):  # from Python, with stdin at its end
         _build(model)
     assert not list(model.glob("Grid_*"))
 

@@ -9,11 +9,12 @@ import logging
 import os
 import re
 import shutil
-import sys
+import sys  # noqa: F401  (kept: older code star-imports this module)
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
 
+from ..njm_mirror import inside
 from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
                             write_lookup_csv)
 from .collision import _value
@@ -130,10 +131,14 @@ def _print_split_announcement(groups: Dict, extra_cols: List[str], names: Dict[T
 
 
 def _variant_rows(variants_index) -> Tuple[List[str], List[Dict[str, str]]]:
-    """The columns of ``variants_index.csv`` and its rows, {column: value}."""
+    """The columns of ``variants_index.csv`` and its rows, {column: value}. ValueError for a row whose ``path`` is
+    absolute or has a ``..`` (njm_mirror.inside): NJM serves this file too. A folder that is a link is the user's."""
     with open(variants_index, newline="", encoding="utf-8") as fh:
         fields = [name.lstrip("#").strip() for name in fh.readline().strip().split(",")]
-        return fields, list(csv.DictReader(fh, fieldnames=fields))
+        rows = list(csv.DictReader(fh, fieldnames=fields))
+    for row in rows:
+        inside(os.path.dirname(variants_index), row["path"], str(variants_index), nested=True)
+    return fields, rows
 
 
 def _variant_paths(variants_index) -> List[str]:
@@ -233,15 +238,21 @@ def _end_split(folder: str) -> None:
 
 
 def _link_spectra(subdir: str, file_names: List[str]) -> None:
-    """Symlink a variant's spectra from the parent so the subgrid can be rebuilt on its own."""
+    """Symlink a variant's spectra from the parent so the subgrid can be rebuilt on its own. ``file_names`` are those
+    the variant's lookup_table.csv lists, a name in a sub-folder (``a/b.txt``) linked in that sub-folder; ValueError,
+    before any link is made, for a name that is absolute or has a ``..`` (njm_mirror.inside), whose link would be
+    made, or would point, outside the grid."""
     n_linked = 0
     failures: List[str] = []
+    for fname in file_names:
+        inside(subdir, fname, os.path.join(subdir, "lookup_table.csv"), nested=True)
     for fname in file_names:
         dst = os.path.join(subdir, fname)
         if os.path.lexists(dst):
             continue
         try:
-            os.symlink(os.path.join("..", fname), dst)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            os.symlink(os.path.relpath(os.path.join(subdir, os.pardir, fname), os.path.dirname(dst)), dst)
             n_linked += 1
         except OSError as exc:
             failures.append(f"{fname}: {exc}")
@@ -292,18 +303,21 @@ def _print_summary(output_file, teff_vals, logg_vals, meta_vals):
 # --- The strategies ---
 
 def _confirm_large_split(model_dir: str, n_groups: int, threshold: int) -> bool:
-    """Ask before splitting more than *threshold* variants; True to go ahead."""
-    if not sys.stdin.isatty():
-        raise RuntimeError(
-            f"{model_dir}: {n_groups} extra-axis combinations exceed the auto-split "
-            f"threshold ({threshold}); no flux cube was built. Run interactively "
-            "to confirm the split, or set strategy = \"filter\" or \"mean\" under "
-            "[on_collision] in mesa_config.toml."
-        )
+    """Ask before splitting more than *threshold* variants; True to go ahead. With nobody to answer, the EOFError
+    input() raises (the command's NoAnswer, so it exits 2 as for any question) says what was asked and how to choose
+    without the question."""
     print("\nOptions:")
     print(f"  s) Split all {n_groups} combinations into subgrid directories")
     print("  a) Abort — no flux cube built")
-    return input("  Choice [s/a]: ").strip().lower() == "s"
+    try:
+        return input("  Choice [s/a]: ").strip().lower() == "s"
+    except EOFError as exc:
+        raise type(exc)(
+            f"it asked a question with no terminal attached to answer it: {model_dir}: {n_groups} extra-axis "
+            f"combinations exceed the auto-split threshold ({threshold}); no flux cube was built. Run it in a "
+            "terminal to confirm the split, or set strategy = \"filter\" or \"mean\" under [on_collision] in "
+            "mesa_config.toml."
+        ) from exc
 
 
 def _split_into_subgrids(model_dir: str, groups: Dict, extra_cols: List[str], lookup: Dict[str, List], file_col: str,

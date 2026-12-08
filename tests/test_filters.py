@@ -3313,6 +3313,41 @@ def an_error_answer_to_one_catalogue_is_not_an_outage_for_the_next(t):
         FilterCatalogue(t.tmp / "filters", mirror=mirror(lambda url, **kwargs: Resp('{"generated": "x"}'))).index()
 
 
+@row
+def njm_refuses_a_listed_curve_name_that_would_be_saved_outside_the_set(t):
+    # R9 S1 (8 Dec 2026): a curve name from NJM's index or listing of a set was joined onto the set's folder
+    # unchecked. The rule of the grid client (njm_mirror.inside), before the folder is made or a curve fetched.
+    page = '<a href="/sed_tools/filters/Fac/">Parent Directory</a><a href="g.dat">g.dat</a><a href="x/../../../out.dat">o</a>'
+    cases = {"index_dotdot": ({"filters/Fac/Cam/Cam": "g.dat\n../../out.dat\n"}, None, "../../out.dat"),
+             "index_absolute": ({"filters/Fac/Cam/Cam": "g.dat\n{out}\n"}, None, "{out}"),
+             "index_nested": ({"filters/Fac/Cam/Cam": "g.dat\nsub/g.dat\n"}, None, "sub/g.dat"),
+             "listing": ({"filters/Fac/Cam/": page}, None, "x/../../../out.dat"),
+             "asked_for": ({"filters/Fac/Cam/Cam": "g.dat\n"}, ["../../out"], "../../out.dat")}
+    for case, (files, asked, entry) in cases.items():
+        root = t.tmp / case / "filters"
+        out = root / "out.dat"
+        files = {key: text.format(out=out) for key, text in files.items()}
+        entry = entry.format(out=out)
+        grabber = njm_filters(t, root, {**files, "filters/Fac/Cam/g.dat": MIRROR_CURVE,
+                                        "filters/Fac/Cam/out.dat": MIRROR_CURVE})
+        with pytest.raises(ValueError) as err:
+            grabber.download_filters("Fac", "Cam", asked)
+        assert repr(entry) in str(err.value) and "Fac/Cam" in str(err.value), case
+        assert not out.exists() and not (root / "Fac").exists(), case
+        assert not any(call.endswith(".dat") for call in grabber.session.calls), case
+    # The facility, the instrument and an atmosphere site are names from NJM's lists, and folders' names here.
+    grabber = njm_filters(t, t.tmp / "names" / "filters", {})
+    for facility, instrument in (("../Fac", "Cam"), ("Fac", "../../Cam"), ("Fac", "a/Cam"), (str(t.tmp / "Fac"), "Cam")):
+        for call in (grabber.download_filters, grabber.download_components, grabber.download_catalogue_files):
+            with pytest.raises(ValueError, match="NJM's list of filter sets .* is not the name of a file or folder inside"):
+                call(facility, instrument)
+    for site, filename in (("../paranal", None), ("paranal", "../grid.dat"), ("paranal", str(t.tmp / "grid.dat"))):
+        with pytest.raises(ValueError, match="NJM's (list of atmosphere sites|atmosphere manifest of paranal)"):
+            grabber.download_atmosphere(str(t.tmp / "names" / "atmospheres"), site, filename)
+    assert grabber.session.calls == [] and sorted(p.name for p in (t.tmp / "names").iterdir()) == ["filters"]
+    assert list((t.tmp / "names" / "filters").iterdir()) == []
+
+
 # Installed curves are checked against NJM only when there is a reason
 @row
 def a_retry_after_a_partial_download_fetches_only_what_is_missing(t):

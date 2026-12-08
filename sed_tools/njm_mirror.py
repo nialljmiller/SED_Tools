@@ -5,9 +5,9 @@ leaves NJM alone for ``NJM_PAUSE`` seconds.
 """
 
 import logging
-import os
+import os  # noqa: F401  (kept: older code star-imports this module)
 import threading
-from pathlib import Path
+from pathlib import Path, PurePath
 from time import monotonic
 from typing import Dict, Optional, Union
 
@@ -44,13 +44,35 @@ def _body(response) -> bytes:
 
 
 def _write_atomic(path: Path, data) -> None:
-    """Write ``data`` (bytes, or text as UTF-8) whole, through a ``.<name>.part`` file: never a partial file."""
-    tmp = path.with_name(f".{path.name}.part")
-    if isinstance(data, bytes):
-        tmp.write_bytes(data)
-    else:
-        tmp.write_text(data, encoding="utf-8")
-    os.replace(tmp, path)
+    """Write ``data`` (bytes, or text as UTF-8) whole, through a part file of its own (grids.spectrum_io's
+    write_atomically): never a partial file."""
+    from .grids.spectrum_io import write_atomically  # at call time: the grid clients import this module
+
+    def write(part: str) -> None:
+        if isinstance(data, bytes):
+            Path(part).write_bytes(data)
+        else:
+            Path(part).write_text(data, encoding="utf-8")
+    write_atomically(path, write)
+
+
+def inside(folder: "Union[str, Path]", name: str, listing: str, *, nested: bool = False) -> Path:
+    """Where ``name`` goes in ``folder``: ``folder/name``. ``name`` is a file or folder name read from ``listing`` (an
+    index, a table or a directory listing: NJM's, or one read back from disk), so it is not trusted to stay there.
+
+    ValueError naming the entry and the listing for a name that escapes ``folder`` as written: an absolute name,
+    one with a ``..`` component, or one that names nothing (empty, ``.``). Where only a plain name belongs (an
+    entry of a directory listing, a curve, a grid, a facility) a path separator is refused too; with ``nested`` a
+    relative path below ``folder`` (``a/b.txt``) passes. Links are not followed: where the user's own links
+    lead is the user's choice. Call it before anything the listing names is written.
+    """
+    text = name if isinstance(name, str) else ""
+    parts = text.replace("\\", "/").split("/")
+    escapes = text[:1] in ("/", "\\") or PurePath(text).anchor != "" or ".." in parts
+    if escapes or all(part in ("", ".") for part in parts) or (len(parts) > 1 and not nested):
+        raise ValueError(f"{listing} lists {name!r}, which is not the name of a file or folder inside {folder}; it "
+                         "is refused, so that nothing is written outside that folder")
+    return Path(folder, text)
 
 
 def plain_reason(reason) -> str:

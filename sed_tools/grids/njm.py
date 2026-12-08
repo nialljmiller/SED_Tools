@@ -17,7 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 from tqdm import tqdm
 
-from ..njm_mirror import BASE_URL, NJM_CONNECT_TIMEOUT, USER_AGENT, pause, paused, plain_reason, skip_ssl_verification
+from ..njm_mirror import BASE_URL, NJM_CONNECT_TIMEOUT, USER_AGENT, inside, pause, paused, plain_reason, skip_ssl_verification
 from .lookup import find_file_column, find_logg_column, find_metallicity_column, find_teff_column
 from .spectrum_io import write_atomically
 
@@ -194,13 +194,21 @@ class NJMSpectraGrabber:
 
         return items
     
+    def _model_dir(self, model_name: str) -> str:
+        """The folder grid ``model_name`` is downloaded into; ValueError for a name that is not a folder's name there
+        (njm_mirror.inside): it is a name from NJM's list of grids."""
+        return str(inside(self.base_dir, model_name, f"NJM's list of grids ({self.base_url}/index.json)"))
+
     def _discover_model_files(self, model_name: str) -> Dict[str, List[str]]:
         """The grid folder's files by type, from its directory listing.
 
         Without a listing (e.g. a 403 from Apache's Options -Indexes) it warns and takes the spectra from
         lookup_table.csv and probes the auxiliary files; RuntimeError if lookup_table.csv cannot be read either.
+        ValueError for a grid, or a listed spectrum or auxiliary file, that would not be saved in its own folder
+        (njm_mirror.inside), before any is downloaded.
         """
         model_url = f"{self.stellar_models_url}/{model_name}/"
+        model_dir = self._model_dir(model_name)
         
         result = {'txt_files': [], 'bin_files': [], 'h5_files': [], 'csv_files': [], 'other_files': []}
         
@@ -214,11 +222,15 @@ class NJMSpectraGrabber:
         if all_files:
             for f in all_files:
                 result[_category(f)].append(f)
+                if _category(f) != 'other_files':  # the others are not downloaded
+                    inside(model_dir, f, f"NJM's directory listing {model_url}")
             return result
         
         logger.warning("NJM mirror: no directory listing for %s (%s); taking spectrum names from lookup_table.csv",
                        model_url, listing_problem)
         result['txt_files'] = list(self._fetch_remote_lookup(model_name, model_url))
+        for f in result['txt_files']:
+            inside(model_dir, f, f"NJM's {urljoin(model_url, 'lookup_table.csv')}", nested=True)
         for aux_name, category in [("lookup_table.csv", 'csv_files'), ("variants_index.csv", 'csv_files'),
                                    (f"{model_name}.h5", 'h5_files'), ("flux_cube.bin", 'bin_files')]:
             if self.session.head(urljoin(model_url, aux_name), timeout=5).status_code == 200:
@@ -415,11 +427,21 @@ class NJMSpectraGrabber:
     def _download_variants(self, model_dir: str, model_url: str, counts: Dict[str, int]) -> List[str]:
         """A split grid's variant folders as NJM serves them: each folder's flux_cube.bin and lookup_table.csv,
         and links to the grid's spectra its lookup table lists (as a local split makes them), so the grid needs no
-        rebuild. Adds to ``counts``; returns the failures."""
+        rebuild. Adds to ``counts``; returns the failures. ValueError for a variant folder that would not be in the
+        grid's folder, before any variant is fetched, and for a spectrum name that would not be linked inside its
+        variant's folder, before any is linked (njm_mirror.inside). An index refused so is renamed
+        variants_index.csv.refused: left in place it would be kept by the next download (a complete file is not
+        fetched again) and refused by every reading of the installed grids, so a rerun could not recover."""
         from ..cube.variants import _link_spectra, _variant_paths
 
+        index = os.path.join(model_dir, "variants_index.csv")
+        try:
+            variants = _variant_paths(index)
+        except ValueError:
+            os.replace(index, index + ".refused")
+            raise
         failures = []
-        for rel in _variant_paths(os.path.join(model_dir, "variants_index.csv")):
+        for rel in variants:
             subdir = os.path.join(model_dir, rel)
             os.makedirs(subdir, exist_ok=True)
             for name in ("lookup_table.csv", "flux_cube.bin"):
@@ -491,7 +513,7 @@ class NJMSpectraGrabber:
         if not self._available:
             raise RuntimeError(f"NJM mirror {self.base_url} is unreachable; cannot download {model_name}")
 
-        model_dir = os.path.join(self.base_dir, model_name)
+        model_dir = self._model_dir(model_name)
         os.makedirs(model_dir, exist_ok=True)
         
         model_url = metadata.get("model_url", f"{self.stellar_models_url}/{model_name}/")
