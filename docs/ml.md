@@ -4,7 +4,7 @@ SED_Tools has two small neural networks for spectra. A model is trained once
 on a grid and then loaded by name whenever it is needed.
 
 - The ‘completer’ extends spectra with limited wavelength coverage (e.g.
-  optical only) into the ultraviolet and infrared.
+  the far ultraviolet to 1.3 µm) to shorter and longer wavelengths.
 - The ‘generator’ makes a whole spectrum from Teff, log g and [M/H] alone.
 
 Both need the `full` extra, which adds torch and scikit-learn (see
@@ -24,13 +24,19 @@ with different wavelength sampling can be used. When a spectrum is extended,
 the prediction fades into a blackbody at the star's Teff over about half a
 decade in wavelength beyond the end of the data.
 
-To try it, download an optical-only part of Kurucz2003all into another
-folder, train the completer on the full-range variant and then extend the
-optical one:
+When it extends a spectrum, the network reads the input only between 796 and
+12,563 Å, and it was trained on spectra that fill that whole window. An input
+that leaves part of the window empty (an optical spectrum from 3,000 to
+10,000 Å, or one that stops at 1 µm) gives unreliable results: the added flux
+can be wrong by orders of magnitude.
+
+To try it, download the part of Kurucz2003all from 700 Å to 1.3 µm, which
+covers the whole window, into another folder. Then train the completer on
+the full-range variant and extend the short one:
 
 ```bash
 sed-tools grids --source njm --grids Kurucz2003all --teff 5000 6000 --logg 4 5 \
-  --wavelength 3000 10000 --base ~/optical_grids
+  --wavelength 700 13000 --base ~/short_grids
 ```
 
 ```python
@@ -41,9 +47,9 @@ completer = SED.ml_completer()
 completer.train(grid="Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s",
                 epochs=50, save_name="kurucz_completer")
 
-optical = Path.home() / "optical_grids/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"
-extended = completer.extend(str(optical), wavelength_range=(1000, 50000),
-                            output=str(Path.home() / "optical_grids/Kurucz_extended"))
+short = Path.home() / "short_grids/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"
+extended = completer.extend(str(short), wavelength_range=(500, 50000),
+                            output=str(Path.home() / "short_grids/Kurucz_extended"))
 print(len(extended), extended[0].wavelength.min(), extended[0].wavelength.max())
 
 completer = SED.ml_completer().load("kurucz_completer")     # a saved model, later
