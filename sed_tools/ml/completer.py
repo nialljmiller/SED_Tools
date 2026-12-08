@@ -593,17 +593,15 @@ class SEDCompleter(Engine):
         # The black body is the baseline wherever the prediction fades out
         bb_flux = planck_function(full_grid, teff)
         y_pred_flux = self._predict_grid_flux(wavelength, flux, teff, logg, meta)
-        known_start, known_end = self._known_start, self._known_end
-        # The network predicts the whole grid; only the parts outside the
-        # input window extend the SED (either part may be empty)
+        # The network predicts the whole grid, its input window included: each added wavelength takes the prediction
+        # at that wavelength, so an SED that does not fill the window is extended across the rest of it too
+        # (either part may be empty)
         wl_low = full_grid[need_low]
         flux_low = _blend_with_blackbody(
-            wl_low, np.log10(wl_min) - np.log10(wl_low), self.wavelength_grid[:known_start], y_pred_flux[:known_start],
-            bb_flux[need_low])
+            wl_low, np.log10(wl_min) - np.log10(wl_low), self.wavelength_grid, y_pred_flux, bb_flux[need_low])
         wl_high = full_grid[need_high]
         flux_high = _blend_with_blackbody(
-            wl_high, np.log10(wl_high) - np.log10(wl_max), self.wavelength_grid[known_end:], y_pred_flux[known_end:],
-            bb_flux[need_high])
+            wl_high, np.log10(wl_high) - np.log10(wl_max), self.wavelength_grid, y_pred_flux, bb_flux[need_high])
         require_finite(np.concatenate([flux_low, flux_high]), f"Teff={teff:g}, logg={logg:g}, [M/H]={meta:g}")
 
         wl_out = np.concatenate([wl_low, wavelength, wl_high])

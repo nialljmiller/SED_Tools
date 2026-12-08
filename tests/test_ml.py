@@ -14,6 +14,7 @@ Rows that need torch, scikit-learn, optuna or MPS skip without them; the rest ar
 import functools
 import json
 import logging
+import types
 
 import numpy as np
 import pytest
@@ -1011,6 +1012,26 @@ def window_coverage_warns_below_the_80_percent_training_required(t):
         _warn_window_coverage(window, np.array([0.0, 6.0]))
     assert "covers 70% of the network's input window (0-9 Å); the other 30% is filled with 1e-20" in t.caplog.text
     assert "Training required at least 80% coverage" in t.caplog.text
+
+
+@row
+def complete_sed_gives_each_added_wavelength_the_prediction_at_that_wavelength(t):
+    # Between the SED's edge and the edge of the network's input window (796 to 12,563 Å), every added wavelength
+    # took the one prediction at the window's edge: with a network that returns the true spectrum, a 3,000 to
+    # 10,000 Å SED got 0.002 to 0.62 of the true flux below it and 0.55 to 0.89 above (final review, R5 3.4; Nill,
+    # 8 Dec 2026). Beyond the SED the prediction still fades into the black body, which here is the truth.
+    completer = mc.SEDCompleter()
+    completer.wavelength_grid = np.logspace(2, 5, 1000)
+    completer._use_central_window()
+    completer.model = types.SimpleNamespace(eval=lambda: None)
+    truth = mc.planck_function(completer.wavelength_grid, 6000.0)
+    t.mp.setattr(completer, "_predict_grid_flux", lambda *args: truth)
+    wl_in = np.linspace(3000.0, 10000.0, 300)
+    wl, flux = completer.complete_sed(wl_in, np.interp(wl_in, completer.wavelength_grid, truth), 6000.0, 4.0, 0.0,
+                                      extension_range=(1000.0, 50000.0))
+    added = (wl < 3000.0) | (wl > 10000.0)
+    assert added.sum() > 300 and (wl[added] > 796.0).any() and (wl[added] < 12563.0).any()
+    np.testing.assert_allclose(flux[added], np.interp(wl[added], completer.wavelength_grid, truth), rtol=0.01)
 
 
 @row
