@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import dataclasses
 import logging
+import math
 import random
 import re
 from collections import Counter
@@ -122,44 +123,80 @@ def _load_header(filepath: str) -> Tuple[SpectrumMeta, str]:
     return meta, "".join(header_lines)
 
 
-# The flux units a header may state, as regular expressions on its lower-case text -> the FLUX_UNITS name. A unit is
-# its symbols in order, each with an optional power (cm2, cm^2, cm-2, cm^-2), joined by '/', '*', '.' or spaces; it
-# may not run on into a letter or a further '/', '*' or '^' (erg/s/cm2/arcsec2, W/m2/um/sr and 'low mass' are no unit
-# here). Jansky comes before the quantity names, so that 'F_nu (Jy)' is read as Jansky.
-_POWER = r'(?:\s*\^?\s*\(?-?\d\)?)?'
-_PER_ANGSTROM = r'(?:angstroms?|angs|ang|aa|a|å)'
-
-
-def _unit(*symbols: str) -> str:
-    return r'(?<![a-z])' + r'\s*[/*.·]?\s*'.join(symbol + _POWER for symbol in symbols) + r'(?![a-z])(?!\s*[/*^])'
-
-
-_FLUX_PATTERNS = [
-    (_unit('erg', 's', 'cm', _PER_ANGSTROM), 'flam'),
-    (_unit('erg', 'cm', 's', _PER_ANGSTROM), 'flam'),
-    (_unit('erg', 's', 'cm', 'hz'), 'fnu'),
-    (_unit('erg', 'cm', 's', 'hz'), 'fnu'),
-    (_unit('(?:jansky|jy)'), 'fnu_jy'),
-    (_unit('w', 'm', _PER_ANGSTROM), 'flam_si'),
-    (_unit('w', 'm', 'nm'), 'flam_si_nm'),
-    (_unit('w', 'm', '(?:um|µm|microns?)'), 'flam_si_um'),
-    (r'normalized|norm\b', 'normalized'),
-]
-# a number that scales a unit: 1e-17, 1.0E-3, 10^-16, 10**-16
-_SCALE = r'(?:\d[\d.]*e[-+]?\d+|10\s*(?:\^|\*\*)\s*\(?[-+]?\d+\)?)'
-# a flux unit of any other spelling or size: erg, Jy and W per area with or without a prefix, photons
-_OTHER_UNIT = (r'(?<![a-z])[a-zµ]?(?:ergs?|jy|jansky)(?![a-z])|photon'
-               r'|(?<![a-z])[a-zµ]?w(?:atts?)?\s*[/*.·]?\s*c?m\s*\^?\s*\(?-?2')
+# ---- The flux unit a header states ----
+# A stated unit is read symbol by symbol and converted exactly, or it is reported as unreadable: it is never taken for
+# a similar unit. It is an energy (erg, W) or Jy, with an SI prefix (mJy, µJy) and a leading factor (1e-17, 10^-16),
+# then symbols joined by '/', '*', '.' or, with signed powers, spaces: erg/s/cm2/A, erg cm-2 s-1 nm-1, W m^-2 um^-1.
+_FACTOR = r'(?:\d+(?:\.\d*)?e[-+]?\d+|10\s*(?:\^|\*\*)\s*\(?[-+]?\d+\)?)'
+_STATED = re.compile(r'(?<![a-z])(?:(?P<factor>' + _FACTOR + r')\s*[x*×]?\s*)?(?P<prefix>[numkµ])??'
+                     r'(?P<head>ergs?|watts?|w|jy|jansky|photons?)(?![a-z])', re.IGNORECASE)
+_SYMBOL = re.compile(r'(?P<sep>\s*[/*]\s*|[.·]|\s+)'
+                     r'(?P<symbol>angstroms?|angs|ang|aa|arcsec|a|å|nm|um|µm|microns?|cm|hz|sr|sec|s|m)(?![a-z])'
+                     r'(?P<power>\^\s*\(?[-+]?\d\)?|[-+]?\d)?', re.IGNORECASE)
+_RUNS_ON = re.compile(r'\s*(?:/\s*[a-z]+\d*|per\s+[a-z]+|[x*×]\s*' + _FACTOR + r')', re.IGNORECASE)
+_SYMBOLS = {**dict.fromkeys(['angstrom', 'angstroms', 'angs', 'ang', 'aa', 'a', 'å'], 'a'),
+            **dict.fromkeys(['um', 'µm', 'micron', 'microns'], 'um'), 'sec': 's'}
+_PREFIXES = {'n': 1e-9, 'u': 1e-6, 'µ': 1e-6, 'm': 1e-3, 'k': 1e3, 'M': 1e6}
+# erg/s/cm² in one of each: (energy, the powers it needs), (area), (per what: the flux type and Å or Hz in it)
+_ENERGY = {'erg': ({'s': -1}, {'cm': 1.0, 'm': 1e-4}), 'w': ({}, {'cm': 1e7, 'm': 1e3})}
+_PER = {'a': ('flam', 1.0), 'nm': ('flam', 0.1), 'um': ('flam', 1e-4), 'hz': ('fnu', 1.0)}
 # quantity names with no unit, and no unit in brackets or after 'in' beside them
 _ALONE = r'(?![a-z0-9_])(?!\s*(?:[(\[]|in\s))'
-_FLUX_NAMES = [(r'(?<![a-z0-9])(?:f_?lambda|flam)' + _ALONE, 'flam'), (r'(?<![a-z0-9])f_?nu' + _ALONE, 'fnu')]
+_FLUX_NAMES = [(r'normalized|norm\b', 'normalized'), (r'(?<![a-z0-9])(?:f_?lambda|flam)' + _ALONE, 'flam'),
+               (r'(?<![a-z0-9])f_?nu' + _ALONE, 'fnu')]
+
+
+def _stated_flux_units(header_text: str) -> List[Tuple[str, Optional[Tuple[str, float]]]]:
+    """Each flux unit the header states: (its text, (flux type, factor to erg/s/cm² per Å or Hz)), the second None
+    for one that cannot be converted (per steradian, photons, a factor after the unit, MJY in capitals). Text with an
+    energy but no area (erg/s, a lone W) is not a flux unit and is left out."""
+    stated = []
+    for match in _STATED.finditer(header_text):
+        powers, end = {}, match.end()
+        for step in iter(lambda: _SYMBOL.match(header_text, end), None):
+            per, power = step['sep'].strip(), re.sub(r'[\^\s()]', '', step['power'] or '1')
+            if not per and power[0] not in '+-':
+                break  # a word after the unit, not a part of it
+            symbol = _SYMBOLS.get(step['symbol'].lower(), step['symbol'].lower())
+            powers[symbol] = powers.get(symbol, 0) + (-abs(int(power)) if per == '/' else int(power))
+            end = step.end()
+        head = match['head'].lower()
+        head = {'ergs': 'erg', 'watt': 'w', 'watts': 'w', 'jansky': 'jy'}.get(head, head)
+        if head != 'jy' and not any(abs(powers.get(area, 0)) == 2 for area in ('cm', 'm')):
+            continue
+        runs_on = _RUNS_ON.match(header_text, end)
+        text = header_text[match.start():runs_on.end() if runs_on else end]
+        prefix, factor = match['prefix'] or '', re.sub(r'[\s()]', '', (match['factor'] or '1').lower())
+        scale = (10.0 ** int(re.sub(r'10(\^|\*\*)', '', factor)) if factor.startswith('10') and 'e' not in factor
+                 else float(factor)) * _PREFIXES.get(prefix if prefix == 'M' else prefix.lower(), 1.0)
+        value = None
+        if runs_on or (prefix and text.isupper()):  # MJY in capitals is milli or mega
+            pass
+        elif head == 'jy' and not powers:
+            value = ('fnu', scale * 1e-23)
+        elif head in _ENERGY:
+            needs, areas = _ENERGY[head]
+            value = next(((flux_type, scale * in_cgs * per) for area, in_cgs in areas.items()
+                          for symbol, (flux_type, per) in _PER.items()
+                          if powers == {**needs, area: -2, symbol: -1}), None)
+        stated.append((text, value))
+    return stated
+
+
+def _flux_unit_and_scale(flux_type: str, factor: float) -> Tuple[str, float]:
+    """A conversion as a FLUX_UNITS name and the factor on it: the name with exactly this conversion if there is
+    one (W/m²/nm for mW/cm²/µm: the same unit), else erg/s/cm² per Å or Hz times the factor."""
+    return next(((name, 1.0) for name, (unit_type, unit_factor, _) in FLUX_UNITS.items()
+                 if unit_type == flux_type and math.isclose(unit_factor, factor, rel_tol=1e-12)), (flux_type, factor))
 
 
 # ---- Unit detection from header ----
 
 def detect_units_from_header(header_text: str) -> Dict[str, Optional[str]]:
-    """The units a header states: a dict with 'wavelength_unit' and 'flux_unit' keys (None where unstated)."""
-    result = {'wavelength_unit': None, 'flux_unit': None}
+    """The units a header states: 'wavelength_unit' and 'flux_unit' (a FLUX_UNITS name; None where unstated),
+    'flux_scale' (the factor on that unit: 1e-3 for mJy, 0.1 for erg/s/cm²/nm) and 'flux_unreadable' (the text of a
+    stated flux unit that cannot be converted, or of two that differ; else None, and then 'flux_unit' is None)."""
+    result = {'wavelength_unit': None, 'flux_unit': None, 'flux_scale': 1.0, 'flux_unreadable': None}
     header_lower = header_text.lower()
     
     wl_patterns = [
@@ -176,21 +213,15 @@ def detect_units_from_header(header_text: str) -> Dict[str, Optional[str]]:
             result['wavelength_unit'] = _WAVELENGTH_NAMES.get(match.group(1).lower().strip('()[]'))
             break
     
-    for pattern, flux_type in _FLUX_PATTERNS:
-        found = list(re.finditer(pattern, header_lower))
-        if found:
-            # a unit with a scale factor beside it (1e-17 erg/s/cm2/A) is not that unit: left undeclared
-            scaled = any(re.search(_SCALE + r'\s*[x*×]?\s*$', header_lower[:m.start()])
-                         or re.match(r'\s*[x*×]\s*' + _SCALE, header_lower[m.end():]) for m in found)
-            result['flux_unit'] = None if scaled else flux_type
-            return result
-    # A quantity name alone is taken as erg/s/cm²/Å or erg/s/cm²/Hz only where the header gives no unit at all:
-    # beside one this reader does not know (F_lambda (erg/s/cm2/nm), Fnu (mJy)) the unit is left undeclared.
-    if not re.search(_OTHER_UNIT, header_lower):
-        for pattern, flux_type in _FLUX_NAMES:
-            if re.search(pattern, header_lower):
-                result['flux_unit'] = flux_type
-                break
+    stated = _stated_flux_units(header_text)
+    values = {value for _, value in stated}
+    if None in values or len(values) > 1:
+        result['flux_unreadable'] = ' and '.join(dict.fromkeys(text for text, _ in stated))
+    elif values:
+        result['flux_unit'], result['flux_scale'] = _flux_unit_and_scale(*values.pop())
+    else:
+        # no unit at all: a quantity name alone is erg/s/cm²/Å or erg/s/cm²/Hz
+        result['flux_unit'] = next((name for pattern, name in _FLUX_NAMES if re.search(pattern, header_lower)), None)
 
     return result
 
@@ -296,8 +327,15 @@ def detect_units_single_file(filepath: str) -> Optional[UnitInfo]:
         wl_unit, wl_factor, wl_conf = detect_wavelength_unit_from_range(wl)
         wl_source = 'range'
     
+    if header_units['flux_unreadable']:
+        raise ValueError(
+            f"{filepath}: its header states a flux unit that cannot be converted: {header_units['flux_unreadable']}. "
+            "The units read are erg/s/cm2 and W/m2 per A, nm, um or Hz, and Jy, each with an SI prefix (mJy) or a "
+            "leading factor (1e-17 erg/s/cm2/A). Correct the header, or take the unit out of it and give the flux "
+            "unit (flux_unit, --flux-unit).")
     if header_units['flux_unit']:
         flux_type, flux_factor, _ = FLUX_UNITS[header_units['flux_unit']]
+        flux_factor *= header_units['flux_scale']
         flux_conf = 'high'
     else:
         flux_type, flux_factor, flux_conf = detect_flux_unit_from_range(flux)
@@ -423,8 +461,10 @@ def _undeclared_flux_unit_message(grid: str, guess: str) -> str:
 
 
 def _flux_unit_name(unit_info: UnitInfo) -> str:
-    return next(name for name, (flux_type, factor, _) in FLUX_UNITS.items()
-                if (flux_type, factor) == (unit_info.flux_type, unit_info.flux_factor))
+    """The FLUX_UNITS name of unit_info's flux unit; for a declared unit with a factor of its own, type and factor."""
+    return next((name for name, (flux_type, factor, _) in FLUX_UNITS.items()
+                 if (flux_type, factor) == (unit_info.flux_type, unit_info.flux_factor)),
+                f"{unit_info.flux_type} x {unit_info.flux_factor:g}")
 
 
 def _with_flux_unit(grid: str, unit_info: UnitInfo, flux_unit: Optional[str], *,
