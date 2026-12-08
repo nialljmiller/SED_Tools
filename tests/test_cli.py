@@ -1460,6 +1460,13 @@ def ml_menus_keep_models_where_the_python_api_does(t):
     assert run_cli(t.mp, "ml_generator", "--base", str(base), "--models-dir", "models") == 0
     out = t.capsys.readouterr().out
     assert "old_generator" in out and "api_generator" not in out and "also holds" not in out
+    # the two functions behind the commands, called from Python without a models folder, use the same one
+    for flow, choice, listed in ((cli.grids.run_ml_completer_flow, "3", "api_completer"),
+                                 (cli.grids.run_ml_generator_flow, "4", "api_generator")):
+        answer(t.mp, choice)
+        assert not flow(base_dir=str(base))
+        out = t.capsys.readouterr().out
+        assert listed in out and "old_generator" not in out
     # the menu's entries use the default grid folder's models, as SED.ml_generator() does
     t.mp.setattr(cli, "STELLAR_DIR_DEFAULT", base)
     seen = []

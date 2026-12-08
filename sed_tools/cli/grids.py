@@ -424,11 +424,12 @@ def _download_and_build_grid(name: str, sources: List[str], grabs: Dict, base_di
 
 def run_ml_generator_flow(
     base_dir: str = STELLAR_DIR_DEFAULT,
-    models_dir: str = "models"
+    models_dir: Optional[str] = None
 ) -> Optional[int]:
-    """Run ML SED Generator interactive workflow; 1 when the chosen action's packages are missing."""
+    """Run ML SED Generator interactive workflow; 1 when the chosen action's packages are missing. Without
+    ``models_dir`` the models are kept in ``<base_dir>/models``, as the command and SED.ml_generator() keep them."""
     from ..ml.generator import run_interactive_workflow
-    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir)
+    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir or os.path.join(base_dir, "models"))
 
 
 def run_grid_densifier_flow(base_dir: str = STELLAR_DIR_DEFAULT) -> Optional[int]:
@@ -534,12 +535,13 @@ def _grids_to_combine_by_default(model_dirs: List[Tuple[str, str]], output_name:
 
 def run_ml_completer_flow(
     base_dir: str = str(STELLAR_DIR_DEFAULT),
-    models_dir: str = "models"
+    models_dir: Optional[str] = None
 ) -> Optional[int]:
     """Run the ML SED Completer interactive workflow; 1, saying what to install, when the chosen action's
-    packages are missing."""
+    packages are missing. Without ``models_dir`` the models are kept in ``<base_dir>/models``, as the command and
+    SED.ml_completer() keep them."""
     from ..ml.completer import run_interactive_workflow
-    return run_interactive_workflow(base_dir, models_dir)
+    return run_interactive_workflow(base_dir, models_dir or os.path.join(base_dir, "models"))
 
 
 def run_coverage_flow(base_dir: str = str(STELLAR_DIR_DEFAULT)) -> None:
