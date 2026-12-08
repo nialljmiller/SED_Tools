@@ -783,6 +783,12 @@ def vega_is_downloaded_from_njm_where_mesa_can_read_it(t):
     t.mp.chdir(t.tmp)
     assert run_cli(t.mp, "vega", "--out", "it's") == 0
     assert t.capsys.readouterr().out.endswith(f"MESA colors inlist: vega_sed = '{t.tmp}/it''s/vega_flam.csv'\n")
+    # --json and the Python call gave the path as --out gave it; both give the absolute path the line holds
+    assert run_cli(t.mp, "vega", "--out", "it's", "--json") == 0
+    captured = t.capsys.readouterr()
+    absolute = f"{t.tmp}/it's/vega_flam.csv"
+    assert json.loads(captured.out) == {"path": absolute} and f"[vega] Wrote {absolute}\n" in captured.err
+    assert Filters.fetch_vega("it's") == Path(absolute)
     assert len(njm.fetched("vega/vega_flam.csv")) == 1  # the second copy came from the catalogue's cache
     njm.fail = True  # NJM down, nothing cached: the error named index.json, not the Vega file
     down = t.tmp / "down" / "filters"

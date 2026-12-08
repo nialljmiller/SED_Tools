@@ -6,6 +6,7 @@ sed_tools.api re-exports it.
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -475,7 +476,7 @@ class Filters:
         filter_root: Optional[Union[str, Path]] = None,
         refresh: bool = False,
     ) -> Path:
-        """Download NJM's Vega spectrum and return the path of the copy written.
+        """Download NJM's Vega spectrum and return the absolute path of the copy written.
 
         NJM's ``vega/vega_flam.csv`` (wavelength in Å, f_λ in erg/s/cm²/Å) is the spectrum its Vega
         properties use, and the file MESA's colors module needs for Vega magnitudes (its ``vega_sed``
@@ -485,7 +486,8 @@ class Filters:
         Raises :class:`sed_tools.filters.njm_catalogue.CatalogueError` when neither NJM nor the cache has it.
         """
         source = cls._catalogue(filter_root).vega(refresh=refresh)
-        target = Path(out_dir or Path(filter_root or cls._filter_root).parent / "vega").expanduser() / source.name
+        folder = Path(out_dir or Path(filter_root or cls._filter_root).parent / "vega").expanduser()
+        target = Path(os.path.abspath(folder)) / source.name  # absolute, as MESA needs it in vega_sed
         target.parent.mkdir(parents=True, exist_ok=True)
         _write_atomic(target, source.read_bytes())
         return target
