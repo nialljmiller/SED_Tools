@@ -950,6 +950,10 @@ Fixed
   ``mesa_prepare``, the ML completer's extended grid and
   ``SpectralGrid.write``, which passed on a quoted value from a table that
   0.6.0 wrote or a user edited.
+  ``combine`` names each copied spectrum after its grid's folder, and each
+  variant folder of a split combination after the output folder: a folder
+  whose name has one of these characters is refused before anything is built
+  or written, with an error naming the folder to rename.
 - ``sed-tools vega`` prints its ``vega_sed`` line as ``mesa-path`` prints its
   lines: the path absolute and an apostrophe doubled. A relative ``--out``
   gave a path MESA looked for under ``MESA_DIR``, and an apostrophe in the
@@ -1322,7 +1326,9 @@ Documentation
     wavelengths beyond the generator's 100 to 100,000 Å with the scaled
     blackbody, and lists the flux units a header may state and those that
     stop the cleaning;
-  - ``tests/golden/README.md`` says that CI runs Python 3.10 to 3.14.
+  - ``tests/golden/README.md`` says that CI runs Python 3.10 to 3.14;
+  - notebook 07 says that a spectrum to be extended should cover the
+    completer's whole input window, not 80 % of it.
 
 Version 0.6.0 (November 2026)
 -----------------------------

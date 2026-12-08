@@ -60,9 +60,14 @@ def _fields(path, columns, rows, restval="") -> "List[list]":
     return [[_field(row.get(column, restval)) for column in columns] for row in rows]
 
 
+def mesa_would_split(name) -> bool:
+    """Whether *name* has a comma, a double quote or a line break, so that a table cannot hold it as it is."""
+    return isinstance(name, str) and _field(name) != name
+
+
 def _refuse_names_mesa_would_split(path, names) -> None:
     for name in names:
-        if isinstance(name, str) and _field(name) != name:
+        if mesa_would_split(name):
             raise ValueError(f"{path} was not written: MESA cannot read the file name {name!r} from a lookup table "
                              "(it has a comma, a double quote or a line break). Rename the spectrum file.")
 

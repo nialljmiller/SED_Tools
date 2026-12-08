@@ -24,7 +24,8 @@ from .build import compute_common_wavelengths, resample_to_grid
 from .collision import _normalise_key, _value, discover_extra_axes
 from .variants import _end_split, _link_spectra, _subdir_names, write_all_axes_cube
 from ..ui_utils import banner
-from ..grids.lookup import find_logg_column, find_metallicity_column, find_teff_column, write_lookup_csv, write_lookup_frame
+from ..grids.lookup import (find_logg_column, find_metallicity_column, find_teff_column, mesa_would_split,
+                            write_lookup_csv, write_lookup_frame)
 from ..grids.spectrum_io import read_text_spectrum
 
 
@@ -440,18 +441,21 @@ def write_combined_grid(all_models_data, output_dir, visualization=True):
     extra-axis values, variants_index.csv and the all-axes flux_cube_nd.bin of every variant, and each variant is a
     subgrid folder with its lookup table, links to its spectra and its flux_cube.bin, so no spectrum collides with or
     overwrites another variant's. Every cube is built before anything is written: a spectrum that cannot be read or
-    placed stops the combine with nothing written. The copies and variants index an earlier combine wrote in
+    placed stops the combine with nothing written, and so does a folder name its tables could not hold
+    (:func:`_refuse_folder_names_mesa_would_split`). The copies and variants index an earlier combine wrote in
     output_dir are then replaced (:func:`_remove_previous_output`).
 
     The cubes are built on disk, in a hidden folder beside output_dir that is removed at the end, and written in
     parts, so memory holds about one spectrum and one part (_PART_BYTES) at a time, however large the cubes.
     """
+    variants = _variants(all_models_data)
+    _refuse_folder_names_mesa_would_split(all_models_data, output_dir, split=len(variants) > 1)
     wavelength_grid = create_common_wavelength_grid(all_models_data)
     parent = os.path.dirname(os.path.abspath(output_dir))
     os.makedirs(parent, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".combine-", dir=parent) as work:
         built = []
-        for number, (key, grids) in enumerate(_variants(all_models_data)):
+        for number, (key, grids) in enumerate(variants):
             if key:
                 print("\nVariant " + ", ".join(f"{column} = {value}" for column, value in key))
             axes = create_unified_grid(grids)
@@ -462,6 +466,19 @@ def write_combined_grid(all_models_data, output_dir, visualization=True):
             built.append((key, grids, axes, path, source_map))
         _remove_previous_output(output_dir)
         _write_combination(built, all_models_data, output_dir, wavelength_grid, visualization)
+
+
+def _refuse_folder_names_mesa_would_split(all_models_data, output_dir, split) -> None:
+    """ValueError, before anything is built or written, for a folder whose name the combination's tables would hold
+    and MESA would split (a comma, a double quote or a line break): each copied spectrum is named after its grid's
+    folder (:func:`_copy_names`), and each variant's folder of a split combination after the output folder."""
+    named = [(model_data["model_dir"], "its copied spectra") for model_data in all_models_data]
+    for folder, what in named + ([(output_dir, "its variant folders")] if split else []):
+        folder = os.path.abspath(folder)
+        if mesa_would_split(os.path.basename(folder)):
+            raise ValueError(f"Nothing was combined: {what} would be named after the folder {folder}, and MESA cannot "
+                             "read a name with a comma, a double quote or a line break from the combined grid's "
+                             f"tables. Rename the grid folder {folder}.")
 
 
 def _built_cube(path, axes, wavelength_grid):

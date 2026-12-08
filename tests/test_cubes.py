@@ -1135,6 +1135,36 @@ def combine_refuses_to_write_into_one_of_its_grids(t):
 
 
 @row
+def combine_refuses_a_folder_name_its_tables_cannot_hold_before_writing_anything(t):
+    # The copies of a grid's spectra are named after its folder. For a folder "b, old" the combine wrote the cube and
+    # the copies and then stopped at the lookup table, telling the user to rename "the spectrum file" (8 Dec 2026).
+    from sed_tools.api import SED
+
+    models = t.tmp / "models"
+    _planck_grid(t, "a", [(5000.0, 4.5, 0.0)])
+    _planck_grid(t, "b, old", [(6000.0, 4.5, 0.0)])
+    _planck_grid(t, "alpha", [(5000.0, 4.5, 0.0, 0.0), (5000.0, 4.5, 0.0, 0.4)],
+                 columns=("teff", "logg", "metallicity", "alpha"))
+    before = sorted(str(p.relative_to(t.tmp)) for p in t.tmp.rglob("*"))
+    grid, out = models / "b, old", models / "new, mix"
+    for grids, output, message in (
+            (["a", "b, old"], "mix", f"Nothing was combined: its copied spectra would be named after the folder {grid}, "
+             "and MESA cannot read a name with a comma, a double quote or a line break from the combined grid's "
+             f"tables. Rename the grid folder {grid}."),
+            # a split combination names each variant's folder after the output folder, in variants_index.csv
+            (["a", "alpha"], "new, mix", f"Nothing was combined: its variant folders would be named after the folder "
+             f"{out}, and MESA cannot read a name with a comma, a double quote or a line break from the combined "
+             f"grid's tables. Rename the grid folder {out}.")):
+        with pytest.raises(ValueError) as refused:
+            SED.combine(grids, output=output, model_root=models, visualization=False)
+        assert str(refused.value) == message
+        assert sorted(str(p.relative_to(t.tmp)) for p in t.tmp.rglob("*")) == before  # no cube, no copy, no folder
+    _planck_grid(t, "b", [(6000.0, 4.5, 0.0)])
+    SED.combine(["a", "b"], output="new, mix", model_root=models, visualization=False)  # one cube: no table names it
+    assert (out / "flux_cube.bin").is_file() and '"' not in (out / "lookup_table.csv").read_text()
+
+
+@row
 def combining_again_into_a_folder_replaces_the_earlier_combination(t):
     # A rerun kept what the earlier one wrote: combining [a, b] then [b, a] left a_000002.txt, listed at 4000 K,
     # holding a's 6000 K spectrum, with four stale copies beside it. An earlier combination's cubes and variant
