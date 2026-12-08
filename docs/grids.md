@@ -31,10 +31,11 @@ Each download:
    (see Rebuilding below).
 4. Prints the MESA `stellar_atm` line or lines.
 
-Spectra that declare their flux unit keep it. For those that do not, SED_Tools
-asks in a terminal. Otherwise it stops unless `--flux-unit` gives the unit
-(`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or
-`normalized`).
+Spectra that declare their flux unit keep it (the forms a header may use are
+listed under [Importing your own spectra](#importing-your-own-spectra)). For
+those that do not, SED_Tools asks in a terminal. Otherwise it stops unless
+`--flux-unit` gives the unit (`flam`, `fnu`, `fnu_jy`, `flam_si`,
+`flam_si_nm`, `flam_si_um` or `normalized`).
 
 Before 0.5.0, `sed-tools grids` and `--grids` were called `spectra` and
 `--models`. The old names still work.
@@ -290,7 +291,10 @@ sed-tools densify \
 New Teff nodes are filled with a Planck blackbody, scaled to the bolometric
 flux of the nearest real spectrum. A Teff beside a node that holds no spectrum
 stays empty there. With `--ml-model PATH`, a trained ML generator
-([ML](ml.md)) fills the points inside its training range instead.
+([ML](ml.md)) fills the points inside its training range instead. The
+generator reaches from 100 to 100,000 Å: where the cube's wavelengths go
+beyond that, the added plane holds the blackbody of its Teff, scaled to the
+generated spectrum.
 
 The source cube is read through a memory map, and the new one is built one
 block of wavelengths at a time, sized to half the available RAM. Cubes larger
@@ -332,6 +336,25 @@ result = SED.import_grid("~/my_spectra", name="MyGridPy", dry_run=True)
 
 `--flux-unit` gives the flux unit of spectra that do not declare one, and
 `--dry-run` says whether they do.
+
+A flux unit stated in a header is converted exactly, here and after a
+download or a `rebuild`:
+
+- The units read are erg/s/cm² (or erg/s/m²) and W/m² (or W/cm²) per Å, nm,
+  µm or Hz, and Jy.
+- Each may have an SI prefix (`mJy`, `uJy`, `MJy`, `mW`) or a leading factor
+  written in scientific notation or as a power of ten (`1e-17 erg/s/cm2/A`,
+  `10^-16 erg/s/cm2/A`).
+- A unit may be written with `/` (`erg/s/cm2/A`) or with powers
+  (`erg cm-2 s-1 A-1`, `W m-2 um-1`).
+- A quantity name alone (`F_lambda`, `Fnu`) means erg/s/cm²/Å or
+  erg/s/cm²/Hz.
+
+A stated flux unit that cannot be converted stops the cleaning before any
+file is changed, with an error that names the file and the text. This holds
+for a unit per steradian, per arcsec² or per pixel, for photons, for a factor
+written after the unit, and for two different units in one header. Correct the
+header, or take the unit out of it and give `--flux-unit`.
 
 ## Coverage
 
