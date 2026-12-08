@@ -1289,16 +1289,15 @@ def njm_refuses_a_listed_file_name_that_would_be_saved_outside_the_grid_folder(t
             grabber.download_model_spectra("Grid", grabber.get_model_metadata("Grid"))
         assert repr(entry) in str(err.value) and listing in str(err.value), case
         assert not out.exists() and not (root / "Grid").exists(), case  # refused before anything was saved
-    # A name that is a link leading out of the grid's folder is refused too; a link within the folder is not.
-    root = t.tmp / "links"
-    (root / "Grid").mkdir(parents=True)
-    (root / "Grid" / "a.txt").symlink_to(root / "out.txt")
-    (root / "Grid" / "b.txt").symlink_to("a.txt")
-    grabber = _njm_in(t, root, {GRID_URL: page("a.txt", "b.txt")})
-    with pytest.raises(ValueError, match="lists 'a.txt'.*a link there that leads outside it"):
-        grabber.get_model_metadata("Grid")
-    (root / "Grid" / "a.txt").unlink()
-    assert grabber.get_model_metadata("Grid")["txt_files"] == ["a.txt", "b.txt"]
+    # A name in a sub-folder is no escape in a lookup table (it is one in a directory listing, where only file names
+    # are); a grid's own name, which NJM's index gives, is a folder's name too.
+    grabber = _njm_in(t, t.tmp / "nested", {GRID_URL: 403, GRID_URL + "lookup_table.csv": LOOKUP + "sub/c.txt,5000,4,0\n"})
+    assert grabber.get_model_metadata("Grid")["txt_files"] == ["a.txt", "b.txt", "sub/c.txt"]
+    for name in ("../Grid", "a/Grid", str(t.tmp / "nested" / "Grid"), ""):
+        for call in (grabber.get_model_metadata, lambda bad: grabber.download_model_spectra(bad, {"txt_files": ["a.txt"]})):
+            with pytest.raises(ValueError, match="NJM's list of grids .*index.json. lists " + re.escape(repr(name))):
+                call(name)
+    assert not (t.tmp / "nested").exists() or not list((t.tmp / "nested").iterdir())
 
 
 @row
@@ -1307,7 +1306,7 @@ def njm_refuses_variant_folders_and_linked_spectra_outside_the_grid_folder(t):
     # (linked from the grid's folder), follow the same rule.
     cases = {"folder_dotdot": ("../out", "a.txt", "../out", "variants_index.csv"),
              "folder_absolute": (None, "a.txt", None, "variants_index.csv"),
-             "folder_nested": ("v/w", "a.txt", "v/w", "variants_index.csv"),
+             "folder_nested": ("v/../../out", "a.txt", "v/../../out", "variants_index.csv"),
              "folder_itself": (".", "a.txt", ".", "variants_index.csv"),
              "link_dotdot": ("v", "../../out", "../../out", os.path.join("v", "lookup_table.csv")),
              "link_nested": ("v", "w/../../../out", "w/../../../out", os.path.join("v", "lookup_table.csv"))}

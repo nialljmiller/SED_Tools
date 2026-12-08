@@ -3335,6 +3335,17 @@ def njm_refuses_a_listed_curve_name_that_would_be_saved_outside_the_set(t):
         assert repr(entry) in str(err.value) and "Fac/Cam" in str(err.value), case
         assert not out.exists() and not (root / "Fac").exists(), case
         assert not any(call.endswith(".dat") for call in grabber.session.calls), case
+    # The facility, the instrument and an atmosphere site are names from NJM's lists, and folders' names here.
+    grabber = njm_filters(t, t.tmp / "names" / "filters", {})
+    for facility, instrument in (("../Fac", "Cam"), ("Fac", "../../Cam"), ("Fac", "a/Cam"), (str(t.tmp / "Fac"), "Cam")):
+        for call in (grabber.download_filters, grabber.download_components, grabber.download_catalogue_files):
+            with pytest.raises(ValueError, match="NJM's list of filter sets .* is not the name of a file or folder inside"):
+                call(facility, instrument)
+    for site, filename in (("../paranal", None), ("paranal", "../grid.dat"), ("paranal", str(t.tmp / "grid.dat"))):
+        with pytest.raises(ValueError, match="NJM's (list of atmosphere sites|atmosphere manifest of paranal)"):
+            grabber.download_atmosphere(str(t.tmp / "names" / "atmospheres"), site, filename)
+    assert grabber.session.calls == [] and sorted(p.name for p in (t.tmp / "names").iterdir()) == ["filters"]
+    assert list((t.tmp / "names" / "filters").iterdir()) == []
 
 
 # Installed curves are checked against NJM only when there is a reason

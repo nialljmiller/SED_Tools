@@ -131,13 +131,13 @@ def _print_split_announcement(groups: Dict, extra_cols: List[str], names: Dict[T
 
 
 def _variant_rows(variants_index) -> Tuple[List[str], List[Dict[str, str]]]:
-    """The columns of ``variants_index.csv`` and its rows, {column: value}. ValueError for a row whose ``path`` is not
-    the name of a folder in the index's own folder (njm_mirror.inside): NJM serves this file too."""
+    """The columns of ``variants_index.csv`` and its rows, {column: value}. ValueError for a row whose ``path`` is
+    absolute or has a ``..`` (njm_mirror.inside): NJM serves this file too. A folder that is a link is the user's."""
     with open(variants_index, newline="", encoding="utf-8") as fh:
         fields = [name.lstrip("#").strip() for name in fh.readline().strip().split(",")]
         rows = list(csv.DictReader(fh, fieldnames=fields))
     for row in rows:
-        inside(os.path.dirname(variants_index), row["path"], str(variants_index))
+        inside(os.path.dirname(variants_index), row["path"], str(variants_index), nested=True)
     return fields, rows
 
 
@@ -239,17 +239,20 @@ def _end_split(folder: str) -> None:
 
 def _link_spectra(subdir: str, file_names: List[str]) -> None:
     """Symlink a variant's spectra from the parent so the subgrid can be rebuilt on its own. ``file_names`` are those
-    the variant's lookup_table.csv lists; ValueError, before any link is made, for one that is not the name of a file
-    in ``subdir`` (njm_mirror.inside), whose link would be made, or would point, outside the grid."""
+    the variant's lookup_table.csv lists, a name in a sub-folder (``a/b.txt``) linked in that sub-folder; ValueError,
+    before any link is made, for a name that is absolute or has a ``..`` (njm_mirror.inside), whose link would be
+    made, or would point, outside the grid."""
     n_linked = 0
     failures: List[str] = []
-    missing = [fname for fname in file_names if not os.path.lexists(os.path.join(subdir, fname))]
-    for fname in missing:
-        inside(subdir, fname, os.path.join(subdir, "lookup_table.csv"))
-    for fname in missing:
+    for fname in file_names:
+        inside(subdir, fname, os.path.join(subdir, "lookup_table.csv"), nested=True)
+    for fname in file_names:
         dst = os.path.join(subdir, fname)
+        if os.path.lexists(dst):
+            continue
         try:
-            os.symlink(os.path.join("..", fname), dst)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            os.symlink(os.path.relpath(os.path.join(subdir, os.pardir, fname), os.path.dirname(dst)), dst)
             n_linked += 1
         except OSError as exc:
             failures.append(f"{fname}: {exc}")

@@ -7,7 +7,7 @@ leaves NJM alone for ``NJM_PAUSE`` seconds.
 import logging
 import os  # noqa: F401  (kept: older code star-imports this module)
 import threading
-from pathlib import Path
+from pathlib import Path, PurePath
 from time import monotonic
 from typing import Dict, Optional, Union
 
@@ -56,22 +56,23 @@ def _write_atomic(path: Path, data) -> None:
     write_atomically(path, write)
 
 
-def inside(folder: "Union[str, Path]", name: str, listing: str) -> Path:
+def inside(folder: "Union[str, Path]", name: str, listing: str, *, nested: bool = False) -> Path:
     """Where ``name`` goes in ``folder``: ``folder/name``. ``name`` is a file or folder name read from ``listing`` (an
     index, a table or a directory listing: NJM's, or one read back from disk), so it is not trusted to stay there.
 
-    ValueError naming the entry and the listing unless it is one plain name that stays inside ``folder``: not
-    absolute, not ``.`` or ``..``, without a path separator, and not a link that leads outside. Call it before
-    anything the listing names is written.
+    ValueError naming the entry and the listing for a name that escapes ``folder`` as written: an absolute name,
+    one with a ``..`` component, or one that names nothing (empty, ``.``). Where only a plain name belongs (an
+    entry of a directory listing, a curve, a grid, a facility) a path separator is refused too; with ``nested`` a
+    relative path below ``folder`` (``a/b.txt``) passes. Links are not followed: where the user's own links
+    lead is the user's choice. Call it before anything the listing names is written.
     """
-    target = Path(folder, name) if isinstance(name, str) else None
-    plain = target is not None and name not in ("", ".", "..") and not {"/", "\\"} & set(name) and target.name == name
-    # A plain name leaves the folder only as a link, so only a link is resolved (a grid lists 100,000 names).
-    if not plain or (target.is_symlink() and not target.resolve().is_relative_to(Path(folder).resolve())):
-        raise ValueError(f"{listing} lists {name!r}, which is not the name of a file or folder inside {folder} (or "
-                         "is a link there that leads outside it); it is refused, so that nothing is written outside "
-                         "that folder")
-    return target
+    text = name if isinstance(name, str) else ""
+    parts = text.replace("\\", "/").split("/")
+    escapes = text[:1] in ("/", "\\") or PurePath(text).anchor != "" or ".." in parts
+    if escapes or all(part in ("", ".") for part in parts) or (len(parts) > 1 and not nested):
+        raise ValueError(f"{listing} lists {name!r}, which is not the name of a file or folder inside {folder}; it "
+                         "is refused, so that nothing is written outside that folder")
+    return Path(folder, text)
 
 
 def plain_reason(reason) -> str:

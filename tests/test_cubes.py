@@ -23,7 +23,7 @@ import pytest
 
 from sed_tools import _constants, cli
 from sed_tools.api import _build_flux_cube, _flux_cube_shortfall
-from sed_tools.cube import fileio, mesa_export, tool
+from sed_tools.cube import fileio, mesa_export, tool, variants
 from sed_tools.cube.build import resample_to_grid, spectra_not_in_cube
 from sed_tools.cube.collision import CollisionConfig, copy_global_config_to_model, load_config, match_filter_value
 from sed_tools.cube.densify import densify_grid
@@ -386,6 +386,33 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
     _build(model)
     assert prompts == ["  Choice [s/a]: "]
     assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
+
+
+@row
+def a_split_grid_keeps_the_users_own_links_and_sub_folders_and_refuses_only_names_that_escape(t):
+    # The rule for names from a listing (njm_mirror.inside, R9 S1) is about the name as written: where a user's own
+    # link leads, or a sub-folder in a user's own lookup table, is the user's choice and keeps working.
+    model = _build(_two_variant_grid(t.tmp / "models" / "Grid"))
+    moved = (model / "Grid_alpha_0p40").rename(t.tmp / "another_disk")  # a variant moved away and linked back
+    (model / "Grid_alpha_0p40").symlink_to(moved)
+    assert SED(model_root=t.tmp / "models").available_grids() == ["Grid/Grid_alpha_0p00", "Grid/Grid_alpha_0p40"]
+    assert fileio.read_header(variants.write_all_axes_cube(str(model))).all_axes
+
+    nested = t.tmp / "Nested"  # spectra in a sub-folder of the grid, named so in its lookup table
+    rows = [(f"sub/{name}", teff, 4.0, 0.0, alpha) for alpha in ("0.0", "0.4") for name, teff in
+            ((f"a{alpha}.txt", 5000.0), (f"b{alpha}.txt", 6000.0))]
+    (nested / "sub").mkdir(parents=True)
+    _build(_write_grid(nested, rows, (*COLUMNS, "alpha")))
+    link = nested / "Nested_alpha_0p40" / "sub" / "a0.4.txt"
+    assert link.is_symlink() and link.resolve() == (nested / "sub" / "a0.4.txt").resolve()
+    assert "Could not link" not in t.caplog.text
+
+    for name in ("../a.txt", "sub/../../a.txt", str(t.tmp / "a.txt")):  # a name that escapes is still refused
+        with pytest.raises(ValueError, match=re.escape(f"lookup_table.csv lists {name!r}")):
+            variants._link_spectra(str(model / "Grid_alpha_0p00"), ["a0.txt", name])
+    (model / "variants_index.csv").write_text("variant_name,alpha,n_spectra,path\nv,0.0,1,../another_disk\n")
+    with pytest.raises(ValueError, match="variants_index.csv lists '../another_disk'"):
+        SED(model_root=t.tmp / "models").available_grids()
 
 
 @row
