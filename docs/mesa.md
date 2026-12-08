@@ -18,6 +18,10 @@ The MESA colors inlist path for this is:
   (one line per variant: MESA reads one, so use one of these 2; variants_index.csv lists them)
 ```
 
+For a grid of four or more variants (Husfeld has seven), the first two and
+the last are printed. `sed-tools mesa-path PATH --json` and
+`variants_index.csv` give them all.
+
 Each line can be pasted as it is. Its path is absolute, in single quotes and
 without a trailing slash, and an apostrophe in it is doubled, as a Fortran
 namelist string requires. The paths are absolute because MESA reads a path
@@ -49,8 +53,11 @@ A `stellar_atm` path can be at most 239 characters long. MESA declares
 `stellar_atm` with 256 characters, but appends `/lookup_table.csv`
 (17 characters) to it in a variable that also holds 256
 (`lookup_file`, `colors/public/colors_lib.f90`). A longer path is cut short
-and the lookup table is not found. The default data directory gives paths of
-about 100 characters.
+and the lookup table is not found. An `instrument` path can be at most 255
+characters minus the longest curve file name (249 for 2MASS, whose longest
+is `Ks.dat`): MESA joins the path, `/` and the file name in a 256-character
+variable (`filter_filepath`, in the same file). The default data directory
+gives paths of about 100 characters.
 
 ## Printing the lines again
 

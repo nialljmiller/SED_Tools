@@ -80,6 +80,8 @@ Two modules also run as commands.
 The following ask questions, but only in a terminal:
 
 - the pickers
+- the two ML menus (`ml_completer`, and `ml_generator` without `--auto`),
+  which have no options to answer them with
 - `combine`
 - `rebuild` without `--grids`
 - `mesa_prepare` without options
@@ -111,13 +113,18 @@ sed-tools filters-inventory --offline --json > inventory.json
 
 ## Pipelines and JSON
 
-Every command runs without a terminal, and its exit status says how it ended
-(below). With `--json`, stdout holds only the result as one JSON document,
+Every command except the two ML menus runs without a terminal, and its exit
+status says how it ended (below). With `--json`, stdout holds only the result
+as one JSON document,
 and the progress lines go to stderr. NaN and infinite numbers, such as the
 magnitude in a band the spectrum does not reach, are written as `null`, so any
 JSON parser reads the output.
 
 ```bash
+cat > stars.csv <<'EOF'
+name,teff,logg,metallicity,alpha,radius,distance
+Sun,5777,4.44,0.0,0.0,1.0,10.0
+EOF
 sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA Generic/Johnson \
     --system AB Vega > magnitudes.csv
 sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --json > magnitudes.json
@@ -128,7 +135,7 @@ sed-tools coverage --grids Kurucz2003all --no-plot --json
 `sed-tools photometry` reads a CSV with a row per star and these columns:
 
 - `teff`, `logg` and `metallicity`
-- one per extra axis of a split grid
+- one per extra axis of a split grid (`alpha` for Kurucz2003all)
 - optionally `radius` in R☉ and `distance` in pc
 
 It prints the same table with a magnitude column, `<band>_<system>`, per band
@@ -151,8 +158,8 @@ SED_TOOLS_DEBUG=1 sed-tools config
 
 ## Environment variables
 
-These are read when `sed_tools` is imported, so set them before starting
-Python or the command.
+Set them before starting Python or the command: the three directories are
+read when `sed_tools` is imported.
 
 | Variable | Effect |
 |---|---|
@@ -161,6 +168,7 @@ Python or the command.
 | `SED_FILTER_DIR` | Use this folder for filter sets instead of `<data dir>/filters` (the default of `--base` and of `filter_root`) |
 | `SED_SVO_FPS_URL` | Use another SVO Filter Profile Service endpoint (`fps.php`) |
 | `SED_TOOLS_DEBUG=1` | Show tracebacks |
+| `SED_VEGA_SPECTRUM`, `SED_FLUX_CUBE`, `SED_FLUX_CUBE_DIR` | Where `python -m sed_tools.cube.tool` looks first for a Vega spectrum and for flux cubes |
 
 SVO filter requests give up after a 10 s connect timeout. If the service is
 unreachable, use the NJM mirror or the original-source builders instead, or

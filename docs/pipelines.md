@@ -1,8 +1,9 @@
 # Synthetic photometry in pipelines
 
 This page is for scripts, survey pipelines and batch jobs that turn a table
-of stars into a table of magnitudes. Every `sed-tools` command can run
-unattended. One Python call, `photometry_table`, or one command,
+of stars into a table of magnitudes. Every `sed-tools` command except the two
+ML menus can run unattended. One Python call, `photometry_table`, or one
+command,
 `sed-tools photometry`, does the work. Both use the band integral, the zero points and each curve's
 detector convention that the rest of SED_Tools uses
 ([Photometry and zero points](photometry.md)), so a pipeline does not need its
@@ -73,6 +74,14 @@ the given sets share is prefixed with its set (`Johnson/J_AB`).
   store it (the Sun's is G ≈ −38.5).
 - A star outside the grid is clamped to the grid's edge (`fill_gaps=True`, as
   `SED.local`). `fill_gaps=False` raises ValueError instead.
+- Inside its ranges a grid has no spectrum at some points (43 % of
+  Kurucz2003all's Teff, log g and [M/H] combinations, mostly low log g at
+  high Teff), and its cube holds zeros there. A star beside such a point
+  comes out too faint (Kurucz at 20,000 K, where log g 2.5 is empty: V is
+  0.16 mag too faint at log g 2.9), and a star on it gets `inf`, with exit
+  status 0. `fill_gaps=False` does not catch this.
+  `sed-tools coverage` gives a grid's fill fraction and plots where it
+  has spectra ([Spectral grids](grids.md#coverage)).
 - A band flux of zero gives an infinite magnitude and a negative one NaN.
 
 The Sun at 10 pc, for example, gives the absolute magnitude M_V ≈ 4.8:
@@ -115,8 +124,9 @@ sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --system Vega
 
 ## Running unattended
 
-Every `sed-tools` command runs without a terminal (in a pipeline, a cron job
-or a batch system), and its exit status says how it ended:
+Every `sed-tools` command except the two ML menus (`ml_completer`, and
+`ml_generator` without `--auto`) runs without a terminal (in a pipeline, a
+cron job or a batch system), and its exit status says how it ended:
 
 | Exit status | Meaning |
 |---|---|
@@ -134,9 +144,9 @@ sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --system XY; 
 With `--json`, stdout holds only the result, as one JSON document, and the
 progress lines go to stderr. NaN and infinite numbers (a band that the
 spectrum does not reach) are written as `null`, so any JSON parser reads the
-output. Every command that prints a result takes `--json`, among them
-`photometry`, `filters`, `filters-info`, `vega`, `mesa-path`, `coverage` and
-`config` ([Command line](cli.md)).
+output. The commands that take `--json` are listed on the
+[Command line](cli.md) page, among them `photometry`, `filters`,
+`filters-info`, `vega`, `mesa-path`, `coverage` and `config`.
 
 ```bash
 sed-tools vega --json

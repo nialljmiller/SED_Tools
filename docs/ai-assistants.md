@@ -5,8 +5,8 @@ Cursor and others) use SED_Tools' own tested code when asked for synthetic
 magnitudes, a filter curve or a model spectrum. Left to themselves, they write
 the integral, the unit conversions and the zero points again, and their
 versions differ from the published ones in ways that are hard to see. The
-wrong detector weighting alone shifts Gaia G by about 0.035 mag
-([Filters](filters.md)).
+wrong detector weighting alone shifts Gaia G by about 0.1 mag for a Sun-like
+star ([Filters](filters.md)).
 
 The SED_Tools ‘skill’ tells Claude when to reach for SED_Tools and which call
 answers which task, and for Claude Code it is one folder copied into
@@ -43,9 +43,9 @@ settings, where custom skills are added. Code execution must be enabled.
 cd SED_Tools/skills && zip -r sed-tools.zip sed-tools
 ```
 
-The skill tells Claude to install and run SED_Tools, so it only helps where
-Claude can install a Python package and reach the data. That is Claude Code
-on your own machine, and claude.ai where the code-execution sandbox has
+The skill tells Claude to install and run SED_Tools 0.7.0 or newer, so it
+only helps where Claude can install a Python package and reach the data.
+That is Claude Code on your own machine, and claude.ai where the code-execution sandbox has
 network access. Through the Claude API, skills run in a container without
 network access or package installation, where SED_Tools cannot be installed.
 

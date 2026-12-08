@@ -193,7 +193,8 @@ SED_Tools does not move or delete it. While it is there:
 
 - `SED.local` on the top folder refuses the grid, names its variants and says
   to remove or rename the file.
-- `sed-tools rebuild` and a new download leave it in place.
+- `sed-tools rebuild` and a new download leave it in place. `SED.fetch`
+  finishes the download and then raises the same error.
 - MESA reads it if `stellar_atm` names the top folder.
 
 To upgrade such a grid, rename (or remove) the old file, then rebuild:

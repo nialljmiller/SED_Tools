@@ -232,7 +232,8 @@ Bessell's Johnson–Cousins curves) or for a photon-counting one (CCDs, e.g.
 Gaia DR3, JWST). Synthetic photometry weights the integrand by `T(λ)` in the
 first case and by `T(λ)·λ` in the second
 ([Bessell & Murphy 2012](https://ui.adsabs.harvard.edu/abs/2012PASP..124..140B/abstract),
-eq. A9). Using the wrong one shifts Gaia G by about 0.035 mag.
+eq. A9). Using the wrong one shifts Gaia G by about 0.1 mag for a Sun-like
+star.
 
 The detector and the curve are different things. The 2MASS detectors count
 photons, but the published 2MASS curves include a λ factor and so are
