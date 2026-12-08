@@ -997,6 +997,11 @@ Packaging and scripts
   the old minimum and was kept beside ``numpy>=2.0``, and ``import
   sed_tools`` then failed with ``numpy.dtype size changed``. The suite
   passes on Python 3.10 at exactly these versions.
+- The licence is declared in the SPDX form (``license = "MIT"``, with
+  ``license-files``) in place of the deprecated licence classifier, so the
+  build no longer warns. The metadata give ``License-Expression: MIT`` and
+  the wheel and sdist still hold ``LICENSE``. Building needs setuptools
+  77.0.1 or newer (it was 68), which ``pip install`` fetches by itself.
 - Dependabot proposes a new minimum version only when the newest release
   falls outside the allowed range (``versioning-strategy:
   increase-if-necessary``).
