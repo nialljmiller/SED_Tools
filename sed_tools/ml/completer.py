@@ -77,7 +77,7 @@ def planck_function(wavelength_angstrom: np.ndarray, temperature: float) -> np.n
     # Normalize to σT⁴. scipy is only in the [full] extra, so it is imported here, where it is
     # needed: listing or training models works without it.
     from scipy.integrate import simpson as simps
-    integrated = simps(flux, wavelength_angstrom)
+    integrated = simps(flux, x=wavelength_angstrom)  # by keyword: scipy 1.14 takes x in no other way
     if integrated > 0:
         flux = flux * (SIGMA * temperature**4 / integrated)
     return flux

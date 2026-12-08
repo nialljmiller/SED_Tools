@@ -14,6 +14,12 @@ import numpy as np
 from .fileio import CubeHeader, read_axes, read_dims
 
 
+def _node(values: np.ndarray, index: int, axis: int) -> np.ndarray:
+    """``values`` at one index of ``axis``, as a view. np.take gives the same numbers, but first copies the whole
+    of an array that is not contiguous, which the cube as read from its file is not: once per call, per star."""
+    return values[(slice(None),) * axis + (index,)]
+
+
 @dataclass
 class FluxCube:
     """In-memory representation of a pre-computed flux cube."""
@@ -49,7 +55,7 @@ class FluxCube:
         """Cubic Hermite interpolation along one axis."""
         if values.shape[axis] < 2 or len(grid) < 2:
             # Degenerate axis: return the lone slice without interpolation.
-            return np.take(values, 0, axis=axis)
+            return _node(values, 0, axis)
 
         if not (grid[0] <= x <= grid[-1]):
             raise ValueError(f"Requested value {x} is outside interpolation range [{grid[0]}, {grid[-1]}]")
@@ -61,8 +67,8 @@ class FluxCube:
         h = grid[idx + 1] - x0
         t = (x - x0) / h if h != 0 else 0.0
 
-        f0 = np.take(values, idx, axis=axis)
-        f1 = np.take(values, idx + 1, axis=axis)
+        f0 = _node(values, idx, axis)
+        f1 = _node(values, idx + 1, axis)
 
         m0 = self._axis_derivative(values, grid, idx, axis)
         m1 = self._axis_derivative(values, grid, idx + 1, axis)
@@ -82,14 +88,14 @@ class FluxCube:
             lo, hi = n - 2, n - 1
         else:
             lo, hi = idx - 1, idx + 1
-        return (np.take(values, hi, axis=axis) - np.take(values, lo, axis=axis)) / (grid[hi] - grid[lo])
+        return (_node(values, hi, axis) - _node(values, lo, axis)) / (grid[hi] - grid[lo])
 
     def interpolate_spectrum(self, teff: float, logg: float, meta: float) -> Tuple[np.ndarray, np.ndarray]:
         """Return ``(wavelength, flux)`` at the requested parameter point."""
         tmp = self._hermite_interp_axis(self.flux, self.teff_grid, teff, axis=0)
         tmp = self._hermite_interp_axis(tmp, self.logg_grid, logg, axis=0)
         flux = self._hermite_interp_axis(tmp, self.meta_grid, meta, axis=0)
-        return self.wavelengths.copy(), flux
+        return self.wavelengths.copy(), np.array(flux)  # a copy: a cube of one node gives a view of its flux
 
 
 def _hermite_stencil(grid: np.ndarray, x: float) -> Tuple[slice, np.ndarray]:

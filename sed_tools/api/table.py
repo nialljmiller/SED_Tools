@@ -14,6 +14,10 @@ from ..photometry import (PC_TO_M, RSUN_TO_M, Spectrum, _warn_outside_sed, band_
                           photometric_system, vega_zero_point)
 
 
+#: the columns every table of stars needs
+_STAR = ("teff", "logg", "metallicity")
+
+
 def photometry_table(
     stars: Any,
     grid: Union[str, os.PathLike],
@@ -55,7 +59,17 @@ def photometry_table(
         The input columns, then one column of magnitudes per band and system, named ``"<band>_<system>"``
         (``"G_AB"``, ``"Johnson/V_Vega"``), bands in the order the filters were given. With both ``radius`` and
         ``distance``, the magnitudes are apparent (``-5 log10(R/d)`` added); otherwise they are those of the
-        surface flux, as the grids store it. A zero band flux gives ``inf``, a negative one NaN.
+        surface flux, as the grids store it. A zero band flux gives ``inf``, a negative one NaN. Inside its ranges
+        a grid has no spectrum at some points (combinations of Teff, log g and [M/H]), and its cube holds zeros
+        there: a star beside such a point comes out too faint, and a star on it gets ``inf``. ``fill_gaps=False``
+        does not catch this.
+
+    Raises
+    ------
+    ValueError
+        A table without one of the three columns, or with a column named as a magnitude column of the result; and
+        a star whose ``teff``, ``logg`` or ``metallicity`` is blank or not a number, or that the grid refuses
+        (``fill_gaps=False``), named by its place in the table (counted from 1). No table is returned.
     """
     from . import SED
 
@@ -69,13 +83,30 @@ def photometry_table(
     axes = {_normalise_key(name) for name in model.extra_axes}
     extra = [column for column in table.columns if _normalise_key(str(column)) in axes]
 
+    names = [f"{band}_{system}" for band in curves for system in systems]
+    missing = [column for column in _STAR if column not in table.columns]
+    if missing:
+        raise ValueError(f"The table of stars has no {' or '.join(missing)} column: it needs {', '.join(_STAR)} "
+                         f"(its columns: {', '.join(map(str, table.columns)) or 'none'})")
+    repeated = [name for name in names if name in table.columns]
+    if repeated:
+        raise ValueError(f"The table of stars already has a column named {', '.join(repeated)}, which is the name "
+                         "of a magnitude column of the result: rename it")
+
     _warn_outside_sed(model.wavelengths, curves.values())
     rows = []
-    for star in table.to_dict("records"):
-        sed = model(star["teff"], star["logg"], star["metallicity"], **{str(c): star[c] for c in extra})
+    for number, star in enumerate(table.to_dict("records"), 1):
+        try:
+            point = [float(star[column]) for column in _STAR]
+            if not np.isfinite(point).all():
+                raise ValueError(f"{', '.join(_STAR)} must each be a number")
+            sed = model(*point, **{str(c): star[c] for c in extra})
+        except (TypeError, ValueError) as exc:
+            given = ", ".join(f"{column}={star[column]!r}" for column in _STAR)
+            raise ValueError(f"Star {number} of the table ({given}): {exc}") from exc
         rows.append({f"{band}_{system}": band_magnitude(sed.wavelength, sed.flux, curve, system, zeros.get(band))[1]
                      for band, curve in curves.items() for system in systems})
-    magnitudes = pd.DataFrame(rows, index=table.index, columns=[f"{b}_{s}" for b in curves for s in systems])
+    magnitudes = pd.DataFrame(rows, index=table.index, columns=names)
     if {"radius", "distance"} <= set(table.columns):
         magnitudes = magnitudes.add(-5 * np.log10(table["radius"] * RSUN_TO_M / (table["distance"] * PC_TO_M)), axis=0)
     return pd.concat([table, magnitudes], axis=1)

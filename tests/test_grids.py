@@ -735,6 +735,35 @@ HEADERS = {
     "flux_unit_header_patterns_ang": ("# erg/s/cm2/Ang", "flam"),
     "flux_unit_header_patterns_a_ring": ("# erg/s/cm2/Å", "flam"),
     "flux_unit_header_patterns_fnu_hz": ("# fnu (erg/s/cm2/Hz)", "fnu"),
+    # a unit this reader does not know beside a quantity name was read as erg/s/cm²/Å or erg/s/cm²/Hz, 10 to 1e26
+    # times wrong, and a scale factor was dropped (final review, R5): such a unit is now left undeclared
+    "flux_unit_header_patterns_f_lambda_erg_per_nm_is_undeclared": (
+        "# columns: wavelength (nm), F_lambda (erg/s/cm2/nm)", None),
+    "flux_unit_header_patterns_fnu_mjy_is_undeclared": ("# Fnu (mJy)", None),
+    "flux_unit_header_patterns_f_nu_w_m2_hz_is_undeclared": ("# F_nu [W/m2/Hz]", None),
+    "flux_unit_header_patterns_f_lambda_mw_is_undeclared": ("# F_lambda [mW/m2/nm]", None),
+    "flux_unit_header_patterns_f_lambda_photons_is_undeclared": ("# F_lambda (photons/s/cm2/A)", None),
+    "flux_unit_header_patterns_f_lambda_in_another_unit_is_undeclared": ("# Flam in units of the continuum", None),
+    "flux_unit_header_patterns_unit_on_another_line_is_undeclared": ("# F_lambda\n# unit: erg/s/cm2/um", None),
+    "flux_unit_header_patterns_scaled_erg_is_undeclared": ("# flux = 1e-17 erg/s/cm2/A", None),
+    "flux_unit_header_patterns_power_of_ten_erg_is_undeclared": ("# flux (10^-16 erg/s/cm2/A)", None),
+    "flux_unit_header_patterns_scale_after_the_unit_is_undeclared": ("# flux: erg/s/cm2/A x 1e-17", None),
+    "flux_unit_header_patterns_scaled_jy_is_undeclared": ("# flux (1e-3 Jy)", None),
+    "flux_unit_header_patterns_per_steradian_is_undeclared": ("# flux (erg/s/cm2/A/sr)", None),
+    "flux_unit_header_patterns_w_per_um_per_steradian_is_undeclared": ("# flux (W/m2/um/sr)", None),
+    "flux_unit_header_patterns_jy_per_steradian_is_undeclared": ("# flux (Jy/sr)", None),
+    "flux_unit_header_patterns_fnumber_is_no_unit": ("# fnumber 2.8", None),
+    "flux_unit_header_patterns_flam_si_nm_is_not_flam": ("# flux_unit = flam_si_nm", None),
+    # units spelt with negative powers are the units they are
+    "flux_unit_header_patterns_flam_in_w_m_2_um_1": ("# Flam in W m-2 um-1", "flam_si_um"),
+    "flux_unit_header_patterns_erg_cm_2_s_1_a_1": ("# F_lambda [erg cm-2 s-1 A-1]", "flam"),
+    "flux_unit_header_patterns_erg_s_1_cm_2_hz_1": ("# flux: erg s^-1 cm^-2 Hz^-1", "fnu"),
+    "flux_unit_header_patterns_fnu_jy_by_its_name": ("# flux_unit = fnu_jy", "fnu_jy"),
+    # a quantity name with no unit anywhere is read as before
+    "flux_unit_header_patterns_f_lambda_alone": ("# columns: wavelength, F_lambda", "flam"),
+    "flux_unit_header_patterns_flam_alone": ("# flux_unit = flam", "flam"),
+    "flux_unit_header_patterns_fnu_alone": ("# col2 = Fnu", "fnu"),
+    "flux_unit_header_patterns_normalized": ("# F_lambda (normalized)", "normalized"),
 }
 
 
