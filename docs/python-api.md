@@ -7,7 +7,7 @@ blocks for your own pipelines:
 from sed_tools.api import SED, Filters
 ```
 
-Every name in `sed_tools.__all__` has a docstring (`help(SED.fetch)`), and the
+`SED`, `Filters` and their methods have docstrings (`help(SED.fetch)`), and the
 [Sphinx sources](https://github.com/nialljmiller/SED_Tools/tree/main/docs/source)
 build a reference from them.
 
@@ -68,7 +68,10 @@ spectrum = nd(5777, 4.44, 0.0, alpha=0.2)
 
 `local(catalog, model_root=None, filter_root=None, fill_gaps=True)` needs the
 grid's flux cube. With `fill_gaps=True` a value outside the grid is clamped to
-its edge, and with `False` it raises ValueError. Interpolation is cubic Hermite
+its edge, and with `False` it raises ValueError. Neither catches a point
+inside the ranges that the grid has no spectrum for: the cube holds zeros
+there, so a spectrum beside it comes out too faint and one on it is zero
+([Pipelines](pipelines.md)). Interpolation is cubic Hermite
 in every numeric axis, and a text axis (such as a variant label) is matched
 exactly.
 

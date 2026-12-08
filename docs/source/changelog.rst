@@ -11,17 +11,20 @@ For MESA users, 0.7.0:
   ``sed-tools mesa-path`` (PR #71);
 - keeps a split grid's all-axes cube at its top as ``flux_cube_nd.bin``,
   which SED_Tools reads and MESA does not, and leaves each variant folder's
-  ``flux_cube.bin`` unchanged (PR #72 and the review);
+  ``flux_cube.bin`` unchanged (PR #72 and the review; a rebuild writes 0
+  where it wrote 1e-300, Changed behaviour);
 - computes every band quantity by one integration rule (PR #73).
 
 A ``flux_cube.bin`` an earlier version left at a split grid's top is not
-moved. Rename it and rebuild (Changed behaviour).
+moved. Rename it and rebuild (Upgrading from 0.6.0).
 
 0.7.0 also:
 
 - removes what nothing needs any more (parameters and functions that did
-  nothing or that only the tests used, the 36 old import paths, the last 0.4.1
-  aliases and the modules' own command lines);
+  nothing or that only the tests used, the 36 old import paths, the modules'
+  own command lines and the 0.4.1 aliases listed below). ``sed-tools
+  spectra``, ``--models``, ``Catalog``, ``CatalogInfo``, ``sed.cat`` and
+  ``find_atm`` stay;
 - adds checks that a served filter tree and a grid are consistent with what
   MESA reads (PR #66);
 - drops checks that only reworded a user's mistake (PR #67);
@@ -34,6 +37,28 @@ moved. Rename it and rebuild (Changed behaviour).
 
 Valid use of the current API and the files MESA reads are unchanged, except
 where stated below.
+
+Upgrading from 0.6.0
+~~~~~~~~~~~~~~~~~~~~
+
+0.7.0 reads what earlier versions wrote. Four kinds of earlier data stay
+wrong or unusable until you act:
+
+- **A split grid with a** ``flux_cube.bin`` **at its top** (Kurucz2003all or
+  Husfeld downloaded with 0.6.0 or earlier while NJM served that file, or a
+  grid split 19–24 Nov 2026). ``SED.local``, ``SED().model`` and
+  ``SED.fetch`` raise on it, and MESA pointed at the top folder still reads
+  it. Rename the file, then run ``sed-tools rebuild --grids NAME``.
+- **An MSG grid extracted earlier.** Its spectra are kept as they are (24 of
+  the 25 grids extracted nothing, and SPHINX's fluxes are π too low). Delete
+  the grid's folder and run ``sed-tools grids --source msg --grids NAME``
+  again.
+- **A grid combined earlier.** Its spectra are scaled to another grid's, its
+  cube covers 3000–25000 Å only and its empty nodes hold a neighbour's
+  spectrum. Combine again, into a new folder.
+- **A cube densified earlier.** It has no ``lookup_table.csv`` beside it,
+  which MESA needs, and holds an unscaled blackbody beside each empty node.
+  Densify again.
 
 Removed: the old import paths
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -122,19 +147,24 @@ Removed: aliases, command lines, parameters and functions
 
 - The modules' own command lines. Use ``sed-tools`` instead:
 
-  - ``python -m sed_tools.njm_filter_grabber`` and
+  - ``python -m sed_tools.filters.njm`` (``njm_filter_grabber``) and
     ``NJMFilterGrabber.download_all_filters``, and ``python -m
-    sed_tools.svo_filter_grabber`` (the interactive SVO browser,
-    ``svo.run_interactive``): ``sed-tools filters``;
-  - ``python -m sed_tools.combine_filters``: ``sed-tools filters-combine``;
+    sed_tools.filters.svo`` (``svo_filter_grabber``, the interactive SVO
+    browser, ``svo.run_interactive``): ``sed-tools filters``;
+  - ``python -m sed_tools.filters.combine`` (``combine_filters``):
+    ``sed-tools filters-combine``;
   - ``python -m`` on ``cube.build`` (``precompute_flux_cube``),
     ``cube.combine`` (``combine_stellar_atm``, with ``--interactive``),
     ``cube.densify`` (``grid_densifier``), ``grids.lookup``
     (``svo_regen_spectra_lookup``) and ``grids.msg`` (``msg_spectra_grabber``,
     with ``MSGSpectraGrabber.discover_and_run``): ``sed-tools rebuild``,
     ``combine``, ``densify`` and ``grids --source msg``;
-  - ``python -m sed_tools.ml_sed_completer`` and ``ml_sed_generator``: the
-    ``sed-tools ml_completer`` and ``ml_generator`` menus.
+  - ``python -m sed_tools.ml.completer`` (``ml_sed_completer``) and
+    ``ml.generator`` (``ml_sed_generator``): the ``sed-tools ml_completer``
+    and ``ml_generator`` menus.
+
+  ``python -m sed_tools.cube.tool`` and ``python -m
+  sed_tools.filters.label_check`` remain.
 
 - ML training has one route per model: ``SED.ml_completer()`` and
   ``SED.ml_generator()`` (``api.MLCompleter``, ``api.MLGenerator``), the
@@ -293,8 +323,8 @@ Changed behaviour
   status 2 and ``sed-tools <command>: error: it asked a question with no
   terminal attached ...``. Before, it waited on stdin for ever (``filters``
   with no set, ``grids`` with no ``--grids``, ``ml_completer`` and
-  ``ml_generator``), or ended with ``sed-tools: error: EOFError`` and exit
-  status 1 when stdin was closed. It follows that a subcommand no longer
+  ``ml_generator``), or ended with ``sed-tools: error: input ended before a
+  question was answered ...`` and exit status 1 when stdin was closed. It follows that a subcommand no longer
   reads answers piped to it (``printf 'q\n' | sed-tools ml_completer``); the
   menu (``sed-tools`` alone) still does.
 - **The photometric-system error** now reads "Photometric system must be
@@ -421,6 +451,8 @@ Changed behaviour
   version or download left is kept, and ``SED.local`` and ``SED().model``
   refuse the grid while it is there, naming its variants and saying to remove
   or rename that file (it is not the grid's cube, and MESA would read it).
+  ``SED.fetch`` of such a grid finishes the download and then raises the same
+  error; in 0.6.0 it returned the grid.
 
   ``SED.local("<grid>")`` and ``SED().model("<grid>")`` open
   ``flux_cube_nd.bin``. A split grid without one (split before it existed, or
@@ -472,8 +504,23 @@ Changed behaviour
 - **Split grids are listed by their variants.** ``SED.query`` (local),
   ``SED().available_grids()``, ``find_grids``, ``find_model``,
   ``sed_tools.find_grids`` and ``find_atm`` list each variant of a grid split
-  into variants as ``<grid>/<variant>``, the name ``SED.local`` takes; they
-  left such grids out.
+  into variants as ``<grid>/<variant>``, the name ``SED.local`` takes. They
+  left out a split grid with no ``flux_cube.bin`` at its top, and listed one
+  that had it (an NJM download) by its own name, which is no longer listed.
+- **The three-number call on a split grid's top folder raises.** It needs
+  each extra axis by keyword, so 0.6.0's README example
+  ``SED.local('Kurucz2003all')(5777, 4.44, 0.0)`` raises ``ValueError``
+  naming the axes. Add ``alpha=0.0``, or load one variant
+  (``SED.local('Kurucz2003all/<variant>')``). In 0.6.0 the call read the
+  ``flux_cube.bin`` NJM then served at the top.
+- Signatures changed in modules behind the API:
+  ``cube.combine.build_combined_flux_cube`` takes a required ``path``;
+  ``cube.combine.create_common_wavelength_grid`` loses ``sample_size``;
+  ``cube.collision.discover_extra_axes(lookup_columns)`` is ``(columns,
+  nodes)``; ``component_sources._original.make_builder`` takes recipes
+  without the facility; and the fifth positional argument of
+  ``run_spectra_flow`` is now ``build_flux_cube`` (it was
+  ``force_bundle_h5``).
 - ``sed-tools combine`` names the variant folders to give MESA when the
   combination is split; it used to print ``stellar_atm = '<output>/'``, a
   folder with no flux cube.
@@ -552,7 +599,9 @@ Changed behaviour
   further off on coarsely sampled continua. Band quantities change by up to
   about 0.014 mag, in SDSS u′ for cool Kurucz stars, whose near-UV samples
   are coarse: 0.0139 mag AB at 3750 K, log g 3.5, [M/H] 0 on Kurucz2003all
-  spectra, and 0.0017 mag in Gaia Gbp (measured 27 Nov 2026). A cube stores a
+  spectra, and 0.0017 mag in Gaia Gbp (measured 27 Nov 2026), and by more
+  where a grid has few samples in a band (0.03 mag in Gaia Grvs and 0.08 mag
+  in Johnson M on Husfeld). A cube stores a
   spectrum's zero or negative samples as they are, where it stored 1e-300;
   every other cube value is unchanged.
 - The ML generator's training keeps a spectrum with zero flux samples and
@@ -829,7 +878,8 @@ Fixed
   as every other build does.
 - ``sed-tools vega`` with NJM down and nothing cached names the Vega file
   (``vega/vega_flam.csv``), not ``index.json``.
-- ``python -m sed_tools.cube.tool`` runs without a terminal: the distance,
+- ``python -m sed_tools.cube.tool`` runs without a terminal when the cube and
+  the star (``--teff``, ``--logg``, ``--metallicity``) are given: the distance,
   filter-system and photometric-system questions take their defaults.
   ``--model-dir`` selects the cube in that folder, and a folder of curves
   given with ``--filters`` is one filter system.
@@ -941,6 +991,20 @@ Packaging and scripts
 
 - Installing sed-tools no longer pulls in astroquery and lxml (nor html5lib,
   keyring and pyvo); nothing imports them.
+- The minimum versions of pandas, h5py and matplotlib are the first built
+  for numpy 2: ``pandas>=2.2.2``, ``h5py>=3.11`` and ``matplotlib>=3.8.4``
+  (they were 1.5, 3.10 and 3.7). An older copy already installed satisfied
+  the old minimum and was kept beside ``numpy>=2.0``, and ``import
+  sed_tools`` then failed with ``numpy.dtype size changed``. The suite
+  passes on Python 3.10 at exactly these versions.
+- The licence is declared in the SPDX form (``license = "MIT"``, with
+  ``license-files``) in place of the deprecated licence classifier, so the
+  build no longer warns. The metadata give ``License-Expression: MIT`` and
+  the wheel and sdist still hold ``LICENSE``. Building needs setuptools
+  77.0.1 or newer (it was 68), which ``pip install`` fetches by itself.
+- Dependabot proposes a new minimum version only when the newest release
+  falls outside the allowed range (``versioning-strategy:
+  increase-if-necessary``).
 - The sdist no longer includes ``tests/``, which could not run from it.
 - The Las Cumbres builders' manifest note maps each filter code as
   ``U=bssl-ux-022.txt (band U)``.
@@ -959,7 +1023,7 @@ Packaging and scripts
 - The suite's packaging rows import every module of the package (they
   imported 51 of 90), and every builder row checks that each URL is
   downloaded once (PS1 was exempt by name).
-- Golden runs in CI (Nill, Q9). On the environment the outputs were recorded
+- Golden runs in CI. On the environment the outputs were recorded
   on, every file still matches byte for byte. Elsewhere every file must match
   byte for byte except the flux cubes, interpolated spectra and band
   quantities whose last bits differ between platforms (``TOLERANT`` in
@@ -968,12 +1032,18 @@ Packaging and scripts
   0.1 % error in ``ZeroPointAB_flam`` and a 3-axis cube with log g and [M/H]
   swapped each fail golden on Linux CI. ``public_interface`` (argparse help
   and signatures, which are Python's own text) runs only on the recorded
-  Python version, 3.14, which CI now also tests (with 3.10 and 3.12).
-- The suite runs every line of ``sed_tools/`` (Nill, Q11), with rows added to
+  Python version, 3.14, which CI now also tests (with 3.10 to 3.13).
+- The suite runs every line of ``sed_tools/``, with rows added to
   the existing tables and no new test functions (1092 rows, from 987); six
   lines no input could reach are removed (an unreachable unit-guess branch,
   and guards for cases their callers already exclude); ``pyproject.toml`` holds the
   coverage.py settings, and coverage.py is not a dependency.
+- CI enforces that rule: a ``coverage`` job installs ``.[full,ml-tune]``
+  and fails below 100 % (``coverage report --fail-under=100``). Without
+  optuna two rows skipped and 22 lines of ``sed_tools/ml/tuning.py`` were
+  run by nothing, in CI or with the install line ``AGENTS.md`` and the
+  developing page gave, which now includes ``ml-tune``. CI also tests
+  Python 3.11 and 3.13.
 
 Documentation
 ~~~~~~~~~~~~~
@@ -1047,6 +1117,31 @@ Documentation
   (``sed-tools vega`` prints the ``vega_sed`` line); ``import`` and
   ``filters-compose`` also print the inlist lines; notebook 03 notes
   ``system="ST"`` and the folder labels of a shared band name.
+- Corrected after the final review:
+
+  - a table column or keyword ``alpha_fe`` finds the axis ``[alpha/Fe]``;
+    ``alpha`` does not;
+  - the skill and ``llms.txt`` install ``sed-tools>=0.7``, which the skill's
+    calls need, and the skill's one-spectrum rows say that a split grid needs
+    each extra axis by keyword;
+  - every command runs without a terminal except the two ML menus, and the
+    Command line page lists the commands that take ``--json``;
+  - the wrong detector weighting moves Gaia G by about 0.1 mag for a
+    Sun-like star (0.035 mag is Vega's own spectrum in AB);
+  - a download prints the first two and the last ``stellar_atm`` lines of
+    four or more variants;
+  - the MESA page gives the usable length of an ``instrument`` path: 255
+    characters minus the longest curve file name;
+  - ``SED.fetch`` raises on a split grid with an old top ``flux_cube.bin``;
+  - the environment-variable table names the flux cube tool's three, and
+    the Command line page's ``photometry`` example writes its ``stars.csv``;
+  - the Python API page claims docstrings for ``SED``, ``Filters`` and
+    their methods, and the skill says that ``filters-inventory`` lists
+    instruments, not bands;
+  - the citing page points to the README for the current version's DOI;
+  - the pipelines, photometry and Python API pages say that a star beside a
+    grid point with no spectrum comes out too faint, and one on it gets
+    ``inf``, with exit status 0 and whatever ``fill_gaps`` is.
 
 Version 0.6.0 (November 2026)
 -----------------------------

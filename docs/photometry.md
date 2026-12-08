@@ -102,7 +102,8 @@ print(mags[["id", "G_AB", "V_Vega"]])
 - `stars` is a DataFrame, a list of dicts or a dict of columns, with a row per
   star giving `teff` (K), `logg` and `metallicity` ([M/H]). A grid split by an
   extra axis (alpha, ...) needs a column for each, named as `SED.local`'s
-  keywords are (`alpha` or `alpha_fe` finds `[alpha/Fe]`).
+  keywords are (`alpha_fe` finds `[alpha/Fe]`: case and punctuation are
+  ignored).
 - With both `radius` (R☉) and `distance` (pc), the magnitudes are apparent,
   with −5 log₁₀(R/d) added. Otherwise they are those of the surface flux.
 - Every other column (an ID, a survey's own columns) is kept unchanged. The
@@ -114,7 +115,9 @@ print(mags[["id", "G_AB", "V_Vega"]])
   for the whole table.
 - `vega_spectrum=` works as for `photometry`.
 - A star outside the grid is clamped to its edge. With `fill_gaps=False` it
-  raises ValueError instead.
+  raises ValueError instead. A star beside a point the grid has no spectrum
+  for comes out too faint, and one on it gets `inf`, whatever `fill_gaps`
+  is ([Pipelines](pipelines.md)).
 
 ## How a band is integrated
 
