@@ -15,97 +15,118 @@ authors:
 affiliations:
   - name: "University of Wyoming, 1000 E University Ave, Laramie, WY, United States"
     index: 1
-date:
+date: 8 December 2026
 bibliography: paper.bib
 ---
 
 # Summary
 
-`SED_Tools` is an open-source Python package for acquiring, validating, and standardizing stellar spectral grids from public archives.
-It standardizes heterogeneous spectra into per-model files, HDF5 archives, binary flux cubes, and lookup tables for use by stellar-evolution and synthetic-photometry software, and prepares photometric passbands with explicit throughput-component and detector-response metadata.
-Supported sources include the Spanish Virtual Observatory (SVO), the MAST/BOSZ synthetic library [@meszaros2024bosz], and stellar spectral grids distributed by the MSG (Multidimensional Spectral Grids) project [@townsend2023], including model families such as Kurucz/ATLAS9 [@castelli2003], BT-Settl, TLUSTY, and TMAP.
-The package provides command-line and Python interfaces for acquisition, grid construction and evaluation, effective-temperature densification, coverage diagnostics, and import of externally sourced grids.
-Two PyTorch-based components can extend incomplete wavelength coverage or generate an SED from (*T*eff, log *g*, [M/H]).
-Centralized header parsing and unit normalization produce a common representation across the supported source archives.
-Passband tools track the atmosphere, optics, filter and detector quantum efficiency (QE) included in a response curve, compose separately available factors, and distinguish photon- from energy-counting conventions in synthetic photometry.
+Stellar models predict the temperature, surface gravity and composition of a star, whereas telescopes measure its brightness through filters.
+Comparing the two requires synthetic photometry: a model spectrum of the star, its spectral energy distribution (SED), is multiplied by the response curve of each filter and integrated to give a magnitude.
+The model spectra and the filter curves are published by many archives and instrument teams, each with its own file formats, units and conventions.
+
+`SED_Tools` is a Python package that fetches stellar model spectra and filter curves from these sources, puts them in one set of units and computes synthetic photometry from them.
+It builds grids of spectra that are ready for interpolation, and records in every filter file what the curve contains and how its detector counts light.
+It also writes these data in the form read by the `colors` module of the stellar-evolution code Modules for Experiments in Stellar Astrophysics (MESA) [@paxton2011; @jermyn2023; @miller2026colors].
+Every operation is available from the command line and from Python.
 
 # Statement of need
 
-Stellar-evolution and synthetic-photometry codes require precomputed model spectra spanning effective temperature, surface gravity, metallicity, and, in some cases, additional physical parameters.
-Available grids are distributed across independent archives that use different file formats, header conventions, wavelength and flux units, wavelength sampling, and axis ordering.
-Some archives encode parameters such as sedimentation efficiency, helium fraction, or alpha enhancement as separate files rather than explicit grid dimensions, which can produce duplicate or colliding nodes during grid construction.
-Combining grids from different sources therefore requires archive-specific parsing, unit conversion, collision handling, and validation, and errors in these steps can propagate into downstream interpolation and synthetic photometry.
-Passbands introduce a related ambiguity: a published curve may describe a bare filter or already include optics, detector QE and atmospheric transmission.
-Combining such curves without tracking their contents can count a factor twice, while confusing photon- and energy-counting response conventions changes the weighting of the source spectrum.
-`SED_Tools` automates the acquisition of spectra and filter curves, validates inputs against expected physical ranges, resolves hidden-axis collisions, and writes standardized products as per-model spectra, HDF5 archives, binary flux cubes, and lookup tables.
-The package is intended for astronomers and scientific-software developers preparing spectral grids for stellar evolution, synthetic photometry, SED fitting, or population-synthesis workflows.
-It directly supports the MESA `colors` module, whose documentation identifies `SED_Tools` as the data-preparation tool for its standard input products [@mesa_colors_readme].
+Stellar-evolution, population-synthesis and SED-fitting codes need grids of model spectra that span effective temperature ($T_\mathrm{eff}$), surface gravity ($\log g$) and metallicity ([M/H]).
+These grids are distributed across independent archives (the Spanish Virtual Observatory theory server, the MSG grids of @townsend2023, the BOSZ library at MAST of @meszaros2024bosz...) and include families such as ATLAS9 [@castelli2003].
+They differ in format, header keywords, units, sampling and axis order.
+Some encode further parameters, such as alpha enhancement or helium fraction, as separate files and not as grid dimensions, so that several spectra collide at one ($T_\mathrm{eff}$, $\log g$, [M/H]) node.
+
+Filter curves carry two further ambiguities.
+First, a published curve may describe a bare filter, or may already include the optics, the detector quantum efficiency (QE) and the atmosphere, and combining curves without this knowledge counts a factor twice.
+Second, a curve is tabulated for either a photon-counting or an energy-counting detector, and the band integral must be weighted accordingly [@bessell2012].
+A curve read in the wrong convention is tilted, by as much as 20 per cent across SDSS ‘g’ (0.04 mag for a 3500 K blackbody).
+
+Each research group writes its own parsers, unit conversions and zero points, and an error in any of them propagates unseen into the photometry.
+`SED_Tools` does this work once, with its provenance recorded and its results tested.
+It is intended for astronomers who need synthetic magnitudes of model stars, for developers of stellar-evolution and population-synthesis codes and for survey pipelines that turn a table of stars into a table of magnitudes.
 
 # State of the field
 
-Several existing packages address related parts of this workflow.
-`synphot` and its predecessor `pysynphot` perform synthetic photometry using prepared source spectra and bandpasses, but their documented scope does not include acquisition and standardization of heterogeneous spectral archives into interpolation-ready grids [@synphot; @pysynphot].
-`specutils` provides general-purpose representations and analysis tools for spectroscopic data, rather than an archive-to-grid construction pipeline [@specutils].
-`gollum` provides programmatic access to selected precomputed synthetic grids and tools for spectral inspection and model-data comparison [@shankar2024].
-MSG provides compiled libraries and associated tools for interpolating, converting, and packaging stellar spectral grids in its HDF5 data model [@townsend2023].
-`SED_Tools` focuses on archive-specific acquisition, header and unit standardization, hidden-axis collision handling, validation, and production of multiple downstream representations, with complementary tools for passband preparation and synthetic photometry.
-Archive services such as the SVO Filter Profile Service [@rodrigo2020] and MAST provide access to source data, while preparation for a particular interpolation or stellar-evolution workflow remains a downstream task.
-The principal software contribution of `SED_Tools` is to combine these acquisition and standardization steps in a reproducible, versioned pipeline spanning SVO, MAST/BOSZ, MSG-hosted grids, and externally supplied spectral grids, while retaining the component provenance and detector conventions needed to interpret photometric passbands.
+The Spanish Virtual Observatory (SVO) Filter Profile Service is the largest public collection of filter curves and states a detector type for each [@rodrigo2012; @rodrigo2020; @rodrigo2024], and `astroquery` gives access to it from Python [@ginsburg2019].
+Preparing its curves for a particular code remains a task for the user, and the metadata are held beside the curve and not in the file that a code reads.
+
+Several Python packages compute synthetic photometry from a spectrum that the user supplies: `synphot` and `stsynphot` for arbitrary bandpasses and for the observing modes of the Hubble and James Webb space telescopes [@synphot; @stsynphot].
+`pyphot`, `speclite` and `sedpy` each provide a library of filter curves with magnitude calculations, and `pyphot` also distinguishes photon-counting from energy-counting curves [@fouesneau2026; @speclite; @sedpy].
+None of them acquires model spectra or builds grids.
+
+MSG interpolates spectra and photometric colours in grids stored in its own HDF5 format, through Fortran, C and Python interfaces [@townsend2023].
+`gollum` gives programmatic access to selected high-resolution grids for comparison with observed spectra [@shankar2024], and `species` manages model grids and filters for directly imaged planets and substellar objects [@stolker2020].
+
+The gap is the path from the archives to the files that a stellar-evolution code reads.
+The MESA `colors` module reads a binary flux cube, a lookup table and a folder of filter curves with an index file.
+No package above writes these, and none combines acquisition across archives, unit standardisation, the handling of colliding spectra and per-curve provenance. These lie outside the scope of a photometry library or of an interpolator tied to one data model.
+We therefore built `SED_Tools` as a separate package and not as a contribution to one of them.
+It reads the MSG grids and the SVO curves, and its products are plain text and HDF5 files that the packages above can read.
 
 # Software design
 
-`SED_Tools` centralizes transformations that must remain consistent across source archives.
-A header-parsing module resolves historical header-key variants against a common alias table and prevents a later unparseable value from overwriting an already resolved value.
-A spectra-cleaning module converts each spectrum once to a common wavelength and flux representation (angstroms; erg s$^{-1}$ cm$^{-2}$ Å$^{-1}$), after which downstream stages operate on the normalized data.
-Shared resampling interpolates log flux linearly in wavelength within native coverage and fills uncovered wavelengths with zero; optional spectral extension is a separate operation.
+**One representation.**
+Each spectrum is converted once, on ingestion, to wavelengths in Å and fluxes in erg s$^{-1}$ cm$^{-2}$ Å$^{-1}$, and a single header parser resolves the keyword variants of every archive.
+No later stage therefore carries unit logic.
 
-A collision-handling module addresses physical parameters that are encoded as separate files rather than explicit grid dimensions.
-It can construct a mean flux cube, preserve each colliding variant in a separate cube, or select a configured variant.
-This retains the information associated with hidden axes while making the chosen collision policy explicit and reproducible for each model family.
+**Grids with more than three parameters.**
+MESA reads a cube with three axes.
+Hence, a grid with further parameters is split into one folder per combination of their values, each a complete three-axis grid that MESA reads unchanged.
+A second cube beside these folders holds every axis, and `SED_Tools` interpolates in all of them.
+This all-axes cube stores the spectrum of each node in one piece, so that an evaluation reads only the neighbouring nodes.
+On a 2.3 GB test cube the first evaluation takes 0.07 s and reads 21 MiB, against 5.6 s and $\approx 1400$ MiB for a file ordered by wavelength.
 
-Large expanded grids are constructed using memory-mapped source and destination arrays rather than requiring the full dataset to reside in memory.
-Core operations are exposed through both the `sed-tools` command-line interface and the Python API, allowing the same processing stages to be used interactively, from scripts, or in shell-based pipelines.
-Coverage diagnostics report the sampled parameter space before interpolation, while the optional ML modules extend wavelength coverage or generate spectra from atmospheric parameters.
-Effective-temperature densification uses the SED generator, with a blackbody fallback scaled to a neighboring spectrum's integrated flux when no trained model is available or the requested temperature lies outside its training range.
-The cleaning pipeline records conversion failures and reasons for skipping invalid inputs.
+**Provenance in the file.**
+The first line of every curve file records the detector type and its source, the components that the curve includes and the wavelength unit, so the metadata cannot be separated from the data.
+For a throughput $T(\lambda)$, band averages are weighted by $T(\lambda)$ for an energy-counting curve and by $\lambda T(\lambda)$ for a photon-counting curve [@bessell2012], and a single function computes AB, ST and Vega magnitudes.
+Where an instrument team publishes the filter, optics, QE and site atmosphere separately, they are kept separate and multiplied only on request.
+A composition that would repeat a factor is refused, and the published curves remain the default.
 
-Passband preparation tracks physical throughput factors separately from the detector's response convention.
-Filter headers record which factors a published curve contains, and instrument manifests describe available components, their provenance and the observatory's atmosphere.
-Where source data permit, instrument-specific builders supply separate factors for facilities including HST, JWST, Rubin/LSST, Subaru HSC, DECam, VISTA and ZTF; SVO filter-only sibling curves provide additional bare-filter responses.
-Composite or total-only curves remain identified as such rather than being treated as independently separable factors.
-Requested products multiply an instrument's own components and may include its own site's atmosphere, selected by airmass and, where available, precipitable water vapor.
-Composition rejects duplicate factors, unavailable combinations, atmospheres from other sites, and atmospheric additions to space or airborne instruments.
-Published curves retain their original locations and remain the default; components and derived products occupy separate directories, with each product carrying a MESA-compatible index.
+**An optional mirror.**
+A data mirror, NJM (<https://data.nialljmiller.com/sed_tools/>), serves products prepared in advance.
+On 8 December 2026 these comprised 12,883 filter curves from 228 facilities, every one with a detector type and its provenance, and eight spectral grids holding 24,625 spectra.
+A single server is fast and consistent, at the expense of availability.
+The mirror is therefore optional: without it, the package works from the instrument teams' own files, SVO, MSG and MAST.
 
-The detector type is distinct from QE: QE describes wavelength-dependent detection efficiency, whereas the detector type determines the integration weight.
-For a throughput $T(\lambda)$, band-averaged flux densities use weights $T(\lambda)$ for energy-counting curves and $\lambda T(\lambda)$ for photon-counting curves [@bessell2012].
-The same convention is used when computing Vega zero points from a reference spectrum.
-Downloads record the detector type and its source; existing files can be tagged by SVO identifier or curve matching.
-Unidentified curves retain an explicitly assumed energy-counting convention for compatibility.
-Wavelength headers are honored, explicit unit overrides are available, and missing units produce a warning when inferred.
+**Interfaces.**
+The Python API and the `sed-tools` command line expose the same operations.
+The commands run unattended and can print their result as JSON, one call (`photometry_table`) turns a table of stars into a table of magnitudes, and every download prints the lines to paste into the MESA input file.
+Two neural networks, which extend spectra of incomplete wavelength coverage or generate a spectrum from its parameters, are an optional extra.
+A skill file and an `llms.txt` index direct AI assistants to the tested functions.
 
-Validation is performed at two levels.
-An automated `pytest` suite exercises configuration, standardization utilities, the command-line interface, and flux-cube loading and evaluation.
-Passband tests compare detector-weighted averages with analytic spectra and check metadata preservation, component multiplication, wavelength coverage, site restrictions, duplicate-factor rejection, and separation of published curves from derived products.
-A separate audit pipeline applies physical consistency checks to standardized products by comparing spectral peak locations with Wien-law expectations, comparing integrated fluxes with blackbody reference integrals over the available wavelength range, and matching raw spectra to their corresponding flux-cube nodes.
+**Verification.**
+The test suite is table-driven: nine `pytest` functions run many rows each, and between them run every line of the package.
+A further 16 reference cases are compared byte for byte with recorded outputs, or to a relative $10^{-9}$ where the last bits differ between platforms.
+We also compare the products with what MESA itself reads.
+In checks made during development, the Vega zero points agreed with those from MESA's compiled routines to a median of $2 \times 10^{-5}$ mag over 10,998 curves, and a curve converted between detector conventions matched the native one to $4 \times 10^{-16}$ when loaded with MESA's own filter reader.
 
 # Research impact statement
 
-`SED_Tools` is the designated data-preparation pipeline for the MESA `colors` module, which was first shipped in release candidate r25.10.1-rc1 and is included in stable MESA releases from r25.12.1 onward [@mesa_release_r25101rc1].
-MESA is an open-source stellar-evolution code used across asteroseismology, stellar-population studies, and binary-evolution research [@paxton2011; @paxton2013; @paxton2015; @paxton2018; @paxton2019; @jermyn2023].
-The `colors` module documentation names `SED_Tools` as the tool that prepares its input data and identifies its precomputed flux-cube products as generated by `SED_Tools` [@mesa_colors_readme].
-The Kurucz2003 spectral grids distributed for the module were also prepared with `SED_Tools`.
-Consequently, users of the standard atmosphere products distributed for the MESA `colors` module consume data products prepared by this package even when they do not run `SED_Tools` directly.
+`SED_Tools` is the data-preparation tool of the MESA `colors` module.
+The module first appeared in the release candidate r25.10.1-rc1 [@mesa_release_r25101rc1], and its documentation in the stable releases 25.12.1 and 26.4.1 names `SED_Tools` as the package that prepares its input data [@mesa_colors_readme].
+The Kurucz grids distributed for the module were prepared with `SED_Tools`.
+MESA is used across stellar astrophysics [@paxton2011; @paxton2013; @paxton2015; @paxton2018; @paxton2019; @jermyn2023], and users of the module's standard data rely on products of this package even when they do not run it themselves.
+
+The paper that introduces the module used `SED_Tools` to prepare the atmosphere grids and filter sets of its six demonstrations [@miller2026colors].
+
+The package is released on PyPI (12 releases before 0.7.0, the first in May 2026) and archived on Zenodo [@sedtools_zenodo].
+Its commit history begins in July 2025, and users outside the project have raised issues and suggestions that led to changes.
 
 # AI usage disclosure
 
-Claude assisted with construction of portions of the automated test suite in `tests/`.
-All generated code was reviewed by the author and checked using the automated test suite and relevant numerical validation procedures before merging.
-OpenAI Codex assisted with revisions to this manuscript and the README and changelog describing optical-path components and detector-response conventions.
+Generative AI was used in the software, the documentation and this paper.
+The development of the 0.7.0 release was done largely through Anthropic's Claude Code agents working under the author's direction: they wrote code changes, tests, reviews and documentation.
+In earlier releases, Claude assisted with parts of the test suite, and OpenAI Codex assisted with parts of this manuscript and of the documentation.
+This manuscript was redrafted with Claude Code for the 0.7.0 release.
+
+The author made the design decisions and merged every change.
+Each change was checked before merging by the automated test suite, which runs every line of the package, by the byte-for-byte reference outputs and by comparisons with MESA's own readers.
+The author has reviewed this manuscript and is responsible for its content.
 
 # Acknowledgements
 
-Computations were performed using the University of Wyoming (UW) Advance Research Computing Center MedicineBow HPC, a UW managed computational resource available to UW researchers including faculty, staff, students, and collaborators (<https://doi.org/10.15786/M2FY47>).
+Computations were performed using the University of Wyoming (UW) Advanced Research Computing Center MedicineBow HPC, a UW managed computational resource available to UW researchers including faculty, staff, students, and collaborators (<https://doi.org/10.15786/M2FY47>).
 This research has made use of the SVO Filter Profile Service "Carlos Rodrigo", funded by MCIN/AEI/10.13039/501100011033/ through grant PID2023-146210NB-I00 [@rodrigo2020].
 This research has also made use of theoretical stellar spectra provided through the Spanish Virtual Observatory (<https://svo.cab.inta-csic.es>).
 This work has made use of data obtained from the Mikulski Archive for Space Telescopes (MAST), operated by the Space Telescope Science Institute (STScI), which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-26555.
