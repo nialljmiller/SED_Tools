@@ -253,10 +253,11 @@ Added
   for a grid, one line per variant folder for a split grid (MESA cannot read
   its top folder; of four or more variants, the first two, "…" and the last),
   and ``instrument = '<folder>'`` for a filter set, each absolute and without
-  a trailing slash. ``sed-tools mesa-path PATH`` prints the same for any local
-  grid or filter set, and ``sed_tools.mesa_inlist_lines(path)`` returns the
-  lines. ``sed-tools rebuild``, ``combine``, ``filters-combine`` and
-  ``mesa_prepare`` print the same lines in place of their own advice.
+  a trailing slash. ``sed-tools mesa-path PATH`` prints the lines for any local
+  grid or filter set (every variant's line), and
+  ``sed_tools.mesa_inlist_lines(path)`` returns the lines. ``sed-tools
+  rebuild``, ``combine``, ``filters-combine`` and ``mesa_prepare`` print the
+  same lines in place of their own advice.
 - **The all-axes flux cube of a split grid is** ``flux_cube_nd.bin``. A split
   (``sed-tools rebuild``, a split combination, or a whole split grid from NJM)
   writes it at the grid's top, and the top folder holds no ``flux_cube.bin``:
@@ -326,7 +327,9 @@ Changed behaviour
   ``ml_generator``), or ended with ``sed-tools: error: input ended before a
   question was answered ...`` and exit status 1 when stdin was closed. It follows that a subcommand no longer
   reads answers piped to it (``printf 'q\n' | sed-tools ml_completer``); the
-  menu (``sed-tools`` alone) still does.
+  menu (``sed-tools`` alone) still does. ``sed-tools grids`` with no
+  ``--grids`` stops before any source is asked for its list, and its message
+  names ``--grids`` (0.6.0 exited 1 after listing the sources' grids).
 - **The photometric-system error** now reads "Photometric system must be
   'AB', 'ST' or 'Vega'" (it was "must be either 'AB' or 'Vega'").
 - **Misuse is not pre-checked (PR #67).** SED_Tools no longer checks
@@ -620,6 +623,31 @@ Changed behaviour
   ``flux_cube.bin`` at their top, so a variant could be trained on only
   through the API. The default model name takes the variant's folder name
   (Nill, 27 Nov 2026).
+- **The question before a grid is split into more than 25 variants follows
+  the rule for every question.** Without a terminal the command now exits with
+  status 2 and ``sed-tools <command>: error: it asked a question with no
+  terminal attached to answer it: ...``, which still says to set
+  ``strategy = "filter"`` or ``"mean"`` under ``[on_collision]``; it exited 1.
+  From Python, ``precompute_flux_cube`` now raises ``EOFError`` where it raised
+  ``RuntimeError`` (no terminal and stdin at its end), and asks the question
+  where ``input()`` works without a terminal, as in a notebook.
+- **The ML menus keep models where the Python API does.** ``sed-tools
+  ml_completer`` and ``ml_generator``, and the menu's entries for them, now
+  save and list trained models in ``models`` in the grid folder
+  (``~/.sed_tools/data/stellar_models/models/`` by default), as
+  ``SED.ml_completer()``, ``SED.ml_generator()`` and
+  ``MLGenerator.list_models()`` do. Before, they used ``./models`` in the
+  folder the command was run in, so a model trained from Python was not
+  listed and opening a menu left an empty ``./models`` behind. Models saved
+  in ``./models`` are not moved: ``--models-dir models`` uses them as before,
+  and the menus say so when that folder holds trained models. The functions
+  behind the two commands, ``sed_tools.cli.grids.run_ml_completer_flow`` and
+  ``run_ml_generator_flow``, have the same default when called without
+  ``models_dir``.
+- ``sed-tools mesa-path`` prints the line of every variant of a split grid.
+  It printed the first two, ``…`` and the last, so the others could not be
+  copied. The short form after a download, a rebuild, a combine, an import
+  and ``mesa_prepare`` is unchanged.
 
 Fixed
 ~~~~~
@@ -902,6 +930,124 @@ Fixed
   which already names SVO as its source, no longer adds "Licence: not known
   (NJM does not serve ...)". An NJM failure on a set NJM lists is still
   reported once.
+- **A lookup table never holds a field MESA would split.** MESA splits each
+  line of ``lookup_table.csv`` at every comma and knows no quotes. A comma in
+  a spectrum header's value (``# comment = grid A, version 2``) was written
+  inside double quotes, so MESA 26.4.1 read Teff 0 for every row and MESA
+  25.12.1 stopped. In a column name and in a text value a comma is now
+  written as a semicolon, a double quote as an apostrophe and a line break as
+  a space, and nothing is quoted. A spectrum file whose name has one of these
+  characters is refused with an error naming it. Tables without them are
+  written as before. Every writer follows the one rule: a download, a
+  rebuild and an import, and also ``combine``, the variant export of
+  ``mesa_prepare``, the ML completer's extended grid and
+  ``SpectralGrid.write``, which passed on a quoted value from a table that
+  0.6.0 wrote or a user edited.
+- ``sed-tools vega`` prints its ``vega_sed`` line as ``mesa-path`` prints its
+  lines: the path absolute and an apostrophe doubled. A relative ``--out``
+  gave a path MESA looked for under ``MESA_DIR``, and an apostrophe in the
+  folder name stopped MESA's namelist read. ``sed-tools vega --json`` and
+  ``Filters.fetch_vega`` give the same absolute path; they gave it as
+  ``--out`` or ``out_dir`` did.
+- A subcommand run with standard input closed (``sed-tools config <&-``)
+  works again: it ended with ``AttributeError: 'NoneType' object has no
+  attribute 'isatty'``. A closed standard input counts as no terminal, so a
+  command that reaches a question stops with exit status 2.
+- **Names NJM lists stay inside the folder they are saved in.** A grid's
+  spectrum and auxiliary file names (from NJM's directory listing or its
+  ``lookup_table.csv``), the variant folders of ``variants_index.csv``, the
+  spectra linked into a variant's folder and a filter set's curve names were
+  joined onto the local folder unchecked, so a name such as ``../x`` or an
+  absolute path was written outside it. One rule now covers all of them, and
+  the grid, facility, instrument and atmosphere site names a download uses as
+  folders: an absolute name or one with a ``..`` is refused with a
+  ``ValueError`` naming the entry and the listing, before anything is written,
+  and so is a path separator where only a file or folder name belongs. Links
+  are not followed, so a variant folder linked from another disk still works.
+  A ``variants_index.csv`` from NJM refused so is renamed
+  ``variants_index.csv.refused``; the next download fetches it again.
+- A grid whose ``lookup_table.csv`` names spectra in a sub-folder
+  (``sub/a.txt``) and which is split into variants now gets each spectrum
+  linked in the same sub-folder of the variant's folder; the link failed with
+  a warning.
+- Two processes downloading the same file no longer share one temporary file:
+  each write goes through its own ``<name>.<random>.part`` beside the file.
+  Before, both used ``<name>.part`` and one could fail or corrupt the other.
+- **A repeated wavelength keeps its order.** A curve file with a vertical
+  edge (one wavelength twice) could be loaded with the two samples swapped,
+  differently from one machine to another: the loader, the filter properties
+  and the display colours now sort stably.
+- ``normalize_sources`` keeps a URL whose path ends in ``x`` or ``and``; it
+  took them for joining words and cut them off.
+- **Header values keep every white-space and control character.** A
+  non-breaking space, form feed, vertical tab, U+0085, U+2028 and the like
+  are percent-escaped like a space; one ending a value was lost, and one
+  inside a value split the column row for some readers.
+- A curve file or spectrum that starts with a byte-order mark and has no
+  column-name row no longer loses its first sample.
+- A ``properties.json`` of another layout than NJM's beside a curve states no
+  Vega zero point: Vega photometry raises the documented ``ValueError``, not
+  ``KeyError``, ``TypeError`` or ``JSONDecodeError``. The message names both
+  ways to give a Vega spectrum (``vega_spectrum=`` in Python, ``--vega-sed``
+  on the command line).
+- **Combining filter sets decides clashes on the band name MESA uses,** the
+  file name up to its first dot: ``g.x.dat`` and ``g.y.dat`` were both kept,
+  and MESA read both as band ``g``.
+- ``combine_filter_sets`` raises ``ValueError`` again for an ``on_conflict``
+  other than ``rename``, ``overwrite`` or ``error``, as 0.6.0 did.
+- ``WavelengthUnit`` accepts the plural of every unit written out
+  (``nanometers``, ``micrometres``), as it did ``angstroms`` and ``microns``.
+- A filter curve with a wavelength of zero is refused with "A filter curve's
+  wavelengths must be positive" (it ended in a numpy size error), and is not
+  converted to photon counting (the conversion wrote ``nan``).
+- A spectrum passed as arrays with its wavelengths decreasing or in no order
+  is read in order of wavelength; its band flux was 0 and its magnitude
+  ``inf``, with no error.
+- ``photometry_table`` and ``sed-tools photometry`` are faster on large grids:
+  each star's spectrum copied the whole flux cube six times. On a 62 MB cube
+  the interpolation took 0.33 s a star and now takes 4 ms; the magnitudes are
+  the same bit for bit.
+- ``sed-tools densify --ml-model`` no longer writes zero flux where the cube's
+  wavelengths reach beyond the generator's 100 to 100,000 Å. Those
+  wavelengths of each added Teff plane now hold the blackbody of that Teff,
+  scaled to the generated spectrum. Before, MESA read no flux beyond 10 µm at
+  the added planes and under half of it beside them.
+- ``sed-tools densify`` on a cube with one Teff no longer stops with "zero-size
+  array to reduction operation maximum".
+- ``photometry_table`` and ``sed-tools photometry`` say what is wrong with a
+  table: a missing ``teff``, ``logg`` or ``metallicity`` column is named (it
+  was a ``KeyError`` traceback), a star with a blank or non-numeric value is
+  named by its place in the table, and a column named as a magnitude column
+  of the result is refused (it came back twice). Each is one
+  ``sed-tools: error:`` line and exit status 1.
+- ``sed-tools combine --grids`` with a name that is not a local grid says so in
+  one line; it ended in a ``KeyError`` traceback.
+- **A flux unit stated in a spectrum's header is converted exactly, or the
+  cleaning stops.** Units beside a quantity name that the reader did not know
+  (``F_lambda (erg/s/cm2/nm)``, ``Fnu (mJy)``), units with a factor
+  (``1e-17 erg/s/cm2/A``) and units per steradian were read as erg/s/cm²/Å,
+  erg/s/cm²/Hz or Jansky, 10 to 1e26 times wrong before the bolometric check.
+  Now:
+
+  - erg/s/cm² and W/m² per Å, nm, µm or Hz, and Jy, are read with an SI
+    prefix (``mJy``, ``uJy``, ``MJy``, ``mW``) or a leading factor
+    (``1e-17``, ``10^-16``), written with ``/`` or with powers
+    (``erg cm-2 s-1 A-1``, ``W m-2 um-1``);
+  - a stated flux unit that cannot be converted (per steradian, per arcsec²,
+    per pixel, photons, a factor after the unit, two units that differ) stops
+    the cleaning with an error that names the file and the text, and no file
+    is changed;
+  - a header that states no flux unit is treated as before: the unit is asked
+    for, or taken from ``--flux-unit``.
+- The ML completer works with scipy 1.14.0 and 1.14.1, the oldest scipy the
+  ``[full]`` extra allows: it failed there with "simpson() takes 1 positional
+  argument but 2 were given".
+- ``sed-tools import --dry-run`` and ``SED.import_grid`` count a spectrum as
+  readable by the parameters its grid has: Teff, and log g and [M/H] where
+  any spectrum states them. A blackbody grid, whose spectra state Teff
+  alone, was reported with ``n_parseable`` 0 although every spectrum imports.
+- ``sed-tools mesa-path`` on a folder that does not exist says that it does
+  not exist; it said the folder was neither a spectral grid nor a filter set.
 
 Checks and guards
 ~~~~~~~~~~~~~~~~~
@@ -985,6 +1131,19 @@ Checks and guards
   curves, Lick ``6570_70``, and the WIYN/Hydra and IRTF/NSFCam curves of other
   filters). 691 instruments now name their SVO equivalents (336 before), so
   they can be filled from SVO under NJM's band names while NJM is down.
+- The label checker (``python -m sed_tools.filters.label_check``) reports a
+  ``manifest.json`` that is not JSON, an unknown component key in it and a
+  registered component file it cannot read as problems, one line each; it
+  stopped with a traceback. ``set_problems`` reports a manifest whose
+  ``archived_bands`` is a number.
+- **Tests.** An ST magnitude is checked against its definition; the label
+  checker's "neither energy nor photon" message, the ``--json`` output of
+  ``filters``, ``filters-compose``, ``filters-combine``, ``filters-detector``,
+  ``vega`` and ``import``, an all-axes cube written in several parts and the
+  original-source builders' default detector type are asserted. The suite no
+  longer depends on ``SED_DATA_DIR``, ``SED_STELLAR_DIR``, ``SED_FILTER_DIR``,
+  ``FORCE_COLOR``, ``PYTHON_COLORS`` or ``COLUMNS``, and golden prints whether
+  it compared byte for byte or with tolerance.
 
 Packaging and scripts
 ~~~~~~~~~~~~~~~~~~~~~
@@ -1117,6 +1276,8 @@ Documentation
   (``sed-tools vega`` prints the ``vega_sed`` line); ``import`` and
   ``filters-compose`` also print the inlist lines; notebook 03 notes
   ``system="ST"`` and the folder labels of a shared band name.
+- The ``sed_tools.filters.properties`` docstring says a reference spectrum is
+  log-linear between its positive samples, as the code is.
 - Corrected after the final review:
 
   - a table column or keyword ``alpha_fe`` finds the axis ``[alpha/Fe]``;
@@ -1124,12 +1285,16 @@ Documentation
   - the skill and ``llms.txt`` install ``sed-tools>=0.7``, which the skill's
     calls need, and the skill's one-spectrum rows say that a split grid needs
     each extra axis by keyword;
-  - every command runs without a terminal except the two ML menus, and the
-    Command line page lists the commands that take ``--json``;
+  - every command runs without a terminal except the two ML menus, which
+    stop with exit status 2, and the Command line page lists the commands
+    that take ``--json``;
+  - the ML, Command line and pipelines pages give the ML menus' models
+    folder (``models`` in the grid folder, or ``--models-dir``) and say how
+    to use models that 0.6.0 left in ``./models``;
   - the wrong detector weighting moves Gaia G by about 0.1 mag for a
     Sun-like star (0.035 mag is Vega's own spectrum in AB);
   - a download prints the first two and the last ``stellar_atm`` lines of
-    four or more variants;
+    four or more variants, and ``sed-tools mesa-path`` prints every line;
   - the MESA page gives the usable length of an ``instrument`` path: 255
     characters minus the longest curve file name;
   - ``SED.fetch`` raises on a split grid with an old top ``flux_cube.bin``;
@@ -1141,7 +1306,16 @@ Documentation
   - the citing page points to the README for the current version's DOI;
   - the pipelines, photometry and Python API pages say that a star beside a
     grid point with no spectrum comes out too faint, and one on it gets
-    ``inf``, with exit status 0 and whatever ``fill_gaps`` is.
+    ``inf``, with exit status 0 and whatever ``fill_gaps`` is;
+  - the ML page says that the completer reads its input between 796 and
+    12,563 Å and is unreliable for an input that leaves part of that window
+    empty, and its example extends spectra that fill the window (700 Å to
+    1.3 µm) instead of optical ones (3,000 to 10,000 Å);
+  - the grids page says that ``densify --ml-model`` fills the cube's
+    wavelengths beyond the generator's 100 to 100,000 Å with the scaled
+    blackbody, and lists the flux units a header may state and those that
+    stop the cleaning;
+  - ``tests/golden/README.md`` says that CI runs Python 3.10 to 3.14.
 
 Version 0.6.0 (November 2026)
 -----------------------------
