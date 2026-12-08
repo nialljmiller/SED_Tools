@@ -226,6 +226,23 @@ def a_subcommand_that_asks_without_a_terminal_exits_2_at_once(t):
 
 
 @row
+def grids_without_its_grids_and_without_a_terminal_exits_2_at_once_naming_the_option(t):
+    # It asked every source for its grids and printed the whole list before stopping at the picker's question with
+    # the general message; 0.6.0 stopped at once and named --grids (stratus run 3, 8 Dec 2026, D4).
+    flows = []
+    t.mp.setattr(cli, "run_spectra_flow", lambda **given: flows.append(given["models"]))
+    t.mp.setattr("sys.stdin", Stdin(False))
+    assert run_cli(t.mp, "grids") == 2
+    captured = t.capsys.readouterr()
+    assert captured.out == "" and flows == [] and captured.err == (
+        "sed-tools grids: error: it asked a question with no terminal attached to answer it: which spectral grids to "
+        "download. Name them with --grids NAME ... (or --grids all), or run it in a terminal\n")
+    assert run_cli(t.mp, "grids", "--grids", "all") == 0 and flows == [["all"]]  # named: no question
+    t.mp.setattr("sys.stdin", Stdin(True))
+    assert run_cli(t.mp, "grids") == 0 and flows == [["all"], None]  # in a terminal the picker is opened
+
+
+@row
 def run_filter_combine_flow_wizard(t):
     for folder, band, wl in (("GAIA/GAIA", "G", 1), ("2MASS/2MASS", "J", 2)):
         (t.tmp / folder).mkdir(parents=True)

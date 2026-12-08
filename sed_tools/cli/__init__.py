@@ -387,6 +387,9 @@ def _range(values) -> Optional[Tuple[float, float]]:
 
 
 def _cmd_grids(args, parser):
+    if args.models is None and isinstance(sys.stdin, _NoTerminal):  # before the sources are asked and listed
+        raise NoAnswer("it asked a question with no terminal attached to answer it: which spectral grids to "
+                       "download. Name them with --grids NAME ... (or --grids all), or run it in a terminal")
     run_spectra_flow(source=args.source, base_dir=args.base, models=args.models, workers=args.workers,
                      build_flux_cube=not args.no_cube, flux_unit=args.flux_unit,
                      teff_range=_range(args.teff), logg_range=_range(args.logg), meta_range=_range(args.meta),
