@@ -733,6 +733,10 @@ def filters_combine_command_writes_the_combined_set(t):
     assert t.capsys.readouterr().out == (f"[filters] Combined filter set written to {t.tmp / 'Mine' / 'Set'}\n\n"
                                          f"The MESA colors inlist path for this is:\n"
                                          f"    instrument = '{t.tmp / 'Mine' / 'Set'}'\n")
+    assert run_cli(t.mp, "filters-combine", "Mine/Set", "Generic/Johnson", "--base", str(t.tmp), "--json") == 0
+    captured = t.capsys.readouterr()  # --json: the set's folder alone on stdout, the rest on stderr
+    assert json.loads(captured.out) == {"path": str(t.tmp / "Mine" / "Set")}
+    assert "[filters] Combined filter set written to" in captured.err
 
 
 @main_row

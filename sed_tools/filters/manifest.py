@@ -248,7 +248,7 @@ def set_problems(directory: PathLike, claims: Optional[Mapping[str, Iterable[str
     try:
         data = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
         archived = archived_bands(directory)
-    except (OSError, ValueError, AttributeError) as exc:
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
         return [f"{manifest} cannot be read ({exc})"]
     found = []
     index = directory / directory.name
