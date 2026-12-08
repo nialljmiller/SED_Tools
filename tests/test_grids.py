@@ -640,7 +640,45 @@ EXACT = "{:.17g} {:.17g}\n"
 #: The known spectrum in each declared unit, by hand. 1 erg/s = 1e-7 W and 1 cm² = 1e-4 m², so
 #: 1 erg/s/cm² = 1e-3 W/m²; an nm holds 10 Å and a µm 1e4 Å.
 DECLARED = {"erg/s/cm2/A": FLAM, "erg/s/cm2/Hz": FNU, "Jy": FNU / 1e-23, "W/m2/A": FLAM * 1e-3,
-            "W/m2/nm": FLAM * 1e-3 * 10.0, "W/m2/um": FLAM * 1e-3 * 1e4}
+            "W/m2/nm": FLAM * 1e-3 * 10.0, "W/m2/um": FLAM * 1e-3 * 1e4,
+            # Final review (R5): these were read as erg/s/cm²/Å, erg/s/cm²/Hz or Jansky (10 to 1e26 times wrong), or
+            # left for a guess. Each stated unit is now converted exactly: per nm and per µm, SI prefixes, a leading
+            # factor, W/m²/Hz, and units written with powers.
+            "erg/s/cm2/nm": FLAM * 10.0, "erg/s/cm^2/um": FLAM * 1e4, "erg/s/m2/nm": FLAM * 10.0 * 1e4,
+            "mJy": FNU / 1e-26, "uJy": FNU / 1e-29, "µJy": FNU / 1e-29, "kJy": FNU / 1e-20,
+            "(MJy)": FNU / 1e-17,  # in brackets: a row name of its own, beside mJy's
+            "1e-17 erg/s/cm2/A": FLAM / 1e-17, "10^-16 erg/s/cm2/A": FLAM / 1e-16,
+            "10**-15 x erg/s/cm2/A": FLAM / 1e-15, "1e-3 Jy": FNU / 1e-26,
+            "W/m2/Hz": FNU * 1e-3, "mW/m2/nm": FLAM * 10.0, "W cm-2 um-1": FLAM * 1e-7 * 1e4,
+            "erg cm-2 s-1 A-1": FLAM, "erg s^-1 cm^-2 Hz^-1": FNU, "erg.s^(-1).cm^(-2).A^(-1)": FLAM,
+            "W m-2 um-1": FLAM * 1e-3 * 1e4, "W/m2/nm a new calibration": FLAM * 1e-3 * 10.0,
+            "F_lambda (erg/s/cm2/nm)": FLAM * 10.0, "Fnu (mJy)": FNU / 1e-26}
+
+#: name: (what the header says of the flux, the text the error names). A stated flux unit that cannot be converted
+#: stops the cleaning with the file and the text named; it was read as a similar unit, or left for a guess.
+REFUSED_UNITS = {
+    "a_flux_unit_per_steradian_is_refused": ("erg/s/cm2/A/sr", "erg/s/cm2/A/sr"),
+    "a_w_flux_unit_per_steradian_is_refused": ("W/m2/um/sr", "W/m2/um/sr"),
+    "a_jy_flux_unit_per_steradian_is_refused": ("MJy/sr", "MJy/sr"),
+    "a_flux_unit_per_arcsec2_is_refused": ("erg/s/cm2/arcsec2", "erg/s/cm2/arcsec2"),
+    "a_flux_unit_per_pixel_is_refused": ("erg/s/cm2/A per pixel", "erg/s/cm2/A per pixel"),
+    "a_flux_unit_in_photons_is_refused": ("photons/s/cm2/A", "photons/s/cm2/A"),
+    "a_flux_unit_with_its_factor_after_it_is_refused": ("erg/s/cm2/A x 1e-17", "erg/s/cm2/A x 1e-17"),
+    "a_flux_unit_of_mjy_in_capitals_is_refused": ("MJY", "MJY"),
+    "a_flux_unit_of_the_wrong_powers_is_refused": ("erg/s/cm2/A2", "erg/s/cm2/A2"),
+    "two_flux_units_that_differ_are_refused": ("erg/s/cm2/A\n# zero point: 3631 Jy", "erg/s/cm2/A and Jy"),
+}
+
+
+def _unit_refused(t, flux_header, text):
+    grid = t.tmp / "Grid"
+    _declared(grid / "s0.txt", flux_header, FLAM)
+    before = (grid / "s0.txt").read_text()
+    with pytest.raises(ValueError) as error:
+        clean_model_dir(str(grid), sample_fraction=1.0, rebuild_lookup=False, flux_unit="flam")
+    assert str(error.value).startswith(
+        f"{grid / 's0.txt'}: its header states a flux unit that cannot be converted: {text}. The units read are")
+    assert (grid / "s0.txt").read_text() == before
 
 
 def _declared(path, flux_header, flux):
@@ -669,6 +707,14 @@ def a_declared_flux_unit_is_used_and_a_different_flux_unit_is_reported_unused(t)
     assert [p.read_text() for p in sorted(declared.glob("s*.txt"))] == \
         [p.read_text() for p in sorted(reference.glob("s*.txt"))]
     assert "the spectra declare their flux unit (flam); flux_unit='fnu' is not used" in t.caplog.text
+
+
+@row
+def a_declared_flux_unit_with_a_factor_is_named_with_it_when_flux_unit_is_not_used(t):
+    _declared(t.tmp / "Grid" / "s0.txt", "mJy", DECLARED["mJy"])
+    with t.caplog.at_level(logging.WARNING, logger="sed_tools.grids.units"):
+        clean_model_dir(str(t.tmp / "Grid"), sample_fraction=1.0, rebuild_lookup=False, flux_unit="flam")
+    assert "the spectra declare their flux unit (fnu x 1e-26); flux_unit='flam' is not used" in t.caplog.text
 
 
 @row
@@ -735,27 +781,20 @@ HEADERS = {
     "flux_unit_header_patterns_ang": ("# erg/s/cm2/Ang", "flam"),
     "flux_unit_header_patterns_a_ring": ("# erg/s/cm2/Å", "flam"),
     "flux_unit_header_patterns_fnu_hz": ("# fnu (erg/s/cm2/Hz)", "fnu"),
-    # a unit this reader does not know beside a quantity name was read as erg/s/cm²/Å or erg/s/cm²/Hz, 10 to 1e26
-    # times wrong, and a scale factor was dropped (final review, R5): such a unit is now left undeclared
-    "flux_unit_header_patterns_f_lambda_erg_per_nm_is_undeclared": (
-        "# columns: wavelength (nm), F_lambda (erg/s/cm2/nm)", None),
-    "flux_unit_header_patterns_fnu_mjy_is_undeclared": ("# Fnu (mJy)", None),
-    "flux_unit_header_patterns_f_nu_w_m2_hz_is_undeclared": ("# F_nu [W/m2/Hz]", None),
-    "flux_unit_header_patterns_f_lambda_mw_is_undeclared": ("# F_lambda [mW/m2/nm]", None),
-    "flux_unit_header_patterns_f_lambda_photons_is_undeclared": ("# F_lambda (photons/s/cm2/A)", None),
-    "flux_unit_header_patterns_f_lambda_in_another_unit_is_undeclared": ("# Flam in units of the continuum", None),
-    "flux_unit_header_patterns_unit_on_another_line_is_undeclared": ("# F_lambda\n# unit: erg/s/cm2/um", None),
-    "flux_unit_header_patterns_scaled_erg_is_undeclared": ("# flux = 1e-17 erg/s/cm2/A", None),
-    "flux_unit_header_patterns_power_of_ten_erg_is_undeclared": ("# flux (10^-16 erg/s/cm2/A)", None),
-    "flux_unit_header_patterns_scale_after_the_unit_is_undeclared": ("# flux: erg/s/cm2/A x 1e-17", None),
-    "flux_unit_header_patterns_scaled_jy_is_undeclared": ("# flux (1e-3 Jy)", None),
-    "flux_unit_header_patterns_per_steradian_is_undeclared": ("# flux (erg/s/cm2/A/sr)", None),
-    "flux_unit_header_patterns_w_per_um_per_steradian_is_undeclared": ("# flux (W/m2/um/sr)", None),
-    "flux_unit_header_patterns_jy_per_steradian_is_undeclared": ("# flux (Jy/sr)", None),
+    # a stated unit that cannot be converted is no unit here (cleaning refuses it: REFUSED_UNITS), and a quantity
+    # name beside it is not read in its place (final review, R5)
+    "flux_unit_header_patterns_f_lambda_photons_is_no_unit": ("# F_lambda (photons/s/cm2/A)", None),
+    "flux_unit_header_patterns_f_lambda_in_another_unit_is_no_unit": ("# Flam in units of the continuum", None),
+    "flux_unit_header_patterns_scale_after_the_unit_is_no_unit": ("# flux: erg/s/cm2/A x 1e-17", None),
+    "flux_unit_header_patterns_per_steradian_is_no_unit": ("# flux (erg/s/cm2/A/sr)", None),
+    "flux_unit_header_patterns_jy_per_steradian_is_no_unit": ("# flux (Jy/sr)", None),
     "flux_unit_header_patterns_fnumber_is_no_unit": ("# fnumber 2.8", None),
     "flux_unit_header_patterns_flam_si_nm_is_not_flam": ("# flux_unit = flam_si_nm", None),
-    # units spelt with negative powers are the units they are
+    # an energy with no area is not a flux unit, and the quantity name stands
+    "flux_unit_header_patterns_a_luminosity_is_no_flux_unit": ("# Lbol = 3.8e33 erg/s\n# F_lambda", "flam"),
+    # units spelt with powers are the units they are; a unit that is another's equal has its name
     "flux_unit_header_patterns_flam_in_w_m_2_um_1": ("# Flam in W m-2 um-1", "flam_si_um"),
+    "flux_unit_header_patterns_erg_s_cm2_nm_is_w_m2_um": ("# F_lambda (erg/s/cm2/nm)", "flam_si_um"),
     "flux_unit_header_patterns_erg_cm_2_s_1_a_1": ("# F_lambda [erg cm-2 s-1 A-1]", "flam"),
     "flux_unit_header_patterns_erg_s_1_cm_2_hz_1": ("# flux: erg s^-1 cm^-2 Hz^-1", "fnu"),
     "flux_unit_header_patterns_fnu_jy_by_its_name": ("# flux_unit = fnu_jy", "fnu_jy"),
@@ -2243,6 +2282,7 @@ def test_grids(rows):
     rows(LEFT_ALONE, _left_alone)
     rows(TYPED, _typed)
     rows(CONVERTED, _converted)
+    rows(REFUSED_UNITS, _unit_refused)
     rows(HEADERS, _header_unit)
     rows(ZERO_BOUNDS, _query_bound)
     rows(WARNED, _warns)
