@@ -60,6 +60,16 @@ needs Teff, log g and [M/H] columns.
 `sed-tools ml_completer` (menu entry 8) does the same in a terminal. It
 trains, lists the trained models and extends a grid.
 
+Both ML menus (`ml_completer`, and `ml_generator` without `--auto`) keep
+their models where the Python API does: in `models` in the grid folder, which
+is `~/.sed_tools/data/stellar_models/models/` unless `--base` names another
+grid folder. `--models-dir DIR` names another folder. SED_Tools 0.6.0 and
+earlier kept the menus' models in `./models`, in the folder the command was
+run in. Those models are not moved: a menu says so when `./models` holds
+trained models, and `--models-dir models` uses them. The menus ask questions
+that no option answers, so without a terminal they stop with exit status 2;
+`ml_generator --auto` and the Python calls on this page run unattended.
+
 ## The generator
 
 The generator is trained on a flux cube and learns the whole spectrum from

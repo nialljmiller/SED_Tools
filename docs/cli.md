@@ -81,7 +81,8 @@ The following ask questions, but only in a terminal:
 
 - the pickers
 - the two ML menus (`ml_completer`, and `ml_generator` without `--auto`),
-  which have no options to answer them with
+  which have no options to answer them with, so without a terminal they stop
+  with exit status 2
 - `combine`
 - `rebuild` without `--grids`
 - `mesa_prepare` without options
@@ -104,6 +105,7 @@ sed-tools filters-inventory --offline --json > inventory.json
 | `--base DIR` | grid and filter commands | Use this folder instead of the data directory's `stellar_models/` or `filters/` |
 | `--grids NAME ...` (`--models`) | `grids`, `rebuild`, `combine`, `coverage` | The grids to work on |
 | `--flux-unit UNIT` | `grids`, `rebuild`, `import` | Flux unit of spectra whose headers do not declare one (`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or `normalized`) |
+| `--models-dir DIR` | `ml_completer`, `ml_generator` | Folder of trained models. Default: `models` in the `--base` folder (`~/.sed_tools/data/stellar_models/models/`), as the Python API. `--models-dir models` uses the `./models` that 0.6.0 and earlier kept ([Machine learning](ml.md)) |
 | `--no-cube` | `grids`, `rebuild`, `import` | Skip the flux cube |
 | `--no-h5` | `rebuild`, `import` | Skip the HDF5 bundle (`grids` keeps a bundle that holds every spectrum and rebuilds any other) |
 | `--workers N` | `grids` | Parallel downloads |

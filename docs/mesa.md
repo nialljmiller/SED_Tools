@@ -18,9 +18,9 @@ The MESA colors inlist path for this is:
   (one line per variant: MESA reads one, so use one of these 2; variants_index.csv lists them)
 ```
 
-For a grid of four or more variants (Husfeld has seven), the first two and
-the last are printed. `sed-tools mesa-path PATH --json` and
-`variants_index.csv` give them all.
+For a grid of four or more variants (Husfeld has seven), these commands print
+the first two and the last. `sed-tools mesa-path PATH` prints every line, and
+`mesa_inlist_lines(PATH)` and `variants_index.csv` give them all too.
 
 Each line can be pasted as it is. Its path is absolute, in single quotes and
 without a trailing slash, and an apostrophe in it is doubled, as a Fortran
