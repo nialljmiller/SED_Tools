@@ -15,6 +15,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urljoin
 
 import h5py
 import numpy as np
@@ -22,6 +23,7 @@ import pytest
 import requests
 
 import sed_tools.config as config
+import sed_tools.njm_mirror as njm_mirror
 from sed_tools import cli
 from sed_tools._constants import SIGMA, planck_flam
 from sed_tools.api import SED, _bundle_shortfall, _flux_cube_shortfall
@@ -31,7 +33,7 @@ from sed_tools.filters import njm as filters_njm
 from sed_tools.grids import mast, msg, njm, pipeline, svo
 from sed_tools.grids.clean import clean_model_dir, clean_spectrum_file, rebuild_lookup_table
 from sed_tools.grids.lookup import regenerate_lookup_table
-from sed_tools.grids.spectrum_io import read_text_spectrum
+from sed_tools.grids.spectrum_io import read_text_spectrum, write_atomically
 from sed_tools.grids.units import FLUX_UNITS, detect_units_from_header, validate_converted_spectrum
 
 from support import (CURVE, GRID, KURUCZ, NJM, Resp, Session, _reset_sources, answer, copy_without_times, njm_grids,
@@ -1257,6 +1259,107 @@ def njm_split_grid_raises_naming_the_variant_file_that_failed(t):
     variant = t.tmp / "Grid" / "alpha_0.0"
     assert (variant / "flux_cube.bin").is_file() and os.readlink(variant / "a.txt") == os.path.join("..", "a.txt")
     assert not (t.tmp / "Grid" / "flux_cube.bin").exists()  # a split grid's top cube is built, not downloaded
+
+
+def _njm_in(t, root, routes):
+    """An NJMSpectraGrabber saving under ``root``, NJM serving ``routes`` beside its index."""
+    t.mp.setattr(requests, "Session", lambda: Routes({**ONLINE, **routes}))
+    return njm.NJMSpectraGrabber(base_dir=str(root))
+
+
+@row
+def njm_refuses_a_listed_file_name_that_would_be_saved_outside_the_grid_folder(t):
+    # R9 S1 (8 Dec 2026): a name NJM lists was joined onto the grid's folder unchecked, so "../x", "sub/x" or an
+    # absolute name was written outside it. One rule (njm_mirror.inside), before anything is saved.
+    def page(*names):
+        return "".join(f'<a href="{n}">{n}</a>' for n in ("?C=N;O=D", "/sed_tools/stellar_models/", *names))
+
+    cases = {"listing_dotdot": (lambda out: {GRID_URL: page("a.txt", "./../out.txt")}, "./../out.txt", GRID_URL),
+             "listing_nested": (lambda out: {GRID_URL: page("a.txt", "sub/../../out.txt")}, "sub/../../out.txt", GRID_URL),
+             "lookup_dotdot": (lambda out: {GRID_URL: 403, GRID_URL + "lookup_table.csv": LOOKUP + "../out.txt,5000,4,0\n"},
+                               "../out.txt", GRID_URL + "lookup_table.csv"),
+             "lookup_absolute": (lambda out: {GRID_URL: 403, GRID_URL + "lookup_table.csv": LOOKUP + f"{out},5000,4,0\n"},
+                                 None, GRID_URL + "lookup_table.csv")}
+    for case, (routes, entry, listing) in cases.items():
+        root, out = t.tmp / case, t.tmp / case / "out.txt"
+        entry = entry or str(out)
+        grabber = _njm_in(t, root, {**routes(out), GRID_URL + "a.txt": SPECTRUM, GRID_URL + "b.txt": SPECTRUM,
+                                    urljoin(GRID_URL, entry): SPECTRUM})
+        with pytest.raises(ValueError) as err:
+            grabber.download_model_spectra("Grid", grabber.get_model_metadata("Grid"))
+        assert repr(entry) in str(err.value) and listing in str(err.value), case
+        assert not out.exists() and not (root / "Grid").exists(), case  # refused before anything was saved
+    # A name that is a link leading out of the grid's folder is refused too; a link within the folder is not.
+    root = t.tmp / "links"
+    (root / "Grid").mkdir(parents=True)
+    (root / "Grid" / "a.txt").symlink_to(root / "out.txt")
+    (root / "Grid" / "b.txt").symlink_to("a.txt")
+    grabber = _njm_in(t, root, {GRID_URL: page("a.txt", "b.txt")})
+    with pytest.raises(ValueError, match="lists 'a.txt'.*a link there that leads outside it"):
+        grabber.get_model_metadata("Grid")
+    (root / "Grid" / "a.txt").unlink()
+    assert grabber.get_model_metadata("Grid")["txt_files"] == ["a.txt", "b.txt"]
+
+
+@row
+def njm_refuses_variant_folders_and_linked_spectra_outside_the_grid_folder(t):
+    # R9 S1 and C1: the folders variants_index.csv lists, and the spectrum names a variant's lookup table lists
+    # (linked from the grid's folder), follow the same rule.
+    cases = {"folder_dotdot": ("../out", "a.txt", "../out", "variants_index.csv"),
+             "folder_absolute": (None, "a.txt", None, "variants_index.csv"),
+             "folder_nested": ("v/w", "a.txt", "v/w", "variants_index.csv"),
+             "folder_itself": (".", "a.txt", ".", "variants_index.csv"),
+             "link_dotdot": ("v", "../../out", "../../out", os.path.join("v", "lookup_table.csv")),
+             "link_nested": ("v", "w/../../../out", "w/../../../out", os.path.join("v", "lookup_table.csv"))}
+    for case, (folder, name, entry, listing) in cases.items():
+        root, out = t.tmp / case, t.tmp / case / "out"
+        folder, entry = folder or str(out), entry or str(out)
+        index = f"variant_name,alpha,n_spectra,path\nv,0.0,1,{folder}\n"
+        base = urljoin(GRID_URL, f"{folder}/")
+        grabber = _njm_in(t, root, {GRID_URL + "a.txt": SPECTRUM, GRID_URL + "variants_index.csv": index,
+                                    base + "lookup_table.csv": f"#file_name,teff,alpha\n{name},5000,0.0\n",
+                                    base + "flux_cube.bin": b"\0" * 2000})
+        metadata = {"model_url": GRID_URL, "txt_files": ["a.txt"], "csv_files": ["variants_index.csv"]}
+        with pytest.raises(ValueError) as err:
+            grabber.download_model_spectra("Grid", metadata)
+        assert repr(entry) in str(err.value) and listing in str(err.value), case
+        assert not os.path.lexists(out) and sorted(p.name for p in root.iterdir()) == ["Grid"], case
+        assert not list((root / "Grid").glob("*/*/*")), case  # no folder below a variant's
+    # a refused index is set aside, so the folder is not read as a split grid whose variants are elsewhere
+    grid = t.tmp / "folder_dotdot" / "Grid"
+    assert sorted(p.name for p in grid.iterdir()) == ["a.txt", "variants_index.csv.refused"]
+    assert SED(model_root=str(grid.parent)).available_grids() == []
+
+
+@row
+def two_writers_of_one_file_do_not_share_a_part_file(t):
+    # R9 C3: the part file was "<name>.part" for every writer, so a second process writing the same file took the
+    # first one's part away (FileNotFoundError at its rename), or the two wrote into one part.
+    def meanwhile(target, own):
+        """A writer of ``target`` during whose write another process writes and finishes ``target``."""
+        def write(part):
+            Path(part).write_text(own)
+            write_atomically(target, lambda other: Path(other).write_text("second"))
+        return write
+
+    spectrum = t.tmp / "a.txt"
+    write_atomically(spectrum, meanwhile(spectrum, "first"))
+    assert spectrum.read_text() == "first" and os.listdir(t.tmp) == ["a.txt"]
+
+    index, replace = t.tmp / "cache" / "index.json", os.replace
+    index.parent.mkdir()
+
+    def replace_after_another_writer(src, dst):
+        t.mp.setattr(os, "replace", replace)
+        njm_mirror._write_atomic(index, b"second")
+        replace(src, dst)
+
+    t.mp.setattr(os, "replace", replace_after_another_writer)
+    njm_mirror._write_atomic(index, "first")
+    assert index.read_text() == "first" and os.listdir(index.parent) == ["index.json"]
+    with pytest.raises(IsADirectoryError):  # a failed write leaves no part file
+        njm_mirror._write_atomic(index.parent, "x")
+    assert os.listdir(index.parent) == ["index.json"]
 
 
 @row

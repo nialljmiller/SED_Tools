@@ -21,7 +21,7 @@ import warnings
 import numpy as np
 import pytest
 
-from sed_tools import _constants
+from sed_tools import _constants, cli
 from sed_tools.api import _build_flux_cube, _flux_cube_shortfall
 from sed_tools.cube import fileio, mesa_export, tool
 from sed_tools.cube.build import resample_to_grid, spectra_not_in_cube
@@ -35,7 +35,7 @@ from sed_tools.grids.clean import clean_model_dir
 from sed_tools.grids.lookup import regenerate_lookup_table
 from sed_tools.photometry import PC_TO_M, RSUN_TO_M
 
-from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, scenarios, wide_lines,
+from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, run_cli, scenarios, wide_lines,
                      write_flux_cube, write_lookup)
 
 SCENARIOS, row = scenarios()
@@ -389,11 +389,19 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
 
 
 @row
-def non_interactive_split_over_threshold_raises(t):
+def a_split_over_the_threshold_without_a_terminal_exits_2_and_builds_nothing(t):
+    # R5 4.7 (8 Dec 2026): the question raised RuntimeError without a terminal, so the command exited 1 where
+    # docs/cli.md gives 2 for a question nobody can answer. It is asked like any other question now.
     model = _two_variant_grid(t.tmp / "Grid")
     t.mp.setattr(pcf, "SPLIT_THRESHOLD", 1)
     t.mp.setattr("sys.stdin", io.StringIO())
-    with pytest.raises(RuntimeError, match="exceed the auto-split threshold"):
+    t.mp.setitem(cli._COMMANDS, "rebuild", lambda args, parser: _build(model))
+    assert run_cli(t.mp, "rebuild") == 2
+    err = t.capsys.readouterr().err
+    assert "sed-tools rebuild: error: it asked a question with no terminal attached" in err
+    assert "2 extra-axis combinations exceed the auto-split threshold (1); no flux cube was built" in err
+    assert 'set strategy = "filter" or "mean" under [on_collision] in mesa_config.toml' in err
+    with pytest.raises(EOFError, match="exceed the auto-split threshold"):  # from Python, with stdin at its end
         _build(model)
     assert not list(model.glob("Grid_*"))
 

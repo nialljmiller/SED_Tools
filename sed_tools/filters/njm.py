@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from .manifest import InstrumentManifest, archived_bands, index_names
 from .curve_metadata import SOURCE_ASSUMED, SVOMetadataClient, migrate_filter_file, read_filter_header, tag_filter_file
 from ..njm_mirror import (BASE_URL, NJM_CONNECT_TIMEOUT, NJM_PAUSE, USER_AGENT, _STATE, _body, _status, _write_atomic,
-                         cache_root, pause, paused, plain_reason, skip_ssl_verification)
+                         cache_root, inside, pause, paused, plain_reason, skip_ssl_verification)
 
 logger = logging.getLogger(__name__)
 
@@ -298,13 +298,18 @@ class NJMFilterGrabber:
                       output_dir: Optional[Path] = None) -> SetDownload:
         """Download an instrument's curves and what comes with them, into ``output_dir`` if given; report every failure.
 
-        RuntimeError when NJM's index file of the set cannot be saved beside the curves.
+        RuntimeError when NJM's index file of the set cannot be saved beside the curves; ValueError, before
+        anything is fetched or saved, for a listed curve that would not be saved in ``output_dir`` itself
+        (njm_mirror.inside).
         """
+        listing = f"the list of curves asked for of {facility}/{instrument}"
         if filters is None:
-            filters = self.discover_filters(facility, instrument)
+            filters, listing = self.discover_filters(facility, instrument), f"NJM's list of the curves of {facility}/{instrument}"
         if not filters:
             return SetDownload(listed=[])
         output_dir = Path(output_dir) if output_dir is not None else Path(self.base_dir) / facility / instrument
+        for name in filters:
+            inside(output_dir, curve_file(name), listing)
         output_dir.mkdir(parents=True, exist_ok=True)
 
         print(f"[njm] Downloading filters: {facility}/{instrument}")

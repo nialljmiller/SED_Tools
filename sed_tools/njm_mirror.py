@@ -5,7 +5,7 @@ leaves NJM alone for ``NJM_PAUSE`` seconds.
 """
 
 import logging
-import os
+import os  # noqa: F401  (kept: older code star-imports this module)
 import threading
 from pathlib import Path
 from time import monotonic
@@ -44,13 +44,34 @@ def _body(response) -> bytes:
 
 
 def _write_atomic(path: Path, data) -> None:
-    """Write ``data`` (bytes, or text as UTF-8) whole, through a ``.<name>.part`` file: never a partial file."""
-    tmp = path.with_name(f".{path.name}.part")
-    if isinstance(data, bytes):
-        tmp.write_bytes(data)
-    else:
-        tmp.write_text(data, encoding="utf-8")
-    os.replace(tmp, path)
+    """Write ``data`` (bytes, or text as UTF-8) whole, through a part file of its own (grids.spectrum_io's
+    write_atomically): never a partial file."""
+    from .grids.spectrum_io import write_atomically  # at call time: the grid clients import this module
+
+    def write(part: str) -> None:
+        if isinstance(data, bytes):
+            Path(part).write_bytes(data)
+        else:
+            Path(part).write_text(data, encoding="utf-8")
+    write_atomically(path, write)
+
+
+def inside(folder: "Union[str, Path]", name: str, listing: str) -> Path:
+    """Where ``name`` goes in ``folder``: ``folder/name``. ``name`` is a file or folder name read from ``listing`` (an
+    index, a table or a directory listing: NJM's, or one read back from disk), so it is not trusted to stay there.
+
+    ValueError naming the entry and the listing unless it is one plain name that stays inside ``folder``: not
+    absolute, not ``.`` or ``..``, without a path separator, and not a link that leads outside. Call it before
+    anything the listing names is written.
+    """
+    target = Path(folder, name) if isinstance(name, str) else None
+    plain = target is not None and name not in ("", ".", "..") and not {"/", "\\"} & set(name) and target.name == name
+    # A plain name leaves the folder only as a link, so only a link is resolved (a grid lists 100,000 names).
+    if not plain or (target.is_symlink() and not target.resolve().is_relative_to(Path(folder).resolve())):
+        raise ValueError(f"{listing} lists {name!r}, which is not the name of a file or folder inside {folder} (or "
+                         "is a link there that leads outside it); it is refused, so that nothing is written outside "
+                         "that folder")
+    return target
 
 
 def plain_reason(reason) -> str:
