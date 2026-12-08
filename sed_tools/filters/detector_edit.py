@@ -45,8 +45,10 @@ FORMULAS = {ENERGY: "T_E(λ) = T_P(λ)·λ", PHOTON: "T_P(λ) = T_E(λ)/λ"}
 
 def times_lambda(wavelength, transmission, power: int) -> np.ndarray:
     """``transmission`` times λ**power, rescaled to the same peak (so the wavelength unit does not matter)."""
-    transmission = np.asarray(transmission, dtype=float)
-    scaled = transmission * np.asarray(wavelength, dtype=float) ** power
+    transmission, wavelength = np.asarray(transmission, dtype=float), np.asarray(wavelength, dtype=float)
+    if not np.all(wavelength > 0):  # 1/λ of a wavelength of zero would be written as nan
+        raise ValueError("A filter curve's wavelengths must be positive")
+    scaled = transmission * wavelength ** power
     peak = scaled.max()
     return scaled * (transmission.max() / peak) if peak > 0 else scaled
 

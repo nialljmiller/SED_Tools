@@ -6,7 +6,8 @@ energy-counting curves, ``T·λ`` for photon-counting ones; Bessell &
 Murphy 2012, PASP 124, 140).  Every integral is photometry's one rule,
 :func:`sed_tools.photometry.band_integral`: the exact integral with the
 transmission linear between the curve's samples and a reference spectrum (Vega,
-the Sun) linear between its own.
+the Sun) log-linear between its own positive samples (linear next to a zero or
+negative one; :func:`sed_tools.photometry.resample_to_grid`).
 
 =================  ==============================================================
 WavelengthMean     ∫ λ T dλ / ∫ T dλ
@@ -199,7 +200,7 @@ def filter_properties(
     """
     lam = np.asarray(wavelength, dtype=float)
     t = np.asarray(transmission, dtype=float)
-    order = np.argsort(lam)
+    order = np.argsort(lam, kind="stable")  # a repeated wavelength (a vertical edge) keeps its order
     lam, t = lam[order], t[order]
     if lam.size < 2 or not np.all(np.isfinite(lam)) or not np.all(np.isfinite(t)) or np.any(lam <= 0):
         raise ValueError("a filter curve needs at least two finite, positive wavelengths")

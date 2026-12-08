@@ -116,17 +116,30 @@ def _component_problems(folder: Path, headers) -> Iterator[Problem]:
     path = folder / MANIFEST_NAME
     if not path.is_file():
         return
-    registered = json.loads(path.read_text(encoding="utf-8")).get("components") or {}
     components: Dict[Path, str] = {}
-    for key, entries in registered.items():
-        roles = parse_components(key)
-        for rel in (entries or {}).values():
-            file = folder / rel
-            if len(roles) == 1 and file.parent != folder and file.is_file():
-                components[file] = roles[0]
+    try:
+        registered = json.loads(path.read_text(encoding="utf-8")).get("components") or {}
+        entries = [(key, folder / rel) for key, files in registered.items() for rel in (files or {}).values()]
+    except (OSError, ValueError, AttributeError, TypeError) as exc:  # not JSON, or not a manifest's layout
+        yield path, f"cannot be read ({exc})"
+        return
+    for key, file in entries:
+        try:
+            roles = parse_components(key)
+        except ComponentError as exc:
+            yield path, f"component key {key!r}: {exc}"
+            continue
+        if len(roles) == 1 and file.parent != folder and file.is_file():
+            components[file] = roles[0]
+    loaded = {}
+    for file in components:
+        try:
+            loaded[file] = read_curve(file)
+        except ValueError as exc:  # ComponentError included
+            yield file, str(exc)
+    components = {file: role for file, role in components.items() if file in loaded}
     if not components:
         return
-    loaded = {file: read_curve(file) for file in components}
     for band, header in headers.items():
         try:
             curve = read_curve(folder / f"{band}.dat")

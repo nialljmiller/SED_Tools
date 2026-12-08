@@ -95,9 +95,32 @@ def _set_curves(directory: Path) -> List[Path]:
     return [path for path in current if path.name in listed]
 
 
+def mesa_band_name(file_name: str) -> str:
+    """The name MESA gives a curve's band: its file name up to the first dot (``g.x.dat`` and ``g.y.dat`` are both
+    ``g``)."""
+    return file_name.split(".", 1)[0]
+
+
+def _place(directory: Path, name: str, source_file: Path, written: Sequence[str]) -> Optional[Path]:
+    """Where ``source_file`` goes in ``directory`` under the file name ``name``: that file when no curve there has
+    its name or its MESA band name (:func:`mesa_band_name`), its own earlier copy when one has, None when another
+    curve holds the band (:func:`_taken`)."""
+    target = directory / name
+    holders = [target] if target.exists() else _band_holders(directory, name)  # exists: also in another case
+    if not holders:
+        return target
+    return None if _taken(holders[0], source_file, written) else holders[0]
+
+
+def _band_holders(directory: Path, name: str) -> List[Path]:
+    """The curves in ``directory`` that MESA would name as it names the file ``name``."""
+    return sorted(child for child in directory.iterdir()
+                  if child.suffix.lower() == ".dat" and mesa_band_name(child.name) == mesa_band_name(name))
+
+
 def unique_filter_target(output_dir: Path, source_file: Path, written: Sequence[str] = ()) -> Path:
-    """The output name of a curve whose own name is taken: ``<facility>_<instrument>_<band>``, then ``..._2``, ...,
-    the first no other curve holds (:func:`_taken`)."""
+    """The output name of a curve whose own band name is taken: ``<facility>_<instrument>_<band>``, then
+    ``..._2``, ..., the first whose band no other curve holds (:func:`_place`)."""
     parent_names = [parent.name for parent in source_file.parents[:2] if parent.name]
     prefix = "_".join(reversed(parent_names))
     stem = f"{prefix}_{source_file.stem}" if prefix else source_file.stem
@@ -105,21 +128,19 @@ def unique_filter_target(output_dir: Path, source_file: Path, written: Sequence[
     # (Cameras/Sony.A200 would give "Cameras_Sony"), so the name made here has
     # none: "." becomes "p", as in component_sources._original.safe_band.
     stem = stem.replace(".", "p")
-    target = output_dir / f"{stem}{source_file.suffix}"
-
+    target = _place(output_dir, f"{stem}{source_file.suffix}", source_file, written)
     counter = 2
-    while _taken(target, source_file, written):
-        target = output_dir / f"{stem}_{counter}{source_file.suffix}"
+    while target is None:
+        target = _place(output_dir, f"{stem}_{counter}{source_file.suffix}", source_file, written)
         counter += 1
     return target
 
 
 def _taken(target: Path, source_file: Path, written: Sequence[str]) -> bool:
-    """Whether ``target`` holds another curve than ``source_file``: one this run wrote (``written``), or other
-    samples.  A file an earlier run left with the same samples is ``source_file``'s own copy, used again."""
-    if not target.exists() or target.resolve() == source_file.resolve():
-        return False
-    return target.name in written or not all(map(np.array_equal, _read_curve(target), _read_curve(source_file)))
+    """Whether the curve file ``target`` holds another curve than ``source_file``: one this run wrote (``written``),
+    or other samples.  A file an earlier run left with the same samples is ``source_file``'s own copy, used again."""
+    return target.resolve() != source_file.resolve() and (
+        target.name in written or not all(map(np.array_equal, _read_curve(target), _read_curve(source_file))))
 
 
 def combine_filter_sets(
@@ -134,13 +155,17 @@ def combine_filter_sets(
     """Combine filter files or filter-set directories into one filter set.
 
     A directory gives the curves its MESA index file lists (every ``*.dat``
-    without one), less its manifest's ``archived_bands``.  A curve whose name
-    another curve holds is renamed, overwrites it or stops (``on_conflict``);
+    without one), less its manifest's ``archived_bands``.  A curve whose band
+    name, as MESA reads it (:func:`mesa_band_name`), another curve holds is
+    renamed, replaces it or stops (``on_conflict``: ``"rename"``,
+    ``"overwrite"`` or ``"error"``; ValueError for another word);
     run again, each curve finds its own earlier copy and adds nothing.
     The set is assembled beside the output folder and put in its place only
     when complete: a combine that fails leaves the output as it was.
     """
     mode = on_conflict.lower()
+    if mode not in ("rename", "overwrite", "error"):
+        raise ValueError("on_conflict must be one of: 'rename', 'overwrite', 'error'")
     root = Path(filter_root) if filter_root is not None else FILTER_DIR_DEFAULT
     output_dir = resolve_output_path(output, root, facility=facility, instrument=instrument)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -153,12 +178,15 @@ def combine_filter_sets(
         copied: List[str] = []
         for source in inputs:
             for source_file in resolve_filter_sources(source, root):
-                target = staging / source_file.name
-                if _taken(target, source_file, copied):
-                    if mode not in ("rename", "overwrite"):  # "error", or a mode that is neither
-                        raise FileExistsError(f"Filter name conflict while combining: {source_file.name}")
-                    if mode == "rename":
-                        target = unique_filter_target(staging, source_file, copied)
+                target = _place(staging, source_file.name, source_file, copied)
+                if target is None and mode == "error":
+                    raise FileExistsError(f"Filter name conflict while combining: {source_file.name}")
+                if target is None and mode == "rename":
+                    target = unique_filter_target(staging, source_file, copied)
+                if target is None:  # overwrite: the curve takes the band from every curve holding it
+                    for holder in _band_holders(staging, source_file.name):
+                        holder.unlink()
+                    target = staging / source_file.name
                 copy_filter_file(source_file, target)
                 copied.append(target.name)
         if not copied:

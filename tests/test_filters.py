@@ -88,6 +88,7 @@ def test_filters(rows):
     rows(MIRROR_DOWNLOAD, _mirror_download)
     rows(INFER_UNIT, _infer_unit)
     rows(FILTER_CURVE_UNIT, _filter_curve_unit)
+    rows(VEGA_PROPERTIES_STATING_NONE, _vega_properties_stating_none)
 
 
 # ======================================================================
@@ -4076,6 +4077,10 @@ SOURCES = {
         "https://e/H.dat (T_FILTER; ESA V1.0, https://doi.org/10.5270/x) | Hewett et al. 2006 Table 1",
         "https://e/H.dat (T_FILTER; ESA V1.0, https://doi.org/10.5270/x) | Hewett et al. 2006 Table 1"),
     "sources_drop_empty_and_repeated_items": ("https://a |  | https://a | b", "https://a | b"),
+    # A joining word is removed only as a word of its own: "x" and "and" ending a URL's path are part of the URL.
+    "sources_keep_a_url_that_ends_in_a_joining_word": (
+        "https://a.org/x; https://b.org/and + https://c.org/y x https://d.org/z",
+        "https://a.org/x | https://b.org/and | https://c.org/y | https://d.org/z"),
 }
 
 
@@ -4397,7 +4402,8 @@ FILTER_CURVE_UNIT = {f"filter_curve_wavelength_unit_{name}": case for name, case
         "", None, [(4600.0, 0.0), (5500.0, 1.0), (7400.0, 0.0)], 1.0, "inferred", "declares no wavelength unit"),
     **{f"header_{name}": (f"# WavelengthUnit: {unit}\n", None, [(2.0, 1.0), (3.0, 1.0)], factor, "header", "")
        for name, unit, factor in [("angstrom", "Angstrom", 1.0), ("nm", "nm", 10.0), ("um", "um", 1e4),
-                                  ("a_with_a_ring", "Å", 1.0), ("microns", "microns", 1e4)]},
+                                  ("a_with_a_ring", "Å", 1.0), ("microns", "microns", 1e4),
+                                  ("nanometers", "nanometers", 10.0), ("micrometres", "Micrometres", 1e4)]},
     # A K-band curve in nm is indistinguishable from a UV curve in A by value alone.
     "argument_overrides_inference": ("", "nm", [(1950.0, 1.0), (2400.0, 1.0)], 10.0, "argument", ""),
 }.items()}
@@ -4440,3 +4446,164 @@ def a_band_with_no_weight_or_a_grid_of_one_wavelength(t):
     one = band_sampling(np.array([5000.0]), FilterCurve("g", WL, gauss(5000, 300), {}))
     assert (one.inside, one.outside, one.coarse) == (1, 1.0, 0.0) and not one.sampled
     assert one.describe() == "1 grid wavelength where it transmits, 100% of its weight beyond the grid"
+
+
+# ======================================================================
+# Edge cases of the final review (8 Dec 2026, R4-filters): loading, headers, combining, the label checker
+# ======================================================================
+def stairs(steps=20):
+    """A curve of vertical steps, every wavelength twice: (wavelength in Å, transmission), in file order."""
+    return np.repeat(np.arange(1, steps + 1) * 500.0, 2), np.arange(1.0, 2 * steps + 1) / (2 * steps)
+
+
+@row
+def a_repeated_wavelength_keeps_its_file_order(t):
+    # numpy's default sort may swap the two samples of a vertical edge, differently from one machine to another.
+    lam, tr = stairs()
+    path = t.tmp / "stairs.dat"
+    path.write_text("Wavelength,Transmission,WavelengthUnit=Angstrom\n" + "".join(f"{w},{v}\n" for w, v in zip(lam, tr)))
+    curve = load_filter_curve(str(path))
+    assert list(curve.wavelength) == list(lam) and list(curve.transmission) == list(tr)
+    # Properties and display colours: as for the same steps a hair wide, which any sort leaves in order.
+    apart = lam + np.tile([0.0, 1e-6], lam.size // 2)
+    wide = filter_properties(apart, tr)
+    for key, value in filter_properties(lam, tr).items():
+        assert value == (wide[key] if wide[key] is None else pytest.approx(wide[key], rel=1e-8)), key
+    from sed_tools.filters.display import _arrays
+
+    assert [list(a) for a in _arrays(lam, tr)] == [list(lam), list(tr)]
+
+
+@row
+def header_values_keep_every_white_space_and_control_character(t):
+    # A non-breaking space (as text copied from a web page has), a form feed, U+2028 and the like were written as
+    # they are: the field was then two tokens or two lines for some reader, and one ending the value was lost.
+    path = t.tmp / "c.dat"
+    for c in " \f\v\x1c\x1f\x00\x7f\u0085  　":
+        value = f"a{c}b %41{c}"
+        write_filter_file(path, [1.0, 2.0], [1.0, 1.0], detector_type=PHOTON, source="user", extra={"Recipe": value})
+        assert read_filter_header(path)["Recipe"] == value, repr(c)
+        text = path.read_text(encoding="utf-8")
+        assert len(text.splitlines()) == 3 and len(text.splitlines()[0].split()) == 1, repr(c)
+        assert list(load_filter_curve(str(path), wavelength_unit="angstrom").wavelength) == [1.0, 2.0]
+
+
+@row
+def a_byte_order_mark_is_not_part_of_the_first_line(t):
+    # A file starting with a byte-order mark and a sample: the sample was taken for a column row and lost.
+    path = t.tmp / "bom.dat"
+    path.write_bytes(b"\xef\xbb\xbf4000 0\n5000 1\n6000 0\n")
+    assert list(load_filter_curve(str(path)).wavelength) == [4000.0, 5000.0, 6000.0]
+    assert list(load_spectrum(str(path)).flux) == [0.0, 1.0, 0.0]
+    assert list(fm._read_curve(path)[0]) == [4000.0, 5000.0, 6000.0]
+    assert not has_column_row(path) and not released_mesa_reads(path)  # MESA discards line 1, here a sample
+    assert write_filter_header(path, {"DetectorType": "photon"}) is False
+    # With a column row, its metadata is read and written as for any file.
+    path.write_bytes(b"\xef\xbb\xbfWavelength,Transmission,DetectorType=photon\n4000 0\n5000 1\n")
+    assert has_column_row(path) and read_filter_header(path) == {"DetectorType": "photon"}
+    assert write_filter_header(path, {"DetectorType": "energy"})
+    assert read_filter_header(path) == {"DetectorType": "energy"} and released_mesa_reads(path)
+    assert list(load_filter_curve(str(path)).wavelength) == [4000.0, 5000.0]
+
+
+VEGA_PROPERTIES_STATING_NONE = {f"a_properties_file_that_states_no_vega_zero_point_{name}": text for name, text in {
+    "empty_object": "{}", "list": "[]", "not_json": "{not json", "bands_a_list": '{"bands": []}',
+    "band_a_number": '{"bands": {"f": 3}}', "zero_point_a_word": '{"bands": {"f": {"ZeroPointVega_flam": "bright"}}}',
+    "another_band": '{"bands": {"g": {"ZeroPointVega_flam": 1e-9}}}', "not_text": b"\xff\xfe\x00",
+}.items()}
+
+
+def _vega_properties_stating_none(t, text):
+    # A properties.json that is not NJM's, beside a user's curve, raised KeyError, TypeError or JSONDecodeError.
+    from sed_tools.photometry import vega_zero_point
+
+    path = three_samples(t.tmp / "f.dat")
+    (t.tmp / "properties.json").write_bytes(text if isinstance(text, bytes) else text.encode())
+    # The message names the argument of both routes: Python's and the command line's.
+    with pytest.raises(ValueError, match=r"states no Vega zero point.*vega_spectrum= in Python.*--vega-sed on the "
+                                         "command line"):
+        vega_zero_point(load_filter_curve(str(path)))
+
+
+@row
+def combine_decides_clashes_on_the_band_name_mesa_uses(t):
+    # MESA names a band after the text before the first dot: g.x.dat and g.y.dat are both its column "g".
+    def bands(out):
+        return sorted(p.name for p in out.glob("*.dat"))
+
+    one = put(t.tmp / "A" / "One", {"g.x.dat": "Wavelength,Transmission\n1,1\n"})
+    two = put(t.tmp / "B" / "Two", {"g.y.dat": "Wavelength,Transmission\n2,1\n"})
+    for _ in range(2):  # run again, each curve finds its own earlier copy
+        out = Filters.combine("Combined/G", one, two, filter_root=t.tmp)
+        assert bands(out) == ["B_Two_gpy.dat", "g.x.dat"] and (out / "G").read_text().splitlines() == bands(out)
+        assert (out / "B_Two_gpy.dat").read_text() == "Wavelength,Transmission\n2,1\n"
+    with pytest.raises(FileExistsError, match="conflict while combining: g.y.dat"):
+        Filters.combine("Combined/E", one, two, on_conflict="error", filter_root=t.tmp)
+    out = Filters.combine("Combined/O", one, two, on_conflict="overwrite", filter_root=t.tmp)
+    assert bands(out) == ["g.y.dat"] and (out / "O").read_text().splitlines() == ["g.y.dat"]
+    # on_conflict is one of its three words, with or without a clash (0.6.0 checked this; the check was lost).
+    with pytest.raises(ValueError, match="on_conflict must be one of: 'rename', 'overwrite', 'error'"):
+        combine_filter_sets("Combined/W", [one], on_conflict="skip", filter_root=t.tmp)
+    assert not (t.tmp / "Combined" / "W").exists()
+
+
+@row
+def label_check_reports_a_manifest_it_cannot_follow(t):
+    # An unknown component key, a registered component that cannot be read and a manifest that is not JSON each
+    # stopped the checker with a traceback; each is one reported problem, and the other folders are still checked.
+    from sed_tools.filters import label_check
+
+    def folder(name, manifest, files=None):
+        directory = put(t.tmp / "tree" / "Fac" / name, {"g.dat": CURVE, "manifest.json": manifest, **(files or {})})
+        write_filter_header(directory / "g.dat", {"DetectorType": "photon", "DetectorTypeSource": "svo",
+                                                  "WavelengthUnit": "Angstrom"})
+        return directory / "manifest.json"
+
+    key = folder("Key", json.dumps({"components": {"lens": {"g": "components/lens/g.dat"}}}))
+    bad = folder("Bad", json.dumps({"components": {"filter": {"g": "components/filter/g.dat"}}}))
+    put(bad.parent / "components" / "filter", {"g.dat": "Wavelength,Transmission,WavelengthUnit=Angstrom\n5000,1\n4000,-1\n"})
+    text = folder("Text", "{not json")
+    shape = folder("Shape", json.dumps({"components": {"filter": 3}}))
+    found = dict(label_check.problems(t.tmp / "tree"))
+    assert set(found) == {key, bad.parent / "components/filter/g.dat", text, shape}, found
+    assert found[key] == "component key 'lens': Unknown filter component: 'lens'"
+    assert "throughput needs increasing positive wavelengths" in found[bad.parent / "components/filter/g.dat"]
+    assert found[text].startswith("cannot be read (") and found[shape].startswith("cannot be read (")
+    assert label_check.main([str(t.tmp / "tree")]) == 1 and "4 problems in 4" in t.capsys.readouterr().err
+    # The set check reports a manifest whose archived_bands is a number, as it does one that is not JSON.
+    numbered = put(t.tmp / "Fac" / "Num", {"g.dat": CURVE, "Num": "g.dat\n", "manifest.json": '{"archived_bands": 3}'})
+    assert [line.split(" cannot be read")[0] for line in set_problems(numbered)] == [str(numbered / "manifest.json")]
+
+
+@row
+def a_wavelength_of_zero_is_refused_in_words(t):
+    # "negative dimensions are not allowed" from a division by zero; a conversion to photon counting wrote nan.
+    from sed_tools.photometry import band_grid
+
+    with pytest.raises(ValueError, match="wavelengths must be positive"):
+        band_grid([0.0, 5000.0], [1.0, 1.0])
+    path = t.tmp / "Fac" / "Cam" / "g.dat"
+    path.parent.mkdir(parents=True)
+    write_filter_file(path, [0.0, 4000.0, 5000.0], [0.0, 1.0, 1.0], detector_type=ENERGY, source="user",
+                      wavelength_unit="Angstrom")
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="wavelengths must be positive"):
+        Filters.convert_detector_type(path, "photon")
+    assert path.read_bytes() == before
+
+
+@row
+def a_spectrum_given_in_any_order_is_read_by_wavelength(t):
+    # Arrays passed directly with wavelengths decreasing (a spectrum converted from frequency) or unsorted gave a
+    # band flux of 0 and magnitude inf with no error; load_spectrum has always sorted a file's.
+    from sed_tools.photometry import FilterCurve, band_average_flux_lambda, band_magnitude
+
+    curve = FilterCurve("g", WL, gauss(5000, 300), {})
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -2
+    expected = band_average_flux_lambda(wl, flux, curve)
+    shuffled = np.random.default_rng(1).permutation(wl.size)
+    assert expected > 0
+    for order in (slice(None, None, -1), shuffled):
+        assert band_average_flux_lambda(wl[order], flux[order], curve) == pytest.approx(expected, rel=1e-12)
+        assert band_magnitude(wl[order], flux[order], curve, "AB") == pytest.approx(band_magnitude(wl, flux, curve, "AB"))
