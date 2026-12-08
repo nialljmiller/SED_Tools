@@ -1032,12 +1032,18 @@ Packaging and scripts
   0.1 % error in ``ZeroPointAB_flam`` and a 3-axis cube with log g and [M/H]
   swapped each fail golden on Linux CI. ``public_interface`` (argparse help
   and signatures, which are Python's own text) runs only on the recorded
-  Python version, 3.14, which CI now also tests (with 3.10 and 3.12).
+  Python version, 3.14, which CI now also tests (with 3.10 to 3.13).
 - The suite runs every line of ``sed_tools/``, with rows added to
   the existing tables and no new test functions (1092 rows, from 987); six
   lines no input could reach are removed (an unreachable unit-guess branch,
   and guards for cases their callers already exclude); ``pyproject.toml`` holds the
   coverage.py settings, and coverage.py is not a dependency.
+- CI enforces that rule: a ``coverage`` job installs ``.[full,ml-tune]``
+  and fails below 100 % (``coverage report --fail-under=100``). Without
+  optuna two rows skipped and 22 lines of ``sed_tools/ml/tuning.py`` were
+  run by nothing, in CI or with the install line ``AGENTS.md`` and the
+  developing page gave, which now includes ``ml-tune``. CI also tests
+  Python 3.11 and 3.13.
 
 Documentation
 ~~~~~~~~~~~~~
