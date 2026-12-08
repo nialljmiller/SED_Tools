@@ -32,9 +32,11 @@ def mesa_inlist_lines(path: Union[str, os.PathLike]) -> List[str]:
     - A filter set (the MESA index file named after its folder) gives ``instrument = '<folder>'``.
 
     Paths are absolute, as given (symlinks are not resolved), with no trailing slash; an apostrophe is doubled, as
-    MESA's namelist reads it. ValueError for a folder that is none of these.
+    MESA's namelist reads it. ValueError for a folder that is none of these, or that does not exist.
     """
     folder = Path(os.path.abspath(os.path.expanduser(path)))
+    if not folder.exists():
+        raise ValueError(f"{folder} does not exist, so MESA cannot read it")
     if (folder / "variants_index.csv").is_file():
         return [_line("stellar_atm", folder / variant)
                 for variant in _variant_paths(folder / "variants_index.csv")]

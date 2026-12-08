@@ -792,6 +792,21 @@ def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
     assert f"{t.tmp / 'Generic'} is neither a spectral grid" in t.capsys.readouterr().err
 
 
+@row
+def mesa_path_says_that_a_folder_does_not_exist(t):
+    # It said the folder was "neither a spectral grid ... nor a filter set", as for a folder that is there (stratus
+    # run 3, 8 Dec 2026, D6).
+    from sed_tools.mesa_inlist import _print_mesa_inlist
+
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "mesa-path", "models/gone") == 1
+    captured = t.capsys.readouterr()
+    assert captured.err == f"sed-tools: error: {t.tmp / 'models' / 'gone'} does not exist, so MESA cannot read it\n"
+    assert captured.out == ""
+    _print_mesa_inlist("models/gone")  # after a download that left no folder: nothing, as before
+    assert t.capsys.readouterr().out == ""
+
+
 @main_row
 def building_all_components_runs_every_builder_and_lists_the_failures(t):
     built = []
