@@ -13,6 +13,7 @@ import os
 import sys
 import traceback
 from collections import Counter
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
@@ -27,7 +28,7 @@ from ..filters.manifest import ComponentError
 from ..filters.njm_catalogue import CatalogueError
 from ..grids.units import FLUX_UNITS
 from ..grids.pipeline import local_grids
-from ..mesa_inlist import _print_mesa_inlist, mesa_inlist_lines
+from ..mesa_inlist import _line, _print_mesa_inlist, mesa_inlist_lines
 from ..photometry import photometric_system
 from ..terminal_plots import terminal_color_enabled
 from ..ui_utils import _ansi, missing_package_error, ordered_range, refused_without
@@ -117,6 +118,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _add_base_option(parser, default, help: str) -> None:
     parser.add_argument("--base", default=str(default), help=help)
+
+
+def _add_models_dir_option(parser) -> None:
+    """--models-dir: without it the folder is <--base>/models (see _models_dir)."""
+    parser.add_argument("--models-dir", default=None, help="Directory for trained ML models")
 
 
 def _add_json_option(parser, what: str = "the result") -> None:
@@ -277,11 +283,11 @@ def _add_grid_build_parsers(sub) -> None:
 
     mp = sub.add_parser("ml_completer", help="Train/use ML SED completer")
     _add_base_option(mp, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
-    mp.add_argument("--models-dir", default="models", help="Directory for trained ML models")
+    _add_models_dir_option(mp)
 
     gp = sub.add_parser("ml_generator", help="Train/use ML SED generator")
     _add_base_option(gp, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
-    gp.add_argument("--models-dir", default="models", help="Directory for trained ML models")
+    _add_models_dir_option(gp)
     gp.add_argument("--auto", action="store_true", help="Run optimized auto-training with hyperparameter search")
     gp.add_argument("--library", help="Library path for auto-training")
     gp.add_argument("--output", help="Output directory for auto-training")
@@ -474,7 +480,7 @@ def _cmd_filters_info(args, parser):
 
 def _cmd_vega(args, parser):
     path = Filters.fetch_vega(args.out)
-    print(f"[vega] Wrote {path}\n  MESA colors inlist: vega_sed = '{path}'")
+    print(f"[vega] Wrote {path}\n  MESA colors inlist: {_line('vega_sed', path)}")
     _print_json(args, {"path": path})
     return 0
 
@@ -544,13 +550,25 @@ def _cmd_combine(args, parser):
     return 0
 
 
+def _models_dir(base, given=None) -> str:
+    """The folder the ML menus keep trained models in: ``given`` (--models-dir) as it is, else ``<base>/models``,
+    where SED.ml_completer() and SED.ml_generator() keep them. Up to 0.6.0 the default was ./models, so models
+    left there are pointed out."""
+    if given is not None:
+        return given
+    if any(Path("models").glob("*/config.json")):
+        print(f"{Path('models').resolve()} also holds trained models (SED_Tools 0.6.0 and earlier kept them in the "
+              "folder it was run in): use them with --models-dir models")
+    return os.path.join(base, "models")
+
+
 def _cmd_ml_completer(args, parser):
-    return run_ml_completer_flow(base_dir=args.base, models_dir=args.models_dir) or 0
+    return run_ml_completer_flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
 
 
 def _cmd_ml_generator(args, parser):
     if not args.auto:
-        return run_ml_generator_flow(base_dir=args.base, models_dir=args.models_dir) or 0
+        return run_ml_generator_flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
     if refused_without("torch", "sklearn", "optuna"):
         return 1
     from ..ml.tuning import AutoTrainer
@@ -575,7 +593,7 @@ def _cmd_mesa_prepare(args, parser):
 
 def _cmd_mesa_path(args, parser):
     lines = mesa_inlist_lines(args.path)  # a folder MESA cannot read: ValueError, so exit status 1 and the reason
-    _print_mesa_inlist(args.path)
+    _print_mesa_inlist(args.path, every=True)
     _print_json(args, {"path": args.path, "inlist_lines": lines})
     return 0
 
@@ -684,8 +702,8 @@ def _run_menu() -> int:
         "filter_compose": run_filter_compose_flow,
         "rebuild": run_rebuild_flow,
         "combine": run_combine_flow,
-        "ml_completer": run_ml_completer_flow,
-        "ml_generator": run_ml_generator_flow,
+        "ml_completer": lambda: run_ml_completer_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
+        "ml_generator": lambda: run_ml_generator_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
         "grid_densifier": run_grid_densifier_flow,
         "mesa_prepare": run_mesa_prepare_flow,
         "config": run_config_flow,
@@ -758,7 +776,7 @@ def _unattended(args):
     """Run a subcommand as a pipeline runs it: without a terminal, a question fails at once (NoAnswer, exit 2);
     with --json, what it prints goes to stderr and ``args.stdout`` is the real stdout, for the result."""
     stdin, args.stdout = sys.stdin, sys.stdout
-    if not stdin.isatty():
+    if stdin is None or not stdin.isatty():  # closed (a shell's <&-) or not a terminal
         sys.stdin = _NoTerminal()
     try:
         with contextlib.redirect_stdout(sys.stderr if getattr(args, "json", False) else sys.stdout):

@@ -32,7 +32,7 @@ from sed_tools.cube.model import _read_flux_cube_header
 from sed_tools.filters import njm as filters_njm
 from sed_tools.grids import mast, msg, njm, pipeline, svo
 from sed_tools.grids.clean import clean_model_dir, clean_spectrum_file, rebuild_lookup_table
-from sed_tools.grids.lookup import regenerate_lookup_table
+from sed_tools.grids.lookup import regenerate_lookup_table, write_lookup_csv
 from sed_tools.grids.spectrum_io import read_text_spectrum, write_atomically
 from sed_tools.grids.units import FLUX_UNITS, detect_units_from_header, validate_converted_spectrum
 
@@ -1141,6 +1141,29 @@ def lookup_table_leaves_out_parameters_no_spectrum_states(t):
     assert (grid / "lookup_table.csv").read_text().splitlines() == [
         "#file_name, teff", "bb_3000.txt,3000.0", "bb_4000.txt,4000.0"]
     assert "no logg column" in t.capsys.readouterr().out
+
+
+@row
+def lookup_table_holds_no_field_mesa_would_split(t):
+    # MESA splits every line of lookup_table.csv at every comma and knows no quotes: a header value with a comma
+    # was written quoted, so MESA 26.4.1 read Teff 0 for every row and 25.12.1 stopped (review 8 Dec 2026, R3 C1).
+    grid = t.tmp / "comma"
+    for teff in (3000, 4000):
+        _write(grid / f"s_{teff}.txt", f'# teff = {teff}\n# comment = grid A, version 2, "test"\n# a, b = 1\n',
+               (1000, 2000), ("1.0", "2.0"), "{} {}\n")
+    regenerate_lookup_table(str(grid))
+    assert (grid / "lookup_table.csv").read_text().splitlines() == [
+        "#file_name, a; b, comment, teff", "s_3000.txt,1,grid A; version 2; 'test',3000.0",
+        "s_4000.txt,1,grid A; version 2; 'test',4000.0"]
+    for comment, header in ((True, "#file_name,note; of,teff\n"), (False, "file_name,note; of,teff\r\n")):
+        write_lookup_csv([{"file_name": "a.txt", "note, of": 'two\r\nlines, "quoted"', "teff": 5000.0}],
+                         str(t.tmp / "table.csv"), comment=comment)  # the same rule for every table lookup.py writes
+        assert (t.tmp / "table.csv").read_bytes().decode() == header + "a.txt,two  lines; 'quoted',5000.0\r\n"
+    write_lookup_csv({"file_name": ["a.txt"], "note": ["x,y"]}, str(t.tmp / "table.csv"))
+    assert (t.tmp / "table.csv").read_text() == "#file_name,note\na.txt,x;y\n"
+    # a spectrum's file name cannot be changed in the table alone: the file MESA cannot be given is named
+    with pytest.raises(ValueError, match=r"table.csv was not written: MESA cannot read the file name 'a,b.txt' "):
+        write_lookup_csv([{"file_name": "a,b.txt", "teff": 5000.0}], str(t.tmp / "table.csv"))
 
 
 @row

@@ -202,6 +202,12 @@ def a_subcommand_that_asks_without_a_terminal_exits_2_at_once(t):
     t.mp.setattr("sys.stdin", Stdin(False))
     assert run_cli(t.mp, "coverage") == 2
     assert "sed-tools coverage: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+    # Standard input closed (a shell's <&-) leaves sys.stdin None: every subcommand ended with "AttributeError:
+    # 'NoneType' object has no attribute 'isatty'" (stratus run 3, 8 Dec 2026). It is no terminal either.
+    t.mp.setattr("sys.stdin", None)
+    assert run_cli(t.mp, "coverage") == 2 and sys.stdin is None
+    assert "sed-tools coverage: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+    assert run_cli(t.mp, "config") == 0 and "Data directory :" in t.capsys.readouterr().out
     terminal = Stdin(True)
     t.mp.setattr("sys.stdin", terminal)
     t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: 0 if sys.stdin is terminal else 1)
@@ -743,7 +749,10 @@ def filters_combine_command_writes_the_combined_set(t):
 def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
     # Nill, 14 Nov 2026: a download says its MESA colors inlist path; of many variants, the first two, "…" and the
     # last. MESA reads a relative path from MESA_DIR and opens <instrument>/<its last name>: absolute, no slash.
+    # mesa-path is asked for the lines, so it prints every one: of 5 variants it printed 3, and the other 2 could
+    # not be copied (review 8 Dec 2026, R3 C3).
     from sed_tools import mesa_inlist_lines
+    from sed_tools.mesa_inlist import _print_mesa_inlist
 
     split = t.tmp / "models" / "G"
     split.mkdir(parents=True)
@@ -755,16 +764,19 @@ def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
     _johnson(t, "V", "5000,0\n5500,1\n6000,0\n")
     (t.tmp / "Generic" / "Johnson" / "Johnson").write_text("V.dat\n")
     assert mesa_inlist_lines("models/G") == [f"stellar_atm = '{split / v}'" for v in variants]
-    printed = {"models/G": [*(f"stellar_atm = '{split / v}'" for v in variants[:2]), "…",
-                            f"stellar_atm = '{split / variants[-1]}'"],
+    note = "  (one line per variant: MESA reads one, so use one of these 5; variants_index.csv lists them)"
+    printed = {"models/G": [*(f"stellar_atm = '{split / v}'" for v in variants)],
                "models/U/": [f"stellar_atm = '{t.tmp / 'models' / 'U'}'"],
                "Generic/Johnson/": [f"instrument = '{t.tmp / 'Generic' / 'Johnson'}'"]}
     for path, lines in printed.items():
         assert run_cli(t.mp, "mesa-path", path) == 0
         out = t.capsys.readouterr().out.splitlines()
         assert out[1:] == ["The MESA colors inlist path for this is:", *(f"    {line}" for line in lines),
-                           *(["  (one line per variant: MESA reads one, so use one of these 5; variants_index.csv "
-                              "lists them)"] if path == "models/G" else [])]
+                           *([note] if path == "models/G" else [])]
+    _print_mesa_inlist("models/G")  # as a download prints them
+    assert t.capsys.readouterr().out.splitlines()[1:] == [
+        "The MESA colors inlist path for this is:", *(f"    stellar_atm = '{split / v}'" for v in variants[:2]),
+        "    …", f"    stellar_atm = '{split / variants[-1]}'", note]
     assert run_cli(t.mp, "mesa-path", "Generic") == 1
     assert f"{t.tmp / 'Generic'} is neither a spectral grid" in t.capsys.readouterr().err
 
@@ -1402,6 +1414,47 @@ def _listing_models_works_with_any_partial_install(t, install):
     assert captured.err == ""
 
 
+@row
+def ml_menus_keep_models_where_the_python_api_does(t):
+    # The ML commands and menu entries 8 and 9 kept models in ./models of the folder they were run in, the Python
+    # API in <grid folder>/models: a model trained from Python was not listed, and opening a menu left an empty
+    # ./models behind (review 8 Dec 2026, R5 item 8). --models-dir is still taken as given, for models kept elsewhere.
+    def model(folder, name, config):
+        (folder / name).mkdir(parents=True)
+        (folder / name / "config.json").write_text(config)
+
+    base, run = t.tmp / "grids", t.tmp / "run"
+    model(base / "models", "api_completer", '{"version": "1", "framework": "pytorch"}')
+    model(base / "models", "api_generator", '{"model_type": "sed_generator"}')
+    run.mkdir()
+    t.mp.chdir(run)
+    for command, choice, listed in (("ml_completer", "3", "api_completer"), ("ml_generator", "4", "api_generator")):
+        answer(t.mp, choice)
+        assert run_cli(t.mp, command, "--base", str(base)) == 0
+        out = t.capsys.readouterr().out
+        assert listed in out and "--models-dir" not in out and not (run / "models").exists()
+    # models an earlier version's menus saved in ./models: said once, and listed when the folder is given
+    model(run / "models", "old_generator", '{"model_type": "sed_generator"}')
+    answer(t.mp, "4")
+    assert run_cli(t.mp, "ml_generator", "--base", str(base)) == 0
+    out = t.capsys.readouterr().out
+    assert "api_generator" in out and "old_generator" not in out
+    assert out.count(f"{run / 'models'} also holds trained models (SED_Tools 0.6.0 and earlier kept them in the "
+                     "folder it was run in): use them with --models-dir models") == 1
+    answer(t.mp, "4")
+    assert run_cli(t.mp, "ml_generator", "--base", str(base), "--models-dir", "models") == 0
+    out = t.capsys.readouterr().out
+    assert "old_generator" in out and "api_generator" not in out and "also holds" not in out
+    # the menu's entries use the default grid folder's models, as SED.ml_generator() does
+    t.mp.setattr(cli, "STELLAR_DIR_DEFAULT", base)
+    seen = []
+    for name in ("run_ml_completer_flow", "run_ml_generator_flow"):
+        t.mp.setattr(cli, name, lambda models_dir, name=name: seen.append((name, models_dir)))
+    answer(t.mp, "8", "9", "q")
+    assert cli._run_menu() == 0
+    assert seen == [("run_ml_completer_flow", str(base / "models")), ("run_ml_generator_flow", str(base / "models"))]
+
+
 def _an_ml_action_is_refused_when_chosen_if_it_needs_a_missing_package(t, command, choice, lacking, install):
     _without(t, *INSTALLS[install])
     answer(t.mp, choice)  # refused before any of the action's questions (a further one fails)
@@ -1434,7 +1487,7 @@ def densify_with_an_ml_model_without_torch_says_what_to_install(t):
 def _menu_ml_flows_in_the_row_folder(t):
     """Point menu options 8, 9 and 10 at the row's folder: they create their grid and models folders."""
     for name in ("run_ml_completer_flow", "run_ml_generator_flow"):
-        t.mp.setattr(cli, name, lambda flow=getattr(cli, name): flow(str(t.tmp), str(t.tmp / "models")))
+        t.mp.setattr(cli, name, lambda flow=getattr(cli, name), **_: flow(str(t.tmp), str(t.tmp / "models")))
     densifier = cli.run_grid_densifier_flow
     t.mp.setattr(cli, "run_grid_densifier_flow", lambda: densifier(base_dir=str(t.tmp)))
 

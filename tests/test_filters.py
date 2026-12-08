@@ -778,6 +778,11 @@ def vega_is_downloaded_from_njm_where_mesa_can_read_it(t):
     assert run_cli(t.mp, "vega", "--out", str(t.tmp / "mesa"), "--json") == 0  # --json: the path alone on stdout
     captured = t.capsys.readouterr()
     assert json.loads(captured.out) == {"path": str(written)} and f"[vega] Wrote {written}" in captured.err
+    # A relative --out was printed as given, which MESA reads from MESA_DIR, and an apostrophe was not doubled,
+    # which stops MESA's namelist read (review 8 Dec 2026, R3 S2): the line is absolute and quoted as mesa-path's.
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "vega", "--out", "it's") == 0
+    assert t.capsys.readouterr().out.endswith(f"MESA colors inlist: vega_sed = '{t.tmp}/it''s/vega_flam.csv'\n")
     assert len(njm.fetched("vega/vega_flam.csv")) == 1  # the second copy came from the catalogue's cache
     njm.fail = True  # NJM down, nothing cached: the error named index.json, not the Vega file
     down = t.tmp / "down" / "filters"

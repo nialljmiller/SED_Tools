@@ -1,9 +1,10 @@
 """The MESA colors inlist lines that point MESA at a local spectral grid or filter set.
 
 mesa_inlist_lines gives them; _print_mesa_inlist is the one place that prints them, after a download, a rebuild,
-a combine, mesa_prepare and ``sed-tools mesa-path``. MESA's ``&colors`` namelist reads a grid's folder as
-``stellar_atm`` and a filter set's as ``instrument``. It reads a path that does not start with ``/`` relative to
-MESA_DIR, and opens ``<instrument>/<its last name>``, so the paths are absolute and have no trailing slash.
+a combine, mesa_prepare and ``sed-tools mesa-path``. _line writes one line, also the ``vega_sed`` line of
+``sed-tools vega``. MESA's ``&colors`` namelist reads a grid's folder as ``stellar_atm`` and a filter set's as
+``instrument``. It reads a path that does not start with ``/`` relative to MESA_DIR, and opens
+``<instrument>/<its last name>``, so the paths are absolute and have no trailing slash.
 """
 
 from __future__ import annotations
@@ -16,8 +17,9 @@ from .cube.variants import _variant_paths
 
 
 def _line(name: str, path) -> str:
-    """``name = '<path>'``, an apostrophe in the path doubled, as a Fortran namelist string reads it."""
-    quoted = str(path).replace("'", "''")
+    """``name = '<path>'``: the path absolute, and an apostrophe in it doubled, as a Fortran namelist string reads
+    it."""
+    quoted = os.path.abspath(os.path.expanduser(path)).replace("'", "''")
     return f"{name} = '{quoted}'"
 
 
@@ -34,7 +36,7 @@ def mesa_inlist_lines(path: Union[str, os.PathLike]) -> List[str]:
     """
     folder = Path(os.path.abspath(os.path.expanduser(path)))
     if (folder / "variants_index.csv").is_file():
-        return [_line("stellar_atm", os.path.normpath(folder / variant))
+        return [_line("stellar_atm", folder / variant)
                 for variant in _variant_paths(folder / "variants_index.csv")]
     if (folder / "lookup_table.csv").is_file():
         return [_line("stellar_atm", folder)]
@@ -44,15 +46,16 @@ def mesa_inlist_lines(path: Union[str, os.PathLike]) -> List[str]:
                      f"no index file {folder.name}), so MESA cannot read it")
 
 
-def _print_mesa_inlist(path: Union[str, os.PathLike]) -> None:
+def _print_mesa_inlist(path: Union[str, os.PathLike], every: bool = False) -> None:
     """Print ``The MESA colors inlist path for this is:`` and the lines; of four or more variants, the first two,
-    ``…`` and the last. Nothing for a folder MESA cannot read (a fetch whose bounds no spectrum meets leaves none)."""
+    ``…`` and the last, or with ``every`` (``sed-tools mesa-path``, which is asked for them) each one. Nothing for a
+    folder MESA cannot read (a fetch whose bounds no spectrum meets leaves none)."""
     try:
         lines = mesa_inlist_lines(path)
     except ValueError:
         return
     print("\nThe MESA colors inlist path for this is:")
-    for line in lines if len(lines) < 4 else [*lines[:2], "…", lines[-1]]:
+    for line in lines if every or len(lines) < 4 else [*lines[:2], "…", lines[-1]]:
         print(f"    {line}")
     if len(lines) > 1:
         print(f"  (one line per variant: MESA reads one, so use one of these {len(lines)}; "
