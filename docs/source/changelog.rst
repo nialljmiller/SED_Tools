@@ -648,6 +648,13 @@ Changed behaviour
   It printed the first two, ``…`` and the last, so the others could not be
   copied. The short form after a download, a rebuild, a combine, an import
   and ``mesa_prepare`` is unchanged.
+- The ML completer extends a spectrum that does not fill the network's input
+  window (796 to 12,563 Å) with the network's prediction at each added
+  wavelength. Before, every added wavelength inside the window took the one
+  prediction at the window's edge, so an optical spectrum (3,000 to 10,000 Å)
+  gained ultraviolet flux 0.2 % to 62 % of the right value even from a
+  perfect network. Spectra extended earlier inside that window differ from
+  ones extended now.
 
 Fixed
 ~~~~~
