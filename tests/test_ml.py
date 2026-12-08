@@ -351,6 +351,19 @@ def train_complete_and_generate_run_on_mps(t):
 
 
 @row
+def the_blackbody_is_normalised_on_scipy_1_14_which_takes_x_by_keyword_only(t):
+    # scipy 1.14.0 and 1.14.1, the floor of the [full] extra: simpson(y, *, x=None, dx=1.0, axis=-1). x given by
+    # position was "TypeError: simpson() takes 1 positional argument but 2 were given" (final review, R1 S4).
+    import scipy.integrate
+
+    simpson = scipy.integrate.simpson
+    t.mp.setattr(scipy.integrate, "simpson", lambda y, *, x=None, dx=1.0, axis=-1: simpson(y, x=x, dx=dx, axis=axis))
+    wl = np.geomspace(100.0, 1e6, 4000)
+    flux = mc.planck_function(wl, 5800.0)
+    assert simpson(flux, x=wl) == pytest.approx(5.670374419e-5 * 5800.0**4, rel=1e-6)
+
+
+@row
 def get_device_takes_cuda_then_mps_then_the_cpu(t):
     from sed_tools.ml.common import get_device
 

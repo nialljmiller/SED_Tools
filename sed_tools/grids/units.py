@@ -122,6 +122,39 @@ def _load_header(filepath: str) -> Tuple[SpectrumMeta, str]:
     return meta, "".join(header_lines)
 
 
+# The flux units a header may state, as regular expressions on its lower-case text -> the FLUX_UNITS name. A unit is
+# its symbols in order, each with an optional power (cm2, cm^2, cm-2, cm^-2), joined by '/', '*', '.' or spaces; it
+# may not run on into a letter or a further '/', '*' or '^' (erg/s/cm2/arcsec2, W/m2/um/sr and 'low mass' are no unit
+# here). Jansky comes before the quantity names, so that 'F_nu (Jy)' is read as Jansky.
+_POWER = r'(?:\s*\^?\s*\(?-?\d\)?)?'
+_PER_ANGSTROM = r'(?:angstroms?|angs|ang|aa|a|å)'
+
+
+def _unit(*symbols: str) -> str:
+    return r'(?<![a-z])' + r'\s*[/*.·]?\s*'.join(symbol + _POWER for symbol in symbols) + r'(?![a-z])(?!\s*[/*^])'
+
+
+_FLUX_PATTERNS = [
+    (_unit('erg', 's', 'cm', _PER_ANGSTROM), 'flam'),
+    (_unit('erg', 'cm', 's', _PER_ANGSTROM), 'flam'),
+    (_unit('erg', 's', 'cm', 'hz'), 'fnu'),
+    (_unit('erg', 'cm', 's', 'hz'), 'fnu'),
+    (_unit('(?:jansky|jy)'), 'fnu_jy'),
+    (_unit('w', 'm', _PER_ANGSTROM), 'flam_si'),
+    (_unit('w', 'm', 'nm'), 'flam_si_nm'),
+    (_unit('w', 'm', '(?:um|µm|microns?)'), 'flam_si_um'),
+    (r'normalized|norm\b', 'normalized'),
+]
+# a number that scales a unit: 1e-17, 1.0E-3, 10^-16, 10**-16
+_SCALE = r'(?:\d[\d.]*e[-+]?\d+|10\s*(?:\^|\*\*)\s*\(?[-+]?\d+\)?)'
+# a flux unit of any other spelling or size: erg, Jy and W per area with or without a prefix, photons
+_OTHER_UNIT = (r'(?<![a-z])[a-zµ]?(?:ergs?|jy|jansky)(?![a-z])|photon'
+               r'|(?<![a-z])[a-zµ]?w(?:atts?)?\s*[/*.·]?\s*c?m\s*\^?\s*\(?-?2')
+# quantity names with no unit, and no unit in brackets or after 'in' beside them
+_ALONE = r'(?![a-z0-9_])(?!\s*(?:[(\[]|in\s))'
+_FLUX_NAMES = [(r'(?<![a-z0-9])(?:f_?lambda|flam)' + _ALONE, 'flam'), (r'(?<![a-z0-9])f_?nu' + _ALONE, 'fnu')]
+
+
 # ---- Unit detection from header ----
 
 def detect_units_from_header(header_text: str) -> Dict[str, Optional[str]]:
@@ -143,38 +176,22 @@ def detect_units_from_header(header_text: str) -> Dict[str, Optional[str]]:
             result['wavelength_unit'] = _WAVELENGTH_NAMES.get(match.group(1).lower().strip('()[]'))
             break
     
-    # Units come before the bare quantity names, so that 'F_nu (Jy)' is read
-    # as Jansky and 'F_lambda (W/m2/nm)' as W/m²/nm. The (?<![a-z]) and
-    # (?![a-z]) keep text such as 'erg/s/cm2/arcsec2' or 'low mass' from
-    # matching a unit.
-    per_angstrom = r'(angstroms?|angs|ang|aa|a|å)(?![a-z])'
-    flux_patterns = [
-        # F_lambda in erg/s/cm²/Å
-        (r'erg\s*/?\s*s\s*/?\s*cm\s*\^?2?\s*/?\s*' + per_angstrom, 'flam'),
-        (r'erg\s*/?\s*cm\s*\^?2?\s*/?\s*s\s*/?\s*' + per_angstrom, 'flam'),
-        # F_nu in erg/s/cm²/Hz
-        (r'erg\s*/?\s*s\s*/?\s*cm\s*\^?2?\s*/?\s*hz', 'fnu'),
-        (r'erg\s*/?\s*cm\s*\^?2?\s*/?\s*s\s*/?\s*hz', 'fnu'),
-        # Jansky
-        (r'\bjansky\b|\bjy\b', 'fnu_jy'),
-        # SI F_lambda in W/m² per Å, nm or µm
-        (r'(?<![a-z])w\s*/?\s*m\s*\^?2?\s*/?\s*' + per_angstrom, 'flam_si'),
-        (r'(?<![a-z])w\s*/?\s*m\s*\^?2?\s*/?\s*nm(?![a-z])', 'flam_si_nm'),
-        (r'(?<![a-z])w\s*/?\s*m\s*\^?2?\s*/?\s*um(?![a-z])', 'flam_si_um'),
-        # Quantity names with no unit, taken as erg/s/cm²/Å or erg/s/cm²/Hz
-        (r'f_?lambda', 'flam'),
-        (r'flam\b', 'flam'),
-        (r'f_?nu', 'fnu'),
-        (r'fnu\b', 'fnu'),
-        # Normalized
-        (r'normalized|norm\b', 'normalized'),
-    ]
-    
-    for pattern, flux_type in flux_patterns:
-        if re.search(pattern, header_lower):
-            result['flux_unit'] = flux_type
-            break
-    
+    for pattern, flux_type in _FLUX_PATTERNS:
+        found = list(re.finditer(pattern, header_lower))
+        if found:
+            # a unit with a scale factor beside it (1e-17 erg/s/cm2/A) is not that unit: left undeclared
+            scaled = any(re.search(_SCALE + r'\s*[x*×]?\s*$', header_lower[:m.start()])
+                         or re.match(r'\s*[x*×]\s*' + _SCALE, header_lower[m.end():]) for m in found)
+            result['flux_unit'] = None if scaled else flux_type
+            return result
+    # A quantity name alone is taken as erg/s/cm²/Å or erg/s/cm²/Hz only where the header gives no unit at all:
+    # beside one this reader does not know (F_lambda (erg/s/cm2/nm), Fnu (mJy)) the unit is left undeclared.
+    if not re.search(_OTHER_UNIT, header_lower):
+        for pattern, flux_type in _FLUX_NAMES:
+            if re.search(pattern, header_lower):
+                result['flux_unit'] = flux_type
+                break
+
     return result
 
 

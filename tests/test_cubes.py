@@ -1333,6 +1333,22 @@ def densify_of_a_cube_of_one_wavelength_leaves_its_synthetic_nodes_empty(t):
     assert dense.teff_grid.tolist() == [5000.0, 6000.0, 7000.0] and dense.flux.ravel().tolist() == [1.0, 0.0, 1.0]
 
 
+@row
+def densify_of_a_cube_of_one_teff_writes_it_and_any_teff_above_it(t):
+    # One Teff has no gap to report: "zero-size array to reduction operation maximum" (final review, R5). It is
+    # densified as any cube is: its plane as it is, and the blackbody plane at the next multiple of the spacing.
+    for name, teff, dense_teff in (("on", 6000.0, [6000.0]), ("off", 5777.0, [5777.0, 6000.0])):
+        wl = np.linspace(3000.0, 9000.0, 7)
+        write_flux_cube(t.tmp / f"{name}.bin", [teff], [4.0], [0.0], wl,
+                        _constants.planck_flam(wl, teff)[None, None, None])
+        densify_grid(str(t.tmp / f"{name}.bin"), str(t.tmp / f"{name}-dense.bin"), teff_spacing=1000.0)
+        dense = FluxCube.from_file(str(t.tmp / f"{name}-dense.bin"))
+        assert dense.teff_grid.tolist() == dense_teff, name
+        assert np.array_equal(dense.flux[0], FluxCube.from_file(str(t.tmp / f"{name}.bin")).flux[0]), name
+        assert "One Teff: no gap" in t.capsys.readouterr().out, name
+    np.testing.assert_allclose(dense.flux[1, 0, 0], _constants.planck_flam(wl, 6000.0), rtol=1e-12)
+
+
 def _ml_generator(t, generate):
     """sed_tools.ml.generator's SEDGenerator replaced by one whose ``generate`` is this function."""
     fake = types.ModuleType("sed_tools.ml.generator")
@@ -1355,6 +1371,34 @@ def densify_stops_when_ml_generation_fails_and_leaves_the_output_as_it_was(t):
         densify_grid(str(t.tmp / "src.bin"), str(t.tmp / "out" / "dense.bin"), teff_spacing=1000.0, ml_model="fake")
     assert [p.name for p in (t.tmp / "out").iterdir()] == ["dense.bin"]
     assert (t.tmp / "out" / "dense.bin").read_bytes() == b"an earlier cube"
+
+
+@row
+def densify_fills_the_wavelengths_an_ml_model_does_not_reach_with_its_scaled_blackbody(t):
+    # A generator's SED stops at its own wavelengths (100 to 100,000 Å); the cube's beyond them were written as zero
+    # in every plane it filled, so MESA read no flux there and under half of it beside those planes (final review,
+    # R5). They now hold the blackbody of the plane's Teff, scaled to the generated SED over the generator's range.
+    model_wl = np.geomspace(100.0, 1e5, 1000)
+
+    def generate(self, teff, logg, meta, check_bounds=True):
+        return model_wl.copy(), 0.8 * _constants.planck_flam(model_wl, teff)
+
+    _ml_generator(t, generate)
+    wl = np.geomspace(95.0, 1.6e6, 60)
+    teff = [4000.0, 6000.0, 8000.0]
+    write_flux_cube(t.tmp / "src.bin", teff, [4.0], [0.0], wl,
+                    np.array([0.8 * _constants.planck_flam(wl, te) for te in teff])[:, None, None])
+    densify_grid(str(t.tmp / "src.bin"), str(t.tmp / "dense.bin"), teff_spacing=1000.0, ml_model="fake")
+    dense = FluxCube.from_file(str(t.tmp / "dense.bin"))
+    assert dense.teff_grid.tolist() == [4000.0, 5000.0, 6000.0, 7000.0, 8000.0]
+    beyond = (wl < 100.0) | (wl > 1e5)
+    assert beyond[0] and beyond[-10:].all() and not beyond[1:30].any()
+    for i_t, te in ((1, 5000.0), (3, 7000.0)):
+        truth = 0.8 * _constants.planck_flam(wl, te)
+        np.testing.assert_allclose(dense.flux[i_t, 0, 0][beyond], truth[beyond], rtol=1e-12, err_msg=str(te))
+        np.testing.assert_allclose(dense.flux[i_t, 0, 0][~beyond], truth[~beyond], rtol=1e-2, err_msg=str(te))
+    for i_t, i_src in ((0, 0), (2, 1), (4, 2)):  # the source planes, as they were
+        assert np.array_equal(dense.flux[i_t], FluxCube.from_file(str(t.tmp / "src.bin")).flux[i_src])
 
 
 #: name: the cube chosen from a menu of two. "0" and negative numbers used to pick cubes from the end of the list.
@@ -1944,6 +1988,86 @@ def photometry_table_gives_each_star_the_magnitudes_photometry_gives_it(t):
         table["johnson_v_AB"][0] - 5 * math.log10(2.0 * RSUN_TO_M / (10.0 * PC_TO_M)), rel=1e-12)
     with pytest.raises(ValueError, match="Requested Teff=9000.0 is outside the grid range"):
         photometry_table(stars, "tiny", v, model_root=t.tmp / "stellar", fill_gaps=False)
+
+
+#: name: (the table of stars, the ValueError's message). Final review, R5: a missing column was a KeyError (a
+#: traceback from sed-tools photometry); a blank or text value stopped the table without saying which star, or
+#: passed unseen on an axis of one value; a column named as a result column came back twice.
+_STAR_B = {"id": "b", "teff": 5000.0, "logg": 4.5, "metallicity": 0.0}
+TABLE_REFUSALS = {
+    "photometry_table_names_a_missing_logg_column": (
+        [{"id": "a", "teff": 5000.0, "metallicity": 0.0}],
+        r"^The table of stars has no logg column: it needs teff, logg, metallicity \(its columns: id, teff, "
+        r"metallicity\)$"),
+    "photometry_table_names_every_missing_column": (
+        [{"Teff": 5000.0, "logg": 4.5}], r"has no teff or metallicity column.*its columns: Teff, logg"),
+    "photometry_table_names_the_star_with_a_blank_teff": (
+        [_STAR_B, {**_STAR_B, "teff": None}],
+        r"^Star 2 of the table \(teff=nan, logg=4\.5, metallicity=0\.0\): teff, logg, metallicity must each be a "
+        r"number$"),
+    "photometry_table_names_the_star_with_a_text_teff": (
+        [_STAR_B, _STAR_B, {**_STAR_B, "teff": "hot"}],
+        r"^Star 3 of the table \(teff='hot', logg=4\.5, metallicity=0\.0\): could not convert string to float"),
+    "photometry_table_names_the_star_with_a_blank_value_on_an_axis_of_one_value": (
+        [{**_STAR_B, "metallicity": float("nan")}], r"^Star 1 of the table \(.*metallicity=nan\)"),
+    "photometry_table_refuses_a_column_named_as_a_result_column": (
+        [{**_STAR_B, "johnson_v_AB": 1.0}],
+        r"^The table of stars already has a column named johnson_v_AB, which is the name of a magnitude column"),
+}
+
+
+def _table_refuses(t, stars, message):
+    from sed_tools import photometry_table
+
+    wave = np.arange(3000.0, 8001.0, 100.0)
+    write_flux_cube(t.tmp / "stellar" / "tiny" / "flux_cube.bin", [4000.0, 6000.0], [4.0, 5.0], [0.0], wave,
+                    np.ones((2, 2, 1, wave.size)))
+    with pytest.raises(ValueError, match=message):
+        photometry_table(stars, "tiny", _bands(t)[0], model_root=t.tmp / "stellar")
+
+
+@row
+def interpolation_reads_the_nodes_it_uses_and_copies_no_more_of_the_cube(t):
+    # Each star's spectrum copied the whole cube six times (np.take on the cube as read, which is not contiguous):
+    # 0.2 s a star on a 65 MB cube in sed-tools photometry (final review, R5). The numbers are np.take's, bit for bit.
+    import tracemalloc
+
+    rng = np.random.default_rng(5)
+    teff, logg, meta = np.linspace(4000, 9000, 20), np.linspace(3, 5, 5), [-1.0, 0.0, 0.5]
+    wl = np.linspace(1e3, 1e4, 400)
+    write_flux_cube(t.tmp / "cube.bin", teff, logg, meta, wl, rng.uniform(1.0, 2.0, size=(20, 5, 3, 400)))
+    cube = FluxCube.from_file(str(t.tmp / "cube.bin"))
+    assert not cube.flux.flags.c_contiguous
+    points = [(5555.0, 4.1, -0.3), (4000.0, 3.0, -1.0), (9000.0, 5.0, 0.5), (float(teff[7]), 3.5, 0.0)]
+    tracemalloc.start()
+    spectra = [cube.interpolate_spectrum(*point)[1] for point in points]
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert peak < cube.flux.nbytes / 2, (peak, cube.flux.nbytes)  # was 1.26 times the cube
+
+    def hermite(values, grid, x):
+        """The interpolation along the first axis as it was written, with np.take."""
+        i = max(0, min(int(np.searchsorted(grid, x) - 1), len(grid) - 2))
+        h = grid[i + 1] - grid[i]
+        s = (x - grid[i]) / h
+
+        def slope(k):
+            lo, hi = max(k - 1, 0), min(k + 1, len(grid) - 1)
+            return (np.take(values, hi, axis=0) - np.take(values, lo, axis=0)) / (grid[hi] - grid[lo])
+
+        return ((2 * s**3 - 3 * s**2 + 1) * np.take(values, i, axis=0) + (s**3 - 2 * s**2 + s) * h * slope(i)
+                + (-2 * s**3 + 3 * s**2) * np.take(values, i + 1, axis=0) + (s**3 - s**2) * h * slope(i + 1))
+
+    for point, spectrum in zip(points, spectra):
+        expected = cube.flux
+        for grid, x in zip((cube.teff_grid, cube.logg_grid, cube.meta_grid), point):
+            expected = hermite(expected, grid, x)
+        assert spectrum.tobytes() == expected.tobytes(), point
+    # a cube of one node gives its spectrum as a copy, not as a view of the cube
+    write_flux_cube(t.tmp / "one.bin", [5000.0], [4.0], [0.0], wl, np.ones((1, 1, 1, 400)))
+    one = FluxCube.from_file(str(t.tmp / "one.bin"))
+    one.interpolate_spectrum(5000.0, 4.0, 0.0)[1][:] = 7.0
+    assert (one.flux == 1.0).all()
 
 
 @row
@@ -2619,6 +2743,7 @@ def test_cubes(rows):
     rows(SEARCHES, _unsearchable)
     rows(COMBINE_MISSING, _combine_missing)
     rows(DENSIFIER_CHOICES, _densifier_rejects)
+    rows(TABLE_REFUSALS, _table_refuses)
     rows(GOES_BACK, _goes_back)
     rows(RADII, _radius)
     rows(MATCHES, _match)

@@ -171,6 +171,17 @@ def photometry_prints_the_table_as_csv_or_as_json_with_null_for_inf(t):
     records = json.loads(t.capsys.readouterr().out)
     assert [r["id"] for r in records] == ["a", "b"] and records[0]["Far_ST"] is None
     assert records[0]["V_AB"] == table["V_AB"][0]
+    # a table the command cannot use ends in one line and exit status 1, as docs/pipelines.md says, not in a
+    # traceback (final review, R5, and stratus run 3: KeyError: 'logg')
+    for stars, message in (("id,teff,metallicity\na,5000,0\n", "The table of stars has no logg column"),
+                           ("id,teff,logg,metallicity\na,5000,4.5,0\nb,,4.2,0.1\n", "Star 2 of the table (teff=nan"),
+                           ("V_AB,teff,logg,metallicity\n1,5000,4.5,0\n",
+                            "The table of stars already has a column named V_AB")):
+        (t.tmp / "stars.csv").write_text(stars)
+        assert run_cli(t.mp, *argv) == 1, message
+        captured = t.capsys.readouterr()
+        assert captured.err.startswith(f"sed-tools: error: {message}") and captured.err.count("\n") == 1, captured.err
+        assert captured.out == "", message
 
 
 @row
@@ -1248,6 +1259,10 @@ def non_interactive_combine_leaves_out_earlier_combined_grids(t):
 COMBINE_REFUSES = {
     "combine_refuses_unknown_grids_and_combining_into_an_input_output": (
         ["--grids", "Kurucz", "combined_models"], "The output grid combined_models is also one of the grids"),
+    # was a traceback ending in KeyError: 'nosuch' (final review, R5)
+    "combine_refuses_a_grid_name_that_is_not_there": (
+        ["--grids", "Kurucz", "nosuch", "nor_this"],
+        "sed-tools: error: No spectral grid named nosuch, nor_this in"),
 }
 
 

@@ -482,6 +482,10 @@ def run_combine_flow(
         raise FileNotFoundError(f"No spectral grids found in {base_dir}")
 
     if models is not None:
+        unknown = [name for name in models if name not in dict(model_dirs)]
+        if unknown:
+            raise ValueError(f"No spectral grid named {', '.join(unknown)} in {base_dir} "
+                             f"(the grids there: {', '.join(sorted(dict(model_dirs)))})")
         selected_models = [(name, dict(model_dirs)[name]) for name in models]
     elif interactive:
         selected_models = select_models_interactive(model_dirs)
