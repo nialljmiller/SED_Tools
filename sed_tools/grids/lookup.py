@@ -56,12 +56,15 @@ def _fields(path, columns, rows, restval="") -> "List[list]":
     """Each of *rows* as its list of fields for *columns*. ValueError, naming *path*, for a spectrum's file name
     that MESA would split: the table cannot name the file differently from the folder."""
     file_column = find_file_column(columns)
-    for row in rows:
-        name = row.get(file_column)
+    _refuse_names_mesa_would_split(path, (row.get(file_column) for row in rows))
+    return [[_field(row.get(column, restval)) for column in columns] for row in rows]
+
+
+def _refuse_names_mesa_would_split(path, names) -> None:
+    for name in names:
         if isinstance(name, str) and _field(name) != name:
             raise ValueError(f"{path} was not written: MESA cannot read the file name {name!r} from a lookup table "
                              "(it has a comma, a double quote or a line break). Rename the spectrum file.")
-    return [[_field(row.get(column, restval)) for column in columns] for row in rows]
 
 
 def _write_table(csv_file, header: str, fields) -> None:
@@ -103,6 +106,27 @@ def write_lookup_csv(
 
     logger.debug("Wrote lookup table: %s (%d rows)", path, n)
     return n
+
+
+def write_lookup_frame(table, path, *, comment: "bool" = False) -> None:
+    """Write the pandas *table* to *path* as a lookup table, under the rule of write_lookup_csv.
+
+    Text in a column name or a value is written as _field gives it, after which pandas has nothing to quote;
+    ValueError for a spectrum's file name MESA would split. Numbers and empty values are written as pandas
+    writes them, so a table without such text is byte for byte what ``to_csv`` gave. The header row is
+    '#'-prefixed with ``comment=True``.
+    """
+    file_column = find_file_column(table.columns)
+    _refuse_names_mesa_would_split(path, table[file_column] if file_column else ())
+    table = table.rename(columns=_field)
+    text = table.select_dtypes(include=["object", "string"]).columns
+    table[text] = table[text].map(_field)
+    if not comment:
+        table.to_csv(path, index=False)
+        return
+    with open(path, "w") as f:
+        f.write("#" + ",".join(table.columns) + "\n")
+        table.to_csv(f, index=False, header=False)
 
 
 # parse_header gives these as NaN when a spectrum's header does not state them

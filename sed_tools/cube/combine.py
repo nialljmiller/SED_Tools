@@ -24,7 +24,7 @@ from .build import compute_common_wavelengths, resample_to_grid
 from .collision import _normalise_key, _value, discover_extra_axes
 from .variants import _end_split, _link_spectra, _subdir_names, write_all_axes_cube
 from ..ui_utils import banner
-from ..grids.lookup import find_logg_column, find_metallicity_column, find_teff_column, write_lookup_csv
+from ..grids.lookup import find_logg_column, find_metallicity_column, find_teff_column, write_lookup_csv, write_lookup_frame
 from ..grids.spectrum_io import read_text_spectrum
 
 
@@ -295,9 +295,7 @@ def _write_cube(path, grids, wavelength_grid, flux_cube):
 
 
 def _write_lookup(path, lookup_df):
-    with open(path, "w") as f:
-        f.write("#" + ",".join(lookup_df.columns) + "\n")
-        lookup_df.to_csv(f, index=False, header=False)
+    write_lookup_frame(lookup_df, path, comment=True)
     print(f"Saved lookup table: {path}")
     print(f"Total model spectra: {len(lookup_df)}")
 

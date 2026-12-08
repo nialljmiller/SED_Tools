@@ -18,7 +18,7 @@ import pandas as pd
 from requests import RequestException
 
 from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
-                           regenerate_lookup_table)
+                           regenerate_lookup_table, write_lookup_frame)
 from ..grids.spectrum_io import _bundle_path, build_h5_bundle
 from ..cube.model import (
     FILTER_DIR_DEFAULT,
@@ -242,7 +242,7 @@ class SpectralGrid:
         for spec in self.spectra:
             spec.save(path / _file_name(spec))
         
-        table.to_csv(path / "lookup_table.csv", index=False)
+        write_lookup_frame(table, path / "lookup_table.csv")
         print(f"[write] Wrote {len(self.spectra)} spectra to {path}")
 
         if build_flux_cube and len(self.spectra) > 0:

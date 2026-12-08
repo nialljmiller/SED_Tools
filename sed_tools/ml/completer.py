@@ -17,6 +17,7 @@ import numpy as np
 from .._constants import H as PLANCK_H, C as SPEED_C, K as BOLTZMANN_K, SIGMA
 from ..cube.fileio import load as load_cube
 from ..grids.header_parser import parse_header
+from ..grids.lookup import write_lookup_frame
 from ..ui_utils import (ask_number as _ask_number, banner as _banner, menu_choice as _menu_choice, ordered_range,
                         section as _section)
 from .common import (DEFAULT_WL_MAX, DEFAULT_WL_MIN, Engine, Network, action_menu, confirmed, data_loaders, fit,
@@ -831,7 +832,7 @@ class Completer:
         if new_rows:
             new_df = pd.DataFrame(new_rows)
             cols = ['file_name'] + [c for c in new_df.columns if c != 'file_name']
-            new_df[cols].to_csv(os.path.join(output_dir, "lookup_table.csv"), index=False)
+            write_lookup_frame(new_df[cols], os.path.join(output_dir, "lookup_table.csv"))
         if examples:
             if verbose:
                 print("\nGenerating inference examples plot...")

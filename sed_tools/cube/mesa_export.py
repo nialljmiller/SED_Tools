@@ -16,7 +16,8 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
-from ..grids.lookup import find_file_column, find_logg_column, find_metallicity_column, find_teff_column
+from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
+                            write_lookup_frame)
 from ..mesa_inlist import _print_mesa_inlist
 from .collision import discover_extra_axes
 from .model import STELLAR_DIR_DEFAULT, _read_flux_cube_header
@@ -286,7 +287,7 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
         shutil.copy2(src / fname, out / fname)
     print(f"  Copied {len(filenames)} spectrum files.")
 
-    variant.lookup_rows.to_csv(out / "lookup_table.csv", index=False)
+    write_lookup_frame(variant.lookup_rows, out / "lookup_table.csv")
     print(f"  Written lookup_table.csv ({len(variant.lookup_rows)} rows)")
 
     dest_cube = out / "flux_cube.bin"

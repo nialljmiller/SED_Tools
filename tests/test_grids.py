@@ -19,20 +19,22 @@ from urllib.parse import urljoin
 
 import h5py
 import numpy as np
+import pandas as pd
 import pytest
 import requests
 
 import sed_tools.config as config
 import sed_tools.njm_mirror as njm_mirror
-from sed_tools import cli
+from sed_tools import cli, ml
 from sed_tools._constants import SIGMA, planck_flam
-from sed_tools.api import SED, _bundle_shortfall, _flux_cube_shortfall
+from sed_tools.api import SED, SpectralGrid, Spectrum, _bundle_shortfall, _flux_cube_shortfall
+from sed_tools.cube import combine, mesa_export
 from sed_tools.cube.build import spectra_not_in_cube
 from sed_tools.cube.model import _read_flux_cube_header
 from sed_tools.filters import njm as filters_njm
 from sed_tools.grids import mast, msg, njm, pipeline, svo
 from sed_tools.grids.clean import clean_model_dir, clean_spectrum_file, rebuild_lookup_table
-from sed_tools.grids.lookup import regenerate_lookup_table, write_lookup_csv
+from sed_tools.grids.lookup import regenerate_lookup_table, write_lookup_csv, write_lookup_frame
 from sed_tools.grids.spectrum_io import read_text_spectrum, write_atomically
 from sed_tools.grids.units import FLUX_UNITS, detect_units_from_header, validate_converted_spectrum
 
@@ -1232,6 +1234,55 @@ def lookup_table_holds_no_field_mesa_would_split(t):
     # a spectrum's file name cannot be changed in the table alone: the file MESA cannot be given is named
     with pytest.raises(ValueError, match=r"table.csv was not written: MESA cannot read the file name 'a,b.txt' "):
         write_lookup_csv([{"file_name": "a,b.txt", "teff": 5000.0}], str(t.tmp / "table.csv"))
+
+
+@row
+def every_writer_of_a_lookup_table_follows_the_one_rule(t):
+    # Combining grids, exporting a variant, the ML completer's extended grid and SpectralGrid.write wrote their
+    # lookup tables with pandas, which quotes a value holding a comma: a table of 0.6.0, or a value a user added,
+    # passed through them quoted, and MESA then read Teff 0 for every row (review 8 Dec 2026, R3 C1, the other writers).
+    split = 'grid A, version 2, "test"'
+    table = pd.DataFrame({"file_name": ["a.txt", "b.txt"], "teff": [5000.0, 6000.0], "logg": [4.0, 4.5],
+                          "meta": [0.0, -0.5], "note, of": [split, "two\nlines"]})
+    rows = "a.txt,5000.0,4.0,0.0,grid A; version 2; 'test'\nb.txt,6000.0,4.5,-0.5,two lines\n"
+    plain = pd.DataFrame({"file_name": ["a.txt", "b.txt"], "teff": [5000.0, np.nan], "n": [1, 2], "note": ["x", None]})
+    path = t.tmp / "table.csv"
+    for comment, mark in ((False, ""), (True, "#")):
+        write_lookup_frame(table, path, comment=comment)
+        assert path.read_text() == mark + "file_name,teff,logg,meta,note; of\n" + rows
+        write_lookup_frame(plain, path, comment=comment)  # nothing to replace: what pandas wrote before
+        assert path.read_bytes() == (mark + plain.to_csv(index=False)).encode()
+    assert list(table.columns)[-1] == "note, of" and table["note, of"][0] == split  # the caller's table is not changed
+    write_lookup_frame(pd.DataFrame({"teff": [5000.0]}), path)  # a table that names no files
+    assert path.read_text() == "teff\n5000.0\n"
+    with pytest.raises(ValueError, match=r"table.csv was not written: MESA cannot read the file name 'a,b.txt' "):
+        write_lookup_frame(pd.DataFrame({"filename": ["a,b.txt"], "teff": [5000.0]}), path)
+
+    source = t.tmp / "source"
+    source.mkdir()
+    for name in table["file_name"]:
+        np.savetxt(source / name, np.column_stack([np.geomspace(90.0, 110000.0, 50), np.ones(50)]))
+    table.to_csv(source / "lookup_table.csv", index=False)  # as 0.6.0 wrote it: the value quoted
+    assert '"grid A, version 2, ""test"""' in (source / "lookup_table.csv").read_text()
+    (source / "flux_cube.bin").write_bytes(b"cube")
+    combine._write_lookup(str(t.tmp / "combined.csv"), table)
+    assert (t.tmp / "combined.csv").read_text() == "#file_name,teff,logg,meta,note; of\n" + rows
+    variant = mesa_export.VariantInfo("v", {}, 2, *[0.0] * 12, source / "flux_cube.bin", source, table)
+    exported = mesa_export.export_variant(variant, t.tmp / "exported")
+    assert (exported / "lookup_table.csv").read_text() == "file_name,teff,logg,meta,note; of\n" + rows
+    completer = ml.Completer()
+    completer._completer = SimpleNamespace(model=object())
+    completer.extend_catalog(str(source), str(t.tmp / "extended"), verbose=False)  # both cover the range: copied
+    assert (t.tmp / "extended" / "lookup_table.csv").read_text() == (
+        "file_name,teff,logg,meta,note; of,extended_by_ml\n" + rows.replace("\n", ",False\n"))
+    spectra = [Spectrum(wavelength=np.array([1000.0, 2000.0]), flux=np.array([1.0, 2.0]), teff=teff, logg=4.0,
+                        metallicity=0.0, extra={"note": split}) for teff in (5000.0, 6000.0)]
+    written = SpectralGrid(name="Grid", source="local", spectra=spectra).write(
+        t.tmp / "written", build_flux_cube=False, build_h5=False)
+    assert (written / "lookup_table.csv").read_text() == (
+        "file_name,teff,logg,metallicity,note\n"
+        "teff5000_logg4.00_meta0.00.txt,5000.0,4.0,0.0,grid A; version 2; 'test'\n"
+        "teff6000_logg4.00_meta0.00.txt,6000.0,4.0,0.0,grid A; version 2; 'test'\n")
 
 
 @row
