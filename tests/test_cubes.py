@@ -834,6 +834,11 @@ def variant_cubes_on_different_wavelengths_get_no_all_axes_cube(t):
 
     grid = _build(_two_variant_grid(t.tmp / "G"))
     before = (grid / ND).read_bytes()
+    # Written a part of the wavelengths at a time (one wavelength, then a few, where a grid this small takes one
+    # part): each part lands at its own wavelengths, to the same bytes (review 8 Dec 2026, tests C3).
+    for part_bytes in (1, 100):
+        write_all_axes_cube(str(grid), part_bytes=part_bytes)
+        assert (grid / ND).read_bytes() == before, f"the all-axes cube written in parts of {part_bytes} bytes"
     _small_cube(grid / "G_alpha_0p40" / "flux_cube.bin")
     with pytest.raises(ValueError, match="have different wavelengths.*rebuild the grid"):
         write_all_axes_cube(str(grid))

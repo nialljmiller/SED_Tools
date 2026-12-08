@@ -917,10 +917,14 @@ def lsst_publishes_svos_curves_and_writes_rubins_atmosphere_site(t):
     t.mp.setattr(requests, "Session", lambda: session)  # without a session: a requests session
     with pytest.raises(RuntimeError, match="SVO has no LSST/LSST.u"):
         lsst.build(filters, instrument="LSST", svo_client=SVOClient(lambda fid: None))
-    svo_client = SVOClient(lambda fid: record(fid, components="filter+instrument+atmosphere"))
+    # SVO's records state no detector type here: the LSST builder's default is photon, recorded as "assumed".
+    svo_client = SVOClient(lambda fid: dataclasses.replace(record(fid, components="filter+instrument+atmosphere"),
+                                                           detector_type=None))
     inst = lsst.build(filters, instrument="LSST", svo_client=svo_client)
     assert svo_client.asked == [f"LSST/LSST.{b}" for b in lsst.BANDS]
     assert read_filter_header(inst / "g.dat")["FilterID"] == "LSST/LSST.g"
+    assert [read_filter_header(inst / "g.dat")[key] for key in ("DetectorType", "DetectorTypeSource")] == [
+        "photon", "assumed"], "the LSST builder's default detector type for an SVO record that states none"
     site = t.tmp / "atmospheres" / "lsst_std"
     grid = AtmosphereGrid.load(site)
     assert [(e["airmass"], e["file"]) for e in grid.entries] == [(1.0, "am1.00.dat"), (1.2, "am1.20.dat")]
@@ -1355,6 +1359,13 @@ def ensure_published_writes_index_when_complete(t):
     inst = t.tmp / "Fac" / "Cam"
     ensure_published(inst, {"g": "Fac/Cam.g"}, SVOClient({"Fac/Cam.g": record("Fac/Cam.g")}.get))
     assert (inst / "Cam").read_text() == "g.dat\n"
+    # The original-source builders' default for an SVO record that states no detector type: photon, as "assumed"
+    # (the SVO download's own default is energy). Pinned here so that a change of it is a decision, not an accident.
+    untyped = dataclasses.replace(record("Fac/Bare.g"), detector_type=None)
+    ensure_published(t.tmp / "Fac" / "Bare", {"g": "Fac/Bare.g"}, SVOClient({"Fac/Bare.g": untyped}.get))
+    header = read_filter_header(t.tmp / "Fac" / "Bare" / "g.dat")
+    assert (header["DetectorType"], header["DetectorTypeSource"]) == ("photon", "assumed"), \
+        "the builders' default detector type for an SVO record that states none"
 
 
 @row

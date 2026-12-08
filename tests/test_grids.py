@@ -553,6 +553,10 @@ def cli_import_command_asks_on_a_terminal_and_not_for_a_dry_run(t):
         assert cli.main() == 0
         assert (f"stellar_atm = '{dest}'" in t.capsys.readouterr().out) == (not extra)  # the MESA path, once built
     assert [c["flux_unit"] for c in calls] == ["fnu", None]
+    t.mp.setattr(sys, "argv", ["sed-tools", "import", "--path", str(src), "--base", str(t.tmp / "models"),
+                               "--dry-run", "--json"])
+    assert cli.main() == 0  # --json: what import_grid returns, alone on stdout
+    assert json.loads(t.capsys.readouterr().out) == {"dest": str(dest)}
     assert len(prompts) == 1
 
 

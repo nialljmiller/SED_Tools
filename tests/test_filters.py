@@ -775,6 +775,9 @@ def vega_is_downloaded_from_njm_where_mesa_can_read_it(t):
     written = t.tmp / "mesa" / "vega_flam.csv"
     assert written.read_text() == served
     assert t.capsys.readouterr().out.endswith(f"MESA colors inlist: vega_sed = '{written}'\n")
+    assert run_cli(t.mp, "vega", "--out", str(t.tmp / "mesa"), "--json") == 0  # --json: the path alone on stdout
+    captured = t.capsys.readouterr()
+    assert json.loads(captured.out) == {"path": str(written)} and f"[vega] Wrote {written}" in captured.err
     assert len(njm.fetched("vega/vega_flam.csv")) == 1  # the second copy came from the catalogue's cache
     njm.fail = True  # NJM down, nothing cached: the error named index.json, not the Vega file
     down = t.tmp / "down" / "filters"
@@ -1212,6 +1215,12 @@ def filters_detector_correct_and_convert_options(t):
     assert read_filter_header(inst / "g.dat")["DetectorTypeConversion"] == "lambda"
     run_cli(t.mp, "filters-detector", str(inst / "r.dat"), "--correct", "energy")
     assert read_filter_header(inst / "r.dat")["DetectorType"] == ENERGY
+    t.capsys.readouterr()
+    assert run_cli(t.mp, "filters-detector", str(inst / "r.dat"), "--correct", "photon", "--json") == 0
+    captured = t.capsys.readouterr()  # --json: one record per file on stdout, the summary on stderr
+    assert json.loads(captured.out) == [{"path": str(inst / "r.dat"), "band": "r", "detector_type": "photon",
+                                         "previous": "energy", "changed": True}]
+    assert "1 files, 1 changed" in captured.err
 
 
 @row
@@ -1344,6 +1353,12 @@ def cli_tags_an_installed_set_by_its_name(t):
     t.mp.chdir(t.tmp)
     run_cli(t.mp, "filters-detector", "Paranal/NACO", "--dry-run")
     assert "1 files, 0 would change" in t.capsys.readouterr().out
+    assert run_cli(t.mp, "filters-detector", "Paranal/NACO", "--dry-run", "--json") == 0
+    captured = t.capsys.readouterr()  # --json: one record per file on stdout, the summary on stderr
+    [record] = json.loads(captured.out)
+    assert Path(record["path"]).name == "H_CONICA.dat" and "1 files, 0 would change" in captured.err
+    assert (record["detector_type"], record["source"], record["changed"], record["kept"]) == (
+        PHOTON, SOURCE_INFERRED, False, False)
     with pytest.raises(FileNotFoundError, match="No filter file or set at"):
         Filters.tag_detector_types("Paranal/Nothing", dry_run=True)
 
@@ -1723,6 +1738,16 @@ def ab_zero_points_from_first_principles(t):
     wl = np.linspace(3000.0, 7000.0, 40001)
     magnitude = _band_magnitude(wl, 3631e-23 * c / wl**2, FilterCurve("box", lam, tr, {}), "AB", None)[2]
     assert magnitude == pytest.approx(0.0, abs=1e-6)
+    # ST, also from its definition: m_ST = -2.5 log10(f_lambda / 3.631e-9 erg/s/cm2/A), f_lambda the band's average
+    # over wavelength. A flat spectrum of 3.631e-9 is magnitude 0 and one of twice that -2.5 log10 2; averaged over
+    # frequency instead, the flux is of order 1e-20 and the magnitude about +28 (review 8 Dec 2026, tests S4).
+    from sed_tools.photometry import band_magnitude
+
+    flat = np.full(wl.size, 3.631e-9)
+    assert band_magnitude(wl, flat, FilterCurve("box", lam, tr, {}), "ST") == (
+        pytest.approx(3.631e-9, rel=1e-12), pytest.approx(0.0, abs=1e-12)), "ST magnitude of the ST zero-point flux"
+    assert band_magnitude(wl, 2 * flat, FilterCurve("box", lam, tr, {}), "ST")[1] == pytest.approx(
+        -2.5 * math.log10(2.0), abs=1e-12), "ST magnitude of twice the ST zero-point flux"
 
 
 @row
@@ -3439,6 +3464,12 @@ def _cli_old_spelling(t, given, njm):
     out = t.capsys.readouterr().out
     assert "products/filter" in out
     assert njm_curve_requests(served, njm)[0] == [f"filters/{njm[0]}/{njm[1]}/b.dat"]
+    # --json: the set's folder, or the product's, alone on stdout (spelled as the library found it).
+    for command, inside in (("filters", ()), ("filters-compose", ("products", "filter"))):
+        assert run_cli(t.mp, command, target, "--base", base, "--json") == 0
+        result = json.loads(t.capsys.readouterr().out)
+        assert list(result) == ["path"] and (Path(result["path"]) / "b.dat").is_file(), (command, result)
+        assert Path(result["path"]).is_relative_to(root) and Path(result["path"]).parts[-2:][2 - len(inside):] == inside
 
 
 @row
@@ -4142,6 +4173,9 @@ def label_check_finds_every_broken_rule_and_a_rebuild_undoing_a_correction(t):
                      ("g.dat", "DetectorType"), ("y.dat", "DetectorType"), ("w.dat", "Sources"),
                      ("k.dat", "ComponentsSource"), ("h.dat", "WavelengthUnit")}, found
     messages = [m for _, m in label_check.problems(new, old)]
+    # Rule 1's value check by its whole message: r.dat's rule 5 message also starts with "DetectorType".
+    assert [m for p, m in label_check.problems(new, old) if p.name == "r.dat" and "neither" in m] == [
+        "DetectorType 'both' is neither energy nor photon"]
     assert "DetectorType energy (manual) became photon (svo), which does not outrank it" in messages
     assert "DetectorType energy (svo) became photon (svo), which does not outrank it" in messages
     assert "DetectorType photon (svo) became unlabelled (svo), which does not outrank it" in messages
