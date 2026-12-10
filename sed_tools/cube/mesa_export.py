@@ -20,7 +20,8 @@ from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity
                             write_lookup_frame)
 from ..mesa_inlist import _print_mesa_inlist
 from .collision import discover_extra_axes
-from .fileio import copy_cube
+from ..grids.spectrum_io import write_atomically
+from .fileio import check_length, copy_cube
 from .model import STELLAR_DIR_DEFAULT, _read_flux_cube_header
 
 @dataclass
@@ -259,7 +260,10 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
 
     Raises ``FileNotFoundError``, before writing anything, if any of the
     variant's spectra is missing from the source directory, or its flux cube
-    has not been built.
+    has not been built; and ``ValueError``, also before writing anything, if
+    that cube is shorter than its own header says or is not a 3-axis cube.
+    ``flux_cube.bin`` is written under a temporary name in the output folder
+    and renamed when complete, so the folder never holds a partial cube.
     """
     out = Path(output_dir)
     src = variant.source_model_dir
@@ -281,6 +285,12 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
             "nothing was exported. Build it with 'sed-tools rebuild'."
         )
 
+    try:
+        check_length(variant.flux_cube_path)  # a check of the data read here, not of anything the user chose
+    except ValueError as exc:
+        raise ValueError(f"The flux cube of variant '{variant.label}' cannot be exported: {exc}. Nothing was "
+                         "exported. Build it again with 'sed-tools rebuild'.") from exc
+
     out.mkdir(parents=True, exist_ok=True)
 
     print(f"  Copying {len(filenames)} spectrum files...")
@@ -292,7 +302,8 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
     print(f"  Written lookup_table.csv ({len(variant.lookup_rows)} rows)")
 
     dest_cube = out / "flux_cube.bin"
-    copy_cube(variant.flux_cube_path, dest_cube)  # through the cube writers' one rule (0 for a negative value)
+    # through the cube writers' one rule (0 for a negative value), whole or not at all
+    write_atomically(dest_cube, lambda part: copy_cube(variant.flux_cube_path, part))
     print(f"  Copied flux_cube.bin ({dest_cube.stat().st_size / 1024**2:.1f} MiB)")
 
     print(f"\n  Done. MESA-ready folder: {out}")

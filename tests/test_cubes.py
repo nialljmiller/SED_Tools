@@ -1884,6 +1884,72 @@ def export_variant_refuses_a_missing_cube_before_writing(t):
     assert not (t.tmp / "out").exists()
 
 
+#: name: what is left of the variant's cube. Run 4 (F3): the variant export copied a cube shorter than its own header
+#: says (a half-length cube came out as a 32 MB flux_cube.bin for MESA, exit 0), and where it did stop (an all-axes
+#: cube in the variant's place) it left a 0-byte flux_cube.bin, having opened it before reading the source. The
+#: length is now checked against the header before anything is written, and the cube is written under a temporary
+#: name and renamed when complete.
+SHORT_CUBES = {
+    "export_variant_refuses_a_cube_of_half_its_length_before_writing": "half",
+    "export_variant_refuses_a_cube_missing_its_last_3_bytes_before_writing": "last 3 bytes",
+    "export_variant_refuses_a_cube_of_header_and_axes_only_before_writing": "no flux",
+    "export_variant_refuses_a_cube_of_its_16_byte_header_only_before_writing": "16 bytes",
+    "export_variant_refuses_an_all_axes_cube_in_a_variants_place_before_writing": "all-axes",
+}
+
+
+def _short_cube(t, left):
+    rows = [("a.txt", 5000.0, 4.0, 0.0), ("b.txt", 6000.0, 4.0, 0.0)]
+    grid = _build(_write_grid(t.tmp / "Plain", rows))
+    cube = grid / "flux_cube.bin"
+    whole = cube.read_bytes()
+    assert len(whole) == 16 + 8 * (2 + 1 + 1 + 20) + 8 * 2 * 20
+    (variant,) = mesa_export.list_variants(grid)
+    cube.write_bytes({"half": whole[:len(whole) // 2], "last 3 bytes": whole[:-3], "no flux": whole[:16 + 8 * 24],
+                      "16 bytes": whole[:16], "all-axes": struct.pack("<i", -1) + whole[4:]}[left])
+    said = {"half": f"{cube} is cut short: it holds 264 bytes where its header says 528",
+            "last 3 bytes": f"{cube} is cut short: it holds 525 bytes where its header says 528",
+            "no flux": f"{cube} is cut short: it holds 208 bytes where its header says 528",
+            "16 bytes": f"{cube} is cut short: it holds 16 bytes where its header says 528",
+            "all-axes": f"{cube} is the all-axes flux cube of a split grid"}[left]
+    with pytest.raises(ValueError) as error:
+        mesa_export.export_variant(variant, t.tmp / "out")
+    message = str(error.value)
+    assert message.startswith(f"The flux cube of variant 'full_grid' cannot be exported: {said}")
+    assert message.endswith("Nothing was exported. Build it again with 'sed-tools rebuild'.") and "\n" not in message
+    assert not (t.tmp / "out").exists()
+    with pytest.raises(ValueError):
+        fileio.copy_cube(cube, t.tmp / "copy.bin")
+    assert not (t.tmp / "copy.bin").exists()
+    # the whole cube is exported byte for byte, and one with bytes after its flux as well (read with a warning)
+    for full in (whole, whole + b"tail"):
+        cube.write_bytes(full)
+        assert (mesa_export.export_variant(variant, t.tmp / "out") / "flux_cube.bin").read_bytes() == full
+    assert sorted(p.name for p in (t.tmp / "out").iterdir()) == ["a.txt", "b.txt", "flux_cube.bin", "lookup_table.csv"]
+
+
+@row
+def export_variant_that_fails_while_writing_the_cube_leaves_no_partial_cube(t):
+    """Run 4 (F3): flux_cube.bin was written in place, so a failure part-way left a cube cut short (0 bytes in run
+    4's case) under the name MESA reads. It is written under a temporary name and renamed when complete."""
+    grid = _build(_write_grid(t.tmp / "Plain", [("a.txt", 5000.0, 4.0, 0.0), ("b.txt", 6000.0, 4.0, 0.0)]))
+    (variant,) = mesa_export.list_variants(grid)
+    whole = (grid / "flux_cube.bin").read_bytes()
+    for earlier in (None, b"an earlier export's cube"):
+        out = t.tmp / f"out{earlier is not None}"
+        if earlier:
+            out.mkdir()
+            (out / "flux_cube.bin").write_bytes(earlier)
+        with t.mp.context() as mp:
+            mp.setattr(fileio, "write_flux", lambda fh, flux: (_ for _ in ()).throw(OSError("disk full")))
+            with pytest.raises(OSError, match="disk full"):
+                mesa_export.export_variant(variant, out)
+        assert sorted(p.name for p in out.iterdir()) == ["a.txt", "b.txt", *(["flux_cube.bin"] if earlier else []),
+                                                         "lookup_table.csv"]
+        assert earlier is None or (out / "flux_cube.bin").read_bytes() == earlier
+        assert (mesa_export.export_variant(variant, out) / "flux_cube.bin").read_bytes() == whole
+
+
 @row
 def find_stellar_models_leaves_out_earlier_combine_outputs(t):
     from sed_tools.cube.combine import find_stellar_models
@@ -2969,6 +3035,7 @@ def test_cubes(rows):
     rows(TABLE_REFUSALS, _table_refuses)
     rows(EMPTY_POINTS, _beside_empty)
     rows(CUBE_WRITERS, _cube_writers)
+    rows(SHORT_CUBES, _short_cube)
     rows(GOES_BACK, _goes_back)
     rows(RADII, _radius)
     rows(MATCHES, _match)

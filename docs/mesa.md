@@ -136,6 +136,10 @@ for the new folder.
 - It writes into an existing output folder without asking. Files of the same
   name are replaced and the folder's other files stay.
 - Without options, it asks for the grid, the variant and the output folder.
+- It stops, before writing anything, on a variant cube that is shorter than
+  its own header says (a cube cut short) or is not a 3-axis cube. The error
+  names the file. `flux_cube.bin` is written under a temporary name and
+  renamed when complete, so the output folder never holds a partial cube.
 - A grid that is not split is already MESA-ready. `mesa_prepare` says so and
   prints the grid's own line.
 

@@ -629,6 +629,12 @@ Changed behaviour
   folder's other files stay. ``mesa_prepare``'s "Overwrite? [y/N]" question
   and ``export_variant``'s ``overwrite`` parameter (and the
   ``FileExistsError`` without it) are gone.
+- ``sed-tools mesa_prepare`` and ``export_variant`` stop, before writing
+  anything, on a variant cube that is shorter than its own header says (a
+  cube cut short), with one line that names the file; such a cube was copied
+  as it was. ``flux_cube.bin`` is written under a temporary name in the
+  output folder and renamed when complete, so a stopped export leaves no
+  partial or empty cube.
 - **A given Vega spectrum sets the Vega zero point.** Vega magnitudes
   (``EvaluatedSED.photometry(system="Vega", vega_spectrum=...)``, the flux
   cube tool's ``--vega-sed``) use the Vega spectrum given; without one, the

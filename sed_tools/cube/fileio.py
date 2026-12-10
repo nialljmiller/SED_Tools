@@ -100,9 +100,21 @@ def write_flux(fh, flux: np.ndarray) -> None:
     flux.tofile(fh)
 
 
+def check_length(path) -> None:
+    """ValueError naming the 3-axis flux_cube.bin at ``path`` when the file is shorter than its own header says (a
+    cube cut short), and read_dims' ValueError for a header cut short or an all-axes cube. Only the header is read."""
+    with open(path, "rb") as fh:
+        nt, nl, nm, nw = read_dims(fh, path)
+    stated, held = flux_offset(nt, nl, nm, nw) + 8 * nt * nl * nm * nw, os.path.getsize(path)
+    if held < stated:
+        raise ValueError(f"{path} is cut short: it holds {held:,} bytes where its header says {stated:,}")
+
+
 def copy_cube(src, dst, part_bytes: int = 64 * 2**20) -> None:
     """Write the 3-axis flux_cube.bin at ``src`` to ``dst``, about ``part_bytes`` at a time: its header and axes
-    as they are, its flux through write_flux. A cube with no negative value is copied byte for byte."""
+    as they are, its flux through write_flux. A cube with no negative value is copied byte for byte. A cube shorter
+    than its header says is not copied (check_length's ValueError, before ``dst`` is opened)."""
+    check_length(src)
     with open(src, "rb") as fin, open(dst, "wb") as fout:
         offset = flux_offset(*read_dims(fin, src))
         fin.seek(0)
