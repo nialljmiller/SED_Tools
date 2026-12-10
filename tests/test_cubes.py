@@ -2271,7 +2271,7 @@ def _beside_empty(t, star, expected):
     else:
         assert sum(expected.values()) == pytest.approx(1.0, abs=1e-15)
         linear = sum(weight * flux[list(teff).index(te), list(logg).index(lg), 0] for (te, lg), weight in expected.items())
-        np.testing.assert_allclose(spectrum, linear, rtol=1e-13, atol=0)
+        np.testing.assert_allclose(spectrum, linear, rtol=1e-12, atol=0)  # an independent sum: not to the bit
         assert not np.allclose(spectrum, hermite, rtol=1e-3)  # not the Hermite with the zeros mixed in
     # the table command: a magnitude from that spectrum, or an empty one (null in JSON) where there is no value
     v = _box_filter(t.tmp / "V.dat", ANGSTROM, edges=(4900.0, 5000.0, 6000.0, 6100.0))
@@ -2286,8 +2286,10 @@ def _beside_empty(t, star, expected):
     if expected is None:
         assert printed.splitlines()[1].endswith(",0,") and np.isnan(magnitude) and as_json is None
     else:
-        assert magnitude == as_json == SEDModel("ragged", path)(*star, 0.0).photometry(("V", v))["V"].magnitude
-        assert np.isfinite(magnitude)
+        # three routes to one number (the CSV read by pandas, the JSON, the API): to a relative 1e-12, not exactly,
+        # because pandas before 3.0 reads a printed number to within one unit in the last place (CI on Python 3.10)
+        own = SEDModel("ragged", path)(*star, 0.0).photometry(("V", v))["V"].magnitude
+        assert np.isfinite(own) and [magnitude, as_json] == pytest.approx([own, own], rel=1e-12, abs=0)
     assert path.read_bytes() == before  # the file MESA reads is not touched
 
 

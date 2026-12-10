@@ -170,7 +170,9 @@ def photometry_prints_the_table_as_csv_or_as_json_with_null_for_inf(t):
     assert run_cli(t.mp, *argv, "--json") == 0
     records = json.loads(t.capsys.readouterr().out)
     assert [r["id"] for r in records] == ["a", "b"] and records[0]["Far_ST"] is None
-    assert records[0]["V_AB"] == table["V_AB"][0]
+    # the same number read back twice: to a relative 1e-12, not exactly, because pandas before 3.0 reads a printed
+    # number to within one unit in the last place (-21.078273759065095 as ...098 on Python 3.10, CI, 9 Dec 2026)
+    assert records[0]["V_AB"] == pytest.approx(table["V_AB"][0], rel=1e-12, abs=0)
     # a table the command cannot use ends in one line and exit status 1, as docs/pipelines.md says, not in a
     # traceback (final review, R5, and stratus run 3: KeyError: 'logg')
     for stars, message in (("id,teff,metallicity\na,5000,0\n", "The table of stars has no logg column"),
