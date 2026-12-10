@@ -250,8 +250,10 @@ strongest evidence to the weakest, are:
 3. `svo`: taken from the SVO record for `FilterID`.
 4. `svo-curve-match`: the file was identified by matching its curve point by
    point against SVO.
-5. `assumed`: unverified. `filters-detector` writes `energy` with this source
-   when a file has no `DetectorType` and cannot be identified. The
+5. `assumed`: unverified. `filters-detector` writes `photon` with this source
+   when a file has no `DetectorType` and cannot be identified, and an SVO
+   download does the same when SVO's record gives no type: that is what such
+   a file is read as without the tag (0.6.0 wrote `energy`). The
    original-source builders write the convention set for the instrument
    (`photon` by default).
 

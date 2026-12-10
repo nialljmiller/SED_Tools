@@ -718,10 +718,10 @@ def tag_filter_file(
     if detector_type is None:
         if existing:
             # SVO having no answer cannot replace an explicit source
-            # assumption with the historical energy default.
+            # assumption with the default for a curve that states no type.
             return DetectorTypeResult(path, existing, existing_source or "header", header.get("FilterID"),
                                       note=note, migrated=migrated)
-        detector_type, source = ENERGY, SOURCE_ASSUMED
+        detector_type, source = UNSTATED_DETECTOR_TYPE, SOURCE_ASSUMED  # what it was read as without the tag
     elif source == SOURCE_SVO and existing_source == SOURCE_SVO_MATCH:
         # The FilterID itself came from a curve match; keep that provenance.
         source = SOURCE_SVO_MATCH

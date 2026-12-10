@@ -325,6 +325,10 @@ Changed behaviour
   copies) and now agree with MESA, which reads them as photon-counting. Its
   ``DetectorTypeSource`` is still ``assumed``. A curve that states a type is
   read as before, whatever the type's source; NJM serves no untagged curve.
+  What SED_Tools writes for a curve of unknown type follows: an SVO download
+  whose SVO record gives no type, and ``filters-detector`` on a file it
+  cannot identify, write ``DetectorType=photon`` with the source ``assumed``,
+  where they wrote ``energy``. Files already tagged are not changed.
 - **A star beside an empty grid point is no longer mixed with zeros.** Where
   the cubic interpolation of a star would use a grid point that has no
   spectrum, ``SED.local``, ``photometry_table``, ``sed-tools photometry`` and

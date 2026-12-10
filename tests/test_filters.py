@@ -1311,7 +1311,7 @@ def curve_mismatch_is_not_accepted(t):
                         "GAIA/GAIA0.G": svo_record("GAIA/GAIA0.G", PHOTON, [5000.0, 5500.0, 6000.0], [0.5, 1, 0.6])},
                        listing=["GAIA/GAIA2.G", "GAIA/GAIA3.G", "GAIA/GAIA0.G"])
     result = tag_filter_file(path, client=client)
-    assert (result.detector_type, result.source) == (ENERGY, SOURCE_ASSUMED)
+    assert (result.detector_type, result.source) == (PHOTON, SOURCE_ASSUMED)  # as it is read untagged; was energy
     assert result.note == "curve matches SVO filters with conflicting detector types (GAIA/GAIA2.G, GAIA/GAIA3.G)"
 
 
@@ -3413,7 +3413,7 @@ def a_download_replaces_a_copy_that_is_not_text_and_says_which_types_are_assumed
     with t.caplog.at_level(logging.WARNING):
         assert grabber.download_filters("Fac", "Cam") == 2
     assert "replaced g.dat with NJM's copies, which differ" in t.caplog.text
-    assert ("[warn] g.dat: detector type unverified, assuming energy (no SVO filter with band 'g' under facility 'Fac')"
+    assert ("[warn] g.dat: detector type unverified, assuming photon (no SVO filter with band 'g' under facility 'Fac')"
             in t.capsys.readouterr().out)
     assert read_filter_header(t.tmp / "filters" / "Fac" / "Cam" / "g.dat")["DetectorTypeSource"] == SOURCE_ASSUMED
 
@@ -3926,12 +3926,14 @@ def svo_pages_are_read_for_their_own_links_and_rows_only(t):
 
 
 @default_svo_row
-def an_svo_curve_without_a_detector_type_is_saved_as_assumed_energy(t):
+def an_svo_curve_without_a_detector_type_is_saved_as_assumed_photon(t):
+    # It was saved as assumed energy, and so read as energy; a curve that states no type is now read as
+    # photon-counting, and a curve SVO gives no type for is saved as what it would be read as (Nill, 9 Dec 2026).
     browser = svo_browser(t.tmp, {("Fac", "Cam"): ["g"]}, detector=None)
     browser.download_filters(browser.list_filters("Fac", "Cam"))
-    assert "[warn] SVO gives no DetectorType for Fac/Cam.g; assuming energy" in t.capsys.readouterr().out
+    assert "[warn] SVO gives no DetectorType for Fac/Cam.g; assuming photon" in t.capsys.readouterr().out
     header = read_filter_header(t.tmp / "Fac" / "Cam" / "g.dat")
-    assert (header["DetectorType"], header["DetectorTypeSource"]) == (ENERGY, SOURCE_ASSUMED)
+    assert (header["DetectorType"], header["DetectorTypeSource"]) == (PHOTON, SOURCE_ASSUMED)
 
 
 # ======================================================================
