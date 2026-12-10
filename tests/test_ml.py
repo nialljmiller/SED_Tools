@@ -546,12 +546,13 @@ def completer_complete_sed_values(t):
     below, above = grid < wl[0], grid > wl[-1]
     np.testing.assert_array_equal(wl_out, np.concatenate([grid[below], wl, grid[above]]))
     np.testing.assert_array_equal(flux_out[below.sum():below.sum() + len(wl)], flux)
-    # The added points keep the values they had before 0.5.0.
+    # The added points keep the values they had before 0.5.0, except those inside the
+    # network's input window (150 and 300), which take its prediction there (0.7.0).
     on_grid = np.full(grid.size, np.nan)
     on_grid[below] = flux_out[:below.sum()]
     on_grid[above] = flux_out[below.sum() + len(wl):]
     assert on_grid[[0, 150, 300, 900, 999]] == pytest.approx([
-        410416.9146332419, 1687776.9083537995, 3334628.567953557, 2839454.620631518, 2065668.2893293651,
+        410416.9146332419, 667464.3547651888, 675953.6046477171, 2839454.620631518, 2065668.2893293651,
     ], rel=1e-5)
 
 
