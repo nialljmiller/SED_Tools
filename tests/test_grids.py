@@ -143,7 +143,7 @@ def clean_model_dir_records_unreadable_file_and_finishes_the_rest(t):
     _spectrum(t.tmp / "a.txt")
     (t.tmp / "b.txt").mkdir()  # matches *.txt but cannot be read as a file
     _spectrum(t.tmp / "c.txt")
-    t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(t.tmp / "a.txt")])
+    t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(t.tmp / "a.txt")])
     with pytest.raises(RuntimeError, match=r"IsADirectoryError.*\(1\): b\.txt"):
         clean_model_dir(str(t.tmp), rebuild_lookup=False, sample_fraction=0.4)
     assert _is_standardized(t.tmp / "a.txt") and _is_standardized(t.tmp / "c.txt")
@@ -184,7 +184,7 @@ def clean_model_dir_warns_when_units_come_from_each_file(t):
         _spectrum(t.tmp / f"raw_{i}.txt")
     done = t.tmp / "done.txt"
     done.write_text("# units_standardized = True\n4000 1.0\n5000 2.0\n")
-    t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(done)])
+    t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(done)])
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.grids.clean"):
         summary = clean_model_dir(str(t.tmp), sample_fraction=0.1)
     assert len(summary["converted"]) == 9
@@ -436,7 +436,7 @@ def files_cleaned_one_by_one_without_a_declared_flux_unit_are_listed(t):
     grid = _grid(t.tmp / "Cool")
     done = grid / "done.txt"
     done.write_text("# units_standardized = True\n4000 1.0\n5000 2.0\n")
-    t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(done)])
+    t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(done)])
     with pytest.raises(RuntimeError, match=r"(?s)3 of 4 spectra .*Flux unit of this spectrum is not declared; "
                                            r"best guess: 'fnu_jy'.* \(3\): s0.txt, s1.txt, s2.txt"):
         clean_model_dir(str(grid), sample_fraction=0.1)
@@ -516,6 +516,45 @@ def a_folder_mixing_stated_flux_units_converts_each_file_from_its_own_unit_on_ev
 
 
 @row
+def a_folder_mixing_stated_wavelength_units_converts_each_file_from_its_own_unit_on_every_run(t):
+    """As for the flux unit (run 4, F2a): the wavelength unit came from a random sample (one file of twelve) and was
+    applied to every file, so six files came out with wavelengths 10 times wrong, which six depending on the draw."""
+    runs = []
+    for run in range(6):
+        grid = t.tmp / f"run{run}" / "Mixed"
+        for i in range(12):
+            unit, per_unit = (("Angstrom", 1.0), ("nm", 10.0))[i % 2]
+            _write(grid / f"s{i:02d}.txt", f"# wavelength_unit = {unit}\n# flux_unit = erg/s/cm2/A\n",
+                   LAMBDA_A / per_unit, FLAM, EXACT)
+        assert len(clean_model_dir(str(grid), rebuild_lookup=False)["converted"]) == 12
+        for path in sorted(grid.glob("s*.txt")):
+            data = np.loadtxt(path, comments="#")
+            np.testing.assert_allclose(data[:, 0], LAMBDA_A, rtol=1e-9, atol=5e-7)
+            np.testing.assert_allclose(data[:, 1], FLAM, rtol=1e-8, atol=0)
+        runs.append([path.read_text() for path in sorted(grid.glob("s*.txt"))])
+    assert all(texts == runs[0] for texts in runs)
+
+
+@row
+def the_best_guess_of_a_stop_message_is_the_same_on_every_run(t):
+    """The guess came from a random sample (one file of twelve), so a folder whose files' values differ in size was
+    told 'fnu_jy' on one run and 'flam' on the next. The sample is now fixed: evenly spaced through the sorted names."""
+    from sed_tools.grids.units import _sample, undeclared_flux_unit
+    grid = t.tmp / "Undeclared"
+    for i in range(12):
+        _write(grid / f"s{i:02d}.txt", "# wavelength_unit = Angstrom\n", LAMBDA_A, FLAM * (1.0, 1e7)[i % 2], EXACT)
+    files = [str(path) for path in grid.glob("*.txt")]
+    messages = set()
+    for run in range(8):
+        with pytest.raises(ValueError) as error:
+            clean_model_dir(str(grid), rebuild_lookup=False)
+        messages.add(str(error.value))
+        assert undeclared_flux_unit(files[run:] + files[:run]) == "flam"  # the order they are given in does not matter
+    assert len(messages) == 1 and "is not declared; best guess: 'flam'" in messages.pop()
+    assert [name[-6:] for name in _sample(files, 3)] == ["00.txt", "04.txt", "08.txt"]
+
+
+@row
 def a_folder_stating_a_flux_unit_in_some_headers_uses_flux_unit_for_the_others_only(t):
     """Every header is read: the spectrum that states none is found whichever file is sampled, and is the only one
     flux_unit applies to."""
@@ -523,7 +562,7 @@ def a_folder_stating_a_flux_unit_in_some_headers_uses_flux_unit_for_the_others_o
         grid = t.tmp / f"run{run}" / "Mixed"
         _declared(grid / "a.txt", "W/m2/nm", DECLARED["W/m2/nm"])
         _write(grid / "b.txt", "# wavelength_unit = Angstrom\n", LAMBDA_A, DECLARED["Jy"], EXACT)
-        t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(grid / sampled)])
+        t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(grid / sampled)])
         with pytest.raises(ValueError, match="is not declared; best guess"):
             clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False)
         clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False, flux_unit="fnu_jy")
@@ -569,7 +608,7 @@ def _unknown_unit(t, how):
     (src / "declared.txt").write_text("# teff = 3500\n# flux_unit = erg/s/cm2/A\n3000 1.0\n4000 2.0\n")
     done = src / "done.txt"
     done.write_text("# units_standardized = True\n4000 1.0\n5000 2.0\n")
-    t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(done)])  # no grid-wide units
+    t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(done)])  # no grid-wide units
     before = _contents(src)
     t.mp.setattr("sed_tools.api.SED._download_from_first_source", lambda *a: pytest.fail("downloaded"))
     with pytest.raises(KeyError, match="Jy"):

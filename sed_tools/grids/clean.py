@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Standardize a grid's spectra for MESA: wavelength in Å, flux as F_lambda in erg/cm²/s/Å, a standard header.
 
-A grid has one unit system, taken from a sample of its spectra, except that the flux unit a spectrum's own header
-states applies to that spectrum (every header is read); an undeclared flux unit is never guessed (pass
+A grid has one unit system, taken from a fixed sample of its spectra (no random draw), except that the flux unit
+and the wavelength unit a spectrum's own header states apply to that spectrum (every header is read); an undeclared flux unit is never guessed (pass
 flux_unit). Each file is tagged '# units_standardized = True'. units.py and hdf5_wavelengths.py hold the rest.
 """
 
@@ -23,8 +23,8 @@ from .lookup import write_lookup_csv
 
 from .hdf5_wavelengths import is_index_grid, recover_wavelengths_from_hdf5
 from .spectrum_io import read_text_spectrum, write_atomically
-from .units import (FLUX_UNITS, SpectrumMeta, UnitInfo, _load_header, _with_flux_unit, convert_to_standard_units,
-                    detect_catalog_units, detect_units_single_file, own_flux_unit, validate_converted_spectrum)
+from .units import (FLUX_UNITS, WAVELENGTH_FACTORS, SpectrumMeta, UnitInfo, _load_header, _with_flux_unit, convert_to_standard_units,
+                    detect_catalog_units, detect_units_from_header, detect_units_single_file, own_flux_unit, validate_converted_spectrum)
 
 logger = logging.getLogger(__name__)
 
@@ -160,10 +160,14 @@ def _clean_spectrum(
     if unit_info is None:
         unit_info = _with_flux_unit("this spectrum", detect_units_single_file(filepath), flux_unit, report=False)
     else:
-        # The flux unit this file's own header states applies to this file; the grid's is for a file stating none.
+        # The units this file's own header states apply to this file; the grid's are for a file stating none.
         own = own_flux_unit(filepath, header_text)
         if own is not None:
             unit_info = dataclasses.replace(unit_info, flux_type=own[0], flux_factor=own[1])
+        wavelength_unit = detect_units_from_header(header_text)['wavelength_unit']
+        if wavelength_unit:
+            unit_info = dataclasses.replace(unit_info, wavelength_unit=wavelength_unit,
+                                            wavelength_factor=WAVELENGTH_FACTORS[wavelength_unit])
     wl_std, flux_std = convert_to_standard_units(wl, flux, unit_info)
     valid, msg = validate_converted_spectrum(wl_std, flux_std)
     if not valid:
@@ -241,10 +245,11 @@ def clean_model_dir(
     """
     Clean all spectra in a model directory.
     
-    KEY: Detects units from a random sample first (default 10%), then applies uniformly,
-    except the flux unit: every file's header is read, and a file whose header states
-    a flux unit is converted from that unit, so a folder that mixes stated flux units
-    gives the same result on every run.
+    KEY: Detects units from a sample first (default 10%, evenly spaced through the
+    sorted file names, so the same files on every run), then applies uniformly,
+    except a unit a file's own header states: every file's header is read, and a file
+    whose header states a flux unit or a wavelength unit is converted from that unit.
+    Nothing depends on a random draw.
     
     Args:
         model_dir: Directory containing ``*.txt`` spectrum files

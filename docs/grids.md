@@ -358,8 +358,10 @@ download or a `rebuild`:
   erg/s/cm²/Hz.
 
 Every spectrum's header is read. A folder may mix stated units: each spectrum
-is converted from the unit its own header states, and `--flux-unit` applies
-only to the spectra that state none.
+is converted from the flux unit and the wavelength unit its own header
+states, and `--flux-unit` applies only to the spectra that state none.
+Nothing depends on a random draw, so a folder gives the same result, and the
+same best guess in a stop message, on every run.
 
 A stated flux unit that cannot be converted stops the cleaning before any
 file is changed, and an import before any file is copied or moved, with an

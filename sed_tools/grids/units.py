@@ -8,7 +8,7 @@ from __future__ import annotations
 import dataclasses
 import logging
 import math
-import random
+import random  # noqa: F401  (not used: a recorded star-import name of this module, tests/star_imports.py)
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -402,12 +402,14 @@ def detect_units_single_file(filepath: str) -> Optional[UnitInfo]:
 def detect_catalog_units(txt_files: List[str], sample_fraction: float = 0.10) -> Tuple[Optional[UnitInfo], Dict]:
     """Detect a grid's units from a sample of its spectrum files: (UnitInfo or None, stats_dict).
 
-    Samples ``sample_fraction`` of the files at random (min 1, max 1000) and
+    Samples ``sample_fraction`` of the files (min 1, max 1000; _sample: evenly
+    spaced through the sorted names, the same files on every run) and
     takes the most common wavelength unit and flux type as the grid's units.
     Whether the flux unit is declared (``flux_declared``) is read from every
     file's header instead (every_header_states_flux_unit, with its ValueError),
     so it is the same on every run; a spectrum whose own header states a flux
-    unit is converted from that unit (clean._clean_spectrum), not the grid's.
+    unit or a wavelength unit is converted from that unit
+    (clean._clean_spectrum), not the grid's.
     """
     if not txt_files:
         return None, {'error': 'no files'}
@@ -416,8 +418,7 @@ def detect_catalog_units(txt_files: List[str], sample_fraction: float = 0.10) ->
     n_total = len(txt_files)
     n_sample = max(1, min(1000, int(n_total * sample_fraction)))
     
-    # Random sample for better representation
-    sample_files = txt_files if n_sample >= n_total else random.sample(txt_files, n_sample)
+    sample_files = txt_files if n_sample >= n_total else _sample(txt_files, n_sample)
     detections, skipped_standardized, skipped_invalid, index_grids = _detect_sample(sample_files)
     stats = {
         'total_files': n_total,
@@ -465,6 +466,13 @@ def detect_catalog_units(txt_files: List[str], sample_fraction: float = 0.10) ->
     )
     
     return catalog_units, stats
+
+
+def _sample(txt_files: List[str], n: int) -> List[str]:
+    """``n`` of the files, evenly spaced through their sorted names from the first: no draw, so the units found,
+    and the best guess a stop message names, are the same on every run."""
+    ordered = sorted(txt_files)
+    return [ordered[i * len(ordered) // n] for i in range(n)]
 
 
 def undeclared_flux_unit(txt_files: List[str], sample_fraction: float = 0.10) -> Optional[str]:

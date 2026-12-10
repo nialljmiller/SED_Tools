@@ -1114,7 +1114,10 @@ Fixed
     own header states, so a folder that mixes stated units (``erg/s/cm2/A``
     in some files, ``1e-17 erg/s/cm2/A`` in others) gives the same, correct
     result on every run. ``--flux-unit`` applies only to the spectra that
-    state none.
+    state none. A stated wavelength unit is taken per spectrum in the same
+    way, and the sample that gives the units of spectra stating none, and
+    the best guess a stop message names, is no longer drawn at random: it is
+    evenly spaced through the sorted file names, the same on every run.
 - The ML completer works with scipy 1.14.0 and 1.14.1, the oldest scipy the
   ``[full]`` extra allows: it failed there with "simpson() takes 1 positional
   argument but 2 were given".
