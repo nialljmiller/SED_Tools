@@ -1528,6 +1528,16 @@ def ml_menus_keep_models_where_the_python_api_does(t):
     assert run_cli(t.mp, "ml_generator", "--base", str(base), "--models-dir", "models") == 0
     out = t.capsys.readouterr().out
     assert "old_generator" in out and "api_generator" not in out and "also holds" not in out
+    # Run 4 (O2): started inside the grid folder, ./models is the folder in use, and the line said it "also holds
+    # trained models ... use them with --models-dir models". It is not printed about the folder in use, by whatever
+    # path the grid folder is given.
+    t.mp.chdir(base)
+    for given in (str(base), ".", str(run / ".." / "grids")):
+        answer(t.mp, "4")
+        assert run_cli(t.mp, "ml_generator", "--base", given) == 0
+        out = t.capsys.readouterr().out
+        assert "api_generator" in out and "also holds" not in out and "--models-dir" not in out
+    t.mp.chdir(run)
     # the two functions behind the commands, called from Python without a models folder, use the same one
     for flow, choice, listed in ((cli.grids.run_ml_completer_flow, "3", "api_completer"),
                                  (cli.grids.run_ml_generator_flow, "4", "api_generator")):

@@ -556,13 +556,14 @@ def _cmd_combine(args, parser):
 def _models_dir(base, given=None) -> str:
     """The folder the ML menus keep trained models in: ``given`` (--models-dir) as it is, else ``<base>/models``,
     where SED.ml_completer() and SED.ml_generator() keep them. Up to 0.6.0 the default was ./models, so models
-    left there are pointed out."""
+    left there are pointed out, unless ./models is that folder (the command was started in the grid folder)."""
     if given is not None:
         return given
-    if any(Path("models").glob("*/config.json")):
+    in_use = os.path.join(base, "models")
+    if Path("models").resolve() != Path(in_use).resolve() and any(Path("models").glob("*/config.json")):
         print(f"{Path('models').resolve()} also holds trained models (SED_Tools 0.6.0 and earlier kept them in the "
               "folder it was run in): use them with --models-dir models")
-    return os.path.join(base, "models")
+    return in_use
 
 
 #: What does each ML menu's tasks without a terminal: the Python interface, as docs/ml.md names it.
