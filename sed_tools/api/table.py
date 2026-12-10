@@ -60,9 +60,10 @@ def photometry_table(
         (``"G_AB"``, ``"Johnson/V_Vega"``), bands in the order the filters were given. With both ``radius`` and
         ``distance``, the magnitudes are apparent (``-5 log10(R/d)`` added); otherwise they are those of the
         surface flux, as the grids store it. A zero band flux gives ``inf``, a negative one NaN. Inside its ranges
-        a grid has no spectrum at some points (combinations of Teff, log g and [M/H]), and its cube holds zeros
-        there: a star beside such a point comes out too faint, and a star on it gets ``inf``. ``fill_gaps=False``
-        does not catch this.
+        a grid has no spectrum at some points (combinations of Teff, log g and [M/H]). A star whose interpolation
+        would use such a point gets the linear interpolation over the filled corners of its cell, and NaN where
+        they carry less than half of the cell's linear weight (as on the empty point itself), whatever
+        ``fill_gaps`` is.
 
     Raises
     ------

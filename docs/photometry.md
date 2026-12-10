@@ -116,7 +116,8 @@ print(mags[["id", "G_AB", "V_Vega"]])
 - `vega_spectrum=` works as for `photometry`.
 - A star outside the grid is clamped to its edge. With `fill_gaps=False` it
   raises ValueError instead. A star beside a point the grid has no spectrum
-  for comes out too faint, and one on it gets `inf`, whatever `fill_gaps`
+  for is interpolated linearly over the filled corners of its cell, or gets
+  NaN where they carry less than half of the weight, whatever `fill_gaps`
   is ([Pipelines](pipelines.md)).
 
 ## How a band is integrated

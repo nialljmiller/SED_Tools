@@ -76,10 +76,16 @@ the given sets share is prefixed with its set (`Johnson/J_AB`).
   `SED.local`). `fill_gaps=False` raises ValueError instead.
 - Inside its ranges a grid has no spectrum at some points (43 % of
   Kurucz2003all's Teff, log g and [M/H] combinations, mostly low log g at
-  high Teff), and its cube holds zeros there. A star beside such a point
-  comes out too faint (Kurucz at 20,000 K, where log g 2.5 is empty: V is
-  0.16 mag too faint at log g 2.9), and a star on it gets `inf`, with exit
-  status 0. `fill_gaps=False` does not catch this.
+  high Teff). A star whose interpolation would use such an empty point is
+  not interpolated with the cubic rule. It gets the linear interpolation
+  inside its own cell (the grid points directly around it), over the
+  corners of the cell that have a spectrum. Where those corners carry less
+  than half of the cell's linear weight, which includes a star on an empty
+  point, it gets no value: NaN in the table, an empty field in the CSV and
+  `null` with `--json`, with exit status 0. Kurucz at 20,000 K, where
+  log g 2.5 is empty, gives the log g 3.0 spectrum from log g 2.75 up and no
+  value below 2.75. Every other star keeps the cubic interpolation.
+  `fill_gaps` does not change this.
   `sed-tools coverage` gives a grid's fill fraction and plots where it
   has spectra ([Spectral grids](grids.md#coverage)).
 - A band flux of zero gives an infinite magnitude and a negative one NaN.

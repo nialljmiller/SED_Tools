@@ -68,12 +68,14 @@ spectrum = nd(5777, 4.44, 0.0, alpha=0.2)
 
 `local(catalog, model_root=None, filter_root=None, fill_gaps=True)` needs the
 grid's flux cube. With `fill_gaps=True` a value outside the grid is clamped to
-its edge, and with `False` it raises ValueError. Neither catches a point
-inside the ranges that the grid has no spectrum for: the cube holds zeros
-there, so a spectrum beside it comes out too faint and one on it is zero
-([Pipelines](pipelines.md)). Interpolation is cubic Hermite
+its edge, and with `False` it raises ValueError. Interpolation is cubic Hermite
 in every numeric axis, and a text axis (such as a variant label) is matched
-exactly.
+exactly. Neither setting changes what happens at a point inside the ranges
+that the grid has no spectrum for: a spectrum whose interpolation would use
+such a point is the linear interpolation over the filled corners of its
+cell, and is NaN at every wavelength where those corners carry less than
+half of the cell's linear weight, as on the empty point itself
+([Pipelines](pipelines.md)).
 
 The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
 `metallicity` and `photometry(*filters, system="AB", vega_spectrum=None)`

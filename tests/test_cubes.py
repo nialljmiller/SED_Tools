@@ -728,14 +728,17 @@ def the_all_axes_cube_equals_each_variant_cube_at_that_variants_nodes(t):
 @row
 def the_all_axes_cube_holds_text_axes_as_labels_and_zeros_where_no_variant_is(t):
     # D2, D3: atm is text (matched exactly, ignoring case), lh constant (no axis); (alpha 0.4, MS) has no variant,
-    # so its block is zero.
+    # so its block is zero in the file, and a star on it gets no value (NaN; Nill, 9 Dec 2026).
     grid = _write_grid(t.tmp / "G", [(f"{alpha}{atm}{teff}.txt", teff, 4.0, 0.0, alpha, atm, 1.25)
                                      for alpha, atm in (("0.0", "ap"), ("0.0", "MS"), ("0.4", "ap"))
                                      for teff in (5000.0, 6000.0)], (*COLUMNS, "alpha", "atm", "lh"))
     _build(grid)
     model = SEDModel("G", grid / ND)
     assert model.extra_axes["atm"] == ["ap", "MS"] and model.extra_axes["alpha"].tolist() == [0.0, 0.4]
-    assert not model(5000, 4.0, 0.0, alpha=0.4, atm="ms").flux.any()
+    header = fileio.read_header(grid / ND)
+    stored = np.fromfile(grid / ND, dtype="<f8", offset=header.offset).reshape(header.shape)
+    assert header.labels == {4: ["ap", "MS"]} and not stored[1, 1].any() and stored[0].all() and stored[1, 0].all()
+    assert np.isnan(model(5000, 4.0, 0.0, alpha=0.4, atm="ms").flux).all()
     assert model(5000, 4.0, 0.0, alpha=0.4, ATM="AP").flux.all()
     with pytest.raises(ValueError, match="Requested value nan is outside interpolation range"):
         model(float("nan"), 4.0, 0.0, alpha=0.4, atm="ap")  # NaN passes the clamp, as for a 3-axis cube
@@ -747,8 +750,10 @@ def the_all_axes_cube_holds_text_axes_as_labels_and_zeros_where_no_variant_is(t)
 
 @row
 def the_all_axes_cube_interpolates_every_numeric_axis_as_the_3_axis_cube_does(t):
-    # D3: cubic Hermite on every axis, FluxCube's; D2: the empty node (6000 K, alpha 0.3) is blended in as zero;
-    # beyond an axis the value is clamped, as for Teff.
+    # D3: cubic Hermite on every axis, FluxCube's; beyond an axis the value is clamped, as for Teff. D2: the node
+    # (6000 K, alpha 0.3) is empty, and a star whose Hermite would use it follows the rule for empty grid points on
+    # the extra axis as on Teff (Nill, 9 Dec 2026): the linear value of its cell's filled corners, or NaN where
+    # they carry less than half of the weight. It was blended in as zero.
     rng = np.random.default_rng(0)
     nodes = [(teff, alpha) for teff in (4000.0, 5000.0, 6000.0, 7000.0, 8000.0) for alpha in ("0.0", "0.1", "0.3", "0.6")
              if (teff, alpha) != (6000.0, "0.3")]
@@ -762,11 +767,20 @@ def the_all_axes_cube_interpolates_every_numeric_axis_as_the_3_axis_cube_does(t)
     stored = np.fromfile(grid / ND, dtype="<f8", offset=header.offset).reshape(header.shape)
     assert not stored[2, 0, 0, 2].any()  # alpha 0.3, Teff 6000
     model, hermite = SEDModel("G", grid / ND), FluxCube(*header.axes[:3], header.wavelengths, None)
-    for point in ((5500.0, 4.0, 0.0, 0.2), (7999.0, 4.0, 0.0, 0.05), (6000.0, 4.0, 0.0, 0.3)):
+    by_node = stored.transpose(3, 2, 1, 0, 4)[:, 0, 0]  # (Teff, alpha, wavelength)
+    for point in ((5000.0, 4.0, 0.0, 0.2), (7000.0, 4.0, 0.0, 0.05), (8000.0, 4.0, 0.0, 0.6)):  # Hermite in alpha
         expected = stored.transpose(3, 2, 1, 0, 4)
         for axis, x in zip(header.axes, point):
             expected = hermite._hermite_interp_axis(expected, axis, x, axis=0)
         np.testing.assert_allclose(model(*point[:3], alpha=point[3]).flux, expected, rtol=1e-12, atol=0)
+    # the cell of (5500 K, 0.2) is 5000 and 6000 K by alpha 0.1 and 0.3: three filled corners of equal weight
+    np.testing.assert_allclose(model(5500.0, 4.0, 0.0, alpha=0.2).flux,
+                               (by_node[1, 1] + by_node[1, 2] + by_node[2, 1]) / 3, rtol=1e-12, atol=0)
+    # only the wider stencil of (7500 K, 0.05) reaches the empty node: linear over its cell's four corners
+    np.testing.assert_allclose(model(7500.0, 4.0, 0.0, alpha=0.05).flux, by_node[3:5, 0:2].mean(axis=(0, 1)),
+                               rtol=1e-12, atol=0)
+    for teff, alpha in ((6000.0, 0.3), (5900.0, 0.28), (6400.0, 0.3)):  # on it; it carries 0.81 and 0.6 of the weight
+        assert np.isnan(model(teff, 4.0, 0.0, alpha=alpha).flux).all(), (teff, alpha)
     assert np.array_equal(model(9000, 4.0, 0.0, alpha=0.9).flux, model(8000, 4.0, 0.0, alpha=0.6).flux)
 
 
@@ -2140,6 +2154,71 @@ def interpolation_reads_the_nodes_it_uses_and_copies_no_more_of_the_cube(t):
     assert (one.flux == 1.0).all()
 
 
+#: A cube of Teff 4000 to 8000 K by log g 2 to 5 with a ragged edge: no model at 7000 and 8000 K with log g 2 or 3.
+#: name: (the star's Teff and log g, what it gets). "hermite" is the cubic Hermite as it was, bit for bit; a dict
+#: gives the weight of each filled corner of the star's cell (Teff, log g), which sum to 1; None is no value (NaN).
+EMPTY_POINTS = {
+    "a_star_on_a_ragged_edge_gets_the_linear_value_of_its_cells_filled_corners": (
+        (6500.0, 3.25), {(6000.0, 3.0): 0.375 / 0.625, (6000.0, 4.0): 0.125 / 0.625, (7000.0, 4.0): 0.125 / 0.625}),
+    "a_star_whose_cell_is_complete_but_whose_wider_stencil_reaches_an_empty_point_gets_the_linear_value": (
+        (5500.0, 3.5), {(5000.0, 3.0): 0.25, (5000.0, 4.0): 0.25, (6000.0, 3.0): 0.25, (6000.0, 4.0): 0.25}),
+    "a_star_whose_filled_corners_carry_half_of_the_weight_gets_their_linear_value": (
+        (6500.0, 2.5), {(6000.0, 2.0): 0.5, (6000.0, 3.0): 0.5}),
+    "a_star_whose_filled_corners_carry_less_than_half_of_the_weight_gets_no_value": ((6600.0, 2.5), None),
+    "a_star_in_a_cell_with_no_filled_corner_gets_no_value": ((7500.0, 2.5), None),
+    "a_star_on_an_empty_grid_point_gets_no_value": ((7000.0, 3.0), None),
+    "a_star_away_from_empty_points_is_unchanged_bit_for_bit": ((4400.0, 4.6), "hermite"),
+    "a_star_on_a_filled_grid_point_beside_an_empty_one_gets_that_points_spectrum": ((7000.0, 4.0), "hermite"),
+}
+
+
+def _beside_empty(t, star, expected):
+    # The empty points were mixed in as zeros: a star beside one came out too faint (by 1.4 mag at the 90th
+    # percentile of the research's test stars) and one on it got inf. Nill chose the rule on 9 Dec 2026
+    # (empty-grid-points-research.md, option (b) with the half-weight limit).
+    import pandas as pd
+
+    from support import run_cli
+
+    rng = np.random.default_rng(3)
+    teff, logg, wl = np.arange(4000.0, 8001.0, 1000.0), np.arange(2.0, 5.1, 1.0), np.arange(3000.0, 8001.0, 100.0)
+    flux = rng.uniform(1.0, 2.0, size=(5, 4, 1, wl.size))
+    flux[3:, :2] = 0.0
+    path = t.tmp / "stellar" / "ragged" / "flux_cube.bin"
+    write_flux_cube(path, teff, logg, [0.0], wl, flux)
+    before = path.read_bytes()
+    cube = FluxCube.from_file(str(path))
+    spectrum = cube.interpolate_spectrum(*star, 0.0)[1]
+    hermite = cube.flux
+    for grid, x in zip((cube.teff_grid, cube.logg_grid, cube.meta_grid), (*star, 0.0)):
+        hermite = cube._hermite_interp_axis(hermite, grid, x, axis=0)
+    if expected == "hermite":
+        assert spectrum.tobytes() == np.array(hermite).tobytes() and np.isfinite(spectrum).all()
+    elif expected is None:
+        assert np.isnan(spectrum).all()
+    else:
+        assert sum(expected.values()) == pytest.approx(1.0, abs=1e-15)
+        linear = sum(weight * flux[list(teff).index(te), list(logg).index(lg), 0] for (te, lg), weight in expected.items())
+        np.testing.assert_allclose(spectrum, linear, rtol=1e-13, atol=0)
+        assert not np.allclose(spectrum, hermite, rtol=1e-3)  # not the Hermite with the zeros mixed in
+    # the table command: a magnitude from that spectrum, or an empty one (null in JSON) where there is no value
+    v = _box_filter(t.tmp / "V.dat", ANGSTROM, edges=(4900.0, 5000.0, 6000.0, 6100.0))
+    (t.tmp / "stars.csv").write_text(f"teff,logg,metallicity\n{star[0]},{star[1]},0\n")
+    argv = ("photometry", str(t.tmp / "stars.csv"), "--grid", "ragged", "--base", str(t.tmp / "stellar"),
+            "--filters", str(v))
+    assert run_cli(t.mp, *argv) == 0
+    printed = t.capsys.readouterr().out
+    magnitude = pd.read_csv(io.StringIO(printed))["V_AB"][0]
+    assert run_cli(t.mp, *argv, "--json") == 0
+    as_json = json.loads(t.capsys.readouterr().out)[0]["V_AB"]
+    if expected is None:
+        assert printed.splitlines()[1].endswith(",0,") and np.isnan(magnitude) and as_json is None
+    else:
+        assert magnitude == as_json == SEDModel("ragged", path)(*star, 0.0).photometry(("V", v))["V"].magnitude
+        assert np.isfinite(magnitude)
+    assert path.read_bytes() == before  # the file MESA reads is not touched
+
+
 @row
 def photometry_table_takes_a_split_grids_extra_axes_from_their_columns(t):
     from sed_tools import photometry_table
@@ -2814,6 +2893,7 @@ def test_cubes(rows):
     rows(COMBINE_MISSING, _combine_missing)
     rows(DENSIFIER_CHOICES, _densifier_rejects)
     rows(TABLE_REFUSALS, _table_refuses)
+    rows(EMPTY_POINTS, _beside_empty)
     rows(GOES_BACK, _goes_back)
     rows(RADII, _radius)
     rows(MATCHES, _match)

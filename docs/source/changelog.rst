@@ -290,8 +290,8 @@ Added
   2026). ``SED.local("<grid>")`` and
   ``SED().model("<grid>")`` open it,
   and take each extra axis by keyword, ``sed(5800, 4.4, 0.0, alpha=0.2)``:
-  cubic Hermite on every numeric axis, as the 3-axis cube, with empty nodes
-  blended in as zeros and values beyond an axis clamped; a text-valued axis is
+  cubic Hermite on every numeric axis, as the 3-axis cube, with the same rule
+  beside empty nodes and values beyond an axis clamped; a text-valued axis is
   matched exactly. The variant cubes, and what MESA reads from the variant
   folders, are unchanged. The flux cube tool, the densifier, the ML trainers
   and the cube checks read only 3-axis cubes and leave it alone;
@@ -318,6 +318,17 @@ Added
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
 
+- **A star beside an empty grid point is no longer mixed with zeros.** Where
+  the cubic interpolation of a star would use a grid point that has no
+  spectrum, ``SED.local``, ``photometry_table``, ``sed-tools photometry`` and
+  the flux cube tool now give the linear interpolation inside the star's own
+  cell over the cell's filled corners, and no value (NaN) where those corners
+  carry less than half of the cell's linear weight, on every axis of a split
+  grid's all-axes cube too. Such a star came out too faint (by 1.2 to 1.4 mag
+  at the 90th percentile of the test stars on Kurucz and TLUSTY; those that
+  keep a value are now within 0.1 mag at that percentile) and a star on an empty point got ``inf``. Every other star is
+  unchanged to the bit, and so are the cube files and what MESA reads (Nill,
+  9 Dec 2026).
 - **A command never waits for an answer without a terminal.** A
   subcommand that reaches a question with no terminal attached (a pipeline, a
   cron job, ``subprocess`` with stdin left open) now stops at once with exit
@@ -1315,9 +1326,9 @@ Documentation
     their methods, and the skill says that ``filters-inventory`` lists
     instruments, not bands;
   - the citing page points to the README for the current version's DOI;
-  - the pipelines, photometry and Python API pages say that a star beside a
-    grid point with no spectrum comes out too faint, and one on it gets
-    ``inf``, with exit status 0 and whatever ``fill_gaps`` is;
+  - the pipelines, photometry and Python API pages say what a star beside a
+    grid point with no spectrum gets (Changed behaviour), with exit status
+    0 and whatever ``fill_gaps`` is;
   - the ML page says that the completer reads its input between 796 and
     12,563 Å and is unreliable for an input that leaves part of that window
     empty, and its example extends spectra that fill the window (700 Å to
