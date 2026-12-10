@@ -4721,7 +4721,8 @@ def a_curve_that_states_no_detector_type_is_read_as_photon_counting(t):
     shared = {key: value for key, value in records["photon"].items() if key != "DetectorTypeSource"}
     assert {key: value for key, value in records["untagged"].items() if key != "DetectorTypeSource"} == shared
     assert (records["untagged"]["DetectorType"], records["untagged"]["DetectorTypeSource"]) == (PHOTON, "assumed")
-    assert records["energy"]["DetectorType"] == ENERGY and records["energy"]["WavelengthPivot"] != shared["WavelengthPivot"]
+    assert records["energy"]["DetectorType"] == ENERGY
+    assert records["energy"]["WavelengthPivot"] != shared["WavelengthPivot"]
     # an instrument whose bands state none is described and composed as photon-counting; SVO's record with no
     # type is given to the manifest as an empty DetectorType with the source "assumed" (FilterLibrary)
     for headers in ({"g": {}}, {"g": {"DetectorType": "", "DetectorTypeSource": "assumed"}}):
