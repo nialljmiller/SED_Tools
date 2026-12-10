@@ -60,6 +60,15 @@ wrong or unusable until you act:
   which MESA needs, and holds an unscaled blackbody beside each empty node.
   Densify again.
 
+Three results change without any action, as described under Changed
+behaviour: a filter curve that states no detector type (in a file or in a
+Python call) is photon-counting, where it was energy-counting (write
+``DetectorType=energy`` in its first line, or pass
+``detector_type="energy"``, to keep the old result); a star whose
+interpolation touches an empty grid point gets a value from the real models
+around it, or an empty magnitude; and a negative flux sample is written to a
+cube as 0.
+
 Removed: the old import paths
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -324,9 +333,12 @@ Changed behaviour
   (the default ``detector_type`` of ``FilterCurve``, ``pivot_wavelength``,
   ``band_share``, ``band_average_flux_lambda_from_arrays`` and
   ``filter_properties``).
-  Magnitudes from such curves change by up to about 0.06 mag from 0.6.0
-  (0.057 mag in APASS g, 0.064 in TESS Red, 0.028 in Johnson V on untagged
-  copies) and now agree with MESA, which reads them as photon-counting. Its
+  Magnitudes from such curves change from 0.6.0 by an amount that grows
+  with the band's width and with how much the star's spectrum changes
+  across it: 0.057 mag in APASS g, 0.064 in TESS Red and 0.028 in Johnson V
+  on untagged copies with the stars of the 8 Dec usage test, and 0.13 mag
+  in GAIA G for a 10,000 K blackbody. They now agree with MESA, which reads
+  them as photon-counting. Its
   ``DetectorTypeSource`` is still ``assumed``. A curve that states a type is
   read as before, whatever the type's source; NJM serves no untagged curve.
   What SED_Tools writes for a curve of unknown type follows: an SVO download
