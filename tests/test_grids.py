@@ -851,9 +851,12 @@ def flux_unit_is_used_for_spectra_that_declare_none(t):
     assert summary["catalog_units"]["flux"] == "flam" and "is not used" not in t.caplog.text
 
 
-#: name: (the answers typed, the unit taken). The guess is offered, not taken: the unit must be typed.
+#: name: (the answers typed, the unit taken). The guess is offered, not taken: Enter asks again, and the unit is
+#: chosen by its number in the list (its name is taken too).
 TYPED = {
     "cli_offers_the_best_guess_and_takes_a_typed_unit": (["flam"], "flam"),
+    "cli_takes_a_flux_unit_by_its_number": (["1"], "flam"),
+    "cli_asks_for_the_flux_unit_again_after_enter_or_an_answer_not_listed": (["", "jansky", "99", "0", "2"], "fnu"),
 }
 
 
@@ -861,8 +864,11 @@ def _typed(t, answers, unit):
     grid = _grid(t.tmp / "Cool")
     prompts = _terminal(t, *answers)
     assert cli.grids._ask_flux_unit("Cool", sorted(str(p) for p in grid.glob("*.txt"))) == unit
-    assert prompts == ["Flux unit of Cool (type its name, e.g. fnu_jy), or n to leave it uncleaned: "] * len(answers)
+    assert prompts == ["Flux unit of Cool (its number in the list above): "] * len(answers)
     out = t.capsys.readouterr().out
+    count = len(FLUX_UNITS) + 1  # the units, then "leave it uncleaned"
+    assert f"  {count}) leave it uncleaned\n" in out and "[Enter]" not in out, "no unit is taken by Enter"
+    assert out.count(f"  Enter a number from 1 to {count}.\n") == len(answers) - 1, "a bad answer asks again"
     assert "flam        erg/s/cm²/Å (F_λ)" in out and "fnu_jy      Jansky (F_ν)" in out
     assert ("Best guess: fnu_jy, Jansky (F_ν); guessed from the size of the flux values, "
             "assuming flux received at Earth.") in " ".join(out.split())
@@ -2188,6 +2194,15 @@ def mast_asks_for_metallicities_only_at_a_terminal_and_without_meta_range(t):
     t.mp.setattr("sys.stdin", SimpleNamespace(isatty=lambda: False))
     answer(t.mp)
     assert mast._ask_metals(info["metals"]) == info["metals"] == mast.METALS
+
+
+@row
+def the_metallicity_question_asks_again_after_an_answer_that_is_no_number(t):
+    t.mp.setattr("sys.stdin", SimpleNamespace(isatty=lambda: True))
+    prompts = answer(t.mp, "low", "-1.0;0.25", "-1.0, +0.25")  # float() raised ValueError and the download stopped
+    assert mast._ask_metals(mast.METALS) == ["m-1.00", "m+0.25"] and prompts == ["> "] * 3
+    assert t.capsys.readouterr().out.count("  Enter metallicities as numbers separated by commas, like -1.00,+0.00, "
+                                           "or leave it blank for all.\n") == 2
 
 
 @row

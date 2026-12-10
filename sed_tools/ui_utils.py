@@ -55,30 +55,73 @@ def parse_multi_selection(spec: str, total: int) -> list[int]:
     return sorted(chosen)
 
 
-def ask_option(prompt: str, options: Sequence[str], default: Optional[str] = None) -> str:
-    """The one of ``options`` typed (any case); a blank answer gives ``default`` if there is one.
+def ask(prompt: str, read, valid: str):
+    """The one way the menus ask a question: ``read(answer)`` of the line typed at ``prompt``, stripped.
 
-    Any other answer raises KeyError.
+    An answer ``read`` refuses (ValueError or LookupError) is not valid: ``valid``, one line listing the valid
+    answers, is printed and the same question is asked again. End of input (EOFError) is not caught, so a closed
+    stdin ends the question at once.
     """
-    raw = input(prompt).strip()
-    if not raw and default is not None:
-        return default
-    return {o.lower(): o for o in options}[raw.lower()]
+    while True:
+        raw = input(prompt).strip()
+        try:
+            return read(raw)
+        except (ValueError, LookupError):
+            print(f"  {valid}")
 
 
-def ask_yes(prompt: str) -> bool:
-    """A [y/N] question: only an answer starting with 'y' is yes."""
-    return input(prompt).strip().lower().startswith("y")
+def numbered(raw: str, items: Sequence):
+    """The one of ``items`` whose number, counted from 1, is ``raw``; ValueError for any other answer."""
+    if not raw.isdecimal() or not 1 <= int(raw) <= len(items):
+        raise ValueError(raw)
+    return items[int(raw) - 1]
+
+
+def ask_choice(choices: Sequence[str], default: Optional[int] = None, words: Sequence[str] = (),
+               prompt: str = "> ") -> int:
+    """Print ``choices`` numbered from 1, "[Enter]" beside the ``default`` one (an index), and return the index of
+    the one whose number is typed. Enter takes the default when there is one; ``words``, one per choice, are
+    accepted too, in any case."""
+    for number, choice in enumerate(choices, 1):
+        print(textwrap.fill(f"  {number}) {choice}" + ("  [Enter]" if number - 1 == default else ""), terminal_width(),
+                            subsequent_indent="     ", break_on_hyphens=False, break_long_words=False))
+    by_word = {word.lower(): index for index, word in enumerate(words)}
+
+    def read(raw):
+        if not raw and default is not None:
+            return default
+        return by_word[raw.lower()] if raw.lower() in by_word else numbered(raw, range(len(choices)))
+
+    return ask(prompt, read, f"Enter a number from 1 to {len(choices)}"
+               + (f", or press Enter for {default + 1}." if default is not None else "."))
+
+
+def ask_option(prompt: str, options: Sequence[str], default: Optional[str] = None) -> str:
+    """The one of ``options`` typed (any case); a blank answer gives ``default`` if there is one. Any other
+    answer asks again."""
+    by_name = {o.lower(): o for o in options}
+    return ask(prompt, lambda raw: default if not raw and default is not None else by_name[raw.lower()],
+               "Valid answers: " + ", ".join(options) + (f"; Enter for {default}." if default is not None else "."))
+
+
+def ask_yes(prompt: str, default: bool = False) -> bool:
+    """A [y/N] question, or [Y/n] when ``default`` is true: y or yes, n or no, and Enter for the default. Any
+    other answer asks again."""
+    answers = {"y": True, "yes": True, "n": False, "no": False, "": default}
+    return ask(prompt, lambda raw: answers[raw.lower()],
+               f"Answer y or n, or press Enter for {'yes' if default else 'no'}.")
 
 
 def ask_range(prompt: str) -> Optional[Tuple[float, float]]:
     """The range typed, like '3500,8000'; None for a blank answer (no cut). Anything else, a reversed range
-    among it, raises ValueError."""
-    raw = input(prompt).strip()
-    parsed = parse_numeric_range(raw)
-    if raw and parsed is None:
-        raise ValueError(f"Could not parse a range from {raw!r}")
-    return parsed
+    among it, asks again."""
+    def read(raw):
+        parsed = parse_numeric_range(raw)
+        if raw and parsed is None:
+            raise ValueError(raw)
+        return parsed
+
+    return ask(prompt, read, "Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut.")
 
 
 def wrap(text: str, width: Optional[int] = None, indent: str = "", hanging: str = "") -> str:
@@ -108,16 +151,10 @@ def section(title: str) -> None:
 
 
 def menu_choice(items: Sequence, prompt: str = "> "):
-    """The item a 1-based number picks; prints "Invalid selection" and gives None for anything else."""
-    selection = input(prompt).strip()
-    try:
-        idx = int(selection) - 1
-    except ValueError:
-        idx = -1
-    if not 0 <= idx < len(items):
-        print("Invalid selection")
-        return None
-    return items[idx]
+    """The item a number, counted from 1, picks from a list already printed; None for 0 (back). Any other answer
+    asks again."""
+    return ask(prompt, lambda raw: None if raw == "0" else numbered(raw, items),
+               f"Enter a number from 1 to {len(items)}, or 0 to go back.")
 
 
 _ANSI = {"bold": "\x1b[1m", "dim": "\x1b[2m", "red": "\x1b[31m", "green": "\x1b[32m", "yellow": "\x1b[33m",
@@ -164,23 +201,34 @@ def refused_without(*modules: str) -> bool:
     return message is not None
 
 
-def ask_number(prompt: str, default=NO_DEFAULT, *, whole: bool = False, words: Sequence[str] = ()):
+def ask_number(prompt: str, default=NO_DEFAULT, *, whole: bool = False, words: Sequence[str] = (),
+               at_least: Optional[float] = None):
     """The number typed (an int if ``whole``), or the one of ``words`` typed.
 
-    A blank answer gives ``default`` when there is one (None included); anything else raises ValueError, as
-    int() or float() does.
+    A blank answer gives ``default`` when there is one (None included). Anything else, and a number below
+    ``at_least`` when that is given, asks again.
     """
-    raw = input(prompt).strip()
-    if not raw and default is not NO_DEFAULT:
-        return default
-    if raw.lower() in words:
-        return raw.lower()
-    return int(raw) if whole else float(raw)
+    def read(raw):
+        if not raw and default is not NO_DEFAULT:
+            value = default
+        elif raw.lower() in words:
+            return raw.lower()
+        else:
+            value = int(raw) if whole else float(raw)
+        if at_least is not None and value < at_least:
+            raise ValueError(raw)
+        return value
+
+    valid = "Enter a whole number" if whole else "Enter a number"
+    valid += f" of {at_least:g} or more" if at_least is not None else ""
+    valid += "".join(f", or {word}" for word in words)
+    return ask(prompt, read, valid + (", or press Enter for the default." if default is not NO_DEFAULT else "."))
 
 
 def ask_numbers(prompt: str) -> List[float]:
-    """The comma-separated numbers typed; anything else raises ValueError, as float() does."""
-    return [float(token) for token in input(prompt).split(',')]
+    """The comma-separated numbers typed; anything else asks again."""
+    return ask(prompt, lambda raw: [float(token) for token in raw.split(",")],
+               "Enter numbers separated by commas, like 5000,5500,6000.")
 
 
 def prompt_choice(
@@ -260,6 +308,7 @@ def prompt_choice(
             if len(parts) == 2 and parts[1].isdigit():
                 k = int(parts[1])
                 if 1 <= k <= N: return [k - 1] if multi else k - 1
+            print(f"{RED}Enter a number from 1 to {N}.{RESET}")
             continue
 
         if multi and re.fullmatch(r"[\d\s,-]+", inp):
@@ -275,6 +324,7 @@ def prompt_choice(
         if not multi and inp.isdigit():
             k = int(inp)
             if 1 <= k <= N: return k - 1
+            print(f"{RED}Enter a number from 1 to {N}.{RESET}")
             continue
 
         # Default to substring filter

@@ -60,8 +60,8 @@ from sed_tools.filters.svo import Facility, FilterRow, Instrument, SVOFilterBrow
 from sed_tools.photometry import infer_unit_from_values, load_filter_curve, load_spectrum, load_two_column_file
 from sed_tools.ui_utils import prompt_choice
 
-from support import (CURVE, NJM, STALE, WL, Resp, Session, answer, atmosphere_site, derived, gauss, njm_index,
-                     published_set, run_cli, scenarios, team_site)
+from support import (CURVE, NJM, STALE, WL, Resp, Session, answer, atmosphere_site, derived, gauss, narrow_terminal,
+                     njm_index, published_set, run_cli, scenarios, team_site)
 
 SCENARIOS, row = scenarios()
 NJM_OFFLINE, njm_offline_row = scenarios()
@@ -948,8 +948,11 @@ def skycalc_build_writes_grid_and_resumes(t):
 G, R, I = gauss(4800.0, 300.0) * 0.9, gauss(5300.0, 300.0) * 0.7, gauss(5600.0, 200.0) * 0.8  # noqa: E741
 REFERENCE = Path(__file__).parent / "golden" / "inputs" / "reference"  # NJM's vega_flam.csv and sun_flam.csv
 SPECTRA = {"vega_spectrum": "vega/vega_flam.csv", "sun_spectrum": "sun/sun_flam.csv"}
-QUESTION = ("This filter set is labelled for photon-counting detectors (svo). "
-            "Do you wish to edit/correct this? [y/N] ")
+QUESTION = ("This filter set is labelled photon-counting (from SVO).\n"
+            "  1) Keep it as it is  [Enter]\n"
+            "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+            "     values\n"
+            "  3) Convert the curve values to energy-counting, and relabel\n")  # on an 80-column terminal
 
 
 def spectra_cached(t):
@@ -1181,25 +1184,28 @@ def build_product_detector_type_still_only_relabels(t):
 def review_default_changes_nothing(t):
     inst = sdss(root := spectra_cached(t))
     before = (inst / "g.dat").read_bytes()
+    narrow_terminal(t)
     prompts = answer(t.mp, "")
     review_detector_types(inst, root)
-    assert prompts == [QUESTION] and (inst / "g.dat").read_bytes() == before
+    assert prompts == ["> "] and (inst / "g.dat").read_bytes() == before
+    assert t.capsys.readouterr().out == QUESTION
 
 
 @row
 def review_correct(t):
     inst = sdss(root := spectra_cached(t))
     before = samples(inst / "g.dat")
-    prompts = answer(t.mp, "y", "correct")
+    narrow_terminal(t)
+    prompts = answer(t.mp, "2")
     review_detector_types(inst, root)
-    assert prompts == [QUESTION, "Correct the label only, or convert the curves? [correct/convert]: "]
+    assert prompts == ["> "] and t.capsys.readouterr().out.startswith(QUESTION)
     assert read_filter_header(inst / "g.dat")["DetectorType"] == ENERGY and samples(inst / "g.dat") == before
 
 
 @row
 def review_convert(t):
     inst = sdss(root := spectra_cached(t))
-    answer(t.mp, "y", "convert")
+    answer(t.mp, "3")
     review_detector_types(inst, root)
     assert ("Converting to energy-counting with T_E(λ) = T_P(λ)·λ, rescaled to the same peak."
             in t.capsys.readouterr().out)
@@ -1209,11 +1215,20 @@ def review_convert(t):
 @row
 def review_of_a_mixed_set_asks_for_the_type(t):
     inst = sdss(root := spectra_cached(t), energy_band=True)
-    prompts = answer(t.mp, "y", "convert", "energy")
+    narrow_terminal(t)
+    prompts = answer(t.mp, "4")  # the target type is a numbered choice too: convert to energy
     review_detector_types(inst, root, "This product")
-    assert prompts[0] == ("This product is labelled for photon-counting detectors (svo) for g, r and "
-                          "energy-counting detectors (svo) for i. Do you wish to edit/correct this? [y/N] ")
-    assert prompts[2] == "Change them to energy or photon: "
+    assert prompts == ["> "]
+    assert t.capsys.readouterr().out.startswith(
+        "This product is labelled photon-counting (from SVO) for g, r and is labelled\n"
+        "energy-counting (from SVO) for i.\n"
+        "  1) Keep it as it is  [Enter]\n"
+        "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+        "     values\n"
+        "  3) The label is wrong: change the label to photon-counting, keep the curve\n"
+        "     values\n"
+        "  4) Convert the curve values to energy-counting, and relabel\n"
+        "  5) Convert the curve values to photon-counting, and relabel\n")
     assert {b: read_filter_header(inst / f"{b}.dat")["DetectorType"] for b in "gri"} == dict.fromkeys("gri", ENERGY)
     assert "DetectorTypeConversion" not in read_filter_header(inst / "i.dat")
 
@@ -1235,13 +1250,16 @@ def filters_detector_correct_and_convert_options(t):
 
 
 @row
-def download_flow_reviews_the_detector_type(t):
+def download_flow_does_not_ask_about_the_detector_type(t):
+    # It asked "Do you wish to edit/correct this?" after every download; the question is now asked only under
+    # "Filter set information" (Niall, 10 Dec 2026). answer() fails the row on any further prompt.
     inst = sdss(root := spectra_cached(t))
-    prompts = answer(t.mp, "y", "correct", "")  # then decline the composed version
+    before = (inst / "g.dat").read_bytes()
+    prompts = answer(t.mp, "")  # decline the composed version
     failures = []
     _fetch_instrument(SimpleNamespace(published=lambda f, i: inst, root=root), "SLOAN", "SDSS", failures, offer=True)
-    assert prompts[0] == QUESTION and prompts[-1].startswith("Build a composed version") and not failures
-    assert read_filter_header(inst / "g.dat")["DetectorType"] == ENERGY
+    assert len(prompts) == 1 and prompts[0].startswith("Build a composed version") and not failures
+    assert "is labelled" not in t.capsys.readouterr().out and (inst / "g.dat").read_bytes() == before
 
 
 # ======================================================================

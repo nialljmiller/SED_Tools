@@ -329,6 +329,14 @@ Added
   give the rules for changing it; ``docs/llms.txt`` indexes the documentation
   in the llms.txt format.
 - The interactive menu shows the version beside the logo.
+- **"Filter set information" asks about an installed set's detector type**,
+  after showing its information: ``1) Keep it as it is  [Enter]``, ``2) The
+  label is wrong: change the label to <type>-counting, keep the curve
+  values`` or ``3) Convert the curve values to <type>-counting, and relabel``.
+  The line above the choices says what the curves' headers record: the type,
+  its source and, for an edited set, the type it was labelled with before. A
+  set with mixed or no stated types offers both target types as numbered
+  choices (Niall, 10 Dec 2026).
 
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
@@ -384,8 +392,9 @@ Changed behaviour
 - **Misuse is not pre-checked (PR #67).** SED_Tools no longer checks
   arguments only to word a user's mistake. A misused name or value now fails
   where Python or the library fails (``KeyError``, ``ValueError``,
-  ``TypeError``, ``FileNotFoundError``), and a question is asked once rather
-  than again after a bad answer. An option that applies only with another now
+  ``TypeError``, ``FileNotFoundError``). This covers the Python API and the
+  command options, not the interactive questions (see "Every interactive
+  question" below). An option that applies only with another now
   has no effect without it, with no message: ``--pwv`` and
   ``--atmosphere-site`` without ``--airmass`` (``filters``,
   ``filters-compose``), ``filters-detector --bands`` without ``--correct`` or
@@ -463,7 +472,7 @@ Changed behaviour
   When a table has two candidates, the one ``find_*_column`` prefers is used
   (``filename`` over ``file``, ``metallicity`` over ``meta``).
 - The ML menus share one "Start ...? [Y/n]" question: the generator's now
-  starts on any answer beginning with y, and prints "Cancelled" otherwise.
+  starts on y or Enter, and prints "Cancelled" on n.
 - The original-source modules' ``RECIPES`` map each instrument to its
   recipe, without the facility.
 - KPNO/Mosaic's k1044 band is ``Us`` (``Us.dat``), NOIRLab's name for it, not
@@ -583,13 +592,41 @@ Changed behaviour
   MESA requires, beside the dense cube.
 - ``sed-tools mesa_prepare`` counts and copies each spectrum file of a variant
   once; a combined grid lists a spectrum at every node it fills.
+- **Every interactive question is asked again after an answer that is not
+  valid** (Niall, 10 Dec 2026). This covers the ``sed-tools`` menu and its
+  workflows, the ML menus, the densifier, ``mesa_prepare`` and the flux cube
+  tool (``python -m sed_tools.cube.tool``). One line lists the valid answers
+  and the same question follows; nothing answered before it is lost. Enter
+  takes the default a question shows. Choices are numbered. Three were words
+  to type: the duplicate-band rule of "Combine filter sets" (rename, overwrite
+  or error), the flux unit of a
+  grid that declares none (a list of the units, with no default, so the guess
+  is never taken by Enter) and the magnitude system of the flux cube tool. A
+  [y/N] or [Y/n] question takes y, yes, n, no or Enter; 0.6.0 took any other
+  answer as one of the two. 0.6.0 asked most questions again already. It
+  ended the task on these, which now ask again: a number not listed in the ML
+  menus ("Invalid choice", "Invalid selection") or in the densifier's list of
+  cubes, a grid or variant not listed in ``mesa_prepare`` (exit status 1), a
+  distance or radius that is no number in the flux cube tool
+  (``ValueError``), a metallicity that is no number in the MAST download
+  (``ValueError``) and the question before a grid is split into many
+  variants (anything but ``s`` was abort; it is now a numbered choice with no
+  default). ``0`` goes back from a numbered list of the ML menus and the
+  densifier. When the input ends, a question is not repeated: the menu quits,
+  and a subcommand without a terminal exits with status 2 as before. The
+  Python API and the command options are unchanged.
+- **The detector-type question is not asked after a download or a build.**
+  0.6.0 asked "Do you wish to edit/correct this?" after every downloaded set
+  and every product built from parts. It is asked only under the menu's
+  "Filter set information" (Added). ``sed-tools filters-detector`` is
+  unchanged.
 - **A reversed range raises ``ValueError``, in one place.**
-  ``ui_utils.ordered_range`` is the one rule for a range typed at a menu
-  prompt, given as a CLI flag or given to the API: a range whose first end is above its
-  second raises ``ValueError``; equal ends are a range of one value. The completer's extend
-  menu asks for the range once (it asked again after a reversed one). The
-  grids menu's axis-cut prompt raises on ``8000,3500`` (it swapped the two
-  values). ``SEDCompleter.complete_sed``, ``ml.Completer.extend`` and
+  ``ui_utils.ordered_range`` is the one rule for a range given as a CLI flag
+  or given to the API: a range whose first end is above its
+  second raises ``ValueError``; equal ends are a range of one value. A
+  reversed range typed at a menu question is asked for again; the
+  grids menu's axis-cut question swapped the two
+  values. ``SEDCompleter.complete_sed``, ``ml.Completer.extend`` and
   ``extend_catalog`` (and ``api.MLCompleter.extend`` through it) raise before
   anything is read or written; before, ``complete_sed`` returned a spectrum
   whose wavelengths were out of order, and ``extend_catalog`` copied every
@@ -599,11 +636,9 @@ Changed behaviour
   made or downloaded), ``SpectralGrid.filter`` (returned an empty grid),
   ``find_grids`` and ``find_model`` (swapped), and the MAST grabber's cuts
   (swapped).
-- **Selection prompts ask once.** ``sed-tools combine``'s grid selection
-  raises ``ValueError`` on an answer it cannot use, and the flux cube tool's
-  filter-system, Vega-spectrum and flux-cube prompts raise ``KeyError`` for an
-  unlisted number (``FileNotFoundError`` for a path with no cube); each asked
-  again before. A blank answer to the flux-cube prompt stops like ``q``.
+- A blank answer to the flux cube tool's flux-cube question stops like
+  ``q``. A path typed there that holds no cube is asked for again, but is no
+  longer added to the places searched.
 - **``filters-build-components all`` runs every builder with its own
   defaults.** SkyCalc's own default sites are now ``paranal`` and ``lasilla``,
   the two that ``all`` gave it by name, so ``all`` builds what it built
@@ -627,9 +662,8 @@ Changed behaviour
   The cubes and spectra are byte for byte unchanged; the folder names are the
   MESA ``stellar_atm`` paths, which are printed as before.
 - The NJM outage warning says the run continues without NJM for 5 minutes
-  (each new run asks again). The detector question says a set is "labelled
-  for" a detector type. The completer menu heads its list "trained completer
-  models".
+  (each new run asks again). The completer menu heads its list "trained
+  completer models".
 - ``MASTSpectraGrabber.get_model_metadata`` no longer asks anything; it plans
   every metallicity, and ``download_model_spectra`` narrows them.
 - ``sed-tools mesa_prepare`` and ``export_variant`` write into an existing

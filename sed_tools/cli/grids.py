@@ -20,7 +20,7 @@ from ..grids.pipeline import (_build_combined_grid, _build_data_products, _build
                               download_from_first_source, local_grids, rebuildable_grids, spectra_grabber)
 from ..grids.spectrum_io import _bundle_path
 from ..mesa_inlist import _print_mesa_inlist
-from ..ui_utils import ask_range, parse_multi_selection, prompt_choice, wrap
+from ..ui_utils import ask, ask_choice, ask_range, ask_yes, parse_multi_selection, prompt_choice, wrap
 
 logger = logging.getLogger("sed_tools.cli")
 
@@ -109,32 +109,33 @@ def run_rebuild_flow(
 
 
 def _ask_rebuild_selection(cand: List[str]) -> List[str]:
-    """The grids to rebuild: 'all', or numbers and ranges like 1,3-6."""
+    """The grids to rebuild: 'all', or numbers and ranges like 1,3-6; none for a blank answer."""
     print("\nLocal spectral grids available for rebuild:")
     print("-" * 64)
     for i, m in enumerate(cand, 1):
         print(f"{i:3d}. {m}")
     print("\nSelect indices (comma / ranges like 3-6) or 'all':")
-    raw = input("> ").strip().lower()
-    return cand if raw == "all" else [cand[i] for i in parse_multi_selection(raw, len(cand))]
+    pick = lambda raw: cand if raw.lower() == "all" else [cand[i] for i in parse_multi_selection(raw, len(cand))]
+    return ask("> ", pick,
+               f"Enter numbers from 1 to {len(cand)}, like 1,3-6, or all; press Enter to select none.")
 
 
 def _ask_flux_unit(grid: str, txt_files: List[str], flux_unit: Optional[str] = None) -> Optional[str]:
-    """``flux_unit`` if given, else the unit typed in a terminal for undeclared spectra ('n' raises ValueError;
-    cleaning fails on anything else that is not a unit), else None, leaving cleaning to stop with its best guess."""
+    """``flux_unit`` if given, else the unit chosen by its number in a terminal for undeclared spectra (the last
+    number, leaving the grid uncleaned, raises ValueError), else None, leaving cleaning to stop with its best guess."""
     if flux_unit is not None or not sys.stdin.isatty():
         return flux_unit
     guess = undeclared_flux_unit(txt_files)
     if guess is None:
         return None
-    print(f"\nFlux unit of {grid} is not declared. Accepted flux units:")
-    for name, (_, _, description) in FLUX_UNITS.items():
-        print(f"  {name:11s} {description}")
+    print(f"\nFlux unit of {grid} is not declared.")
     print(wrap(f"Best guess: {guess}, {FLUX_UNITS[guess][2]}; {FLUX_GUESS_WHY}.", indent="  ", hanging="    "))
-    answer = input(f"Flux unit of {grid} (type its name, e.g. {guess}), or n to leave it uncleaned: ").strip()
-    if answer.lower() in ("n", "no"):
+    units = list(FLUX_UNITS)
+    pick = ask_choice([f"{name:11s} {FLUX_UNITS[name][2]}" for name in units] + ["leave it uncleaned"],
+                      words=units + ["n"], prompt=f"Flux unit of {grid} (its number in the list above): ")
+    if pick == len(units):
         raise ValueError(f"No flux unit chosen for {grid}; it was not cleaned")
-    return answer
+    return units[pick]
 
 
 def _txt_files(model_dir: str) -> List[str]:
@@ -563,6 +564,6 @@ def run_import_flow(base_dir: str = str(STELLAR_DIR_DEFAULT)) -> None:
         print("No path given.")
         return
     name = input("Spectral grid name [blank = source folder name]: ").strip() or None
-    mv = input("Move files instead of copying? [y/N] ").strip().lower().startswith("y")
+    mv = ask_yes("Move files instead of copying? [y/N] ")
     flux_unit = _ask_import_flux_unit(path, name)
     _print_mesa_inlist(SED.import_grid(path, name=name, model_root=base_dir, move=mv, flux_unit=flux_unit)["dest"])

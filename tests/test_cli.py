@@ -26,7 +26,7 @@ import numpy as np
 import pytest
 import requests
 
-from sed_tools import cli
+from sed_tools import cli, ui_utils
 from sed_tools.api import SED, Filters
 from sed_tools.filters.compose import ComponentError
 
@@ -438,10 +438,13 @@ def axis_cut_prompt_takes_ranges_and_never_reads_a_typo_as_no_cut(t):
     answer(t.mp, "3500,8000", "", "", "")
     cuts = cli.grids.prompt_njm_axis_cuts("Grid", grabber)
     assert cuts == {"teff_range": (3500.0, 8000.0), "logg_range": None, "meta_range": None, "wl_range": None}
-    answer(t.mp, "3500 to 8000")
-    with pytest.raises(ValueError):  # not None, which would download the whole grid
-        cli.grids.prompt_njm_axis_cuts("Grid", grabber)
     t.capsys.readouterr()
+    # a typo and a reversed range are not None, which would download the whole grid: the question is asked again
+    prompts = answer(t.mp, "3500 to 8000", "8000,3500", "3500,8000", "", "", "")
+    assert cli.grids.prompt_njm_axis_cuts("Grid", grabber)["teff_range"] == (3500.0, 8000.0)
+    assert prompts[:3] == ["  Teff range (e.g. '3500,8000') or blank for all: "] * 3
+    assert t.capsys.readouterr().out.count(
+        "  Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut.\n") == 2
     info = {"n_spectra": 12, "teff_min": 5750.0, "teff_max": 6250.0, "teff_unique": 3, "logg_min": 4.0,
             "logg_max": 4.5, "logg_unique": 2, "meta_min": -0.5, "meta_max": 0.0, "meta_unique": 2}
     answer(t.mp, "", "", "", "")
@@ -1692,7 +1695,7 @@ def picker_shows_the_longest_label_in_full(t):
 
 
 # ----------------------------------------------------------------------
-# Prompts and pickers: numbers asked once, names only, descriptions once, full names in
+# Prompts and pickers: numbers, names only, descriptions once, full names in
 # columns, long labels cut with an ellipsis, and a count before downloading several
 # ----------------------------------------------------------------------
 @menu_row
@@ -1774,11 +1777,16 @@ def a_detector_type_edit_that_fails_says_the_curves_are_not_changed(t):
     (t.tmp / "Fac" / "Cam" / "g.dat").write_text(CURVE)
     t.mp.setattr(Filters, "correct_detector_type",
                  classmethod(lambda cls, *a, **k: _raise(ValueError("g.dat is not writable"))))
-    prompts = answer(t.mp, "y", "correct")
+    prompts = answer(t.mp, "2")
     cli.filters.review_detector_types(t.tmp / "Fac" / "Cam", t.tmp)
-    assert prompts[0] == ("This filter set is labelled for photon-counting detectors (original). "
-                          "Do you wish to edit/correct this? [y/N] ")
-    assert t.capsys.readouterr().out == "  Not changed: g.dat is not writable\n"
+    assert prompts == ["> "]
+    assert t.capsys.readouterr().out == (
+        "This filter set is labelled photon-counting (stated by the original source).\n"
+        "  1) Keep it as it is  [Enter]\n"
+        "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+        "     values\n"
+        "  3) Convert the curve values to energy-counting, and relabel\n"
+        "  Not changed: g.dat is not writable\n")
 
 
 @menu_row
@@ -1835,6 +1843,190 @@ def every_number_question_is_the_same_one(t):
     assert cli.filters._ask_number is generator._ask_number is completer._ask_number is ui_utils.ask_number
 
 
+# ----------------------------------------------------------------------
+# Every menu question (Niall, 10 Dec 2026): Enter takes the default shown, an answer that is not valid asks the
+# same question again after one line listing the valid answers, and the end of input ends the question. The
+# detector-type question is asked only under "Filter set information".
+# ----------------------------------------------------------------------
+#: What Enter gives for a question without a default: it is not a valid answer, so the question is asked again.
+NO_ENTER = object()
+
+#: name: (the question, answers that are not valid, (a valid answer, what it gives), what Enter gives, the line
+#: listing the valid answers)
+QUESTIONS = {
+    "a_yes_or_no_question": (
+        lambda: ui_utils.ask_yes("Build it? [y/N] "), ["maybe", "5"], ("YES", True), False,
+        "Answer y or n, or press Enter for no."),
+    "a_yes_or_no_question_that_defaults_to_yes": (
+        lambda: ui_utils.ask_yes("Proceed? [Y/n] ", default=True), ["x", "0"], ("n", False), True,
+        "Answer y or n, or press Enter for yes."),
+    "a_numbered_choice": (
+        lambda: ui_utils.ask_choice(["keep", "change"], default=0), ["0", "3", "one"], ("2", 1), 0,
+        "Enter a number from 1 to 2, or press Enter for 1."),
+    "a_numbered_choice_without_a_default": (
+        lambda: ui_utils.ask_choice(["split", "abort"], words=("s", "a")), ["", "3"], ("A", 1), NO_ENTER,
+        "Enter a number from 1 to 2."),
+    "a_number_or_name_from_a_list": (
+        lambda: ui_utils.ask_option("Atmosphere [0, none]: ", ["0", "1", "paranal"], default="0"),
+        ["2", "lasilla"], ("Paranal", "paranal"), "0", "Valid answers: 0, 1, paranal; Enter for 0."),
+    "a_number": (
+        lambda: ui_utils.ask_number("Airmass [1]: ", 1.0), ["high", "1,2"], ("1.5", 1.5), 1.0,
+        "Enter a number, or press Enter for the default."),
+    "a_whole_number_without_a_default": (
+        lambda: ui_utils.ask_number("Epochs: ", whole=True), ["", "2.5"], ("7", 7), NO_ENTER,
+        "Enter a whole number."),
+    "a_number_or_a_word": (
+        lambda: ui_utils.ask_number("Airmass: ", words=("unstated",)), ["", "none"], ("Unstated", "unstated"),
+        NO_ENTER, "Enter a number, or unstated."),
+    "a_number_with_a_lower_limit": (
+        lambda: ui_utils.ask_number("Longest wavelength [60]: ", 60.0, at_least=50.0), ["40", "long"], ("50", 50.0),
+        60.0, "Enter a number of 50 or more, or press Enter for the default."),
+    "a_list_of_numbers": (
+        lambda: ui_utils.ask_numbers("Teff values: "), ["", "5000;5500"], ("5000, 5500", [5000.0, 5500.0]), NO_ENTER,
+        "Enter numbers separated by commas, like 5000,5500,6000."),
+    "a_range": (
+        lambda: ui_utils.ask_range("Teff range: "), ["3500 to 8000", "8000,3500", "5000"],
+        ("3500,8000", (3500.0, 8000.0)), None,
+        "Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut."),
+    "a_number_from_a_list_already_printed": (
+        lambda: ui_utils.menu_choice(["a", "b"], "Select: > "), ["", "3", "-1", "b"], ("2", "b"), NO_ENTER,
+        "Enter a number from 1 to 2, or 0 to go back."),
+}
+
+
+def _question(t, ask, bad, good, enter, line):
+    reply, result = good
+    prompts = answer(t.mp, *bad, reply)
+    assert ask() == result, "a valid answer is taken after answers that are not valid"
+    assert len(prompts) == len(bad) + 1 and len(set(prompts)) == 1, "a bad answer asks the same question again"
+    assert t.capsys.readouterr().out.count(f"  {line}\n") == len(bad), "one line lists the valid answers"
+    if enter is not NO_ENTER:
+        prompts = answer(t.mp, "")
+        assert ask() == enter and len(prompts) == 1, "Enter takes the default"
+    asked = []
+    t.mp.setattr("builtins.input",
+                 lambda prompt="": bad[0] if asked.append(prompt) or len(asked) == 1 else _raise(EOFError()))
+    with pytest.raises(EOFError):
+        ask()
+    assert len(asked) == 2, "the end of input ends the question: it does not loop"
+
+
+@menu_row
+def a_question_in_a_menu_task_ends_with_the_input_and_the_menu_quits(t):
+    _no_banner(t)
+    t.mp.setattr(cli, "run_rebuild_flow", lambda: ui_utils.ask_yes("Rebuild? [y/N] "))
+    asked, replies = [], iter(["6", "maybe"])  # the menu's Rebuild, a bad answer, then the input ends
+
+    def typed(prompt=""):
+        asked.append(prompt)
+        return next(replies) if len(asked) <= 2 else _raise(EOFError())
+
+    t.mp.setattr("builtins.input", typed)
+    assert cli._run_menu() == 1
+    assert asked == ["> ", "Rebuild? [y/N] ", "Rebuild? [y/N] ", "> "], "end of input does not loop: the menu quits"
+    assert "sed-tools: error: EOFError\n" in t.capsys.readouterr().err
+
+
+@menu_row
+def building_from_parts_does_not_ask_about_the_detector_type(t):
+    # "This product is labelled for ... Do you wish to edit/correct this?" was asked after every build.
+    composed = _composed(t)
+    (t.tmp / "product").mkdir()
+    (t.tmp / "product" / "g.dat").write_text(CURVE)
+    t.mp.setattr(Filters, "available", classmethod(lambda cls, *a, **k: availability()))
+    prompts = answer(t.mp, "y", "1")  # build it, recipe 1; answer() fails the row on any further question
+    cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
+    assert len(composed) == 1 and len(prompts) == 2
+    assert "is labelled" not in t.capsys.readouterr().out, "the detector question is not asked after a build"
+    answer(t.mp)  # and a folder without curves has no detector type to ask about
+    cli.filters.review_detector_types(t.tmp / "Fac" / "Cam", t.tmp)
+    assert t.capsys.readouterr().out == ""
+
+
+@menu_row
+def filter_set_information_asks_about_the_detector_type_of_an_installed_set(t):
+    gaia(t)
+    _no_banner(t)
+    summary_inputs(t.mp, availability(facility="GAIA", instrument="GAIA0"),
+                   {"info": None, "properties": None, "errors": []})
+    installed = t.tmp / "GAIA" / "GAIA0"
+    installed.mkdir(parents=True)
+    (installed / "g.dat").write_text(CURVE)
+    t.mp.setattr(cli.filters, "_picked_names", lambda library, facility, instrument: ("GAIA", "GAIA0", installed))
+    edits = []
+    t.mp.setattr(Filters, "correct_detector_type",
+                 classmethod(lambda cls, directory, target, **k: edits.append((directory, target))))
+    # Filter set information, GAIA, GAIA0; a bad answer, then "the label is wrong"; no other instrument; quit
+    prompts = answer(t.mp, "3", "1", "4", "x", "2", "n", "q", "q")
+    assert cli._run_menu() == 0
+    out = t.capsys.readouterr().out
+    question = ("GAIA/GAIA0 is labelled photon-counting (stated by the original source).\n"
+                "  1) Keep it as it is  [Enter]\n"
+                "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+                "     values\n"
+                "  3) Convert the curve values to energy-counting, and relabel\n")
+    assert question in out, "the detector question is asked under Filter set information"
+    assert out.index("Published curves contain") < out.index(question), "after the set's information is shown"
+    assert out.count("  Enter a number from 1 to 3, or press Enter for 1.\n") == 1 and prompts[3:5] == ["> ", "> "]
+    assert edits == [(installed, "energy")]
+
+
+@row
+def building_from_parts_asks_each_question_again_after_an_answer_that_is_not_valid(t):
+    built = []
+    filters = _paranal(t, lambda cls, *a, **k: {})
+    t.mp.setattr(filters, "compose", classmethod(
+        lambda cls, *a, **k: built.append((k["components"], k["atmosphere"])) or t.tmp / "product"))
+    # build it; the recipe; the atmosphere; the airmass (no default here, so Enter asks again); the PWV
+    prompts = answer(t.mp, "what", "y", "filter,bogus", "9", "1", "7", "lasilla", "paranal", "high", "", "1.2",
+                     "wet", "")
+    cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
+    assert built == [(["filter"], {"site": "paranal", "airmass": 1.2, "pwv": None})]
+    assert [prompts.count(prompt) for prompt in dict.fromkeys(prompts)] == [2, 3, 3, 3, 2]
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a number from 1 to 2, roles such as published,optics, or press Enter for 1.\n") == 2
+    assert out.count("  Valid answers: 0, 1, paranal; Enter for 0.\n") == 2
+
+
+@row
+def filter_combine_wizard_numbers_the_duplicate_band_choices_and_asks_again(t):
+    for folder, wl in (("GAIA/GAIA", 1), ("Other/Cam", 2)):
+        (t.tmp / folder).mkdir(parents=True)
+        (t.tmp / folder / "G.dat").write_text(f"Wavelength,Transmission\n{wl},1\n")
+    # the base dir, both sets, a name, the default facility and folder; "overwrite" was a word to type, and a
+    # mistyped one failed only after "Proceed?"
+    prompts = answer(t.mp, "", "1,2", "Both", "", "", "overwrit", "2", "maybe", "y")
+    cli.run_filter_combine_flow(base_dir=str(t.tmp))
+    out = t.capsys.readouterr().out
+    assert ("If two sets have a band of the same name:\n"
+            "  1) rename: keep both, the later curve under a new name  [Enter]\n"
+            "  2) overwrite: the later curve replaces the earlier one\n"
+            "  3) error: stop, and combine nothing\n"
+            "  Enter a number from 1 to 3, or press Enter for 1.\n") in out
+    assert "  Conflicts : overwrite\n" in out and prompts.count("Proceed? [Y/n] ") == 2
+    assert [p.name for p in (t.tmp / "Combined" / "Both").glob("*.dat")] == ["G.dat"]
+
+
+@menu_row
+def the_download_question_asks_again_after_an_answer_that_is_not_y_or_n(t):
+    fetched = catalogue(t)
+    prompts = answer(t.mp, "1", "1", "5", "", "n", "q")  # "5" used to download; Enter is the default, yes
+    assert cli.run_filters_flow(str(t.tmp)) == 0
+    assert fetched == ["Gaia/DR2"] and prompts.count("Download Gaia/DR2? [Y/n] ") == 2
+
+
+@row
+def rebuild_selection_asks_again_after_numbers_it_cannot_use(t):
+    prompts = answer(t.mp, "x", "9", "0", "2,1")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"] and prompts == ["> "] * 4
+    assert t.capsys.readouterr().out.count(
+        "  Enter numbers from 1 to 2, like 1,3-6, or all; press Enter to select none.\n") == 3
+    answer(t.mp, "ALL")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"]
+    answer(t.mp, "")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == []
+
+
 def _narrow(t, scenario):
     narrow_terminal(t)
     scenario(t)
@@ -1848,6 +2040,8 @@ def test_cli(rows):
     rows(MAINS, _in_its_folder_run)
     rows(MENUS, _narrow)
     rows(MENU_EXITS, _menu_survives_a_workflow_that_exits)
+    rows({f"{name}_asks_again_after_a_bad_answer_takes_enter_as_its_default_and_ends_with_the_input": data
+          for name, data in QUESTIONS.items()}, _question)
     rows(AVAILABILITY, _availability_lists)
     rows(AIRMASS, _airmass_defaults)
     rows(COMBINE_REFUSES, _combine_refuses)

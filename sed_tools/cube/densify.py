@@ -217,7 +217,7 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
     """Choose a cube, spacing, ML model and output, then densify; 1 when a model is given without torch."""
     import glob
 
-    from ..ui_utils import ask_number as _ask_number, refused_without
+    from ..ui_utils import ask_number as _ask_number, menu_choice, refused_without
 
     if base_dir is None:
         from .model import STELLAR_DIR_DEFAULT
@@ -241,11 +241,9 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
         print(f"  {i:2d}) {os.path.relpath(c, base_dir)}")
         print(f"      Teff {teff[0]:.0f}–{teff[-1]:.0f} K  {gap_str}  ({len(teff)} pts)")
 
-    sel = input("\nSelect cube: > ").strip()
-    if not sel.isdecimal() or not 1 <= int(sel) <= len(cubes):
-        print("Invalid selection.")
+    src = menu_choice(cubes, "\nSelect cube (0 to go back): > ")
+    if src is None:
         return
-    src = cubes[int(sel) - 1]
 
     spacing  = _ask_number("Target Teff spacing in K [1000]: ", 1000.0)
     ml_model = input("ML model path (leave blank for blackbody only): ").strip() or None

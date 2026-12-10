@@ -41,9 +41,22 @@ sed-tools grids --help
 ```
 
 Option 3 gives the `sed-tools filters-info` output for an instrument picked
-from the lists. Option 4 asks the composition questions that follow a
-download. The menu comes back when a workflow ends or fails, and Ctrl-C in a
-workflow returns to it.
+from the lists. For an installed set it then asks about the detector type its
+curves are labelled with: keep it (Enter), change the label, or convert the
+curve values ([Filters](filters.md)). Option 4 asks the composition questions
+that follow a download. The menu comes back when a workflow ends or fails, and
+Ctrl-C in a workflow returns to it.
+
+Every question in the menu and its workflows is answered the same way:
+
+- choices are numbered, and the number is typed;
+- Enter takes the default, which the question shows in brackets or marks
+  `[Enter]`;
+- an answer that is not valid prints one line listing the valid answers, and
+  the same question is asked again. Nothing answered before it is lost.
+
+When the input ends (Ctrl-D, or a closed stdin) the question is not repeated:
+the workflow stops and the menu quits.
 
 ## Commands
 

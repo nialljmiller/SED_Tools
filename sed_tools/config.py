@@ -190,8 +190,8 @@ def set_data_dir(path: str, move: bool | None = None, interactive: bool = False)
     relocate = False
     if old.resolve() != new.resolve() and has_content(old):
         if move is None and interactive:
-            ans = input(f"Move existing data from {old} to {new}? [y/N] ").strip().lower()
-            relocate = ans.startswith("y")
+            from .ui_utils import ask_yes
+            relocate = ask_yes(f"Move existing data from {old} to {new}? [y/N] ")
         else:
             relocate = bool(move)
 

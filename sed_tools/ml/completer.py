@@ -1033,13 +1033,13 @@ def _train_menu(base_dir: str, models_dir: str) -> None:
 
 
 def _ask_extension_range(model_grid: np.ndarray) -> Tuple[float, float]:
-    """Ask once for the wavelength range to extend to; Enter keeps the model's own range. A reversed range
-    raises ValueError (``ordered_range``)."""
+    """Ask for the wavelength range to extend to; Enter keeps the model's own range. A longest wavelength below
+    the shortest is asked for again."""
     default_lo, default_hi = float(model_grid[0]), float(model_grid[-1])
     print(f"\nWavelength range to extend to (the model covers {default_lo:g}-{default_hi:g} Å).")
     print("Every spectrum keeps all its own points; points are added only beyond its ends.")
     lo = _ask_number(f"  Shortest wavelength in Å [{default_lo:g}]: ", default_lo)
-    hi = _ask_number(f"  Longest wavelength in Å [{default_hi:g}]: ", default_hi)
+    hi = _ask_number(f"  Longest wavelength in Å [{default_hi:g}]: ", default_hi, at_least=lo)
     return ordered_range(lo, hi)
 
 

@@ -344,9 +344,10 @@ recomputes every property as NJM does, with NJM's Vega and Sun spectra
 (cached after the first fetch). If NJM cannot be reached and they are not
 cached, the Vega- and Sun-based values are left unknown and the reason is
 printed. Both take
-`filter_root=`, as the other `Filters` methods do. The interactive menu
-reports the detector type of each downloaded set and each new product, and
-asks whether to correct or convert it (default no).
+`filter_root=`, as the other `Filters` methods do. In the interactive menu,
+"Filter set information" asks the same of an installed set after showing its
+information: keep it (Enter), change the label, or convert the curve values.
+It is not asked after a download or a build.
 
 A loaded `SED` reads the curves from disk at each `photometry` call, and so
 uses the edited curves at once.

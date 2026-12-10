@@ -260,10 +260,14 @@ ENDING_ANSWERS = {
     "completer_workflow_is_cancelled_by_n_at_start_training": (mc, ["1", "1", "", "", "", "n"], "Cancelled"),
     "generator_workflow_is_cancelled_by_n_at_start_training": (mg, ["1", "1", "", "", "", "n"], "Cancelled"),
     "completer_workflow_is_cancelled_by_n_at_start_extension": (mc, ["2", "1", "1", "", "", "n"], "Cancelled"),
-    "completer_workflow_rejects_bad_answers_invalid_choice": (mc, ["9"], "Invalid choice"),
-    "completer_workflow_rejects_bad_answers_invalid_model_number": (mc, ["2", "x"], "Invalid selection"),
-    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (mg, ["3", "0"], "Invalid selection"),
-    "generator_workflow_rejects_zero_and_negative_menu_numbers_minus_1": (mg, ["3", "-1"], "Invalid selection")}
+    # an answer that is no listed number asks again (it ended the task: Niall, 10 Dec 2026); 0 goes back
+    "completer_workflow_rejects_bad_answers_invalid_choice": (
+        mc, ["9", "", "0"], "  Enter a number from 1 to 3, or 0 to go back.\n> 0"),
+    "completer_workflow_rejects_bad_answers_invalid_model_number": (
+        mc, ["2", "x", "2", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n> 0"),
+    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (mg, ["3", "0"], "\nSelect generator: > 0"),
+    "generator_workflow_rejects_zero_and_negative_menu_numbers_minus_1": (
+        mg, ["3", "-1", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n\nSelect generator: > 0")}
 MISSING_COLUMN = {f"extend_catalog_raises_when_a_column_is_missing_{name}": name for name in ("teff", "file_name")}
 NOT_EXTENDED = {
     "extend_catalog_raises_what_the_model_could_not_extend_lists_a_spectrum_the_model_rejects": (
@@ -713,12 +717,12 @@ def completer_workflow_warns_about_unreadable_lookup_tables(t):
     write_config(t.tmp / "models" / "cm1", {"architecture": {}})
     t.mp.setattr(mc.SEDCompleter, "load", lambda self, path: setattr(self, "model", object()))
 
-    answer(t.mp, "1", "x", echo=True)
+    answer(t.mp, "1", "0", echo=True)
     mc.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
     assert "   1) gridA                          (? SEDs)" in t.capsys.readouterr().out
     assert f"Could not count the SEDs in {stellar_dir / 'gridA' / 'lookup_table.csv'}" in t.caplog.text
 
-    answer(t.mp, "2", "1", "x", echo=True)
+    answer(t.mp, "2", "1", "0", echo=True)
     mc.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
     out = t.capsys.readouterr().out
     assert "gridC" not in out and "   1) gridB" in out
@@ -730,7 +734,7 @@ def completer_workflow_warns_about_unreadable_lookup_tables(t):
 def generator_workflow_warns_about_an_unreadable_lookup_table(t):
     stellar_dir = stellar_grids(t)
     (stellar_dir / "gridA" / "lookup_table.csv").write_text("")
-    answer(t.mp, "1", "x", echo=True)
+    answer(t.mp, "1", "0", echo=True)
 
     mg.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
 
@@ -952,9 +956,10 @@ def extend_menu_takes_the_range_typed(t):
 
 
 @row
-def a_reversed_range_raises_in_the_menus_and_the_api(t):
-    # One rule (ui_utils.ordered_range): the extend menu asked again; complete_sed returned wavelengths out of
-    # order; extend_catalog copied every spectrum as already covering the range; the axis-cut prompt swapped them.
+def a_reversed_range_is_asked_for_again_in_the_menus_and_raises_in_the_api(t):
+    # One rule (ui_utils.ordered_range): complete_sed returned wavelengths out of order; extend_catalog copied every
+    # spectrum as already covering the range; the axis-cut prompt swapped them. A menu question asks again (Niall,
+    # 10 Dec 2026); the API raises.
     from sed_tools.ui_utils import ask_range
 
     wl = np.logspace(np.log10(3000.0), np.log10(20000.0), 50)
@@ -965,13 +970,29 @@ def a_reversed_range_raises_in_the_menus_and_the_api(t):
     with pytest.raises(ValueError, match="reversed"):
         completer.extend_catalog(str(three_spectra(t)), str(t.tmp / "out"), extension_range=(60000.0, 500.0))
     assert completer._completer.calls == [] and not (t.tmp / "out").exists()
-    with pytest.raises(ValueError, match="reversed"):
-        extend_menu(t, "2", "1", "1", "50", "40")  # asked once; extend_catalog is never reached
-    answer(t.mp, "8000,3500")
-    with pytest.raises(ValueError, match="reversed"):
-        ask_range("Teff range: ")
+    # the longest wavelength is asked for again until it is not below the shortest; then the range is used
+    assert extend_menu(t, "2", "1", "1", "50", "40", "x", "60", "") == [(50.0, 60.0)]
+    assert t.capsys.readouterr().out.count("  Enter a number of 50 or more, or press Enter for the default.\n") == 2
+    prompts = answer(t.mp, "8000,3500", "3500,8000")
+    assert ask_range("Teff range: ") == (3500.0, 8000.0) and prompts == ["Teff range: "] * 2
     answer(t.mp, "5000,5000")
     assert ask_range("Teff range: ") == (5000.0, 5000.0)  # one value is a range, not a reversed one
+
+
+@row
+def the_training_questions_ask_again_after_an_answer_that_is_not_valid(t):
+    base = t.tmp / "stellar"
+    one_point_grid(base / "grid")
+    calls = []
+    t.mp.setattr(mc.SEDCompleter, "train", lambda self, **kw: calls.append(kw) or {})
+    # train, the library; epochs; the batch size (a whole number), then its default; the name; start
+    prompts = answer(t.mp, "1", "1", "many", "7", "2.5", "", "", "perhaps", "")
+    mc.run_interactive_workflow(str(base), str(t.tmp / "models"))
+    assert [(c["epochs"], c["batch_size"]) for c in calls] == [(7, 32)]
+    asked_twice = ("  Epochs [100]: ", "  Batch size [32]: ", "\nStart training? [Y/n]: ")
+    assert [prompts.count(prompt) for prompt in asked_twice] == [2, 2, 2]
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a whole number, or press Enter for the default.\n") == 2 and "Cancelled" not in out
 
 
 @row

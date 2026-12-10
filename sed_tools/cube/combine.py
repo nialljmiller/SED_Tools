@@ -23,7 +23,7 @@ from .build import _write_cube as _write_cube_in_parts
 from .build import compute_common_wavelengths, resample_to_grid
 from .collision import _normalise_key, _value, discover_extra_axes
 from .variants import _end_split, _link_spectra, _subdir_names, write_all_axes_cube
-from ..ui_utils import banner
+from ..ui_utils import ask, banner, numbered
 from ..grids.lookup import (find_logg_column, find_metallicity_column, find_teff_column, mesa_would_split,
                             write_lookup_csv, write_lookup_frame)
 from ..grids.spectrum_io import read_text_spectrum
@@ -84,9 +84,9 @@ def _count_spectra(lookup_file):
 
 
 def select_models_interactive(model_dirs):
-    """Present spectral grid options and ask once for 'all', distinct grid numbers, or q/b.
+    """Present spectral grid options and ask for 'all', distinct grid numbers, or q/b.
 
-    The grids are returned in the order typed; q or b (back) returns []; any other answer raises ValueError.
+    The grids are returned in the order typed; q or b (back) returns []; any other answer asks again.
     """
     print("\nAvailable stellar spectral grids:")
     print("-" * 50)
@@ -99,17 +99,20 @@ def select_models_interactive(model_dirs):
         print(f"{idx}. {name} ({n_models} model spectra)")
 
     print("\nEnter spectral grid numbers (comma-separated) or 'all'; q or b to go back:")
-    user_input = input("> ").strip()
-    if user_input.lower() == "all":
-        return model_dirs
-    if user_input.lower() in ("q", "quit", "exit", "b", "back"):  # as in the pickers
-        return []
-    tokens = [x.strip() for x in user_input.split(",")]
-    valid = all(t.isdecimal() and 1 <= int(t) <= len(model_dirs) for t in tokens)
-    if not valid or len(set(map(int, tokens))) != len(tokens):
-        raise ValueError(f"Invalid selection {user_input!r}: enter distinct numbers from 1 to "
-                         f"{len(model_dirs)}, comma-separated, or 'all'.")
-    return [model_dirs[int(t) - 1] for t in tokens]
+
+    def read(raw):
+        if raw.lower() == "all":
+            return model_dirs
+        if raw.lower() in ("q", "quit", "exit", "b", "back"):  # as in the pickers
+            return []
+        tokens = [token.strip() for token in raw.split(",")]
+        chosen = [numbered(token, model_dirs) for token in tokens]
+        if len(set(map(int, tokens))) != len(tokens):
+            raise ValueError(raw)
+        return chosen
+
+    return ask("> ", read, f"Enter distinct numbers from 1 to {len(model_dirs)}, comma-separated, or all; "
+                           "q or b to go back.")
 
 
 def load_model_data(model_path):

@@ -384,7 +384,7 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
     assert "Aborted. No flux cube built." in t.capsys.readouterr().out and not list(model.glob("Grid_*"))
     prompts = answer(t.mp, "s")
     _build(model)
-    assert prompts == ["  Choice [s/a]: "]
+    assert prompts == ["  Choice: "]
     assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
 
 
@@ -1495,10 +1495,12 @@ def _densifier_rejects(t, reply):
 
     for name in ("a", "b"):
         _small_cube(t.tmp / name / "flux_cube.bin")
-    t.mp.setattr("builtins.input", lambda prompt="": reply)
+    prompts = answer(t.mp, reply, "0")  # 0 goes back; any other answer that is no listed number asks again
     t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: pytest.fail("must not run"))
-    run_interactive_workflow(str(t.tmp))
-    assert "Invalid selection." in t.capsys.readouterr().out
+    assert run_interactive_workflow(str(t.tmp)) is None
+    asked_again = "  Enter a number from 1 to 2, or 0 to go back.\n" in t.capsys.readouterr().out
+    assert prompts == ["\nSelect cube (0 to go back): > "] * (1 if reply == "0" else 2)
+    assert asked_again == (reply != "0"), "an answer that is no listed cube asks again, and 0 goes back"
 
 
 @row
@@ -1558,9 +1560,14 @@ def mesa_prepare_exits_1_without_spectral_grids(t):
 
 
 @row
-def mesa_prepare_exits_1_on_an_invalid_grid_choice(t):
-    message = _mesa_exits(t, _variant_grid(t), "9")
-    assert message.startswith("Error: invalid spectral grid selection '9'")
+def mesa_prepare_asks_again_on_an_invalid_grid_choice(t):
+    # It exited with status 1 ("invalid spectral grid selection"); a menu question is asked again (Niall, 10 Dec 2026).
+    base = _variant_grid(t)
+    prompts = answer(t.mp, "9", "", "Grid", "1")  # no listed number, Enter, then the grid by name; variant 1
+    mesa_export.run_interactive(base_dir=str(base), output=str(base / "out"))
+    assert prompts == ["\nSelect spectral grid number (or type name): "] * 3 + ["\nSelect variant number: "]
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 1, or a grid's name.\n") == 2
+    assert sorted(p.name for p in (base / "out").iterdir()) == ["a.txt", "flux_cube.bin", "lookup_table.csv"]
 
 
 @row
@@ -1574,11 +1581,17 @@ def mesa_prepare_exits_1_for_a_single_grid_without_a_flux_cube(t):
 
 
 @row
-def mesa_prepare_exits_1_on_an_invalid_variant_choice(t):
+def mesa_prepare_asks_again_on_an_invalid_variant_choice(t):
+    # It exited with status 1 ("invalid variant selection"); a menu question is asked again (Niall, 10 Dec 2026).
     base = _variant_grid(t)
-    message = _mesa_exits(t, base, "3", model="Grid", output=str(base / "out"))
-    assert message.startswith("Error: invalid variant selection '3'")
-    assert not (base / "out").exists()
+    exported = []
+    t.mp.setattr(mesa_export, "export_variant", lambda chosen, output_dir: exported.append(
+        ((base / "out").exists(), chosen.flux_cube_path.parent.name)))
+    prompts = answer(t.mp, "3", "0", "x", "", "2")
+    mesa_export.run_interactive(base_dir=str(base), model="Grid", output=str(base / "out"))
+    assert prompts == ["\nSelect variant number: "] * 5
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 4
+    assert exported == [(False, "alpha_0.4")]  # nothing was written before the valid answer
 
 
 @row
@@ -1607,21 +1620,18 @@ def mesa_prepare_still_exports_the_chosen_variant(t):
 
 
 @row
-def combine_menu_asks_once_and_raises_on_a_selection_it_cannot_use(t):
+def combine_menu_asks_again_on_a_selection_it_cannot_use(t):
     from sed_tools.cube.combine import select_models_interactive
 
     grids = [(name, str(t.tmp / name)) for name in ("A", "B", "C")]
     # Empty input and a bad token used to combine every grid; out-of-range numbers were dropped silently. A
-    # repeated grid is refused too. It then asked again; it now asks once, as every menu question does.
-    for reply in ("", "two", "1,", "0", "4", "1,9", "2,2"):
-        answer(t.mp, reply)
-        with pytest.raises(ValueError) as refused:
-            select_models_interactive(grids)
-        assert str(refused.value) == (f"Invalid selection {reply!r}: enter distinct numbers from 1 to 3, "
-                                      "comma-separated, or 'all'.")
-    answer(t.mp, "3,1")
+    # repeated grid is refused too. Each is asked again, as every menu question is (Niall, 10 Dec 2026).
+    refused = ("", "two", "1,", "0", "4", "1,9", "2,2")
+    prompts = answer(t.mp, *refused, "3,1")
     assert select_models_interactive(grids) == [grids[2], grids[0]]  # in the order typed
-    assert "Using all" not in t.capsys.readouterr().out
+    out = t.capsys.readouterr().out
+    assert prompts == ["> "] * 8 and "Using all" not in out
+    assert out.count("  Enter distinct numbers from 1 to 3, comma-separated, or all; q or b to go back.\n") == 7
 
 
 @row
@@ -1733,7 +1743,7 @@ def densifier_cube_list_fits_80_columns(t):
     name = "a-rather-long-spectral-grid-name_dense"
     write_flux_cube(t.tmp / name / "flux_cube.bin", [5750, 6000, 6250], [4.0], [0.0], [1000.0, 2000.0],
                     np.ones((3, 1, 1, 2)))
-    answer(t.mp, "")
+    answer(t.mp, "", "0")  # Enter picks nothing: asked again; 0 goes back
     run_interactive_workflow(base_dir=str(t.tmp))
     out = t.capsys.readouterr().out
     assert f"   1) {name}/flux_cube.bin\n      Teff 5750–6250 K  max gap 250 K  (3 pts)\n" in out
@@ -1754,10 +1764,11 @@ def densifier_without_a_folder_searches_the_stellar_models_folder_and_says_it_ha
 def mesa_prepare_invalid_choice_fits_80_columns(t):
     (t.tmp / "Kurucz").mkdir()
     (t.tmp / "Kurucz" / "lookup_table.csv").write_text("file_name,teff,logg,metallicity\na.txt,5000,4,0\n")
-    message = _mesa_exits(t, t.tmp, "")
-    assert message == ("Error: invalid spectral grid selection ''.\n"
-                       "Enter a number from 1 to 1 or a grid name. Nothing was exported.")
-    assert wide_lines(message) == []  # was 107 wide
+    message = _mesa_exits(t, t.tmp, "", "1")  # asked again after Enter; the grid then has no flux cube to export
+    assert "has no flux_cube.bin" in message
+    out = t.capsys.readouterr().out
+    assert "  Enter a number from 1 to 1, or a grid's name.\n" in out
+    assert wide_lines(out, str(t.tmp)) == []  # the line for an invalid choice was 107 wide
 
 
 @row
@@ -2457,9 +2468,13 @@ def several_flux_cubes_are_offered_by_number(t):
     answer(t.mp, "2")
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
     assert "Discovered flux cube files:" in t.capsys.readouterr().out
-    answer(t.mp, "3")  # not listed: asked once, so it raises (it asked again)
-    with pytest.raises(KeyError):
-        tool.prompt_for_flux_cube_path([t.tmp / "grids"])
+    # not listed, or a path with no cube (which says so): it asks again
+    prompts = answer(t.mp, "3", "0", str(t.tmp / "nowhere"), "2")
+    assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
+    assert prompts == ["Select a flux cube by number or enter a path (or 'q' to quit): "] * 4
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a number from 1 to 2, a path, or q to quit.\n") == 3
+    assert f"Flux cube path '{t.tmp / 'nowhere'}' does not exist\n" in out
     answer(t.mp, str(grid))  # or a path: a folder holding one cube
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == grid / "flux_cube.bin"
     # a folder holding both, or none, is no answer
@@ -2471,13 +2486,16 @@ def several_flux_cubes_are_offered_by_number(t):
 
 
 @row
-def with_no_flux_cube_found_a_path_is_asked_for_once(t):
+def with_no_flux_cube_found_a_path_is_asked_for_until_it_holds_a_cube(t):
     grid = _tool_grid(t)
     answer(t.mp, str(grid / "flux_cube.bin"))
     assert tool.prompt_for_flux_cube_path() == grid / "flux_cube.bin"
-    answer(t.mp, "missing")  # it asked again after a path with no cube, and after a blank answer
-    with pytest.raises(FileNotFoundError, match="Flux cube path 'missing' does not exist"):
-        tool.prompt_for_flux_cube_path()
+    prompts = answer(t.mp, "missing", str(grid / "flux_cube.bin"))  # a path with no cube says so and asks again
+    assert tool.prompt_for_flux_cube_path() == grid / "flux_cube.bin"
+    assert prompts == ["Enter path to flux_cube.bin (or 'q' to quit): "] * 2
+    assert t.capsys.readouterr().out == (
+        "Flux cube path 'missing' does not exist\n"
+        "  Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit.\n")
     for reply in ("", "q"):
         answer(t.mp, reply)
         with pytest.raises(SystemExit, match="No flux cube selected; aborting."):
@@ -2485,7 +2503,7 @@ def with_no_flux_cube_found_a_path_is_asked_for_once(t):
 
 
 @row
-def several_filter_systems_are_offered_by_number_once(t):
+def several_filter_systems_are_offered_by_number(t):
     t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
     entries = [("Gaia/G.dat", t.tmp / "G.dat"), ("Johnson/B.dat", t.tmp / "B.dat"), ("Johnson/V.dat", t.tmp / "V.dat")]
     answer(t.mp, "2")
@@ -2493,9 +2511,64 @@ def several_filter_systems_are_offered_by_number_once(t):
     assert "  1) Gaia (1 filters)\n  2) Johnson (2 filters)\n  0) All systems" in t.capsys.readouterr().out
     answer(t.mp, "")
     assert tool.prompt_for_filter_system(entries, None) == (None, entries)
-    answer(t.mp, "3")  # not listed: it asked again
-    with pytest.raises(KeyError):
-        tool.prompt_for_filter_system(entries, None)
+    t.capsys.readouterr()
+    prompts = answer(t.mp, "3", "x", "1")  # not listed: it asks again
+    assert tool.prompt_for_filter_system(entries, None) == ("Gaia", entries[:1])
+    assert prompts == ["Select a filter system by number (or '0' for all) [0]: "] * 3
+    assert t.capsys.readouterr().out.count("  Enter a number from 0 to 2, or press Enter for 0.\n") == 2
+
+
+@row
+def the_split_question_numbers_its_choices_and_asks_again(t):
+    # Anything but "s" aborted, Enter and a typo included.
+    model = _two_variant_grid(t.tmp / "Grid")
+    t.mp.setattr(pcf, "SPLIT_THRESHOLD", 1)
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    prompts = answer(t.mp, "", "y", "2")
+    _build(model)
+    out = t.capsys.readouterr().out
+    assert ("  1) Split all 2 combinations into subgrid directories\n  2) Abort — no flux cube built\n"
+            "  Enter a number from 1 to 2.\n") in out
+    assert prompts == ["  Choice: "] * 3 and "Aborted. No flux cube built." in out and not list(model.glob("Grid_*"))
+    answer(t.mp, "1")
+    _build(model)
+    assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
+
+
+@row
+def mesa_prepare_without_a_terminal_exits_2_at_its_first_question(t):
+    base = _variant_grid(t)
+    t.mp.setattr("sys.stdin", io.StringIO("9\n"))
+    assert run_cli(t.mp, "mesa_prepare", "--base", str(base)) == 2, "a question nobody can answer is not repeated"
+    assert "sed-tools mesa_prepare: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+
+
+@row
+def the_flux_cube_tool_asks_again_and_numbers_the_magnitude_systems(t):
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    prompts = answer(t.mp, "ten pc", "", "10 pc")  # no number: it raised ValueError, or IndexError for Enter
+    assert tool.prompt_distance_m() == 10 * PC_TO_M and len(prompts) == 3
+    assert t.capsys.readouterr().out.count("  Enter a number, with a unit after it if it is not in pc.\n") == 2
+    prompts = answer(t.mp, "hot", "", "5777")
+    assert tool.prompt_for_parameter("effective temperature", "K", np.array([5000.0, 6000.0]), None) == 5777.0
+    assert len(prompts) == 3 and t.capsys.readouterr().out.count("  Enter a number.\n") == 2
+    prompts = answer(t.mp, "perhaps", "y")  # anything but y or yes was no
+    assert tool.prompt_scale_choice() is True and len(prompts) == 2
+    answer(t.mp, "")
+    assert tool.prompt_scale_choice() is False
+    t.capsys.readouterr()
+    answer(t.mp, "")
+    assert tool.prompt_for_photometric_system(None) == "AB"
+    assert t.capsys.readouterr().out == "Compute magnitudes in which system?\n  1) AB  [Enter]\n  2) Vega\n"
+    prompts = answer(t.mp, "3", "2")  # any other answer raised KeyError
+    assert tool.prompt_for_photometric_system(None) == "Vega" and prompts == ["> "] * 2
+    answer(t.mp, "vega")
+    assert tool.prompt_for_photometric_system(None) == "Vega"
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: False))
+    answer(t.mp)  # without a terminal a question with a default is not asked
+    assert tool.prompt_for_photometric_system(None) == "AB" and tool.prompt_scale_choice() is False
+    entries = [("Gaia/G.dat", t.tmp / "G.dat"), ("Johnson/B.dat", t.tmp / "B.dat")]
+    assert tool.prompt_for_filter_system(entries, None) == (None, entries)
 
 
 @row
@@ -2524,10 +2597,10 @@ def vega_spectra_near_the_cube_are_found_and_offered_by_number(t):
     answer(t.mp, "2")  # listed nearest first
     assert tool.resolve_vega_spectrum_path(None, cube) == second.resolve()
     assert "Discovered potential Vega spectra:" in t.capsys.readouterr().out
-    for reply in ("x", "3"):  # not listed: asked once, so it raises (it asked again)
-        answer(t.mp, reply)
-        with pytest.raises(KeyError):
-            tool.resolve_vega_spectrum_path(None, cube)
+    prompts = answer(t.mp, "x", "3", "", "1")  # not listed: it asks again
+    assert tool.resolve_vega_spectrum_path(None, cube) == first.resolve()
+    assert prompts == ["Select Vega spectrum by number: "] * 4
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 3
 
 
 #: name: (what is typed, the radius in metres). A bare number is in R☉, as the prompt says (it was taken as metres).

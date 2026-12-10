@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 
 from ..njm_mirror import inside
+from ..ui_utils import ask_choice
 from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
                             write_lookup_csv)
 from .collision import _value
@@ -307,10 +308,9 @@ def _confirm_large_split(model_dir: str, n_groups: int, threshold: int) -> bool:
     input() raises (the command's NoAnswer, so it exits 2 as for any question) says what was asked and how to choose
     without the question."""
     print("\nOptions:")
-    print(f"  s) Split all {n_groups} combinations into subgrid directories")
-    print("  a) Abort — no flux cube built")
     try:
-        return input("  Choice [s/a]: ").strip().lower() == "s"
+        return ask_choice([f"Split all {n_groups} combinations into subgrid directories",
+                           "Abort — no flux cube built"], words=("s", "a"), prompt="  Choice: ") == 0
     except EOFError as exc:
         raise type(exc)(
             f"it asked a question with no terminal attached to answer it: {model_dir}: {n_groups} extra-axis "

@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import requests
 
-from ..ui_utils import ordered_range
+from ..ui_utils import ask, ordered_range
 from .lookup import write_lookup_csv
 from .spectrum_io import write_atomically
 
@@ -321,8 +321,8 @@ def _ask_metals(metals: List[str]) -> List[str]:
     if not sys.stdin.isatty():
         return metals
     print("  Limit metallicities? e.g., '-1.00,+0.00' or leave blank for ALL")
-    raw = input("> ").strip()
-    return [_metal_tag(tok.strip()) for tok in raw.split(",") if tok.strip()] or metals
+    return ask("> ", lambda raw: [_metal_tag(tok.strip()) for tok in raw.split(",") if tok.strip()] or metals,
+               "Enter metallicities as numbers separated by commas, like -1.00,+0.00, or leave it blank for all.")
 
 # ----------------- main class -----------------
 class MASTSpectraGrabber:

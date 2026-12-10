@@ -17,7 +17,8 @@ from ..filters.detector_edit import FORMULAS, curve_files
 from ..filters.njm_catalogue import CatalogueError
 from ..mesa_inlist import _print_mesa_inlist
 from ..terminal_plots import terminal_width
-from ..ui_utils import (NO_DEFAULT as _NO_DEFAULT, ask_number as _ask_number, ask_option, ask_yes, cut, prompt_choice,
+from ..ui_utils import (NO_DEFAULT as _NO_DEFAULT, ask, ask_choice, ask_number as _ask_number, ask_option, ask_yes, cut,
+                        prompt_choice,
                         wrap)
 
 
@@ -247,7 +248,7 @@ def _has_parts(info: dict) -> bool:
 
 
 def _compose_interactively(instrument_dir: Path, info: dict) -> None:
-    """Ask for the recipe, large downloads and atmosphere, build the product, then review its detector type."""
+    """Ask for the recipe, large downloads and atmosphere, and build the product."""
     filter_root = instrument_dir.parent.parent
     review = info["component_availability"]
     roles = _ask_recipe(info)
@@ -258,10 +259,9 @@ def _compose_interactively(instrument_dir: Path, info: dict) -> None:
         "atmosphere": _ask_atmosphere(info, filter_root),
     }
     try:
-        product = Filters.compose(instrument_dir, filter_root=filter_root, **request)
+        Filters.compose(instrument_dir, filter_root=filter_root, **request)
     except ComponentError as exc:
-        product = _compose_the_bands_that_work(instrument_dir, request, exc)
-    review_detector_types(product, filter_root, "This product")
+        _compose_the_bands_that_work(instrument_dir, request, exc)
 
 
 def _ask_recipe(info: dict) -> List[str]:
@@ -272,35 +272,50 @@ def _ask_recipe(info: dict) -> List[str]:
     for number, recipe in zip(numbered, [*by_band, "published"]):
         only = f" (only {', '.join(by_band[recipe])})" if recipe in by_band and recipe not in info["buildable"] else ""
         print(f"  {number}. {recipe.replace('+', ',')}{only}")
-    pick = input("Choose a recipe [1]: ").strip() or "1"
-    return list(parse_components(numbered.get(pick, pick)))
+    return ask("Choose a recipe [1]: ", lambda pick: list(parse_components(numbered.get(pick or "1", pick))),
+               f"Enter a number from 1 to {len(numbered)}, roles such as published,optics, or press Enter for 1.")
+
+
+#: How the detector-type question words what a curve's header records as the source of its type.
+_TYPE_SOURCES = {"original": "stated by the original source", "inferred": "inferred from documented facts",
+                 "svo": "from SVO", "svo-curve-match": "from SVO, matched by its curve",
+                 "assumed": "assumed, not verified", "user": "set by a user"}
 
 
 def review_detector_types(directory: Path, filter_root: Path, what: str = "This filter set") -> None:
-    """Say which detector type the curves at ``directory`` are labelled for; on request, correct the
-    label or convert the curves, in place."""
+    """Say which detector type the curves at ``directory`` are labelled for, as their headers record it, and
+    offer to change the label or convert the curves, in place. Enter keeps them as they are."""
     by_type: Dict[Optional[str], Tuple[List[str], set]] = {}
     for curve in curve_files(directory) if Path(directory).is_dir() else ():
         header = read_filter_header(curve)
-        bands, sources = by_type.setdefault(normalize_detector_type(header.get("DetectorType")), ([], set()))
+        bands, notes = by_type.setdefault(normalize_detector_type(header.get("DetectorType")), ([], set()))
         bands.append(curve.stem)
-        sources.add(header.get("DetectorTypeSource") or "unstated")
+        source = header.get("DetectorTypeSource")
+        before = normalize_detector_type(header.get("DetectorTypeOriginal"))
+        notes.add((_TYPE_SOURCES.get(source, f"source: {source}") if source else "no source recorded")
+                  + (f"; labelled {before}-counting before that" if before else ""))
     if not by_type:
         return
     known = " and ".join(
-        (f"{dtype}-counting detectors ({', '.join(sorted(sources))})" if dtype else "no stated detector type")
+        (f"is labelled {dtype}-counting ({', '.join(sorted(notes))})" if dtype else "has no stated detector type")
         + (f" for {', '.join(bands)}" if len(by_type) > 1 else "")
-        for dtype, (bands, sources) in by_type.items())
-    if not ask_yes(f"{what} is labelled for {known}. Do you wish to edit/correct this? [y/N] "):
-        return
-    action = ask_option("Correct the label only, or convert the curves? [correct/convert]: ", ["correct", "convert"])
+        for dtype, (bands, notes) in by_type.items())
+    print(wrap(f"{what} {known}."))
     current = next(iter(by_type))
-    target = (other_detector_type(current) if len(by_type) == 1 and current
-              else ask_option("Change them to energy or photon: ", ["energy", "photon"]))
-    if action == "convert":
+    targets = [other_detector_type(current)] if len(by_type) == 1 and current else list(FORMULAS)
+    edits = [(convert, target) for convert in (False, True) for target in targets]
+    pick = ask_choice(["Keep it as it is"]
+                      + [f"The label is wrong: change the label to {target}-counting, keep the curve values"
+                         for target in targets]
+                      + [f"Convert the curve values to {target}-counting, and relabel" for target in targets],
+                      default=0)
+    if pick == 0:
+        return
+    convert, target = edits[pick - 1]
+    if convert:
         print(f"  Converting to {target}-counting with {FORMULAS[target]}, rescaled to the same peak.")
     try:
-        edit = Filters.convert_detector_type if action == "convert" else Filters.correct_detector_type
+        edit = Filters.convert_detector_type if convert else Filters.correct_detector_type
         edit(directory, target, filter_root=filter_root)
     except ValueError as exc:
         print(f"  Not changed: {exc}")
@@ -595,19 +610,23 @@ def _offer_download(library, facility_entry: dict, instrument_entry: dict, failu
     """Describe a picked instrument and download it unless declined; returns whether to show the list again."""
     facility, instrument, installed = _picked_names(library, facility_entry, instrument_entry)
     _print_pick_summary(library, facility, instrument, instrument_entry, installed)
-    if installed is None and input(f"Download {facility}/{instrument}? [Y/n] ").strip().lower().startswith("n"):
+    if installed is None and not ask_yes(f"Download {facility}/{instrument}? [Y/n] ", default=True):
         return True
     _fetch_instrument(library, facility, instrument, failures, offer=True)
     return ask_yes("Choose another instrument? [y/N] ")
 
 
 def _show_filter_set(library, facility_entry: dict, instrument_entry: dict, incomplete: List[str]) -> bool:
-    """Print what ``filters-info`` prints for a picked instrument; returns whether to pick another."""
-    facility, instrument, _ = _picked_names(library, facility_entry, instrument_entry)
+    """Print what ``filters-info`` prints for a picked instrument and, for an installed set, ask about its detector
+    type (review_detector_types); returns whether to pick another."""
+    facility, instrument, installed = _picked_names(library, facility_entry, instrument_entry)
     info = library.available(facility, instrument)
     _print_filter_set(f"{facility}/{instrument}", info,
                       _catalogue_entry(facility, instrument, str(library.root), offline=False))
     incomplete.extend(_availability_errors(info))
+    if installed is not None:
+        print()
+        review_detector_types(installed, library.root, f"{facility}/{instrument}")
     return ask_yes("Choose another instrument? [y/N] ")
 
 
@@ -704,8 +723,7 @@ def _curve_contents(info: dict) -> str:
 
 def _fetch_instrument(library, facility: str, instrument: str, failures: List[str], *,
                       offer: bool = False) -> None:
-    """Download one instrument (then review its detector type and offer a composed product); a failure is
-    printed and recorded.
+    """Download one instrument (then offer a composed product); a failure is printed and recorded.
 
     The session's library is used, so an unreachable NJM is checked and reported once per session.
     """
@@ -719,7 +737,6 @@ def _fetch_instrument(library, facility: str, instrument: str, failures: List[st
     if not offer:
         return
     try:
-        review_detector_types(directory, library.root)
         _offer_composition(directory)
     except (ValueError, RequestException, OSError, RuntimeError) as exc:  # ComponentError is a ValueError
         print(f"Composed product of {facility}/{instrument} not built: {exc}")
@@ -774,14 +791,17 @@ def run_filter_combine_flow(base_dir: str = str(FILTER_DIR_DEFAULT)) -> None:
     facility = input("Output facility label [Combined]: ").strip() or None
     instrument = input(f"Output instrument folder name [{output}]: ").strip() or None
 
-    conflict = input("Duplicate band names: rename, overwrite, or error? [rename]: ").strip().lower() or "rename"
+    print("If two sets have a band of the same name:")
+    conflicts = ("rename", "overwrite", "error")
+    conflict = conflicts[ask_choice(["rename: keep both, the later curve under a new name",
+                                     "overwrite: the later curve replaces the earlier one",
+                                     "error: stop, and combine nothing"], default=0, words=conflicts)]
 
     folder = resolve_output_path(output, chosen_base, facility=facility, instrument=instrument)
     print("\nAbout to create a combined filter set:")
     for name, value in (("Base", chosen_base), ("Folder", folder), ("Conflicts", conflict)):
         print(f"  {name:<10}: {value}")
-    confirm = input("Proceed? [Y/n] ").strip().lower()
-    if confirm and not confirm.startswith("y"):
+    if not ask_yes("Proceed? [Y/n] ", default=True):
         print("Cancelled.")
         return
 
