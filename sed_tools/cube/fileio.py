@@ -2,7 +2,8 @@
 
 3-axis, flux_cube.bin (every grid's cube, and each variant's of a split grid; MESA reads it): four int32 axis lengths (Teff, log g, [M/H],
 wavelength), the four float64 axes, then the float64 flux in (wavelength, [M/H], log g, Teff) order with Teff varying
-fastest, as MESA reads it.
+fastest, as MESA reads it. Every writer of a flux_cube.bin writes its flux through write_flux, which writes 0 for a
+negative value.
 
 All-axes, flux_cube_nd.bin (the top folder of a split grid, one cube for every variant; MESA does not read it, and a
 split grid's top folder holds no flux_cube.bin), little-endian: int32 -1 (where a 3-axis cube holds its Teff count,
@@ -85,6 +86,31 @@ def write_header(fh, teff, logg, meta, wavelengths):
     fh.write(struct.pack("4i", len(teff), len(logg), len(meta), len(wavelengths)))
     for axis in (teff, logg, meta, wavelengths):
         np.asarray(axis).astype(np.float64).tofile(fh)
+
+
+def write_flux(fh, flux: np.ndarray) -> None:
+    """Write ``flux`` (a part of a flux_cube.bin's flux, already in the file's order) to ``fh``: the one way flux
+    reaches a flux_cube.bin. A negative value is written as 0 (Nill, 9 Dec 2026): MESA's development version stops
+    on a cube with negative flux above 0.1 % of a spectrum, where released MESA sets it to zero after
+    interpolating. Zeros, positive values and NaN are written as they are, so a part with no negative value is
+    written to the same bytes as before; ``flux`` itself is not changed. The spectrum files keep their values."""
+    negative = flux < 0
+    if negative.any():
+        flux = np.where(negative, 0.0, flux)
+    flux.tofile(fh)
+
+
+def copy_cube(src, dst, part_bytes: int = 64 * 2**20) -> None:
+    """Write the 3-axis flux_cube.bin at ``src`` to ``dst``, about ``part_bytes`` at a time: its header and axes
+    as they are, its flux through write_flux. A cube with no negative value is copied byte for byte."""
+    with open(src, "rb") as fin, open(dst, "wb") as fout:
+        offset = flux_offset(*read_dims(fin, src))
+        fin.seek(0)
+        fout.write(fin.read(offset))
+        for raw in iter(lambda: fin.read(max(8, part_bytes - part_bytes % 8)), b""):
+            whole = len(raw) - len(raw) % 8
+            write_flux(fout, np.frombuffer(raw, dtype=np.float64, count=whole // 8))
+            fout.write(raw[whole:])  # bytes after the last whole value (a file with trailing data), as they are
 
 
 @dataclass

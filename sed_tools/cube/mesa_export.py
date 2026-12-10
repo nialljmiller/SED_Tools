@@ -20,6 +20,7 @@ from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity
                             write_lookup_frame)
 from ..mesa_inlist import _print_mesa_inlist
 from .collision import discover_extra_axes
+from .fileio import copy_cube
 from .model import STELLAR_DIR_DEFAULT, _read_flux_cube_header
 
 @dataclass
@@ -241,7 +242,7 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
 
     * One ``.txt`` spectrum file per SED (copied from the source spectral grid directory)
     * ``lookup_table.csv`` — filtered to only this variant's spectra
-    * ``flux_cube.bin``    — copied from the variant's pre-built cube
+    * ``flux_cube.bin``    — the variant's pre-built cube, with 0 for any negative value
 
     Parameters
     ----------
@@ -291,7 +292,7 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
     print(f"  Written lookup_table.csv ({len(variant.lookup_rows)} rows)")
 
     dest_cube = out / "flux_cube.bin"
-    shutil.copy2(variant.flux_cube_path, dest_cube)
+    copy_cube(variant.flux_cube_path, dest_cube)  # through the cube writers' one rule (0 for a negative value)
     print(f"  Copied flux_cube.bin ({dest_cube.stat().st_size / 1024**2:.1f} MiB)")
 
     print(f"\n  Done. MESA-ready folder: {out}")

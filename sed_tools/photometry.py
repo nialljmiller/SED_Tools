@@ -454,8 +454,9 @@ def resample_to_grid(wl_src: Sequence[float], fl_src: Sequence[float], wl_tgt: S
     Between two samples that are both positive, log flux is linear in wavelength, which is closer than linear flux
     on coarsely sampled continua; between two where either is zero or negative, the flux is linear (Nill, 25 Nov
     2026, Q12). A sample keeps its own value: a positive one as ``10**log10`` of it, as cubes have always stored
-    it, and a zero or negative one as it is. Outside the spectrum's range the flux is zero: no flux is invented
-    beyond a spectrum's coverage. ``wl_src`` increases.
+    it, and a zero or negative one as it is (a flux_cube.bin then holds 0 for a negative one:
+    cube.fileio.write_flux). Outside the spectrum's range the flux is zero: no flux is invented beyond a spectrum's
+    coverage. ``wl_src`` increases.
     """
     wl = np.asarray(wl_src, dtype=np.float64)
     fl = np.asarray(fl_src, dtype=np.float64)

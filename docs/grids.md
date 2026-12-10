@@ -259,8 +259,10 @@ The combined cube's wavelengths are the union of the grids' own, so it keeps
 each grid's whole coverage. Each spectrum keeps its own flux. Between its
 samples it follows the rule photometry uses, with log F linear in λ between
 positive samples and F linear next to a zero or negative one (see
-[Photometry](photometry.md)). Every cube stores a spectrum's zero and negative
-samples as they are, and a node that no spectrum fills stays at zero.
+[Photometry](photometry.md)). Every `flux_cube.bin` holds 0 where a
+spectrum's sample is negative and every other sample at its own value (the
+spectrum files keep their values), and a node that no spectrum fills stays
+at zero.
 
 - A grid that lacks an axis the others have (bbody has no log g) is used at
   every value of that axis.

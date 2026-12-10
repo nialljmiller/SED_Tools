@@ -2154,6 +2154,76 @@ def interpolation_reads_the_nodes_it_uses_and_copies_no_more_of_the_cube(t):
     assert (one.flux == 1.0).all()
 
 
+#: name: whether the grid's spectra hold negative samples (5 % of the local flux, as R3's test grid S1).
+CUBE_WRITERS = {
+    "every_cube_writer_writes_0_for_a_negative_flux_value_and_leaves_the_spectrum_files_as_they_are": True,
+    "every_cube_writer_writes_a_cube_without_negative_values_to_the_same_bytes_as_before": False,
+}
+
+
+def _cube_writers(t, negative):
+    # 0.7.0 stored a negative sample as it is (Q12, 25 Nov 2026), and MESA main and the photon-counting branch
+    # stopped on such a cube (MESA_ERROR linear_interp.f90:230; R3 S1). Nill, 9 Dec 2026: every writer of a
+    # flux_cube.bin writes 0 for a negative value. The writers: the build, combine, the densifier and the variant
+    # export. Zeros and positive values are written as before, so a cube without negatives has the same bytes.
+    from sed_tools.api import SED as API
+    from sed_tools.photometry import resample_to_grid
+
+    rng = np.random.default_rng(11)
+    wl = np.linspace(3000.0, 9000.0, 31)
+    nodes = [(teff, logg) for teff in (5000.0, 6000.0) for logg in (4.0, 5.0)]
+    samples = rng.uniform(1.0, 2.0, size=(4, wl.size)) * 1e6
+    samples[:, 20] = 0.0  # a zero sample stays zero
+    if negative:
+        samples[0, 3:9:2] *= -0.05
+        samples[3, 4] *= -0.05
+    grid = _write_grid(t.tmp / "models" / "G", [(f"s{i}.txt", *node, 0.0) for i, node in enumerate(nodes)])
+    for i, spectrum in enumerate(samples):
+        np.savetxt(grid / f"s{i}.txt", np.column_stack([wl, spectrum]))
+    files = {path.name: path.read_bytes() for path in grid.glob("*.txt")}
+    as_stored = np.array([resample_to_grid(wl, spectrum, wl) for spectrum in samples]).reshape(2, 2, 1, wl.size)
+    assert (as_stored < 0).any() == negative and (as_stored < 0).sum() == (4 if negative else 0)
+    expected = np.where(as_stored < 0, 0.0, as_stored)
+    axes = ([5000.0, 6000.0], [4.0, 5.0], [0.0], wl)
+
+    def cube_bytes(flux, teff=axes[0]):
+        write_flux_cube(t.tmp / "expected.bin", teff, *axes[1:], flux)
+        return (t.tmp / "expected.bin").read_bytes()
+
+    # the build: 0 at exactly the negative samples, every other value as it was written before
+    assert (_build(grid) / "flux_cube.bin").read_bytes() == cube_bytes(expected)
+    assert ((expected == 0) == (as_stored <= 0)).all()
+    # combine, with a second grid at other Teffs
+    other = _write_grid(t.tmp / "models" / "H", [(f"h{i}.txt", teff, logg, 0.0)
+                                                 for i, (teff, logg) in enumerate([(7000.0, 4.0), (7000.0, 5.0)])])
+    for i in range(2):
+        np.savetxt(other / f"h{i}.txt", np.column_stack([wl, np.full(wl.size, 3e6)]))
+    _build(other)
+    API.combine(["G", "H"], output="GH", model_root=t.tmp / "models", visualization=False)
+    combined = fileio.load(t.tmp / "models" / "GH" / "flux_cube.bin")[4].transpose(3, 2, 1, 0)
+    assert combined[:2].tobytes() == expected.tobytes() and not (combined < 0).any()
+    # a cube an earlier version wrote, its negative samples as they are: the densifier and the variant export
+    old = t.tmp / "old" / "flux_cube.bin"
+    write_flux_cube(old, *axes, as_stored)
+    shutil.copy2(grid / "lookup_table.csv", old.parent / "lookup_table.csv")
+    for name, data in files.items():
+        (old.parent / name).write_bytes(data)
+    densify_grid(str(old), str(t.tmp / "dense" / "flux_cube.bin"), teff_spacing=500.0)
+    teff, _, _, _, dense = fileio.load(t.tmp / "dense" / "flux_cube.bin")
+    assert teff.tolist() == [5000.0, 5500.0, 6000.0] and not (dense < 0).any()
+    assert dense.transpose(3, 2, 1, 0)[::2].tobytes() == expected.tobytes()
+    exported = mesa_export.export_variant(list_variants(old.parent)[0], t.tmp / "exported")
+    assert (exported / "flux_cube.bin").read_bytes() == cube_bytes(expected)
+    assert (old.read_bytes() == cube_bytes(expected)) == (not negative)  # the source cube is not rewritten
+    # a cube with bytes after its flux (read with a warning) is exported whole, in parts of any size
+    old.write_bytes(old.read_bytes() + b"tail")
+    fileio.copy_cube(old, t.tmp / "copied.bin", part_bytes=100)
+    assert (t.tmp / "copied.bin").read_bytes() == cube_bytes(expected) + b"tail"
+    # no spectrum file was changed
+    for folder in (grid, old.parent, exported):
+        assert {path.name: path.read_bytes() for path in folder.glob("*.txt")} == files
+
+
 #: A cube of Teff 4000 to 8000 K by log g 2 to 5 with a ragged edge: no model at 7000 and 8000 K with log g 2 or 3.
 #: name: (the star's Teff and log g, what it gets). "hermite" is the cubic Hermite as it was, bit for bit; a dict
 #: gives the weight of each filled corner of the star's cell (Teff, log g), which sum to 1; None is no value (NaN).
@@ -2894,6 +2964,7 @@ def test_cubes(rows):
     rows(DENSIFIER_CHOICES, _densifier_rejects)
     rows(TABLE_REFUSALS, _table_refuses)
     rows(EMPTY_POINTS, _beside_empty)
+    rows(CUBE_WRITERS, _cube_writers)
     rows(GOES_BACK, _goes_back)
     rows(RADII, _radius)
     rows(MATCHES, _match)

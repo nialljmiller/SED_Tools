@@ -1264,7 +1264,7 @@ def every_writer_of_a_lookup_table_follows_the_one_rule(t):
         np.savetxt(source / name, np.column_stack([np.geomspace(90.0, 110000.0, 50), np.ones(50)]))
     table.to_csv(source / "lookup_table.csv", index=False)  # as 0.6.0 wrote it: the value quoted
     assert '"grid A, version 2, ""test"""' in (source / "lookup_table.csv").read_text()
-    (source / "flux_cube.bin").write_bytes(b"cube")
+    write_flux_cube(source / "flux_cube.bin", [5000.0], [4.0], [0.0], [1000.0, 2000.0], np.ones((1, 1, 1, 2)))
     combine._write_lookup(str(t.tmp / "combined.csv"), table)
     assert (t.tmp / "combined.csv").read_text() == "#file_name,teff,logg,meta,note; of\n" + rows
     variant = mesa_export.VariantInfo("v", {}, 2, *[0.0] * 12, source / "flux_cube.bin", source, table)

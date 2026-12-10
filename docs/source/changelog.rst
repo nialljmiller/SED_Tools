@@ -12,7 +12,7 @@ For MESA users, 0.7.0:
 - keeps a split grid's all-axes cube at its top as ``flux_cube_nd.bin``,
   which SED_Tools reads and MESA does not, and leaves each variant folder's
   ``flux_cube.bin`` unchanged (PR #72 and the review; a rebuild writes 0
-  where it wrote 1e-300, Changed behaviour);
+  where it wrote 1e-300 for a zero or negative sample, Changed behaviour);
 - computes every band quantity by one integration rule (PR #73).
 
 A ``flux_cube.bin`` an earlier version left at a split grid's top is not
@@ -620,9 +620,17 @@ Changed behaviour
   are coarse: 0.0139 mag AB at 3750 K, log g 3.5, [M/H] 0 on Kurucz2003all
   spectra, and 0.0017 mag in Gaia Gbp (measured 27 Nov 2026), and by more
   where a grid has few samples in a band (0.03 mag in Gaia Grvs and 0.08 mag
-  in Johnson M on Husfeld). A cube stores a
-  spectrum's zero or negative samples as they are, where it stored 1e-300;
-  every other cube value is unchanged.
+  in Johnson M on Husfeld). A ``flux_cube.bin`` holds 0
+  for a spectrum's zero or negative sample, where it held 1e-300; every other
+  cube value is unchanged (next entry).
+- **Every writer of a ``flux_cube.bin`` writes 0 for a negative flux
+  value** (the build, ``combine``, ``densify`` and the ``mesa_prepare``
+  export; Nill, 9 Dec 2026). The spectrum files keep their values, and a cube
+  with no negative value is written to the same bytes. A cube holding
+  negative samples above 0.1 % of a spectrum stops MESA's development version
+  and its photon-counting branch (``MESA_ERROR linear_interp.f90:230``);
+  released MESA 26.4.1 sets negative flux to zero itself. A band flux from
+  such a spectrum's cube rises by its negative part.
 - The ML generator's training keeps a spectrum with zero flux samples and
   skips only a spectrum with negative or non-finite flux; it skipped any
   spectrum with a flux of zero or below.

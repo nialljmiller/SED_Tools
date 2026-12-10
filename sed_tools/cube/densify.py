@@ -19,7 +19,7 @@ import numpy as np
 from .._constants import available_memory_bytes as _available_ram_bytes
 from .._constants import planck_flam as _blackbody
 from .build import resample_to_grid
-from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_header
+from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_flux, write_header
 from ..ui_utils import banner
 
 
@@ -132,7 +132,7 @@ def _write_dense_flux(f, flux_orig, source_rows, teff_dense, teff_orig, logg_gri
         for idx_d, t_new, i_near, use_ml in synthetic:
             block[..., idx_d] = _synthetic_seds(t_new, i_near, use_ml, wavelengths[w0:w1],
                                                 logg_grid, meta_grid, bb_scale, generator, dst)
-        block.tofile(f)
+        write_flux(f, block)
 
         elapsed = time.time() - t_start
         eta = (n_blocks - count) * elapsed / count
