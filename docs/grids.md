@@ -357,7 +357,9 @@ is converted from the unit its own header states, and `--flux-unit` applies
 only to the spectra that state none.
 
 A stated flux unit that cannot be converted stops the cleaning before any
-file is changed, with an error that names the file and the text. This holds
+file is changed, and an import before any file is copied or moved, with an
+error that names the file and the text, whether `--flux-unit` is given or
+not. This holds
 for a unit per steradian, per arcsec² or per pixel, for photons, for a factor
 written after the unit, and for two different units in one header. Correct the
 header, or take the unit out of it and give `--flux-unit`.

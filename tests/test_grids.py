@@ -531,6 +531,28 @@ def a_folder_stating_a_flux_unit_in_some_headers_uses_flux_unit_for_the_others_o
             np.testing.assert_allclose(np.loadtxt(grid / name, comments="#")[:, 1], FLAM, rtol=1e-8, atol=0)
 
 
+#: name: (what is wrong in the headers, how the spectra are imported). Run 4 (F2b): with flux_unit given, the headers
+#: were not looked at before the copy, so a stated unit that cannot be converted stopped the import after the
+#: spectra were copied (or moved) and left a grid folder with no lookup table. Every header is now read first.
+REFUSED_IMPORTS = {
+    "import_grid_refuses_a_flux_unit_per_steradian_before_copying_with_flux_unit_given": ("all", False),
+    "import_grid_refuses_a_flux_unit_per_steradian_before_moving_with_flux_unit_given": ("all", True),
+    "import_grid_refuses_one_header_per_steradian_among_many_before_copying": ("last", False),
+}
+
+
+def _import_refused(t, which, move):
+    src = _grid(t.tmp / "bad_sr", "erg/s/cm2/A/sr" if which == "all" else "erg/s/cm2/A", n=20)
+    for i in range(3, 15):
+        _declared(src / f"s{i:02d}.txt", "erg/s/cm2/A/sr" if which == "all" or i == 14 else "erg/s/cm2/A", FLAM)
+    before = _contents(src)
+    with pytest.raises(ValueError, match="its header states a flux unit that cannot be converted: erg/s/cm2/A/sr"):
+        SED.import_grid(src, model_root=t.tmp / "models", move=move, build_cube=False, build_h5=False,
+                        flux_unit="flam")
+    assert _contents(src) == before
+    assert not (t.tmp / "models").exists()
+
+
 #: name: how an unknown flux unit is given. The unit is looked up before any file is copied, moved or rewritten,
 #: so the spectra are left as they were and no grid folder is made (cleaning one by one used to convert the
 #: spectra that declare their unit before stopping on one that does not).
@@ -2367,6 +2389,7 @@ def test_grids(rows):
     rows(TYPED, _typed)
     rows(CONVERTED, _converted)
     rows(REFUSED_UNITS, _unit_refused)
+    rows(REFUSED_IMPORTS, _import_refused)
     rows(HEADERS, _header_unit)
     rows(ZERO_BOUNDS, _query_bound)
     rows(WARNED, _warns)

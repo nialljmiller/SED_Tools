@@ -1098,7 +1098,9 @@ Fixed
   - a stated flux unit that cannot be converted (per steradian, per arcsec²,
     per pixel, photons, a factor after the unit, two units that differ) stops
     the cleaning with an error that names the file and the text, and no file
-    is changed;
+    is changed. ``sed-tools import`` and ``SED.import_grid`` stop on it
+    before any file is copied or moved, with ``--flux-unit`` or without, so
+    no grid folder is left behind;
   - a header that states no flux unit is treated as before: the unit is asked
     for, or taken from ``--flux-unit``;
   - every header is read, and each spectrum is converted from the unit its

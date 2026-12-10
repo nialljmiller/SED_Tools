@@ -472,14 +472,14 @@ def undeclared_flux_unit(txt_files: List[str], sample_fraction: float = 0.10) ->
 def check_flux_unit(grid: str, txt_files: List[str], flux_unit: Optional[str] = None,
                     sample_fraction: float = 0.10) -> None:
     """Raise, before anything is copied, moved or cleaned, where clean_model_dir would stop on these spectra's flux
-    unit: KeyError when flux_unit is not a FLUX_UNITS name (its conversion is looked up here), ValueError when it is
-    None while a sample of them does not declare theirs.
+    unit: KeyError when flux_unit is not a FLUX_UNITS name (its conversion is looked up here), ValueError when any
+    header states a unit that cannot be converted (with or without flux_unit), or when flux_unit is None while any
+    of them does not declare theirs.
     """
     if flux_unit is not None:
         FLUX_UNITS[flux_unit]  # the conversion, looked up before any file is touched
-        return
-    guess = undeclared_flux_unit(txt_files, sample_fraction)
-    if guess is not None:
+    guess = undeclared_flux_unit(txt_files, sample_fraction)  # reads every header
+    if guess is not None and flux_unit is None:
         raise ValueError(_undeclared_flux_unit_message(grid, guess))
 
 
