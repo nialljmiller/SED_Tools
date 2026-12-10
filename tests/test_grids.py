@@ -498,6 +498,39 @@ def import_grid_stops_before_moving_files_and_imports_with_a_unit(t):
     assert "# original_flux_unit = flam" in (t.tmp / "models" / "mine" / "s0.txt").read_text()
 
 
+@row
+def a_folder_mixing_stated_flux_units_converts_each_file_from_its_own_unit_on_every_run(t):
+    """Run 4 (F2a): the unit was read from a random 10 % sample (here one file of twelve) and the first sampled
+    file's factor applied to every file, so six files came out wrong by 1e17 or by 1e-17, depending on the draw."""
+    runs = []
+    for run in range(6):
+        grid = t.tmp / f"run{run}" / "Mixed"
+        for i in range(12):
+            unit = ("erg/s/cm2/A", "1e-17 erg/s/cm2/A")[i % 2]
+            _declared(grid / f"s{i:02d}.txt", unit, DECLARED[unit])
+        assert len(clean_model_dir(str(grid), rebuild_lookup=False)["converted"]) == 12
+        for path in sorted(grid.glob("s*.txt")):
+            np.testing.assert_allclose(np.loadtxt(path, comments="#")[:, 1], FLAM, rtol=1e-8, atol=0)
+        runs.append([path.read_text() for path in sorted(grid.glob("s*.txt"))])
+    assert all(texts == runs[0] for texts in runs)
+
+
+@row
+def a_folder_stating_a_flux_unit_in_some_headers_uses_flux_unit_for_the_others_only(t):
+    """Every header is read: the spectrum that states none is found whichever file is sampled, and is the only one
+    flux_unit applies to."""
+    for run, sampled in enumerate(("a.txt", "b.txt")):
+        grid = t.tmp / f"run{run}" / "Mixed"
+        _declared(grid / "a.txt", "W/m2/nm", DECLARED["W/m2/nm"])
+        _write(grid / "b.txt", "# wavelength_unit = Angstrom\n", LAMBDA_A, DECLARED["Jy"], EXACT)
+        t.mp.setattr("sed_tools.grids.units.random.sample", lambda files, n: [str(grid / sampled)])
+        with pytest.raises(ValueError, match="is not declared; best guess"):
+            clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False)
+        clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False, flux_unit="fnu_jy")
+        for name in ("a.txt", "b.txt"):
+            np.testing.assert_allclose(np.loadtxt(grid / name, comments="#")[:, 1], FLAM, rtol=1e-8, atol=0)
+
+
 #: name: how an unknown flux unit is given. The unit is looked up before any file is copied, moved or rewritten,
 #: so the spectra are left as they were and no grid folder is made (cleaning one by one used to convert the
 #: spectra that declare their unit before stopping on one that does not).

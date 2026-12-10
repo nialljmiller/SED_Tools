@@ -303,6 +303,40 @@ def detect_flux_unit_from_range(flux: np.ndarray) -> Tuple[str, float, str]:
     return 'flam', 1.0, 'low'
 
 
+def own_flux_unit(filepath: str, header_text: str) -> Optional[Tuple[str, float]]:
+    """The flux unit a spectrum's own header states, as (flux type, factor to erg/s/cm² per Å or Hz); None when it
+    states none. ValueError naming the file when it states one that cannot be converted."""
+    header_units = detect_units_from_header(header_text)
+    if header_units['flux_unreadable']:
+        raise ValueError(
+            f"{filepath}: its header states a flux unit that cannot be converted: {header_units['flux_unreadable']}. "
+            "The units read are erg/s/cm2 and W/m2 per A, nm, um or Hz, and Jy, each with an SI prefix (mJy) or a "
+            "leading factor (1e-17 erg/s/cm2/A). Correct the header, or take the unit out of it and give the flux "
+            "unit (flux_unit, --flux-unit).")
+    if header_units['flux_unit'] is None:
+        return None
+    flux_type, flux_factor, _ = FLUX_UNITS[header_units['flux_unit']]
+    return flux_type, flux_factor * header_units['flux_scale']
+
+
+def every_header_states_flux_unit(txt_files: List[str]) -> bool:
+    """Whether every spectrum still to standardize states its flux unit in its header. Every header is read, not a
+    sample. ValueError (own_flux_unit) for the first one, in the order given, whose header states a unit that
+    cannot be converted. As in a sample, a file with no spectrum to convert (no data, wavelengths that are only an
+    index) does not count as stating none, and a file that cannot be opened is left for the cleaning to report.
+    """
+    every = True
+    for filepath in txt_files:
+        try:
+            meta, header_text = _load_header(filepath)
+        except OSError:
+            continue
+        if not meta.units_standardized and own_flux_unit(filepath, header_text) is None and every:
+            unit_info = detect_units_single_file(filepath)  # reads the data; no more of them once one states none
+            every = unit_info is None or unit_info.confidence == 'index_grid'
+    return every
+
+
 def detect_units_single_file(filepath: str) -> Optional[UnitInfo]:
     """Detect one file's units (for sampling); None if the file is invalid or already standardized."""
     meta, header_text = _load_header(filepath)
@@ -327,15 +361,9 @@ def detect_units_single_file(filepath: str) -> Optional[UnitInfo]:
         wl_unit, wl_factor, wl_conf = detect_wavelength_unit_from_range(wl)
         wl_source = 'range'
     
-    if header_units['flux_unreadable']:
-        raise ValueError(
-            f"{filepath}: its header states a flux unit that cannot be converted: {header_units['flux_unreadable']}. "
-            "The units read are erg/s/cm2 and W/m2 per A, nm, um or Hz, and Jy, each with an SI prefix (mJy) or a "
-            "leading factor (1e-17 erg/s/cm2/A). Correct the header, or take the unit out of it and give the flux "
-            "unit (flux_unit, --flux-unit).")
-    if header_units['flux_unit']:
-        flux_type, flux_factor, _ = FLUX_UNITS[header_units['flux_unit']]
-        flux_factor *= header_units['flux_scale']
+    own = own_flux_unit(filepath, header_text)
+    if own is not None:
+        flux_type, flux_factor = own
         flux_conf = 'high'
     else:
         flux_type, flux_factor, flux_conf = detect_flux_unit_from_range(flux)
@@ -367,10 +395,15 @@ def detect_catalog_units(txt_files: List[str], sample_fraction: float = 0.10) ->
 
     Samples ``sample_fraction`` of the files at random (min 1, max 1000) and
     takes the most common wavelength unit and flux type as the grid's units.
+    Whether the flux unit is declared (``flux_declared``) is read from every
+    file's header instead (every_header_states_flux_unit, with its ValueError),
+    so it is the same on every run; a spectrum whose own header states a flux
+    unit is converted from that unit (clean._clean_spectrum), not the grid's.
     """
     if not txt_files:
         return None, {'error': 'no files'}
-    
+    flux_declared = every_header_states_flux_unit(txt_files)
+
     n_total = len(txt_files)
     n_sample = max(1, min(1000, int(n_total * sample_fraction)))
     
@@ -419,15 +452,16 @@ def detect_catalog_units(txt_files: List[str], sample_fraction: float = 0.10) ->
         flux_factor=_representative(detections, consensus_wl, consensus_flux).flux_factor,
         confidence=confidence,
         detection_source='catalog_consensus',
-        flux_declared=all(d.flux_declared for d in detections),
+        flux_declared=flux_declared,
     )
     
     return catalog_units, stats
 
 
 def undeclared_flux_unit(txt_files: List[str], sample_fraction: float = 0.10) -> Optional[str]:
-    """The best guess at the spectra's flux unit (a FLUX_UNITS name) when a sample of them
-    does not declare it, as clean_model_dir would find; None when they do, or have nothing to clean.
+    """The best guess at the spectra's flux unit (a FLUX_UNITS name) when any of them
+    does not declare it, as clean_model_dir would find; None when they all do, or have nothing to clean.
+    ValueError when a header states a unit that cannot be converted (every_header_states_flux_unit).
     """
     catalog_units, _ = detect_catalog_units(txt_files, sample_fraction)
     if catalog_units is None or catalog_units.flux_declared:

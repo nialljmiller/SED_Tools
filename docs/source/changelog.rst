@@ -1100,7 +1100,12 @@ Fixed
     the cleaning with an error that names the file and the text, and no file
     is changed;
   - a header that states no flux unit is treated as before: the unit is asked
-    for, or taken from ``--flux-unit``.
+    for, or taken from ``--flux-unit``;
+  - every header is read, and each spectrum is converted from the unit its
+    own header states, so a folder that mixes stated units (``erg/s/cm2/A``
+    in some files, ``1e-17 erg/s/cm2/A`` in others) gives the same, correct
+    result on every run. ``--flux-unit`` applies only to the spectra that
+    state none.
 - The ML completer works with scipy 1.14.0 and 1.14.1, the oldest scipy the
   ``[full]`` extra allows: it failed there with "simpson() takes 1 positional
   argument but 2 were given".

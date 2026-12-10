@@ -352,6 +352,10 @@ download or a `rebuild`:
 - A quantity name alone (`F_lambda`, `Fnu`) means erg/s/cm²/Å or
   erg/s/cm²/Hz.
 
+Every spectrum's header is read. A folder may mix stated units: each spectrum
+is converted from the unit its own header states, and `--flux-unit` applies
+only to the spectra that state none.
+
 A stated flux unit that cannot be converted stops the cleaning before any
 file is changed, with an error that names the file and the text. This holds
 for a unit per steradian, per arcsec² or per pixel, for photons, for a factor

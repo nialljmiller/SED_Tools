@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Standardize a grid's spectra for MESA: wavelength in Å, flux as F_lambda in erg/cm²/s/Å, a standard header.
 
-A grid has one unit system, taken from a sample of its spectra; an undeclared flux unit is never guessed (pass
+A grid has one unit system, taken from a sample of its spectra, except that the flux unit a spectrum's own header
+states applies to that spectrum (every header is read); an undeclared flux unit is never guessed (pass
 flux_unit). Each file is tagged '# units_standardized = True'. units.py and hdf5_wavelengths.py hold the rest.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import glob
 import logging
 import os
@@ -22,7 +24,7 @@ from .lookup import write_lookup_csv
 from .hdf5_wavelengths import is_index_grid, recover_wavelengths_from_hdf5
 from .spectrum_io import read_text_spectrum, write_atomically
 from .units import (FLUX_UNITS, SpectrumMeta, UnitInfo, _load_header, _with_flux_unit, convert_to_standard_units,
-                    detect_catalog_units, detect_units_single_file, validate_converted_spectrum)
+                    detect_catalog_units, detect_units_single_file, own_flux_unit, validate_converted_spectrum)
 
 logger = logging.getLogger(__name__)
 
@@ -126,7 +128,7 @@ def _clean_spectrum(
     flux_unit: Optional[str] = None,
 ) -> Tuple[str, str, Optional[float]]:
     """clean_spectrum_file's work, plus the factor the flux was divided by (or None); flux_unit is for per-file units."""
-    meta, _ = _load_header(filepath)
+    meta, header_text = _load_header(filepath)
     if meta.units_standardized:
         return 'skipped_already', 'already standardized', None
     wl, flux = read_text_spectrum(filepath)  # finite pairs only
@@ -157,6 +159,11 @@ def _clean_spectrum(
     unit_info = catalog_units
     if unit_info is None:
         unit_info = _with_flux_unit("this spectrum", detect_units_single_file(filepath), flux_unit, report=False)
+    else:
+        # The flux unit this file's own header states applies to this file; the grid's is for a file stating none.
+        own = own_flux_unit(filepath, header_text)
+        if own is not None:
+            unit_info = dataclasses.replace(unit_info, flux_type=own[0], flux_factor=own[1])
     wl_std, flux_std = convert_to_standard_units(wl, flux, unit_info)
     valid, msg = validate_converted_spectrum(wl_std, flux_std)
     if not valid:
@@ -234,7 +241,10 @@ def clean_model_dir(
     """
     Clean all spectra in a model directory.
     
-    KEY: Detects units from a random sample first (default 10%), then applies uniformly.
+    KEY: Detects units from a random sample first (default 10%), then applies uniformly,
+    except the flux unit: every file's header is read, and a file whose header states
+    a flux unit is converted from that unit, so a folder that mixes stated flux units
+    gives the same result on every run.
     
     Args:
         model_dir: Directory containing ``*.txt`` spectrum files
@@ -244,7 +254,7 @@ def clean_model_dir(
         flux_unit: The spectra's flux unit, a name in FLUX_UNITS ('flam', 'fnu',
             'fnu_jy', 'flam_si', 'flam_si_nm', 'flam_si_um', 'normalized'),
             used only for spectra whose headers do not declare theirs, and
-            required when the sampled ones declare none. A declared unit is
+            required when any header declares none. A declared unit is
             never replaced; a warning says when flux_unit is not used.
     
     Returns:
@@ -256,8 +266,9 @@ def clean_model_dir(
         KeyError: before any file is changed, if flux_unit is not a FLUX_UNITS
             name (its conversion is looked up first).
         ValueError: before any file is changed, if flux_unit is None while the
-            sampled headers do not all declare the flux unit; the message gives
-            the best guess.
+            headers do not all declare the flux unit (the message gives the
+            best guess), or if any header states a flux unit that cannot be
+            converted, whether flux_unit is given or not.
         RuntimeError: if any spectrum is left unconverted (invalid, unrecoverable
             index grid, unreadable, or without a declared flux unit when no
             grid-wide units were found). Raised after every file has been tried
