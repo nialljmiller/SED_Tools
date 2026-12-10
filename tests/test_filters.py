@@ -4217,7 +4217,7 @@ def label_check_finds_every_broken_rule_and_a_rebuild_undoing_a_correction(t):
 
     found = {(path.name, message.split(" ")[0]) for path, message in label_check.problems(new, old)}
     assert found == {("r.dat", "DetectorType"), ("i.dat", "DetectorTypeSource"), ("z.dat", "Components"),
-                     ("g_filter.dat", "named"), ("g_filter.dat", "is"), ("bad.dat", str(ins / "bad.dat") + ":"),
+                     ("g_filter.dat", "named"), ("g_filter.dat", "is"), ("bad.dat", "throughput"),
                      ("g.dat", "DetectorType"), ("y.dat", "DetectorType"), ("w.dat", "Sources"),
                      ("k.dat", "ComponentsSource"), ("h.dat", "WavelengthUnit")}, found
     messages = [m for _, m in label_check.problems(new, old)]
@@ -4649,9 +4649,14 @@ def label_check_reports_a_manifest_it_cannot_follow(t):
     found = dict(label_check.problems(t.tmp / "tree"))
     assert set(found) == {key, bad.parent / "components/filter/g.dat", text, shape}, found
     assert found[key] == "component key 'lens': Unknown filter component: 'lens'"
-    assert "throughput needs increasing positive wavelengths" in found[bad.parent / "components/filter/g.dat"]
+    # Run 4 (O5): the line named the component file twice, the curve reader's message starting with it as well.
+    component = bad.parent / "components/filter/g.dat"
+    assert found[component] == "throughput needs increasing positive wavelengths and finite nonnegative values"
     assert found[text].startswith("cannot be read (") and found[shape].startswith("cannot be read (")
-    assert label_check.main([str(t.tmp / "tree")]) == 1 and "4 problems in 4" in t.capsys.readouterr().err
+    assert label_check.main([str(t.tmp / "tree")]) == 1
+    err = t.capsys.readouterr().err
+    assert "4 problems in 4" in err and err.count(str(component)) == 1
+    assert f"ERROR {component}: throughput needs increasing positive wavelengths" in err
     # The set check reports a manifest whose archived_bands is a number, as it does one that is not JSON.
     numbered = put(t.tmp / "Fac" / "Num", {"g.dat": CURVE, "Num": "g.dat\n", "manifest.json": '{"archived_bands": 3}'})
     assert [line.split(" cannot be read")[0] for line in set_problems(numbered)] == [str(numbered / "manifest.json")]

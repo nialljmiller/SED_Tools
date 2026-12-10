@@ -136,7 +136,7 @@ def _component_problems(folder: Path, headers) -> Iterator[Problem]:
         try:
             loaded[file] = read_curve(file)
         except ValueError as exc:  # ComponentError included
-            yield file, str(exc)
+            yield file, _said_of(file, exc)
     components = {file: role for file, role in components.items() if file in loaded}
     if not components:
         return
@@ -144,7 +144,7 @@ def _component_problems(folder: Path, headers) -> Iterator[Problem]:
         try:
             curve = read_curve(folder / f"{band}.dat")
         except ComponentError as exc:
-            yield folder / f"{band}.dat", str(exc)
+            yield folder / f"{band}.dat", _said_of(folder / f"{band}.dat", exc)
             continue
         for file, role in components.items():
             if _roles(header) != (role,) and _same_curve(curve, loaded[file]):
@@ -253,6 +253,11 @@ def _regressions(folder: Path, headers, old_folder: Path) -> Iterator[Problem]:
 def _outranks(source: Optional[str], old: str) -> bool:
     order = DETECTOR_SOURCE_PRECEDENCE
     return source in order and old in order and order.index(source) < order.index(old)
+
+
+def _said_of(path: Path, exc: Exception) -> str:
+    """The error's message without the file name it starts with: a problem line names its file once."""
+    return str(exc).removeprefix(f"{path}: ")
 
 
 def main(argv=None) -> int:
