@@ -181,8 +181,8 @@ class Filters:
         Each ``.dat`` file gets ``DetectorType=energy|photon`` on its column
         row (plus ``FilterID`` and ``DetectorTypeSource``), resolved from SVO by
         filter ID or by matching the curve against SVO's records. Files with no
-        ``DetectorType`` that cannot be identified are written as ``energy``
-        with source ``assumed``; files that already have one keep it. An
+        ``DetectorType`` that cannot be identified are written as ``photon``
+        with source ``assumed``, as they are read without the tag; files that already have one keep it. An
         existing type is replaced only by a resolution whose source has equal
         or higher precedence (``original`` > ``inferred`` > ``svo`` >
         ``svo-curve-match`` > ``assumed``); a weaker resolution is reported

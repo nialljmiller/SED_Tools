@@ -189,7 +189,7 @@ def _on_band(spectrum: Optional[Spectrum], lam: np.ndarray, t: np.ndarray, lo: f
 def filter_properties(
     wavelength,
     transmission,
-    detector_type: str = "energy",
+    detector_type: str = UNSTATED_DETECTOR_TYPE,
     vega: Optional[Spectrum] = None,
     sun: Optional[Spectrum] = None,
 ) -> Dict[str, Optional[float]]:

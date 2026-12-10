@@ -1652,7 +1652,9 @@ def model_photometry_warns_once_about_filters_past_the_model(t):
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.photometry"):
         sed.photometry(flat_filter("V"), flat_filter("B"), system="AB")
     [warning] = [r.getMessage() for r in t.caplog.records]
-    assert warning.endswith("so these bands are biased low: V (50%), B (50%).")
+    # the share is of the band's weight: a curve given without a detector type is photon-counting (T λ), so the
+    # half of each flat band beyond 5000 Å holds 55 % of it (50 % when such a curve was energy-counting)
+    assert warning.endswith("so these bands are biased low: V (55%), B (55%).")
 
 
 def _averaged_rows(model_dir, caplog, **override):

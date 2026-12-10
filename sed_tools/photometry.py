@@ -14,8 +14,8 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 import numpy as np
 
-from .filters.curve_metadata import (ENERGY, PHOTON, UNSTATED_DETECTOR_TYPE, normalize_detector_type,
-                                     read_filter_header)
+from .filters.curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
+from .filters.curve_metadata import PHOTON, UNSTATED_DETECTOR_TYPE, normalize_detector_type, read_filter_header
 
 logger = logging.getLogger(__name__)
 
@@ -43,12 +43,15 @@ VEGA_ZP_KEYS = [
 
 @dataclass
 class FilterCurve:
+    """A filter curve. ``detector_type`` is "energy" or "photon"; one built without it is photon-counting, as a file
+    that states no DetectorType is read (curve_metadata.UNSTATED_DETECTOR_TYPE)."""
+
     name: str
     wavelength: np.ndarray
     transmission: np.ndarray
     metadata: Dict[str, object]
     wavelength_unit: str = "angstrom"
-    detector_type: str = ENERGY
+    detector_type: str = UNSTATED_DETECTOR_TYPE
     path: str | None = None  # the file it was read from
 
 
@@ -314,7 +317,7 @@ def band_average_flux_lambda_from_arrays(
     wavelength: np.ndarray,
     flux: np.ndarray,
     transmission: np.ndarray,
-    detector_type: str = ENERGY,
+    detector_type: str = UNSTATED_DETECTOR_TYPE,
 ) -> float:
     """∫ F W dλ / ∫ W dλ by :func:`band_integral` on the given wavelengths (a :func:`band_grid`), W the weight."""
     k = _weight_power(detector_type)
@@ -324,7 +327,8 @@ def band_average_flux_lambda_from_arrays(
     return band_integral(wavelength, transmission, flux, k) / denom
 
 
-def pivot_wavelength(wavelength: Sequence[float], transmission: Sequence[float], detector_type: str = ENERGY) -> float:
+def pivot_wavelength(wavelength: Sequence[float], transmission: Sequence[float],
+                     detector_type: str = UNSTATED_DETECTOR_TYPE) -> float:
     """sqrt(∫ W dλ / ∫ W λ⁻² dλ) by :func:`band_integral`, W the weight: the band-averaged f_ν is f_λ λp² / c."""
     k = _weight_power(detector_type)
     grid, t = band_grid(wavelength, transmission)
@@ -340,7 +344,8 @@ def _band_steps(wavelength, transmission, detector_type):
     return (grid[1:] + grid[:-1]) / 2, _step_integrals(grid, t, None, _weight_power(detector_type))
 
 
-def band_share(wavelength: Sequence[float], transmission: Sequence[float], where, detector_type: str = ENERGY) -> float:
+def band_share(wavelength: Sequence[float], transmission: Sequence[float], where,
+               detector_type: str = UNSTATED_DETECTOR_TYPE) -> float:
     """The share of a band's weight ∫ W dλ (by :func:`band_integral`) in the steps of the band grid whose middle
     wavelength ``where`` accepts (negative transmission counts as zero); NaN for a band whose weight integrates to
     zero."""

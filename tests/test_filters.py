@@ -4731,3 +4731,34 @@ def a_curve_that_states_no_detector_type_is_read_as_photon_counting(t):
     stated = InstrumentManifest.from_headers("Fac", "Cam", {"g": {"DetectorType": "energy",
                                                                   "DetectorTypeSource": "assumed"}})
     assert stated.describe()["detector_type"] == ENERGY == product_detector_type((FILTER,), stated)
+
+
+@row
+def a_curve_given_to_python_without_a_detector_type_is_photon_counting(t):
+    # One rule for a curve with no type stated, a file's or Python's (Nill, 9 Dec 2026): these defaults were energy.
+    import inspect
+
+    from sed_tools import photometry
+    from sed_tools.photometry import FilterCurve, band_magnitude
+
+    tr = gauss(5000, 600) * (1 + (WL - 5000) / 4000)
+    for function in (photometry.band_average_flux_lambda_from_arrays, photometry.pivot_wavelength,
+                     photometry.band_share, filter_properties):
+        assert inspect.signature(function).parameters["detector_type"].default == PHOTON, function.__name__
+    plain, photon, energy = (FilterCurve("g", WL, tr, {}, **given)
+                             for given in ({}, {"detector_type": PHOTON}, {"detector_type": ENERGY}))
+    assert plain.detector_type == PHOTON
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -4
+    assert band_magnitude(wl, flux, plain, "AB") == band_magnitude(wl, flux, photon, "AB")
+    as_energy = band_magnitude(wl, flux, energy, "AB")[1]
+    assert band_magnitude(wl, flux, plain, "AB")[1] != pytest.approx(as_energy, abs=1e-3)
+    assert photometry.pivot_wavelength(WL, tr) == photometry.pivot_wavelength(WL, tr, PHOTON)
+    assert photometry.pivot_wavelength(WL, tr) != pytest.approx(photometry.pivot_wavelength(WL, tr, ENERGY), abs=1.0)
+    red = lambda x: x > 5000  # noqa: E731
+    assert photometry.band_share(WL, tr, red) == photometry.band_share(WL, tr, red, PHOTON)
+    assert filter_properties(WL, tr) == filter_properties(WL, tr, PHOTON) != filter_properties(WL, tr, ENERGY)
+    grid, on_grid = photometry.band_grid(WL, tr, wl)
+    spectrum = np.interp(grid, wl, flux)
+    assert (photometry.band_average_flux_lambda_from_arrays(grid, spectrum, on_grid)
+            == photometry.band_average_flux_lambda_from_arrays(grid, spectrum, on_grid, PHOTON))

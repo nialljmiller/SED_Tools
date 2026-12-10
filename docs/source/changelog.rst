@@ -318,8 +318,12 @@ Added
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
 
-- **A filter curve that states no ``DetectorType`` is read as
-  photon-counting**, where it was read as energy-counting (Nill, 9 Dec 2026).
+- **A filter curve with no detector type stated is taken as
+  photon-counting**, where it was energy-counting (Nill, 9 Dec 2026): a file
+  that states no ``DetectorType``, and a curve given to Python without one
+  (the default ``detector_type`` of ``FilterCurve``, ``pivot_wavelength``,
+  ``band_share``, ``band_average_flux_lambda_from_arrays`` and
+  ``filter_properties``).
   Magnitudes from such curves change by up to about 0.06 mag from 0.6.0
   (0.057 mag in APASS g, 0.064 in TESS Red, 0.028 in Johnson V on untagged
   copies) and now agree with MESA, which reads them as photon-counting. Its

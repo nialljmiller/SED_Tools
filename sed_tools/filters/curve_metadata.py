@@ -83,9 +83,11 @@ logger = logging.getLogger(__name__)
 ENERGY = "energy"
 PHOTON = "photon"
 DETECTOR_TYPES = (ENERGY, PHOTON)
-#: What a curve whose header states no DetectorType is read as (its DetectorTypeSource is then "assumed"). MESA's
-#: colors module reads such a curve as photon-counting, so SED_Tools does too (Nill, 9 Dec 2026); up to 0.6.0 it
-#: was energy-counting. A header that states a type, whatever its source, is read as that type.
+#: What a curve with no detector type stated is taken as: a file whose header states no DetectorType (its
+#: DetectorTypeSource is then "assumed"), and a curve given to Python without one (FilterCurve, the band integrals,
+#: pivot_wavelength, filter_properties). MESA's colors module reads such a curve as photon-counting, so SED_Tools
+#: does too (Nill, 9 Dec 2026); up to 0.6.0 it was energy-counting. A type that is stated, whatever its source, is
+#: used as it is.
 UNSTATED_DETECTOR_TYPE = PHOTON
 
 SOURCE_ORIGINAL = "original"
