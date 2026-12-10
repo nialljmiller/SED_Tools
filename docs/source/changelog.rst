@@ -1096,7 +1096,8 @@ Fixed
     (``1e-17``, ``10^-16``), written with ``/`` or with powers
     (``erg cm-2 s-1 A-1``, ``W m-2 um-1``);
   - a stated flux unit that cannot be converted (per steradian, per arcsec²,
-    per pixel, photons, a factor after the unit, two units that differ) stops
+    per pixel, photons, counts or magnitudes given as the flux's unit, a
+    factor after the unit, two units that differ) stops
     the cleaning with an error that names the file and the text, and no file
     is changed. ``sed-tools import`` and ``SED.import_grid`` stop on it
     before any file is copied or moved, with ``--flux-unit`` or without, so

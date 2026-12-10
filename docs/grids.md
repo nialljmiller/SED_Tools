@@ -360,8 +360,10 @@ A stated flux unit that cannot be converted stops the cleaning before any
 file is changed, and an import before any file is copied or moved, with an
 error that names the file and the text, whether `--flux-unit` is given or
 not. This holds
-for a unit per steradian, per arcsec² or per pixel, for photons, for a factor
-written after the unit, and for two different units in one header. Correct the
+for a unit per steradian, per arcsec² or per pixel, for photons, for counts
+and magnitudes where the header gives the flux its unit (`flux_unit =
+counts/s`, `flux (mag)`), for a factor written after the unit, and for two
+different units in one header. Correct the
 header, or take the unit out of it and give `--flux-unit`.
 
 ## Coverage

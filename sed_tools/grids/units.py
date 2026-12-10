@@ -140,6 +140,12 @@ _PREFIXES = {'n': 1e-9, 'u': 1e-6, 'µ': 1e-6, 'm': 1e-3, 'k': 1e3, 'M': 1e6}
 # erg/s/cm² in one of each: (energy, the powers it needs), (area), (per what: the flux type and Å or Hz in it)
 _ENERGY = {'erg': ({'s': -1}, {'cm': 1.0, 'm': 1e-4}), 'w': ({}, {'cm': 1e7, 'm': 1e3})}
 _PER = {'a': ('flam', 1.0), 'nm': ('flam', 0.1), 'um': ('flam', 1e-4), 'hz': ('fnu', 1.0)}
+# where a header gives the flux its unit (flux_unit = ..., flux (...), F_lambda [...]), and the units of that place
+# that are no flux per wavelength or frequency: detector counts and magnitudes
+_FLUX_UNIT_PLACE = re.compile(r'flux[_ \t]*units?[ \t]*[=:][ \t]*(?P<value>[^\n]*)'
+                              r'|(?<![a-z])(?:flux|f_?lambda|f_?nu|flam|fnu)[ \t]*[(\[](?P<bracket>[^)\]\n]*)[)\]]',
+                              re.IGNORECASE)
+_NO_FLUX = re.compile(r'(?<![a-z])(?:counts?|cts|adu|mags?|magnitudes?)(?![a-z])', re.IGNORECASE)
 # quantity names with no unit, and no unit in brackets or after 'in' beside them
 _ALONE = r'(?![a-z0-9_])(?!\s*(?:[(\[]|in\s))'
 _FLUX_NAMES = [(r'normalized|norm\b', 'normalized'), (r'(?<![a-z0-9])(?:f_?lambda|flam)' + _ALONE, 'flam'),
@@ -148,9 +154,12 @@ _FLUX_NAMES = [(r'normalized|norm\b', 'normalized'), (r'(?<![a-z0-9])(?:f_?lambd
 
 def _stated_flux_units(header_text: str) -> List[Tuple[str, Optional[Tuple[str, float]]]]:
     """Each flux unit the header states: (its text, (flux type, factor to erg/s/cm² per Å or Hz)), the second None
-    for one that cannot be converted (per steradian, photons, a factor after the unit, MJY in capitals). Text with an
-    energy but no area (erg/s, a lone W) is not a flux unit and is left out."""
-    stated = []
+    for one that cannot be converted (per steradian, photons, a factor after the unit, MJY in capitals, and counts or
+    magnitudes where the header gives the flux its unit). Text with an energy but no area (erg/s, a lone W) is not a
+    flux unit and is left out."""
+    stated = [(text.strip(), None) for text in (match['value'] or match['bracket'] or ''
+                                                for match in _FLUX_UNIT_PLACE.finditer(header_text))
+              if _NO_FLUX.search(text)]
     for match in _STATED.finditer(header_text):
         powers, end = {}, match.end()
         for step in iter(lambda: _SYMBOL.match(header_text, end), None):

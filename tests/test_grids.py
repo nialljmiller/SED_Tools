@@ -724,6 +724,11 @@ REFUSED_UNITS = {
     "a_flux_unit_of_mjy_in_capitals_is_refused": ("MJY", "MJY"),
     "a_flux_unit_of_the_wrong_powers_is_refused": ("erg/s/cm2/A2", "erg/s/cm2/A2"),
     "two_flux_units_that_differ_are_refused": ("erg/s/cm2/A\n# zero point: 3631 Jy", "erg/s/cm2/A and Jy"),
+    # Run 4 (F2c): counts and magnitudes were read as "no unit declared", so the spectra were imported as whatever
+    # flux_unit said. Where the header gives the flux its unit, they are a stated unit that cannot be converted.
+    "a_flux_unit_in_counts_per_second_is_refused": ("counts/s", "counts/s"),
+    "a_flux_unit_in_magnitudes_is_refused": ("mag", "mag"),
+    "a_flux_column_in_counts_is_refused": ("\n# column 2: FLUX (ADU)", "ADU"),
 }
 
 
@@ -731,11 +736,12 @@ def _unit_refused(t, flux_header, text):
     grid = t.tmp / "Grid"
     _declared(grid / "s0.txt", flux_header, FLAM)
     before = (grid / "s0.txt").read_text()
-    with pytest.raises(ValueError) as error:
-        clean_model_dir(str(grid), sample_fraction=1.0, rebuild_lookup=False, flux_unit="flam")
-    assert str(error.value).startswith(
-        f"{grid / 's0.txt'}: its header states a flux unit that cannot be converted: {text}. The units read are")
-    assert (grid / "s0.txt").read_text() == before
+    for flux_unit in ("flam", None):  # a stated unit wins over flux_unit, so the refusal is the same without one
+        with pytest.raises(ValueError) as error:
+            clean_model_dir(str(grid), sample_fraction=1.0, rebuild_lookup=False, flux_unit=flux_unit)
+        assert str(error.value).startswith(
+            f"{grid / 's0.txt'}: its header states a flux unit that cannot be converted: {text}. The units read are")
+        assert (grid / "s0.txt").read_text() == before
 
 
 def _declared(path, flux_header, flux):
