@@ -328,6 +328,7 @@ Added
   at the top of the repository say where to start when using SED_Tools and
   give the rules for changing it; ``docs/llms.txt`` indexes the documentation
   in the llms.txt format.
+- The interactive menu shows the version beside the logo.
 
 Changed behaviour
 ~~~~~~~~~~~~~~~~~

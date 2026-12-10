@@ -927,6 +927,25 @@ def _no_banner(t):
     t.mp.setattr(cli, "_print_banner", lambda: None)
 
 
+@row
+def the_menu_banner_shows_the_version_beside_the_logo_with_and_without_colour(t):
+    # Niall, 10 Dec 2026: the version stands on the logo's bottom line, two spaces after the art, bold without a
+    # colour of its own, and as plain text when colour is off.
+    import sed_tools
+    version = f"v{sed_tools.__version__}"
+    for colour in (False, True):
+        t.mp.setattr(cli, "terminal_color_enabled", lambda mode: colour)
+        cli._print_banner()
+        lines = t.capsys.readouterr().out.splitlines()
+        logo = lines[-3:]
+        bold, reset, blue = ("\x1b[1m", "\x1b[0m", cli._ansi(True, "blue")[0]) if colour else ("", "", "")
+        assert logo[2] == f"{bold}{blue}▄▌▙▖▙▘▄▖▐ ▙▌▙▌▐▖▄▌{reset}  {bold}{version}{reset}"
+        assert logo[2].endswith(version + reset) and version not in logo[0] + logo[1]
+        assert ("\x1b" in "".join(lines)) == colour
+        assert [line.replace(bold, "").replace(reset, "") for line in lines[:3]] == ["", "", "=" * 50]
+    assert lines[-3].endswith("▄▖▄▖▄   ▄▖    ▜   " + reset) and "▚ ▙▖▌▌  ▐ ▛▌▛▌▐ ▛▘" in lines[-2]
+
+
 def _menu_choices(t, *choices):
     """The main menu, without its banner, chosen ``choices`` in turn."""
     _no_banner(t)

@@ -708,6 +708,8 @@ _COMMANDS = {
 # ------------ Interactive mode ------------
 
 def _print_banner() -> None:
+    """The three-line logo in red, green and blue, with the package version beside its bottom line."""
+    from .. import __version__
     use_color = terminal_color_enabled("auto")
     BOLD, RESET = _ansi(use_color, "bold", "reset")
     banner = ("▄▖▄▖▄   ▄▖    ▜   ",
@@ -715,8 +717,9 @@ def _print_banner() -> None:
               "▄▌▙▖▙▘▄▖▐ ▙▌▙▌▐▖▄▌")
     print()
     print("\n" + BOLD + "=" * 50 + RESET)
-    for line, color in zip(banner, _ansi(use_color, "red", "green", "blue")):
-        print(f"{BOLD}{color}{line}{RESET}")
+    beside = ("", "", f"  {BOLD}v{__version__}{RESET}")  # bold, no colour; plain text when colour is off
+    for line, color, right in zip(banner, _ansi(use_color, "red", "green", "blue"), beside):
+        print(f"{BOLD}{color}{line}{RESET}{right}")
 
 
 def _run_menu() -> int:
