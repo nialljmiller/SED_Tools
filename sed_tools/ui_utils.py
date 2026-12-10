@@ -2,10 +2,12 @@
 
 from typing import Sequence, Optional, List, Union, Tuple
 import importlib.util
+import os
 import re
 import shutil
 import sys
 import textwrap
+import traceback
 
 from .terminal_plots import terminal_color_enabled, terminal_width
 
@@ -188,6 +190,40 @@ def missing_package_error(exc: ImportError) -> Optional[str]:
     """The missing_packages line for an optional package that failed to import, else None (a bug)."""
     root = (exc.name or "").split(".")[0]
     return missing_packages([root]) if root in OPTIONAL_EXTRAS else None
+
+
+def report_error(exc: Exception) -> None:
+    """The one rule for an error a command or a menu task raises: ``sed-tools: error: <message>`` on stderr, one
+    line and no traceback, whatever its type; with SED_TOOLS_DEBUG=1 the traceback comes first.
+
+    A missing optional package gets its own line, which names what to install. An error raised without a message
+    is named by its kind in plain words: its class name as words, and "no more input" for the end of input
+    (input() gives that no message at a terminal, and "EOF when reading a line" otherwise).
+    """
+    missing = missing_package_error(exc) if isinstance(exc, ImportError) else None
+    if missing:
+        print(missing, file=sys.stderr)
+        return
+    if os.environ.get("SED_TOOLS_DEBUG") == "1":
+        traceback.print_exception(type(exc), exc, exc.__traceback__)
+    message = str(exc)
+    if isinstance(exc, EOFError) and message in ("", "EOF when reading a line"):
+        message = "no more input"
+    kind = re.sub("(?<=[a-z])(?=[A-Z])", " ", type(exc).__name__).lower()
+    print(f"sed-tools: error: {message or kind}", file=sys.stderr)
+
+
+def run_command(command) -> int:
+    """The exit status of ``command()``, a command-line program's body: its own, 1 after an error
+    (:func:`report_error`) and 130 after Ctrl-C."""
+    try:
+        return command()
+    except KeyboardInterrupt:
+        print("\nsed-tools: interrupted", file=sys.stderr)
+        return 130
+    except Exception as exc:
+        report_error(exc)
+        return 1
 
 
 def refused_without(*modules: str) -> bool:

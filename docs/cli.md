@@ -88,7 +88,10 @@ Two modules also run as commands.
 - `python -m sed_tools.filters.label_check` ([Filters](filters.md)).
 - `python -m sed_tools.cube.tool --flux-cube PATH` evaluates a spectrum from a
   flux cube, with its bolometric magnitude and its magnitudes in the installed
-  filters. It asks for anything not given and saves a plot to `plots/`.
+  filters. It asks for anything not given and saves a plot to `plots/`. Its
+  distance question takes pc, kpc, Mpc, ly, AU, km, m or cm, and its radius
+  question Rsun, Rjup, Rearth, km, m or cm. A number alone is in pc or Rsun,
+  and any other unit asks again.
 
 The following ask questions, but only in a terminal:
 
@@ -168,10 +171,17 @@ and system. It runs `sed_tools.photometry_table`
   The two ML menus exit 2 with `sed-tools ml_completer: error: it asks
   questions that no option answers, and no terminal is attached to answer
   them`, followed by the Python calls and the menu entry to use instead.
-- A failed command prints `sed-tools: error: <message>` on stderr and exits 1.
-- The interactive menu exits 1 at quit if any workflow failed.
-- Ctrl-C prints `sed-tools: interrupted`.
-- Set `SED_TOOLS_DEBUG=1` to see the Python traceback of an error.
+- A failed command prints one line, `sed-tools: error: <message>`, on stderr
+  and exits 1. This holds for an error of any kind: none ends in a Python
+  traceback. A missing optional package is named with the `pip install` line
+  that provides it. `python -m sed_tools.cube.tool` follows the same rule.
+- In the interactive menu an error ends only the task that raised it. The menu
+  goes on, and exits 1 at quit if any task failed.
+- Ctrl-C prints `sed-tools: interrupted` (exit status 130). In the menu it
+  ends the task and returns to the menu.
+- Set `SED_TOOLS_DEBUG=1` to see the Python traceback before the error line.
+- An option given as 0 or empty that takes its default says so on stderr:
+  `using defaults: 20 trials, 100 epochs`.
 
 ```bash
 SED_TOOLS_DEBUG=1 sed-tools config

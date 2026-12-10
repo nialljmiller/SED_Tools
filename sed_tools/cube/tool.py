@@ -24,7 +24,7 @@ from ..photometry import (
     bolometric_magnitude, load_filter_curve, load_spectrum,
 )
 
-from ..ui_utils import ask, ask_choice, ask_yes, numbered
+from ..ui_utils import ask, ask_choice, ask_yes, numbered, run_command
 
 logger = logging.getLogger(__name__)
 
@@ -36,23 +36,32 @@ def _unattended() -> bool:
 def prompt_scale_choice() -> bool:
     return not _unattended() and ask_yes("\nScale flux for distance (apparent magnitudes)? [y/N]: ")
 
-def _prompt_length(prompt: str, default_unit: str, unit_names: Tuple[str, ...], factor: float) -> float:
-    """A number and optional unit typed at *prompt*; multiplied by *factor* when the unit is one of *unit_names*."""
-    def read(raw):
-        parts = raw.split()
-        value = float(parts[0])
-        unit = (parts[1] if len(parts) > 1 else default_unit).lower()
-        return value * factor if unit in unit_names else value
+#: Metres in each unit a distance and a radius may be typed in, under the unit's usual spelling (any case is
+#: taken); the first of each is the unit of a bare number. IAU values: the astronomical unit and the Julian light
+#: year, and the nominal equatorial radii of Jupiter and Earth.
+DISTANCE_UNITS = {"pc": PC_TO_M, "kpc": 1e3 * PC_TO_M, "Mpc": 1e6 * PC_TO_M, "ly": 9.4607304725808e15,
+                  "AU": 1.495978707e11, "km": 1e3, "m": 1.0, "cm": 1e-2}
+RADIUS_UNITS = {"Rsun": RSUN_TO_M, "Rjup": 7.1492e7, "Rearth": 6.3781e6, "km": 1e3, "m": 1.0, "cm": 1e-2}
 
-    return ask(prompt, read, f"Enter a number, with a unit after it if it is not in {default_unit}.")
+
+def _prompt_length(what: str, units: Dict[str, float], **also: float) -> float:
+    """The *what* typed, a number with one of *units* after it (the first when none is typed), in metres; *also*
+    are further spellings. A unit that is not listed is not read as metres: the question is asked again."""
+    names = list(units)
+    metres = {**{name.lower(): factor for name, factor in units.items()}, **also}
+
+    def read(raw):
+        value, unit = (raw.split() + [names[0]])[:2]
+        return float(value) * metres[unit.lower()]
+
+    return ask(f"Enter {what} (units: {', '.join(names)}; default {names[0]}): ", read,
+               f"Enter a number, then {', '.join(names[:-1])} or {names[-1]} (no unit: {names[0]}).")
 
 def prompt_distance_m() -> float:
-    return _prompt_length("Enter distance (append unit 'pc' or 'm', e.g. '10 pc' or '3.1e17 m'): ",
-                          "pc", ("pc",), PC_TO_M)
+    return _prompt_length("distance", DISTANCE_UNITS)
 
 def prompt_radius_m() -> float:
-    return _prompt_length("Enter stellar radius (append unit 'Rsun' or 'm', e.g. '1 Rsun' or '7e8 m'): ",
-                          "Rsun", ("rsun", "r☉", "r_sun"), RSUN_TO_M)
+    return _prompt_length("stellar radius", RADIUS_UNITS, **{"r☉": RSUN_TO_M, "r_sun": RSUN_TO_M})
 
 
 def plot_sed(
@@ -435,8 +444,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Run the tool; an error ends it as it ends a sed-tools command: one line, exit status 1 (run_command)."""
     args = _build_parser().parse_args(argv)
+    return run_command(lambda: _run(args))
 
+
+def _run(args: argparse.Namespace) -> int:
     if args.flux_cube or args.model_dir:
         flux_cube_path = resolve_flux_cube_path(args.flux_cube or args.model_dir)
         print(f"Using flux cube: {flux_cube_path.resolve()}")

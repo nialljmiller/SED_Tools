@@ -676,6 +676,9 @@ class FilterLibrary:
                 detector_type=None, allow_heavy=False, allow_partial=False, variants=None):
         directory = self.directory(instrument)
         if not list(directory.glob("*.dat")):
+            if len(Path(instrument).parts) < 2:  # one name: its parent folder would be read as the facility
+                raise ComponentError(f"{instrument} is not a filter set: give its facility and instrument, as "
+                                     "Facility/Instrument, or the folder of an installed set")
             directory = self.published(directory.parent.name, directory.name)
         roles = parse_components(components)
         self.prepare_components(directory, components=roles, bands=bands, allow_heavy=allow_heavy)

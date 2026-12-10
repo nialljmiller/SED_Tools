@@ -731,6 +731,45 @@ def picker_pages_filters_and_ignores_numbers_it_does_not_list(t):
     assert t.capsys.readouterr().out.endswith("No Things options available.\n")
 
 
+#: A value an option cannot read: the usage error says so in plain words. It named the function that reads the
+#: value ("invalid _airmass_arg value: 'high'", "invalid photometric_system value: 'Johnson'").
+BAD_VALUES = (
+    (("filters", "2MASS/2MASS", "--airmass", "high"), "argument --airmass: 'high' is not a number or 'unstated'"),
+    (("filters-compose", "2MASS/2MASS", "--airmass", ""), "argument --airmass: '' is not a number or 'unstated'"),
+    (("photometry", "stars.csv", "--grid", "G", "--filters", "V", "--system", "Johnson"),
+     "argument --system: 'Johnson' is not a photometric system: choose from AB, ST, Vega"),
+)
+
+
+@row
+def a_value_an_option_cannot_read_is_named_in_plain_words(t):
+    for argv, said in BAD_VALUES:
+        with pytest.raises(SystemExit) as stop:
+            run_cli(t.mp, *argv)
+        err = t.capsys.readouterr().err
+        assert stop.value.code == 2 and err.endswith(f"sed-tools {argv[0]}: error: {said}\n"), err
+        assert "_arg" not in err and "photometric_system" not in err
+    parsed = cli._build_parser().parse_args(["filters", "A/B", "--airmass", "Unstated"])  # read as before
+    assert parsed.airmass == "unstated"
+    parsed = cli._build_parser().parse_args(["photometry", "s.csv", "--grid", "G", "--filters", "V", "--system",
+                                             "vega", "ab", "--no-fill-gaps"])
+    assert parsed.system == ["Vega", "AB"] and cli._build_parser().parse_args(
+        ["filters", "A/B", "--airmass", "1.5"]).airmass == 1.5
+
+
+@row
+def composing_a_set_named_by_one_word_says_what_a_set_is_named_by(t):
+    # filters-compose 2MASS answered "No source can provide filters/2MASS: ... SVO facility not found: filters":
+    # the filter folder's own name was read as the facility.
+    root = t.tmp / "filters"
+    (root / "2MASS").mkdir(parents=True)
+    assert run_cli(t.mp, "filters-compose", "2MASS", "--base", str(root)) == 1
+    captured = t.capsys.readouterr()
+    assert captured.out == ("[filters] 2MASS is not a filter set: give its facility and instrument, as "
+                            "Facility/Instrument, or the folder of an installed set\n")
+    assert "not found: filters" not in captured.out + captured.err
+
+
 @row
 def ml_generator_auto_fails_at_once_without_optuna(t):
     find_spec = importlib.util.find_spec
@@ -846,6 +885,26 @@ def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
         "    …", f"    stellar_atm = '{split / variants[-1]}'", note]
     assert run_cli(t.mp, "mesa-path", "Generic") == 1
     assert f"{t.tmp / 'Generic'} is neither a spectral grid" in t.capsys.readouterr().err
+
+
+@row
+def mesa_path_gives_the_vega_sed_line_for_a_vega_spectrum(t):
+    # It exited 1 saying MESA cannot read the file, which MESA reads as vega_sed. The file is known by its columns.
+    t.mp.chdir(t.tmp)
+    (t.tmp / "vega").mkdir()
+    for name in ("vega/vega_flam.csv", "my's.txt"):
+        (t.tmp / name).write_text("WAVELENGTH,FLUX,CONTINUUM\n900.4,1.2E-17,1.7E-17\n901.3,1.7E-17,1.7E-17\n")
+    line = f"vega_sed = '{t.tmp / 'vega' / 'vega_flam.csv'}'"
+    assert run_cli(t.mp, "mesa-path", "vega/vega_flam.csv") == 0
+    assert t.capsys.readouterr().out == f"\nThe MESA colors inlist path for this is:\n    {line}\n"
+    assert run_cli(t.mp, "mesa-path", "my's.txt", "--json") == 0, "whatever the file is called"
+    assert json.loads(t.capsys.readouterr().out)["inlist_lines"] == [f"vega_sed = '{t.tmp}/my''s.txt'"]
+    (t.tmp / "vega" / "vega_flam.csv").write_text("# teff = 9600\n900.4 1.2E-17\n")  # the name alone is not enough
+    assert run_cli(t.mp, "mesa-path", "vega/vega_flam.csv") == 1
+    assert t.capsys.readouterr().err == (
+        f"sed-tools: error: {t.tmp / 'vega' / 'vega_flam.csv'} is neither a spectral grid (it has no "
+        "lookup_table.csv) nor a filter set (it has no index file vega_flam.csv) nor a Vega spectrum (a file whose "
+        "first line is WAVELENGTH,FLUX), so MESA cannot read it\n")
 
 
 @row
@@ -1408,21 +1467,82 @@ def njm_cuts_are_asked_in_a_terminal(t):
     assert cli.grids._download_cuts("G", "njm", None, {"model_url": "u"}, {}) == {"teff_range": (1.0, 2.0)}
 
 
-@menu_row
-def auto_training_takes_trials_and_epochs(t):
+def _auto_trainer(t):
+    """ml_generator --auto with a stand-in trainer (optuna-free): the keyword arguments of each training."""
     calls = []
 
     class AutoTrainer:
         def train_best(self, **kwargs):
             calls.append(kwargs)
 
+        train_best.__signature__ = inspect.signature(lambda self, library_path, output_path, n_trials=20, epochs=100: 0)
+
     t.mp.setattr(importlib.util, "find_spec", lambda name, *a: object())
-    t.mp.setitem(sys.modules, "sed_tools.ml.tuning", SimpleNamespace(AutoTrainer=AutoTrainer))  # optuna-free
+    t.mp.setitem(sys.modules, "sed_tools.ml.tuning", SimpleNamespace(AutoTrainer=AutoTrainer))
+    return calls
+
+
+@menu_row
+def auto_training_takes_trials_and_epochs(t):
+    calls = _auto_trainer(t)
     assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out",
                    "--trials", "2", "--epochs", "1") == 0
     assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out") == 0
     assert calls == [{"library_path": "lib", "output_path": "out", "n_trials": 2, "epochs": 1},
                      {"library_path": "lib", "output_path": "out"}]
+    assert t.capsys.readouterr().err == "", "nothing was replaced, so no default is announced"
+
+
+#: The --trials and --epochs given (None: not given), the limits the training gets and the line on stderr. 0 is
+#: replaced by the default, as before, and no longer without a word (Niall, 10 Dec 2026).
+AUTO_DEFAULTS = (
+    ((0, None), {}, "using defaults: 20 trials\n"),
+    ((None, 0), {}, "using defaults: 100 epochs\n"),
+    ((0, 0), {}, "using defaults: 20 trials, 100 epochs\n"),
+    ((0, 7), {"epochs": 7}, "using defaults: 20 trials\n"),
+    ((3, 0), {"n_trials": 3}, "using defaults: 100 epochs\n"),
+)
+
+
+@menu_row
+def a_given_value_replaced_by_a_default_is_announced(t):
+    calls = _auto_trainer(t)
+    for (trials, epochs), limits, line in AUTO_DEFAULTS:
+        given = [arg for option, value in (("--trials", trials), ("--epochs", epochs)) if value is not None
+                 for arg in (option, str(value))]
+        assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out", *given) == 0
+        assert calls.pop() == {"library_path": "lib", "output_path": "out", **limits}, f"{given}: the limits passed on"
+        assert t.capsys.readouterr().err == line, f"{given}: only the values replaced are named"
+    # The same rule for every option a command replaces: an empty --raw is the source's own, and it says so.
+    built = []
+    t.mp.setattr(cli, "get_builder", lambda name: lambda base, raw=None, *, instrument="System": built.append(raw))
+    assert run_cli(t.mp, "filters-build-components", "argus", "--base", str(t.tmp), "--raw", "",
+                   "--instrument", "") == 0
+    assert built == [None] and t.capsys.readouterr().err == "using defaults: no --raw, --instrument System\n"
+    assert run_cli(t.mp, "filters-build-components", "argus", "--base", str(t.tmp), "--raw", "r") == 0
+    assert built == [None, "r"] and t.capsys.readouterr().err == ""
+
+
+@menu_row
+def auto_training_without_an_output_folder_saves_where_the_menu_would_and_says_where(t):
+    # Without --output it trained to the end and then failed with a TypeError: nothing was saved.
+    calls = _auto_trainer(t)
+    base = t.tmp / "stellar_models"
+    library = base / "Kurucz2003all" / "Kurucz2003all_alpha_0p00"
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "ml_generator", "--auto", "--base", str(base), "--library", f"{library}/") == 0
+    saved = base / "models" / "sed_generator_Kurucz2003all_alpha_0p00"
+    assert calls == [{"library_path": f"{library}/", "output_path": str(saved)}]
+    assert t.capsys.readouterr().out.endswith(f"Generator saved to: {saved.resolve()}\n")
+    assert run_cli(t.mp, "ml_generator", "--auto", "--base", str(base), "--models-dir", str(t.tmp / "kept"),
+                   "--library", str(library)) == 0
+    assert calls[1]["output_path"] == str(t.tmp / "kept" / "sed_generator_Kurucz2003all_alpha_0p00")
+    assert run_cli(t.mp, "ml_generator", "--auto", "--library", str(library), "--output", str(t.tmp / "mine")) == 0
+    assert calls[2]["output_path"] == str(t.tmp / "mine"), "--output is used as given"
+    from sed_tools.ml.generator import default_model_path
+
+    assert Path(default_model_path("models", "Kurucz2003all/Kurucz2003all_alpha_0p00")) == Path(
+        "models", "sed_generator_Kurucz2003all_alpha_0p00"), "the menu's default name: the variant's folder name"
 
 
 @menu_row
@@ -1645,13 +1765,51 @@ def a_flow_without_scipy_says_what_to_install(t):
 
 
 @row
-def a_missing_module_that_is_not_optional_keeps_its_traceback(t):
+def a_missing_module_that_is_not_optional_prints_one_line_like_any_other_error(t):
     typo = ModuleNotFoundError("No module named 'sed_tools_typo'", name="sed_tools_typo")
-    with pytest.raises(ModuleNotFoundError):
-        cli._run_menu_flow(lambda: _raise(typo))
+    assert cli._run_menu_flow(lambda: _raise(typo)) is False
     t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: _raise(typo))
-    with pytest.raises(ModuleNotFoundError):
-        run_cli(t.mp, "coverage")
+    assert run_cli(t.mp, "coverage") == 1
+    assert t.capsys.readouterr().err == "sed-tools: error: No module named 'sed_tools_typo'\n" * 2
+
+
+#: An error of any type, as a command or a menu task raises it: the one line printed for it. One with no message
+#: is named by its kind in plain words.
+ANY_ERROR = (
+    (KeyError("nosuch"), "sed-tools: error: 'nosuch'"),
+    (ZeroDivisionError("integer modulo by zero"), "sed-tools: error: integer modulo by zero"),
+    (TypeError("expected str, bytes or os.PathLike object, not NoneType"),
+     "sed-tools: error: expected str, bytes or os.PathLike object, not NoneType"),
+    (AttributeError("'NoneType' object has no attribute 'site'"),
+     "sed-tools: error: 'NoneType' object has no attribute 'site'"),
+    (FileNotFoundError("No local spectral grids found under /x"),
+     "sed-tools: error: No local spectral grids found under /x"),
+    (EOFError(), "sed-tools: error: no more input"),
+    (EOFError("EOF when reading a line"), "sed-tools: error: no more input"),
+    (EOFError("12 variants exceed the auto-split threshold"),
+     "sed-tools: error: 12 variants exceed the auto-split threshold"),
+    (ZeroDivisionError(), "sed-tools: error: zero division error"),
+    (AssertionError(), "sed-tools: error: assertion error"),
+)
+
+
+@row
+def an_error_of_any_type_prints_one_line_exits_1_and_leaves_the_menu_open(t):
+    for error, line in ANY_ERROR:
+        t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser, error=error: _raise(error))
+        assert run_cli(t.mp, "coverage") == 1, f"a command that raises {error!r} exits 1"
+        assert t.capsys.readouterr().err == line + "\n", f"{error!r} prints one line and no traceback"
+        ran = []
+        _menu_choices(t, "coverage", "config", "quit")
+        t.mp.setattr(cli, "run_coverage_flow", lambda error=error: _raise(error))
+        t.mp.setattr(cli, "run_config_flow", lambda: ran.append("config"))
+        assert cli._run_menu() == 1 and ran == ["config"], f"after {error!r} only the task ends: the menu goes on"
+        assert t.capsys.readouterr().err == line + "\n", f"the menu prints the same line for {error!r}"
+    t.mp.setenv("SED_TOOLS_DEBUG", "1")
+    assert run_cli(t.mp, "coverage") == 1
+    err = t.capsys.readouterr().err
+    assert err.startswith("Traceback (most recent call last)") and err.endswith("\n" + line + "\n"), \
+        "SED_TOOLS_DEBUG=1 puts the traceback before the line, for an error of any type"
 
 
 # ----------------------------------------------------------------------
@@ -1924,7 +2082,7 @@ def a_question_in_a_menu_task_ends_with_the_input_and_the_menu_quits(t):
     t.mp.setattr("builtins.input", typed)
     assert cli._run_menu() == 1
     assert asked == ["> ", "Rebuild? [y/N] ", "Rebuild? [y/N] ", "> "], "end of input does not loop: the menu quits"
-    assert "sed-tools: error: EOFError\n" in t.capsys.readouterr().err
+    assert "sed-tools: error: no more input\n" in t.capsys.readouterr().err
 
 
 @menu_row

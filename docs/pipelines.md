@@ -147,7 +147,7 @@ the Python interface or `ml_generator --auto`
 | Exit status | Meaning |
 |---|---|
 | 0 | Done |
-| 1 | The command failed: `sed-tools: error: <message>` on stderr (a grid that is not installed, a download that failed, an unknown filter) |
+| 1 | The command failed: one line, `sed-tools: error: <message>`, on stderr, whatever the error (a grid that is not installed, a download that failed, an unknown filter) |
 | 2 | A usage error (an unknown option or value), or a command that would have asked a question with no terminal to answer it |
 
 `SED_TOOLS_DEBUG=1` adds the Python traceback to an error.

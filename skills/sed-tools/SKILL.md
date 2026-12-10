@@ -113,8 +113,9 @@ MESA reads one variant; `mesa-path` prints one line per variant.
 ## Command line in scripts
 
 - `--json` prints the result as JSON on stdout, and messages on stderr.
-- Exit codes: 0 done, 1 failed (`sed-tools: error: <message>` on stderr),
-  2 usage error, or a question asked with no terminal to answer it.
+- Exit codes: 0 done, 1 failed (one line, `sed-tools: error: <message>`, on
+  stderr, for an error of any kind), 2 usage error, or a question asked with
+  no terminal to answer it.
 - `SED_TOOLS_DEBUG=1` shows the traceback of an error.
 
 ## More

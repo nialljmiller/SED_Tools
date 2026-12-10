@@ -76,9 +76,12 @@ print(mesa_inlist_lines(Path.home() / ".sed_tools/data/stellar_models/Husfeld"))
 ```
 
 `mesa-path` works for a grid, a split grid (one line per variant), a variant
-folder, a filter set and a composed product. It prints relative and `~` paths
-as absolute ones. A folder that is neither a grid (no `lookup_table.csv`) nor
-a filter set (no index file named after it) is refused with exit 1.
+folder, a filter set, a composed product and a Vega spectrum (`vega_sed`). It
+prints relative and `~` paths as absolute ones. A Vega spectrum is known by
+its content, a file whose first line is `WAVELENGTH,FLUX` as in MESA's
+`vega_flam.csv`, not by its name. A path that is neither a grid (no
+`lookup_table.csv`) nor a filter set (no index file named after it) nor a
+Vega spectrum is refused with exit 1.
 
 ## The Vega spectrum
 
@@ -95,7 +98,8 @@ print(Filters.fetch_vega())
 Both download NJM's `vega_flam.csv`, the same file as MESA's own
 `data/colors_data/stellar_models/vega_flam.csv`, to `~/.sed_tools/data/vega/`.
 The command (with `--out DIR` for another folder) prints the `vega_sed` line,
-and the Python call returns the file's path.
+and the Python call returns the file's path. `sed-tools mesa-path` on the file
+prints the line again.
 
 ## Grids split into variants
 

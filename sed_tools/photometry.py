@@ -211,9 +211,9 @@ def _standardize_file_wavelengths(
     else:
         metadata["wavelength_unit_source"] = "inferred"
         logger.warning(
-            "%s declares no wavelength unit; assuming %s from its values. "
-            "Declare WavelengthUnit (filter curves: on the column row, via "
-            "sed_tools.filters.curve_metadata.write_filter_header) or pass wavelength_unit= to be explicit.", path, unit_key)
+            "%s declares no wavelength unit; assuming %s from its values. To state the unit, put a line such as "
+            "'# WavelengthUnit: Angstrom' (or nm, um, mm, m) at the top of the file, or in Python pass "
+            "wavelength_unit=.", path, unit_key)
     metadata["wavelength_unit_inferred"] = unit_key
     metadata["wavelength_unit_resolved"] = "angstrom"
     return wavelength, order
@@ -520,8 +520,25 @@ def band_average_flux_nu(
     pivot = pivot_wavelength(curve.wavelength, curve.transmission, curve.detector_type)
     return band_average_flux_lambda(sed_wavelength, sed_flux, curve) * pivot**2 / SPEED_OF_LIGHT_ANG_PER_S
 
+def is_flam_csv(path) -> bool:
+    """Whether the file at ``path`` opens with the column row ``WAVELENGTH,FLUX`` (any case, further columns
+    allowed): the format of the Vega spectrum MESA's colors module reads as ``vega_sed``, which MESA ships and
+    ``sed-tools vega`` writes as vega_flam.csv. The format states its units: Å and erg/s/cm²/Å."""
+    try:
+        with open(path, "r", encoding="utf-8-sig") as fh:
+            columns = fh.readline().upper().split(",")
+    except (OSError, UnicodeDecodeError):
+        return False
+    return [column.strip() for column in columns[:2]] == ["WAVELENGTH", "FLUX"]
+
+
 def load_spectrum(path: str, wavelength_unit: str | None = None) -> Spectrum:
+    """The spectrum in the two-column text file ``path``, its wavelengths in Å: from ``wavelength_unit``, else the
+    unit the file states (a ``# WavelengthUnit:`` line, or the :func:`is_flam_csv` format), else inferred from the
+    values, with a warning."""
     wavelengths, fluxes, metadata = load_two_column_file(path)
+    if is_flam_csv(path):
+        metadata.setdefault("wavelength_unit", "angstrom")
     wavelength, order = _standardize_file_wavelengths(path, wavelengths, metadata, wavelength_unit)
     return Spectrum(wavelength, np.asarray(fluxes, dtype=float)[order], metadata, wavelength_unit="angstrom")
 

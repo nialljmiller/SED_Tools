@@ -204,6 +204,9 @@ def resolve_atmosphere(manifest: InstrumentManifest, spec: Optional[AtmosphereSp
     sites = manifest.sites()
     if not sites:
         raise ComponentError(f"{owner} has no atmosphere site of its own, so no telluric component is offered")
+    if spec is None:  # the role alone: "atmosphere" among the components, and no conditions
+        raise ComponentError(f"{owner}: the components name the atmosphere, but no atmosphere was chosen. Give its "
+                             "airmass, with the PWV and the site where the instrument's atmospheres have them")
     if spec.site and spec.site not in sites:
         raise ComponentError(
             f"{owner} observes from {', '.join(sites)}; atmospheres from other sites ({spec.site}) are not mixed in"
@@ -386,9 +389,9 @@ def build_product(
     instrument_dir = Path(instrument_dir)
     manifest = InstrumentManifest.load(instrument_dir)
     spec = AtmosphereSpec.coerce(atmosphere)
-    if spec is not None:
-        spec = resolve_atmosphere(manifest, spec)
     roles = parse_components(components)
+    if spec is not None or ATMOSPHERE in roles:  # as compose_band: the role alone asks for an atmosphere too
+        spec = resolve_atmosphere(manifest, spec)
     override = normalize_detector_type(detector_type)
     if detector_type is not None and override is None:
         raise ComponentError(f"Unknown detector type: {detector_type!r}; choose energy or photon")

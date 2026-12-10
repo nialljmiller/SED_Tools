@@ -269,7 +269,10 @@ Added
   and ``instrument = '<folder>'`` for a filter set, each absolute and without
   a trailing slash. ``sed-tools mesa-path PATH`` prints the lines for any local
   grid or filter set (every variant's line), and
-  ``sed_tools.mesa_inlist_lines(path)`` returns the lines. ``sed-tools
+  ``sed_tools.mesa_inlist_lines(path)`` returns the lines. For a Vega
+  spectrum, a file in the format of MESA's ``vega_flam.csv`` (known by its
+  first line, ``WAVELENGTH,FLUX``, not by its name), both give ``vega_sed =
+  '<file>'``. ``sed-tools
   rebuild``, ``combine``, ``filters-combine`` and ``mesa_prepare`` print the
   same lines in place of their own advice.
 - **The all-axes flux cube of a split grid is** ``flux_cube_nd.bin``. A split
@@ -399,7 +402,8 @@ Changed behaviour
   ``--atmosphere-site`` without ``--airmass`` (``filters``,
   ``filters-compose``), ``filters-detector --bands`` without ``--correct`` or
   ``--convert``, and ``ml_generator --trials`` and ``--epochs`` without
-  ``--auto`` (``--trials 0`` or ``--epochs 0`` means the default). Further
+  ``--auto`` (``--trials 0`` or ``--epochs 0`` means the default, and the
+  command says so: see "A given value replaced by a default" below). Further
   results of dropping those checks: ``SED().model()`` returns ``None`` until a
   grid is loaded, where it raised ``RuntimeError``; the interactive menu
   quits when its input ends, and with standard input closed it stops with
@@ -754,10 +758,92 @@ Changed behaviour
   gained ultraviolet flux 0.2 % to 62 % of the right value even from a
   perfect network. Spectra extended earlier inside that window differ from
   ones extended now.
+- **Every error ends in one line** (Niall, 10 Dec 2026). An error a command
+  or a menu task raises prints ``sed-tools: error: <message>`` on stderr,
+  whatever its type, and the traceback only with ``SED_TOOLS_DEBUG=1``. A
+  command exits 1. In the menu only the task ends and the menu goes on.
+  0.6.0 did this for a list of error types (``RuntimeError``, ``ValueError``,
+  ``OSError`` and four more) and ended in a Python traceback for any other.
+  With the misuse checks dropped (PR #67) more errors are of another type:
+  ``KeyError`` for ``filters-build-components nosuch``, ``ZeroDivisionError``
+  for a batch size of 0 in the ML menus, ``TypeError`` for ``ml_generator
+  --auto`` without ``--library``. The message is still Python's own. A
+  missing optional package is named with its ``pip install`` line as before,
+  and one that is not optional now prints the one line too. The flux cube
+  tool (``python -m sed_tools.cube.tool``) follows the same rule, with exit
+  status 130 for Ctrl-C: it ended in a traceback for a temperature outside the
+  grid, a distance of 0, a file an option named that does not exist, Ctrl-C
+  and the end of the input. An error with no message is named by its kind:
+  the end of the input at a question reads ``sed-tools: error: no more
+  input`` (it read ``sed-tools: error: EOFError``). ``sed_tools.cli`` no
+  longer has ``EXPECTED_ERRORS``.
+- **A given value replaced by a default is announced** (Niall, 10 Dec 2026).
+  ``ml_generator --auto --trials 0`` and ``--epochs 0`` run the default 20
+  trials and 100 epochs as before, and now print ``using defaults: 20 trials,
+  100 epochs`` on stderr, naming only the values replaced.
+  ``filters-build-components`` does the same for ``--raw``, ``--instrument``
+  and ``--archive`` given empty (``using defaults: no --raw``).
+- ``sed-tools ml_generator --auto`` **no longer needs** ``--output``. Without
+  it the generator is saved where the menu's "Train new generator" saves by
+  default, ``sed_generator_<library folder>`` in the models folder
+  (``--models-dir``, else ``<--base>/models``), and the command prints
+  ``Generator saved to: <folder>``. ``--output`` is used as given. 0.6.0
+  refused the command with a usage error.
+- **The atmosphere named as a component without its conditions** (``filters
+  <set> --components atmosphere`` or ``filter,atmosphere`` without
+  ``--airmass``, and the menu's recipe ``atmosphere`` with no atmosphere
+  chosen) is refused with "<set>: the components name the atmosphere, but no
+  atmosphere was chosen. Give its airmass, with the PWV and the site where
+  the instrument's atmospheres have them". 0.6.0 said "Including the
+  atmosphere needs the observing conditions: an airmass, and a PWV where the
+  site models it". With an airmass the atmosphere alone is built.
+- **Messages that named internals are reworded.** A value ``--airmass`` or
+  ``--system`` cannot read gives "argument --airmass: 'high' is not a number
+  or 'unstated'" and "argument --system: 'Johnson' is not a photometric
+  system: choose from AB, ST, Vega" (they named the functions
+  ``_airmass_arg`` and ``photometric_system``). An MSG grid that MSG's list
+  lacks gives "MSG's list of grids, as read, has no grid named <name>; check
+  the name" (it said to call ``discover_models()``). A grid whose spectra
+  state no log g or [M/H] is told to name the value ``logg`` or
+  ``metallicity`` in the headers (it said to add the name to
+  ``header_parser.ALIASES``). ``photometry_table`` and ``sed-tools
+  photometry`` on a split grid, with no column for an extra axis, give "The
+  table of stars has no alpha column, and <grid> is split by alpha (0 to
+  0.4): add a column of that name with each star's value, or give one variant
+  as the grid (<grid>/<variant folder>)" (it said "by keyword", which a table
+  and a command do not have). ``filters-compose 2MASS`` gives "2MASS is not a
+  filter set: give its facility and instrument, as Facility/Instrument, or
+  the folder of an installed set" (it said "SVO facility not found: filters").
+  The warning for a curve or spectrum file that states no wavelength unit
+  says how to state one, ``# WavelengthUnit: Angstrom`` at the top of the
+  file, where it named an internal function.
 
 Fixed
 ~~~~~
 
+- **The flux cube tool reads the unit typed with a distance or a radius.**
+  Any unit other than ``pc`` or ``Rsun`` was read as metres, so ``10 kpc``
+  was 10 m. A distance takes pc, kpc, Mpc, ly, AU, km, m or cm and a radius
+  Rsun, Rjup, Rearth, km, m or cm, in any case. A number alone is in pc or
+  Rsun as before. Any other unit asks again and lists the units.
+- **"Filter set information" shows the type the installed curves have after a
+  conversion.** After ``filters-detector --convert``,
+  ``Filters.convert_detector_type`` or the menu's "Convert the curve values",
+  the ``Detector`` line still read the type before the conversion, beside a
+  band table that gave the new one: the line showed the
+  detector's own type, which a conversion leaves alone so that later products
+  are built from it. It now reads ``photon-counting (the curves were
+  converted from energy-counting)``, or ``energy-counting; r converted to
+  photon-counting`` when only some bands were converted.
+  ``Filters.available()`` gives the installed curves' labels as
+  ``curve_detector_types``. ``info.json`` and ``properties.json`` beside the
+  curves follow each edit, as in 0.6.0.
+- **The Vega spectrum SED_Tools downloads is read without a warning.**
+  Given as a path (``--vega-sed``, ``vega_spectrum=``), ``vega_flam.csv``
+  brought the warning that it "declares no wavelength unit". A file in the
+  format of MESA's ``vega_flam.csv`` (first line ``WAVELENGTH,FLUX``, further
+  columns allowed) is in Å by that format's definition and is read so. A file
+  of another format that states no unit is still warned about.
 - **A component source that needs** ``--instrument`` **says so.**
   ``sed-tools filters-build-components tabular`` (or ``cassini``, ``csp``,
   ``gmos``, ``observatories``, ``space``, ``standards``, ``surveys``,

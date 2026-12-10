@@ -130,7 +130,12 @@ sed-tools ml_generator --auto \
 ```
 
 `--trials` (default 20) sets the number of search trials and `--epochs`
-(default 100) the longest final training.
+(default 100) the longest final training. Given as 0, each takes its default
+and the command says so (`using defaults: 20 trials, 100 epochs`). Without
+`--output` the generator is saved where the menu saves one, in
+`sed_generator_<library folder>` under the models folder
+(`~/.sed_tools/data/stellar_models/models/`, or `--models-dir`). The command
+prints the folder it saved to.
 
 A trained generator can also fill Teff gaps in a flux cube, with `sed-tools
 densify --ml-model ~/.sed_tools/data/stellar_models/models/sed_generator_Kurucz2003all`

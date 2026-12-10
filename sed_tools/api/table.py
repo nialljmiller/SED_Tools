@@ -89,6 +89,12 @@ def photometry_table(
     if missing:
         raise ValueError(f"The table of stars has no {' or '.join(missing)} column: it needs {', '.join(_STAR)} "
                          f"(its columns: {', '.join(map(str, table.columns)) or 'none'})")
+    given = {_normalise_key(str(column)) for column in extra}
+    if len(given) < len(axes):  # a table has columns, not keywords: say what the table (or --grid) needs
+        absent = ", ".join(name for name in model.extra_axes if _normalise_key(name) not in given)
+        raise ValueError(f"The table of stars has no {absent} column, and {model.name} is split by "
+                         f"{model._extra_axes_text()}: add a column of that name with each star's value, or give "
+                         f"one variant as the grid ({grid}/<variant folder>)")
     repeated = [name for name in names if name in table.columns]
     if repeated:
         raise ValueError(f"The table of stars already has a column named {', '.join(repeated)}, which is the name "

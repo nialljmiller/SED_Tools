@@ -43,7 +43,11 @@ NJM set. Without any of them it raises ValueError. `Filters.fetch_vega()`
 downloads NJM's Vega spectrum, the one MESA uses, and returns its path. The
 cube tool (`python -m sed_tools.cube.tool`) takes such a spectrum as
 `--vega-sed`, and without it searches for one only for a curve that states no
-zero point.
+zero point. A file in that format (first line `WAVELENGTH,FLUX`) is read in Å
+as the format defines. A spectrum file of another format that states no
+wavelength unit has it inferred from its values, with a warning. A line
+`# WavelengthUnit: Angstrom` (or nm, um, mm, m) at the top of the file states
+it.
 
 The magnitudes are those of the surface flux, as the grids store it. For a
 star of radius R at distance d, add `-5 * log10(R / d)` (R and d in the same

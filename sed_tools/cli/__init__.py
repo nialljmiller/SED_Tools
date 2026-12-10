@@ -11,7 +11,6 @@ import json
 import logging
 import os
 import sys
-import traceback
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -25,13 +24,12 @@ from ..component_sources import AUTOMATIC_BUILDERS, BUILDERS, get_builder
 from ..config import config_info, set_data_dir, show_config
 from ..cube.model import FILTER_DIR_DEFAULT, STELLAR_DIR_DEFAULT
 from ..filters.manifest import ComponentError
-from ..filters.njm_catalogue import CatalogueError
 from ..grids.units import FLUX_UNITS
 from ..grids.pipeline import local_grids
 from ..mesa_inlist import _line, _print_mesa_inlist, mesa_inlist_lines
 from ..photometry import photometric_system
 from ..terminal_plots import terminal_color_enabled
-from ..ui_utils import _ansi, missing_package_error, ordered_range, refused_without
+from ..ui_utils import _ansi, ordered_range, refused_without, report_error, run_command
 from .filters import (
     _UNSTATED, _availability_errors, _catalogue_entry, _print_filter_set, run_filter_combine_flow,
     run_filter_compose_flow, run_filter_info_flow, run_filters_flow,
@@ -43,10 +41,6 @@ from .grids import (
 )
 
 logger = logging.getLogger(__name__)
-
-#: The errors a workflow raises for a request it cannot meet. main() and the
-#: menu print their message; anything else is a bug and keeps its traceback.
-EXPECTED_ERRORS = (RuntimeError, ValueError, OSError, ComponentError, CatalogueError, RequestException, EOFError)
 
 
 def run_config_flow() -> None:
@@ -141,6 +135,17 @@ def _airmass_arg(text):
     return _UNSTATED if text.strip().lower() == _UNSTATED else float(text)
 
 
+def _value(read, expected: str):
+    """An argparse ``type``: ``read(text)``, and for a value it refuses (ValueError) the usage error "'<text>' is
+    not <expected>". Left to argparse, the error names the function: "invalid _airmass_arg value"."""
+    def value(text):
+        try:
+            return read(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"{text!r} is not {expected}") from None
+    return value
+
+
 def _add_filter_product_options(parser, *, components=None):
     """Keep filter fetch and composition options identical."""
     _add_base_option(parser, FILTER_DIR_DEFAULT, "Base filter directory")
@@ -150,7 +155,7 @@ def _add_filter_product_options(parser, *, components=None):
     parser.add_argument("--detector-type", choices=["energy", "photon"],
                         help="Label the product with this type without converting its curves, in a separate "
                              "+detector_<type> folder; to convert, use filters-detector --convert on the product")
-    parser.add_argument("--airmass", type=_airmass_arg,
+    parser.add_argument("--airmass", type=_value(_airmass_arg, "a number or 'unstated'"),
                         help="Add the instrument's own-site atmosphere at this airmass ('unstated' for a "
                              "team atmosphere whose source gives none)")
     parser.add_argument("--pwv", type=float, help="Atmospheric precipitable water vapour (mm)")
@@ -356,7 +361,8 @@ def _add_photometry_parser(sub) -> None:
     php.add_argument("--grid", required=True, help="Local spectral grid: its name (or <grid>/<variant>) or folder")
     php.add_argument("--filters", nargs="+", required=True,
                      help="Filter sets (e.g. GAIA, Generic/Johnson), band names or curve files")
-    php.add_argument("--system", nargs="+", default=["AB"], type=photometric_system, choices=("AB", "ST", "Vega"),
+    php.add_argument("--system", nargs="+", default=["AB"], choices=("AB", "ST", "Vega"),
+                     type=_value(photometric_system, "a photometric system: choose from AB, ST, Vega"),
                      help="Photometric system(s), case ignored; a column per band and system, <band>_<system> "
                           "(default: AB)")
     php.add_argument("--vega-sed", default=None,
@@ -514,6 +520,9 @@ def _cmd_filters_build_components(args, parser):
                   if key not in kwargs and key in parameters and parameters[key].default is inspect.Parameter.empty]
         if needed:  # the source says what it needs, as --instrument's help promises
             parser.error(f"{args.source} needs {' and '.join(needed)}")
+        _or_defaults({key: value for key, _, value in options if key in parameters},
+                     {key: f"no {option}" if parameters[key].default is None else f"{option} {parameters[key].default}"
+                      for key, option, _ in options if key in parameters})
         print(f"[filters] Built {builder(args.base, **kwargs)}")
         return 0
     if kwargs:
@@ -532,6 +541,16 @@ def _build_all_component_sources(base: str) -> int:
         except (ValueError, RequestException, OSError, RuntimeError) as exc:
             failed.append(f"{name}: {exc}")
     return _failure_status("filters", failed)
+
+
+def _or_defaults(given: Dict[str, object], defaults: Dict[str, str]) -> Dict[str, object]:
+    """The options of ``given`` (keyword: value) that pass on a value: not those left out (None), and not those
+    given as 0 or empty, which take their default. A given value is never replaced without a word: one line on
+    stderr names each default taken, ``using defaults: 20 trials, 100 epochs`` (Niall, 10 Dec 2026)."""
+    replaced = [defaults[key] for key, value in given.items() if value is not None and not value]
+    if replaced:
+        print("using defaults: " + ", ".join(replaced), file=sys.stderr)
+    return {key: value for key, value in given.items() if value}
 
 
 def _failure_status(tag: str, failed: List[str]) -> int:
@@ -599,9 +618,17 @@ def _cmd_ml_generator(args, parser):
         return _ml_menu("ml_generator", run_ml_generator_flow, args)
     if refused_without("torch", "sklearn", "optuna"):
         return 1
+    from ..ml.generator import default_model_path
     from ..ml.tuning import AutoTrainer
-    limits = {key: value for key, value in (("n_trials", args.trials), ("epochs", args.epochs)) if value}
-    AutoTrainer().train_best(library_path=args.library, output_path=args.output, **limits)
+    default = inspect.signature(AutoTrainer.train_best).parameters
+    limits = _or_defaults({"n_trials": args.trials, "epochs": args.epochs},
+                          {"n_trials": f"{default['n_trials'].default} trials",
+                           "epochs": f"{default['epochs'].default} epochs"})
+    output = args.output
+    if output is None:  # as the menu's "Train new generator" names it, in the folder the menus keep models in
+        output = default_model_path(_models_dir(args.base, args.models_dir), args.library)
+    AutoTrainer().train_best(library_path=args.library, output_path=output, **limits)
+    print(f"Generator saved to: {Path(output).resolve()}")
     return 0
 
 
@@ -758,18 +785,10 @@ def _run_menu() -> int:
 
 
 def _run_menu_flow(flow) -> bool:
-    """Run one menu workflow; say why if it fails, and return whether it succeeded."""
+    """Run one menu workflow; say why if it fails (report_error: one line, whatever the error), and return whether
+    it succeeded. Only the workflow ends: the menu goes on."""
     try:
         status = flow()
-    except EXPECTED_ERRORS as exc:
-        _print_error(exc)
-        return False
-    except ImportError as exc:  # an optional package a step needs (scipy, torch, ...): say what to install
-        missing = missing_package_error(exc)
-        if missing is None:
-            raise
-        print(missing, file=sys.stderr)
-        return False
     except KeyboardInterrupt:
         print("\nInterrupted; back to the menu.")
         return True
@@ -778,14 +797,10 @@ def _run_menu_flow(flow) -> bool:
             return True
         print(exc.code if isinstance(exc.code, str) else f"Stopped with status {exc.code}.", file=sys.stderr)
         return False
+    except Exception as exc:
+        report_error(exc)
+        return False
     return status in (None, 0)
-
-
-def _print_error(exc: BaseException) -> None:
-    """``sed-tools: error: <message>`` on stderr; with SED_TOOLS_DEBUG=1 the traceback first."""
-    if os.environ.get("SED_TOOLS_DEBUG") == "1":
-        traceback.print_exception(type(exc), exc, exc.__traceback__)
-    print(f"sed-tools: error: {str(exc) or type(exc).__name__}", file=sys.stderr)
 
 
 # ------------ Main CLI ------------
@@ -819,23 +834,15 @@ def _unattended(args):
 def main():
     parser = _build_parser()
     args = parser.parse_args()
-    try:
-        if args.cmd is None:
-            return _run_menu()
-        with _unattended(args):
-            return _COMMANDS[args.cmd](args, args.command_parser)
-    except NoAnswer as exc:
-        print(f"sed-tools {args.cmd}: error: {exc}", file=sys.stderr)
-        return 2
-    except EXPECTED_ERRORS as exc:
-        _print_error(exc)
-        return 1
-    except ImportError as exc:  # an optional package a step needs (scipy, torch, ...): say what to install
-        missing = missing_package_error(exc)
-        if missing is None:
-            raise
-        print(missing, file=sys.stderr)
-        return 1
-    except KeyboardInterrupt:
-        print("\nsed-tools: interrupted", file=sys.stderr)
-        return 130
+
+    def command():
+        try:
+            if args.cmd is None:
+                return _run_menu()
+            with _unattended(args):
+                return _COMMANDS[args.cmd](args, args.command_parser)
+        except NoAnswer as exc:
+            print(f"sed-tools {args.cmd}: error: {exc}", file=sys.stderr)
+            return 2
+
+    return run_command(command)

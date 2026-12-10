@@ -1212,6 +1212,55 @@ def review_convert(t):
     assert read_filter_header(inst / "r.dat")["DetectorTypeConversion"] == "lambda"
 
 
+#: After an edit of the detector type by each of its four routes, "Filter set information" (filters-info) and
+#: every record beside the curves say what the curves say. It showed "Detector : photon-counting" after a
+#: conversion to energy-counting: the line was the detector's type, which a conversion leaves as it was.
+DETECTOR_EDITS = {
+    "the_menu": lambda t, inst, root, convert: (answer(t.mp, "3" if convert else "2"),
+                                                 review_detector_types(inst, root)),
+    "filters-detector": lambda t, inst, root, convert: run_cli(
+        t.mp, "filters-detector", str(inst), "--convert" if convert else "--correct", "energy"),
+    "the_api": lambda t, inst, root, convert: (Filters.convert_detector_type if convert
+                                               else Filters.correct_detector_type)(inst, "energy"),
+}
+
+
+@row
+def after_any_edit_of_the_detector_type_the_set_information_agrees_with_the_curves(t):
+    root = spectra_cached(t)
+    for convert in (True, False):
+        for route, edit in DETECTOR_EDITS.items():
+            inst = sdss(root)
+            edit(t, inst, root, convert)
+            what = f"{'converted' if convert else 'relabelled'} by {route}"
+            labels = {band: read_filter_header(inst / f"{band}.dat")["DetectorType"] for band in "gr"}
+            assert labels == dict.fromkeys("gr", ENERGY), what
+            info = Filters.available("SLOAN", "SDSS", filter_root=root, include_remote=False)
+            assert info["curve_detector_types"] == labels, f"{what}: the report gives the curves' own label"
+            for name in ("info.json", "properties.json"):
+                bands = json.loads((inst / name).read_text())["bands"]
+                assert {b: (bands[b].get("curve") or bands[b])["DetectorType"] for b in "gr"} == labels, \
+                    f"{what}: {name} agrees with the curves"
+            line = next(line for line in _filters_info_text(t, root).splitlines() if line.startswith("  Detector  "))
+            assert line.split(": ", 1)[1] == (
+                "energy-counting (the curves were converted from photon-counting)" if convert
+                else "energy-counting"), f"{what}: the information block says what the curves are"
+            shutil.rmtree(inst)
+    # Some bands converted: each is named. An unedited set reads as before.
+    inst = sdss(root)
+    assert "  Detector                 : photon-counting\n" in _filters_info_text(t, root)
+    Filters.convert_detector_type(inst, "energy", bands=["r"])
+    assert "  : photon-counting; r converted to energy-counting\n" in _filters_info_text(t, root).replace(
+        "Detector                 ", "")
+
+
+def _filters_info_text(t, root):
+    t.capsys.readouterr()
+    t.mp.setenv("COLUMNS", "120")
+    assert run_cli(t.mp, "filters-info", "SLOAN/SDSS", "--base", str(root), "--offline") == 0
+    return t.capsys.readouterr().out
+
+
 @row
 def review_of_a_mixed_set_asks_for_the_type(t):
     inst = sdss(root := spectra_cached(t), energy_band=True)
@@ -2016,6 +2065,29 @@ def _coverage_error(t, site_kw, match):
     team_atmosphere(t.tmp / "atm", "short_team", [(1.2, None, ([4500.0, 7000.0], [0.8, 0.8]))], **site_kw)
     with pytest.raises(ComponentCoverageError, match=match):
         compose_band(inst, "g", [FILTER], atmosphere={"airmass": 1.2}, atmosphere_root=t.tmp / "atm")
+
+
+@row
+def the_atmosphere_named_as_a_component_without_conditions_is_refused_in_words(t):
+    # The recipe "atmosphere" alone ended as "[Errno 17] File exists: '.../.compose-xxxxxxxx'" (the product had no
+    # name, so its staging folder was the temporary folder itself), and filter,atmosphere as "AttributeError:
+    # 'NoneType' object has no attribute 'site'". One cause: the role without an atmosphere chosen.
+    inst = site_camera(t.tmp / "filters", default_site="short_team")
+    team_atmosphere(t.tmp / "atm", "short_team", [(1.2, None, ([3000.0, 9000.0], [0.8, 0.8]))])
+    said = ("Test/Camera: the components name the atmosphere, but no atmosphere was chosen. Give its airmass, with "
+            "the PWV and the site where the instrument's atmospheres have them")
+    for components in ("atmosphere", "filter,atmosphere", ["published", "atmosphere"]):
+        with pytest.raises(ComponentError) as refused:
+            build_product(inst, components, atmosphere_root=t.tmp / "atm")
+        assert str(refused.value) == said, components
+        with pytest.raises(ComponentError) as refused:
+            compose_band(inst, "g", components, atmosphere_root=t.tmp / "atm")
+        assert str(refused.value) == said, components
+    assert not (inst / "products").exists() or not any((inst / "products").iterdir()), "nothing is left behind"
+    assert not list(inst.glob(".compose-*"))
+    # With its conditions the atmosphere alone is built, as before.
+    out = build_product(inst, "atmosphere", atmosphere={"airmass": 1.2}, atmosphere_root=t.tmp / "atm")
+    assert out.name == "+atm_short_team_am1.2" and read_filter_header(out / "g.dat")["Components"] == "atmosphere"
 
 
 @row
@@ -4532,6 +4604,43 @@ def spectrum_accepts_explicit_unit(t):
     assert load_two_column_file(str(path)) == ([500.0, 600.0], [1.0, 2.0],
                                                {"source": "lab", "comments": ["measured by hand"], "note": ""})
     assert infer_unit_from_values(np.array([])) == "angstrom"
+
+
+@row
+def the_vega_file_sed_tools_writes_is_read_without_a_warning(t):
+    # `photometry --vega-sed <the vega_flam.csv sed-tools vega wrote>` warned that the file "declares no wavelength
+    # unit" and named an internal function. The format (MESA's, known by its column row) states Å.
+    from sed_tools.photometry import is_flam_csv
+
+    with t.caplog.at_level(logging.WARNING):
+        vega = load_spectrum(str(REFERENCE / "vega_flam.csv"))
+        sun = load_spectrum(str(REFERENCE / "sun_flam.csv"))
+    assert t.caplog.text == "", "the format sed-tools writes and MESA ships is read without a warning"
+    assert vega.metadata["wavelength_unit_source"] == sun.metadata["wavelength_unit_source"] == "header"
+    assert vega.wavelength[0] == pytest.approx(900.3887265718822), "in Å, as the file gives them"
+    short = t.tmp / "any_name.txt"  # known by its columns, in any case, whatever its values and name
+    short.write_text("Wavelength, Flux\n500,1.0\n600,2.0\n")
+    with t.caplog.at_level(logging.WARNING):
+        np.testing.assert_allclose(load_spectrum(str(short)).wavelength, [500.0, 600.0])
+        np.testing.assert_allclose(load_spectrum(str(short), wavelength_unit="nm").wavelength, [5000.0, 6000.0])
+    assert t.caplog.text == "" and is_flam_csv(short) and not is_flam_csv(t.tmp / "missing.csv")
+    # A file of another format that states no unit is still warned about, without internal names, and what the
+    # warning says to do ends it.
+    other = t.tmp / "other.txt"
+    other.write_text("lambda flux\n500 1.0\n600 2.0\n")
+    (t.tmp / "binary.csv").write_bytes(b"\xff\xfe\x00")
+    assert not is_flam_csv(other) and not is_flam_csv(t.tmp / "binary.csv")
+    with t.caplog.at_level(logging.WARNING):
+        assert load_spectrum(str(other)).metadata["wavelength_unit_source"] == "inferred"
+    warning = t.caplog.text
+    assert f"{other} declares no wavelength unit; assuming nanometer from its values." in warning
+    assert "'# WavelengthUnit: Angstrom'" in warning and "wavelength_unit=" in warning
+    assert "write_filter_header" not in warning and "sed_tools." not in warning.split("declares")[1]
+    t.caplog.clear()
+    other.write_text("# WavelengthUnit: Angstrom\nlambda flux\n500 1.0\n600 2.0\n")
+    with t.caplog.at_level(logging.WARNING):
+        np.testing.assert_allclose(load_spectrum(str(other)).wavelength, [500.0, 600.0])
+    assert t.caplog.text == ""
 
 
 @row

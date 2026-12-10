@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import List, Union
 
 from .cube.variants import _variant_paths
+from .photometry import is_flam_csv
 
 
 def _line(name: str, path) -> str:
@@ -30,13 +31,17 @@ def mesa_inlist_lines(path: Union[str, os.PathLike]) -> List[str]:
       variant: MESA reads one variant, and cannot read the grid's own folder.
     - Any other grid (``lookup_table.csv``) gives ``stellar_atm = '<folder>'``.
     - A filter set (the MESA index file named after its folder) gives ``instrument = '<folder>'``.
+    - A Vega spectrum, a file in the format of MESA's vega_flam.csv (known by its columns, not its name:
+      :func:`sed_tools.photometry.is_flam_csv`), gives ``vega_sed = '<file>'``.
 
     Paths are absolute, as given (symlinks are not resolved), with no trailing slash; an apostrophe is doubled, as
-    MESA's namelist reads it. ValueError for a folder that is none of these, or that does not exist.
+    MESA's namelist reads it. ValueError for a path that is none of these, or that does not exist.
     """
     folder = Path(os.path.abspath(os.path.expanduser(path)))
     if not folder.exists():
         raise ValueError(f"{folder} does not exist, so MESA cannot read it")
+    if folder.is_file() and is_flam_csv(folder):
+        return [_line("vega_sed", folder)]
     if (folder / "variants_index.csv").is_file():
         return [_line("stellar_atm", folder / variant)
                 for variant in _variant_paths(folder / "variants_index.csv")]
@@ -45,7 +50,8 @@ def mesa_inlist_lines(path: Union[str, os.PathLike]) -> List[str]:
     if (folder / folder.name).is_file():
         return [_line("instrument", folder)]
     raise ValueError(f"{folder} is neither a spectral grid (it has no lookup_table.csv) nor a filter set (it has "
-                     f"no index file {folder.name}), so MESA cannot read it")
+                     f"no index file {folder.name}) nor a Vega spectrum (a file whose first line is "
+                     "WAVELENGTH,FLUX), so MESA cannot read it")
 
 
 def _print_mesa_inlist(path: Union[str, os.PathLike], every: bool = False) -> None:

@@ -57,7 +57,7 @@ def print_filter_availability(info: dict) -> None:
         print(f"  {'Source unavailable':<25}: {error}")
     _print_field("Atmosphere", _atmosphere_summary(info))
     if info["detector_type"]:
-        _print_field("Detector", f"{info['detector_type']}-counting")
+        _print_field("Detector", _detector_summary(info))
     elif info["bands"] and info.get("availability_source") in ("original", "unknown"):
         # bands from the catalogue bundled with SED_Tools: no curve has been seen yet
         _print_field("Detector", "not known until the curves are installed")
@@ -65,6 +65,20 @@ def print_filter_availability(info: dict) -> None:
     assumed = [band for band, source in info["detector_type_sources"].items() if source in ("assumed", "unknown")]
     if assumed:
         _print_field("Detector unverified for", ", ".join(assumed))
+
+
+def _detector_summary(info: dict) -> str:
+    """The set's detector type, and what its installed curves are labelled now where a conversion changed that:
+    MESA and the photometry read the curves' label, so the report never shows only the type before the edit."""
+    detector = info["detector_type"]
+    converted: Dict[str, List[str]] = {}
+    for band, label in (info.get("curve_detector_types") or {}).items():
+        if label and label != info["detector_types"].get(band, label):
+            converted.setdefault(label, []).append(band)
+    if len(converted) == 1 and sum(map(len, converted.values())) == len(info["bands"]):
+        return f"{next(iter(converted))}-counting (the curves were converted from {detector}-counting)"
+    return f"{detector}-counting" + "".join(f"; {', '.join(bands)} converted to {label}-counting"
+                                            for label, bands in sorted(converted.items()))
 
 
 def _missing_bands(info: dict) -> List[str]:

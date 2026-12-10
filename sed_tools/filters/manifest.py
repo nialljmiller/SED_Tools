@@ -617,6 +617,11 @@ class InstrumentManifest:
         if instrument_dir is not None:
             info = self.local(instrument_dir).describe()
             info["missing_files"] = self.missing_files(instrument_dir)
+            # What each installed curve is labelled now. A conversion changes it and not the detector's type
+            # above (detector_types), which later products are built from.
+            info["curve_detector_types"] = {
+                band: normalize_detector_type(read_filter_header(Path(instrument_dir) / f"{band}.dat")
+                                              .get("DetectorType")) for band in info["bands"]}
             # The set's bands, as FilterLibrary.published_complete counts them: never an archived copy.
             info["expected_bands"] = [band for band in self.bands if band not in self.archived_bands]
             return info

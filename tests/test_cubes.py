@@ -2383,9 +2383,20 @@ def photometry_table_takes_a_split_grids_extra_axes_from_their_columns(t):
     sed = API.local("KuruczAlpha", model_root=t.tmp / "stellar")
     assert list(table["V_AB"]) == [sed(5500.0, 4.5, 0.0, alpha=0.4).photometry(v)["V"].magnitude,
                                    sed(5750.0, 4.0, 0.0, alpha=0.0).photometry(v)["V"].magnitude]
-    with pytest.raises(ValueError, match="KuruczAlpha needs a value for each of its extra axes"):
-        photometry_table({k: stars[k] for k in ("teff", "logg", "metallicity")}, "KuruczAlpha", v,
-                         model_root=t.tmp / "stellar")
+    # Without the column the table is told what it needs, in the table's own terms: it said "needs a value for
+    # each of its extra axes, by keyword: alpha", and the photometry command has no keywords.
+    said = ("The table of stars has no alpha column, and KuruczAlpha is split by alpha (0 to 0.4): add a column of "
+            "that name with each star's value, or give one variant as the grid (KuruczAlpha/<variant folder>)")
+    import pandas as pd
+
+    three = pd.DataFrame({k: stars[k] for k in ("teff", "logg", "metallicity")})
+    with pytest.raises(ValueError) as refused:
+        photometry_table(three, "KuruczAlpha", v, model_root=t.tmp / "stellar")
+    assert str(refused.value) == said
+    three.to_csv(t.tmp / "stars.csv", index=False)
+    assert run_cli(t.mp, "photometry", str(t.tmp / "stars.csv"), "--grid", "KuruczAlpha", "--filters", str(v),
+                   "--base", str(t.tmp / "stellar")) == 1
+    assert t.capsys.readouterr().err.endswith(f"sed-tools: error: {said}\n")
 
 
 @row
@@ -2548,7 +2559,8 @@ def the_flux_cube_tool_asks_again_and_numbers_the_magnitude_systems(t):
     t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
     prompts = answer(t.mp, "ten pc", "", "10 pc")  # no number: it raised ValueError, or IndexError for Enter
     assert tool.prompt_distance_m() == 10 * PC_TO_M and len(prompts) == 3
-    assert t.capsys.readouterr().out.count("  Enter a number, with a unit after it if it is not in pc.\n") == 2
+    assert t.capsys.readouterr().out.count(DISTANCE_UNITS_LINE) == 2
+    assert prompts[0] == "Enter distance (units: pc, kpc, Mpc, ly, AU, km, m, cm; default pc): "
     prompts = answer(t.mp, "hot", "", "5777")
     assert tool.prompt_for_parameter("effective temperature", "K", np.array([5000.0, 6000.0]), None) == 5777.0
     assert len(prompts) == 3 and t.capsys.readouterr().out.count("  Enter a number.\n") == 2
@@ -2606,6 +2618,39 @@ def vega_spectra_near_the_cube_are_found_and_offered_by_number(t):
 #: name: (what is typed, the radius in metres). A bare number is in R☉, as the prompt says (it was taken as metres).
 RADII = {"radius_prompt_takes_a_bare_number_in_solar_radii_1_5": ("1.5", 1.5 * RSUN_TO_M),
          "radius_prompt_takes_a_bare_number_in_solar_radii_7e8_m": ("7e8 m", 7e8)}
+
+DISTANCE_UNITS_LINE = "  Enter a number, then pc, kpc, Mpc, ly, AU, km, m or cm (no unit: pc).\n"
+RADIUS_UNITS_LINE = "  Enter a number, then Rsun, Rjup, Rearth, km, m or cm (no unit: Rsun).\n"
+
+#: (the question, what is typed, the length in metres): every unit the two questions list, in its usual spelling
+#: and in another case. Any other unit was read as metres ("10 kpc" was 10 m).
+LENGTHS = (
+    ("distance", "10", 10 * PC_TO_M), ("distance", "10 pc", 10 * PC_TO_M), ("distance", "10 kpc", 1e4 * PC_TO_M),
+    ("distance", "2 Mpc", 2e6 * PC_TO_M), ("distance", "2 mpc", 2e6 * PC_TO_M),
+    ("distance", "4.2 ly", 4.2 * 9.4607304725808e15), ("distance", "1 AU", 1.495978707e11),
+    ("distance", "1 au", 1.495978707e11), ("distance", "3 km", 3e3), ("distance", "3.1e17 m", 3.1e17),
+    ("distance", "5 cm", 0.05), ("distance", "10 KPC", 1e4 * PC_TO_M),
+    ("radius", "2", 2 * RSUN_TO_M), ("radius", "2 Rsun", 2 * RSUN_TO_M), ("radius", "2 rsun", 2 * RSUN_TO_M),
+    ("radius", "1 R☉", RSUN_TO_M), ("radius", "1 R_sun", RSUN_TO_M), ("radius", "1 Rjup", 7.1492e7),
+    ("radius", "1 Rearth", 6.3781e6), ("radius", "7e5 km", 7e8), ("radius", "7e8 m", 7e8), ("radius", "7e10 cm", 7e8),
+)
+
+
+@row
+def the_flux_cube_tool_reads_each_listed_unit_and_asks_again_for_any_other(t):
+    ask = {"distance": tool.prompt_distance_m, "radius": tool.prompt_radius_m}
+    for question, typed, metres in LENGTHS:
+        answer(t.mp, typed)
+        assert ask[question]() == pytest.approx(metres, rel=1e-12), f"{question} {typed!r} is {metres:g} m"
+    t.capsys.readouterr()
+    prompts = answer(t.mp, "10 parsecs", "10 Rsun", "1 furlong", "10 kpc")
+    assert tool.prompt_distance_m() == 1e4 * PC_TO_M and len(set(prompts)) == 1 and len(prompts) == 4, \
+        "a unit the distance question does not list asks again: it is not read as metres"
+    assert t.capsys.readouterr().out.count(DISTANCE_UNITS_LINE) == 3
+    prompts = answer(t.mp, "1 pc", "1 Rsol", "1 Rjup")
+    assert tool.prompt_radius_m() == 7.1492e7 and len(prompts) == 3, "a unit the radius question lacks asks again"
+    assert prompts[0] == "Enter stellar radius (units: Rsun, Rjup, Rearth, km, m, cm; default Rsun): "
+    assert t.capsys.readouterr().out.count(RADIUS_UNITS_LINE) == 2
 
 
 def _radius(t, typed, metres):
@@ -2667,6 +2712,30 @@ def flux_cube_tool_asks_for_the_parameters_not_given_and_takes_the_cube_the_envi
     assert "Interpolated SED at Teff=5500.0, logg=4.25, [M/H]=0.0" in out
     assert "Bolometric magnitude: undefined (non-positive flux or reference flux)" in out
     assert "No filter files found; skipping filter photometry." in out and (t.tmp / "sed.png").is_file()
+
+
+@row
+def the_flux_cube_tool_ends_an_error_of_any_type_with_one_line_and_status_1(t):
+    # Each of these ended the tool with a traceback: an option naming nothing, a temperature outside the grid, a
+    # distance of 0, and the end of the input at a question.
+    grid = _tool_grid(t)
+    star = ["--model-dir", str(grid), "--teff", "5000", "--logg", "4.0", "--metallicity", "0"]
+    plot = ["--plot", str(t.tmp / "sed.png")]
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: False))
+    assert tool.main(["--flux-cube", str(t.tmp / "nowhere")]) == 1
+    assert tool.main(star + ["--filters", str(t.tmp / "nowhere.dat")] + plot) == 1
+    assert tool.main(["--model-dir", str(grid), "--teff", "9000", "--logg", "4.0", "--metallicity", "0"]) == 1
+    t.mp.setattr("sys.stdin", io.StringIO(""))
+    assert tool.main(["--model-dir", str(grid)]) == 1, "the temperature is asked for, and the input is at its end"
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    answer(t.mp, "y", "0", "1")
+    assert tool.main(star + plot) == 1, "distance 0"
+    lines = t.capsys.readouterr().err.splitlines()
+    assert len(lines) == 5 and all(line.startswith("sed-tools: error: ") and len(line) > 18 for line in lines), lines
+    assert "nowhere.dat" in lines[1] and "9000" in lines[2], "the message is the error's own"
+    assert lines[3] == "sed-tools: error: no more input" and lines[4].endswith("division by zero")
+    t.mp.setattr(tool, "_run", lambda args: (_ for _ in ()).throw(KeyboardInterrupt))  # Ctrl-C
+    assert tool.main(star) == 130 and t.capsys.readouterr().err == "\nsed-tools: interrupted\n"
 
 
 @row

@@ -336,7 +336,12 @@ MESA divides an energy-counting curve by λ and restores its peak, so the
 converted curve gives the same MESA photometry. The header records
 `DetectorTypeConversion` (`lambda` or `1/lambda`, and none after converting
 back). The detector itself and the manifest are unchanged, and composition
-starts from the unconverted numbers.
+starts from the unconverted numbers. "Filter set information" and
+`filters-info` then show what the installed curves are, with the detector's
+type beside it: `Detector : photon-counting (the curves were converted from
+energy-counting)`, or `energy-counting; r converted to photon-counting` when
+only some bands were converted. In Python, `Filters.available()` gives the
+curves' own labels as `curve_detector_types`.
 
 Both update the `info.json` and `properties.json` beside the curves for the
 edited bands. A conversion changes only their detector fields. A correction

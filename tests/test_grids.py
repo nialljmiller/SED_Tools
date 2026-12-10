@@ -1340,7 +1340,12 @@ def lookup_table_leaves_out_parameters_no_spectrum_states(t):
     regenerate_lookup_table(str(grid))
     assert (grid / "lookup_table.csv").read_text().splitlines() == [
         "#file_name, teff", "bb_3000.txt,3000.0", "bb_4000.txt,4000.0"]
-    assert "no logg column" in t.capsys.readouterr().out
+    out = t.capsys.readouterr().out
+    assert "no logg column" in out
+    # What to do is said in terms of the spectra's headers: it said "add that name to header_parser.ALIASES".
+    assert (f"No spectrum in {grid} states logg, so lookup_table.csv has no logg column (if the headers give it "
+            "under a name SED_Tools does not read, name it logg there, as in '# logg = <value>', and rerun).") in out
+    assert "header_parser" not in out and "ALIASES" not in out
 
 
 @row
@@ -1883,8 +1888,9 @@ def _msg_grid(t):
 def msg_metadata_raises_for_unknown_grid_and_failed_download_then_downloads_the_grid(t):
     grabber, session = _grabber(t, "msg", {MSG_INDEX: f'<a href="{MSG_FILE}">sg-Test</a>',
                                            MSG_FILE: requests.ConnectionError("dropped")})
-    with pytest.raises(RuntimeError, match="unknown to this grabber"):
+    with pytest.raises(RuntimeError) as unknown:  # it said "unknown to this grabber; call discover_models() first"
         grabber.get_model_metadata("sg-Test")
+    assert str(unknown.value) == "MSG's list of grids, as read, has no grid named sg-Test; check the name"
     assert grabber.discover_models() == ["sg-Test"]
     with pytest.raises(RuntimeError, match="could not download .*sg-Test.h5: dropped"):
         grabber.get_model_metadata("sg-Test")

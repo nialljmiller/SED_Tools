@@ -151,7 +151,8 @@ def _drop_unstated_parameter(rows, param, output_dir):
             f"{len(unstated)} of {len(rows)} spectra in {output_dir} do not state {param} "
             f"in their headers: {', '.join(unstated)}. Fix or remove them, then rerun.")
     print(f"No spectrum in {output_dir} states {param}, so lookup_table.csv has no {param} column "
-          f"(if the headers give it under another name, add that name to header_parser.ALIASES).")
+          f"(if the headers give it under a name SED_Tools does not read, name it {param} there, as in "
+          f"'# {param} = <value>', and rerun).")
     for row in rows:
         del row[param]
 
