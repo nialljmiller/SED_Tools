@@ -85,7 +85,7 @@ A composition that would repeat a factor is refused, and the published curves re
 
 **An optional mirror.**
 A data mirror, NJM (<https://data.nialljmiller.com/sed_tools/>), serves products prepared in advance.
-On 8 December 2026 these comprised 12,883 filter curves from 228 facilities, every one with a detector type and its provenance, and eight spectral grids holding 24,625 spectra.
+On 8 December 2026 these comprised 12,430 current filter curves from 228 facilities, every one with a detector type and its provenance, and eight spectral grids holding 24,625 spectra.
 A single server is fast and consistent, at the expense of availability.
 The mirror is therefore optional: without it, the package works from the instrument teams' own files, SVO, MSG and MAST.
 
