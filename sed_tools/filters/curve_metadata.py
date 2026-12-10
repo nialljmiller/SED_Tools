@@ -41,8 +41,9 @@ weakest (:data:`DETECTOR_SOURCE_PRECEDENCE`):
     The file had no ``FilterID``; its curve was matched point-by-point against
     the SVO candidates with the same facility and band.
 ``assumed``
-    Unverified.  :func:`tag_filter_file` writes ``energy`` with this source
-    when a file has no ``DetectorType`` and nothing resolves; the
+    Unverified.  :func:`tag_filter_file` writes ``photon`` with this source
+    when a file has no ``DetectorType`` and nothing resolves (what such a
+    file is read as; up to 0.6.0 it wrote ``energy``); the
     original-source builders write the convention set for the instrument
     (``photon`` by default) with this source.
 
