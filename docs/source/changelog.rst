@@ -234,6 +234,11 @@ Added
   with both ``radius`` and ``distance`` the magnitudes are apparent.
   ``sed-tools photometry STARS.csv --grid G --filters F ... [--system AB ST
   Vega] [--json]`` runs it on a CSV file and prints CSV or JSON.
+  Interpolating a star takes about 4 ms on a 62 MB cube. A table with a
+  missing ``teff``, ``logg`` or ``metallicity`` column, a star with a blank
+  or non-numeric value (named by its place in the table) or a column named
+  as a magnitude column of the result is refused with one
+  ``sed-tools: error:`` line and exit status 1.
 - **ST magnitudes.** ``EvaluatedSED.photometry(system="ST")`` and
   ``photometry_table`` give ST magnitudes (f_λ against 3.631e-9
   erg/s/cm²/Å); the system is matched ignoring case. AB, ST and Vega
@@ -386,9 +391,11 @@ Changed behaviour
   ``--convert``, and ``ml_generator --trials`` and ``--epochs`` without
   ``--auto`` (``--trials 0`` or ``--epochs 0`` means the default). Further
   results of dropping those checks: ``SED().model()`` returns ``None`` until a
-  grid is loaded, where it raised ``RuntimeError``; input that ends (stdin
-  closed) at a prompt prints ``sed-tools: error: EOF when reading a line``
-  instead of its own message; and the builders' ``facility=`` argument, which
+  grid is loaded, where it raised ``RuntimeError``; the interactive menu
+  quits when its input ends, and with standard input closed it stops with
+  Python's own ``sed-tools: error: lost sys.stdin`` and exit status 1 (a
+  subcommand without a terminal stops before asking, with exit status 2);
+  and the builders' ``facility=`` argument, which
   only checked the caller's facility, is gone. Valid use behaves as before, and the checks
   of SED_Tools' own and upstream data stay. ``Filters.compose`` with an
   unknown band, or with bands for which the manifest declares none of the
@@ -1071,10 +1078,6 @@ Fixed
 - A spectrum passed as arrays with its wavelengths decreasing or in no order
   is read in order of wavelength; its band flux was 0 and its magnitude
   ``inf``, with no error.
-- ``photometry_table`` and ``sed-tools photometry`` are faster on large grids:
-  each star's spectrum copied the whole flux cube six times. On a 62 MB cube
-  the interpolation took 0.33 s a star and now takes 4 ms; the magnitudes are
-  the same bit for bit.
 - ``sed-tools densify --ml-model`` no longer writes zero flux where the cube's
   wavelengths reach beyond the generator's 100 to 100,000 Å. Those
   wavelengths of each added Teff plane now hold the blackbody of that Teff,
@@ -1082,12 +1085,6 @@ Fixed
   the added planes and under half of it beside them.
 - ``sed-tools densify`` on a cube with one Teff no longer stops with "zero-size
   array to reduction operation maximum".
-- ``photometry_table`` and ``sed-tools photometry`` say what is wrong with a
-  table: a missing ``teff``, ``logg`` or ``metallicity`` column is named (it
-  was a ``KeyError`` traceback), a star with a blank or non-numeric value is
-  named by its place in the table, and a column named as a magnitude column
-  of the result is refused (it came back twice). Each is one
-  ``sed-tools: error:`` line and exit status 1.
 - ``sed-tools combine --grids`` with a name that is not a local grid says so in
   one line; it ended in a ``KeyError`` traceback.
 - **A flux unit stated in a spectrum's header is converted exactly, or the
