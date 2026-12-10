@@ -1114,7 +1114,9 @@ Fixed
     state none. A stated wavelength unit is taken per spectrum in the same
     way, and the sample that gives the units of spectra stating none, and
     the best guess a stop message names, is no longer drawn at random: it is
-    evenly spaced through the sorted file names, the same on every run.
+    evenly spaced through the sorted file names, the same on every run. The
+    cleaning's progress line counts the units the converted spectra were
+    read as, file by file, and how many headers state none.
 - The ML completer works with scipy 1.14.0 and 1.14.1, the oldest scipy the
   ``[full]`` extra allows: it failed there with "simpson() takes 1 positional
   argument but 2 were given".

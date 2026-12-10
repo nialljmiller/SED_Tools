@@ -536,6 +536,27 @@ def a_folder_mixing_stated_wavelength_units_converts_each_file_from_its_own_unit
 
 
 @row
+def the_cleaning_reports_the_units_read_from_every_file_in_one_line(t):
+    """Run 4b: the progress line gave one sampled file's units as the folder's ("Spectral grid units (from 1
+    samples): λ=angstrom (100%), flux=flam (100%)" for a folder half in nm). It now counts what each converted
+    spectrum was read as, and how many headers state no unit."""
+    outs = []
+    for run in range(3):
+        grid = t.tmp / f"run{run}" / "Mixed"
+        for i in range(12):
+            unit, per_unit = (("Angstrom", 1.0), ("nm", 10.0))[i % 2]
+            _write(grid / f"s{i:02d}.txt", f"# wavelength_unit = {unit}\n# flux_unit = erg/s/cm2/A\n",
+                   LAMBDA_A / per_unit, FLAM, EXACT)
+        _write(grid / "s12.txt", "", LAMBDA_A, DECLARED["Jy"], EXACT)  # states neither unit
+        t.capsys.readouterr()
+        clean_model_dir(str(grid), rebuild_lookup=False, flux_unit="fnu_jy")
+        outs.append([line for line in t.capsys.readouterr().out.splitlines() if "nits" in line])
+    assert outs[0] == ["[clean] Units of the 13 spectra converted, read file by file: wavelength angstrom 7, nm 6 "
+                       "(1 headers state none); flux flam 12, fnu_jy 1 (1 headers state none)"]
+    assert outs[1] == outs[0] and outs[2] == outs[0]
+
+
+@row
 def the_best_guess_of_a_stop_message_is_the_same_on_every_run(t):
     """The guess came from a random sample (one file of twelve), so a folder whose files' values differ in size was
     told 'fnu_jy' on one run and 'flam' on the next. The sample is now fixed: evenly spaced through the sorted names."""
@@ -565,7 +586,10 @@ def a_folder_stating_a_flux_unit_in_some_headers_uses_flux_unit_for_the_others_o
         t.mp.setattr("sed_tools.grids.units._sample", lambda files, n: [str(grid / sampled)])
         with pytest.raises(ValueError, match="is not declared; best guess"):
             clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False)
+        t.capsys.readouterr()
         clean_model_dir(str(grid), sample_fraction=0.5, rebuild_lookup=False, flux_unit="fnu_jy")
+        assert ("wavelength angstrom 2 (0 headers state none); flux flam_si_nm 1, fnu_jy 1 (1 headers state none)"
+                in t.capsys.readouterr().out)
         for name in ("a.txt", "b.txt"):
             np.testing.assert_allclose(np.loadtxt(grid / name, comments="#")[:, 1], FLAM, rtol=1e-8, atol=0)
 

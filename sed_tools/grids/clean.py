@@ -13,7 +13,7 @@ import glob
 import logging
 import os
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -23,8 +23,9 @@ from .lookup import write_lookup_csv
 
 from .hdf5_wavelengths import is_index_grid, recover_wavelengths_from_hdf5
 from .spectrum_io import read_text_spectrum, write_atomically
-from .units import (FLUX_UNITS, WAVELENGTH_FACTORS, SpectrumMeta, UnitInfo, _load_header, _with_flux_unit, convert_to_standard_units,
-                    detect_catalog_units, detect_units_from_header, detect_units_single_file, own_flux_unit, validate_converted_spectrum)
+from .units import (FLUX_UNITS, WAVELENGTH_FACTORS, SpectrumMeta, UnitInfo, _flux_unit_name, _load_header,
+                    _with_flux_unit, convert_to_standard_units, detect_catalog_units, detect_units_from_header,
+                    detect_units_single_file, own_flux_unit, validate_converted_spectrum)
 
 logger = logging.getLogger(__name__)
 
@@ -126,8 +127,11 @@ def _clean_spectrum(
     catalog_units: Optional[UnitInfo],
     try_h5_recovery: bool,
     flux_unit: Optional[str] = None,
+    units_read: Optional[List[Tuple[str, bool, str, bool]]] = None,
 ) -> Tuple[str, str, Optional[float]]:
-    """clean_spectrum_file's work, plus the factor the flux was divided by (or None); flux_unit is for per-file units."""
+    """clean_spectrum_file's work, plus the factor the flux was divided by (or None); flux_unit is for per-file units.
+    A converted spectrum adds to ``units_read`` the units it was converted from: (wavelength unit, whether its
+    header states it, flux unit, whether its header states it)."""
     meta, header_text = _load_header(filepath)
     if meta.units_standardized:
         return 'skipped_already', 'already standardized', None
@@ -183,6 +187,10 @@ def _clean_spectrum(
         raise RuntimeError(f"Failed while rewriting {filepath}: {exc}. The file is unchanged; fix the cause, "
                            "then run the cleaning again.") from exc
     
+    if units_read is not None:
+        stated = detect_units_from_header(header_text)
+        units_read.append((unit_info.wavelength_unit, bool(stated['wavelength_unit']),
+                           _flux_unit_name(unit_info), stated['flux_unit'] is not None))
     detail = f"{wl_std[0]:.0f}-{wl_std[-1]:.0f}Å, {unit_info.wavelength_unit}→Å, conf={unit_info.confidence}"
     if renorm_ratio is not None:
         detail += f", flux divided by {renorm_ratio:.4g} (bolometric renormalisation)"
@@ -338,13 +346,22 @@ _UNCONVERTED = ('skipped_invalid', 'skipped_index', 'error')
 
 
 def _print_detected_units(catalog_units: Optional[UnitInfo], stats: Dict) -> None:
-    """The grid's units, or that the sample was already standardized; undetermined units are reported after cleaning."""
-    if catalog_units:
-        print(f"[clean] Spectral grid units (from {stats['sample_size']} samples): "
-              f"λ={catalog_units.wavelength_unit} ({stats['wavelength_agreement']}), "
-              f"flux={catalog_units.flux_type} ({stats['flux_agreement']})")
-    elif stats['status'] == 'already_standardized':
+    """That the sample was already standardized. The units read are reported after cleaning, from every file
+    converted (_units_read_line), and undetermined units after that."""
+    if catalog_units is None and stats['status'] == 'already_standardized':
         print(f"[clean] Spectral grid already standardized (all {stats['sample_size']} samples)")
+
+
+def _units_read_line(units_read: List[Tuple[str, bool, str, bool]]) -> str:
+    """One line saying what the converted spectra were converted from: how many per wavelength unit and per flux
+    unit, in name order, and how many headers state none (their unit is the folder's, or the one given)."""
+    def counts(values):
+        return ", ".join(f"{name} {n}" for name, n in sorted(Counter(values).items()))
+    no_wavelength = sum(not stated for _, stated, _, _ in units_read)
+    no_flux = sum(not stated for _, _, _, stated in units_read)
+    return (f"[clean] Units of the {len(units_read)} spectra converted, read file by file: "
+            f"wavelength {counts(unit for unit, _, _, _ in units_read)} ({no_wavelength} headers state none); "
+            f"flux {counts(unit for _, _, unit, _ in units_read)} ({no_flux} headers state none)")
 
 
 def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
@@ -357,13 +374,14 @@ def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
     """
     failures = []
     renormed = {}
+    units_read = []
     t_start = time.time()
     total = len(txt_files)
     for done, filepath in enumerate(txt_files, 1):
         filename = os.path.basename(filepath)
         try:
             status, detail, renorm_ratio = _clean_spectrum(filepath, catalog_units, try_h5_recovery,
-                                                           flux_unit)
+                                                           flux_unit, units_read)
         except (OSError, ValueError) as exc:
             # Raised before the file is rewritten (rewrite failures raise RuntimeError).
             status, detail, renorm_ratio = 'error', f'{type(exc).__name__}: {exc}', None
@@ -380,6 +398,8 @@ def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
             end="", flush=True,
         )
     print()
+    if units_read:
+        print(_units_read_line(units_read))
     if renormed:
         summary['renormed'] = renormed
     return failures
