@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sed-tools"
-version = "0.6.0"
+version = "0.7.0"
 description = "Stellar spectra, filter curves and synthetic photometry from one library: consistent units, detector conventions and provenance, ready for pipelines and MESA"
 readme = "README.md"
 license = "MIT"

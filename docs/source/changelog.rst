@@ -2,8 +2,8 @@
 Changelog
 =========
 
-Version 0.7.0 (unreleased)
---------------------------
+Version 0.7.0 (December 2026)
+-----------------------------
 
 For MESA users, 0.7.0:
 

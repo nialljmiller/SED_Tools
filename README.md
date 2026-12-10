@@ -136,7 +136,7 @@ every version and resolves to the latest. The DOI of the current version is
 below, and the metadata are in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff).
 
-Version 0.6.0: [10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)
+A version-specific Zenodo DOI for Version 0.7.0 will be added following archival of this release.
 
 The filter curves and spectra belong to the teams that published them, so
 please cite them as well.
