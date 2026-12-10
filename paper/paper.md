@@ -116,7 +116,7 @@ Its commit history begins in July 2025, and users outside the project have raise
 # AI usage disclosure
 
 Generative AI was used in the software, the documentation and this paper.
-The development of the 0.7.0 release was done largely through Anthropic's Claude Code agents working under the author's direction: they wrote code changes, tests, reviews and documentation.
+The development of the 0.7.0 release was done largely through Anthropic's Claude Code agents, using the models Claude Opus 5.5 and Claude Fable 5.2, working under the author's direction: they wrote code changes, tests, reviews and documentation.
 In earlier releases, Claude assisted with parts of the test suite, and OpenAI Codex assisted with parts of this manuscript and of the documentation.
 This manuscript was redrafted with Claude Code for the 0.7.0 release.
 
