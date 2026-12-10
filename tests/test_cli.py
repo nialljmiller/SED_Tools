@@ -226,6 +226,40 @@ def a_subcommand_that_asks_without_a_terminal_exits_2_at_once(t):
 
 
 @row
+def an_ml_menu_without_a_terminal_exits_2_naming_the_python_interface_and_the_menu(t):
+    # The two ML menus have no options for their questions, so the general message ("give the answer as an option
+    # (see --help), or run it in a terminal") pointed to options that do not exist. Nill, 9 Dec 2026: they keep
+    # stopping with exit status 2, and say what still does every ML task.
+    import sed_tools.api as api
+
+    t.mp.setattr("sys.stdin", Stdin(False))
+    for command, imports, calls, entry in (
+            ("ml_completer", "from sed_tools.api import SED",
+             "SED.ml_completer().train(...) trains a model, .load(...) opens a saved one and .extend(...) extends a "
+             "grid's spectra", "ML SED Completer"),
+            ("ml_generator", "from sed_tools.api import SED, MLGenerator",
+             "SED.ml_generator().train(...) trains a model, .load(...) opens a saved one, .generate(...) and "
+             ".generate_with_outputs(...) make a spectrum and MLGenerator.list_models() lists the saved models",
+             "ML SED Generator")):
+        assert run_cli(t.mp, command, "--base", str(t.tmp)) == 2
+        captured = t.capsys.readouterr()
+        assert captured.err == (
+            f"sed-tools {command}: error: it asks questions that no option answers, and no terminal is attached to "
+            f"answer them. Use the Python interface ({imports}): {calls}. Or run sed-tools with no command, which "
+            f"opens the interactive menu, and choose {entry}\n")
+        # what the message names exists: the menu's entry, and each call of the Python interface
+        assert any(key == command and label.startswith(entry)
+                   for _, entries in cli._MENU for key, label in entries)
+        made = getattr(api.SED, command)(models_dir=str(t.tmp / "models"))
+        names = re.findall(r"\.(\w+)\(\.\.\.\)", calls)
+        assert names[:2] == ["train", "load"] and all(callable(getattr(made, name)) for name in names), names
+    assert callable(api.MLGenerator.list_models)
+    # ml_generator --auto asks nothing, so it is not stopped
+    t.mp.setattr(cli, "refused_without", lambda *names: True)
+    assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out") == 1
+
+
+@row
 def grids_without_its_grids_and_without_a_terminal_exits_2_at_once_naming_the_option(t):
     # It asked every source for its grids and printed the whole list before stopping at the picker's question with
     # the general message; 0.6.0 stopped at once and named --grids (stratus run 3, 8 Dec 2026, D4).

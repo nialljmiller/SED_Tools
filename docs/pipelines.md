@@ -134,8 +134,13 @@ Every `sed-tools` command except the two ML menus (`ml_completer`, and
 `ml_generator` without `--auto`) runs without a terminal (in a pipeline, a
 cron job or a batch system), and its exit status says how it ended. The two
 ML menus ask questions that no option answers, so without a terminal they
-stop with exit status 2. For unattended ML work use `ml_generator --auto` or
-the Python API ([Machine learning](ml.md)); both keep trained models in
+stop with exit status 2. Their message names what to use instead: the
+Python interface (`SED.ml_completer()` with `train`, `load` and `extend`;
+`SED.ml_generator()` with `train`, `load`, `generate` and
+`generate_with_outputs`; `MLGenerator.list_models()`) or the interactive
+menu, which `sed-tools` with no command opens. For unattended ML work use
+the Python interface or `ml_generator --auto`
+([Machine learning](ml.md)); both keep trained models in
 `~/.sed_tools/data/stellar_models/models/`, where the menus also keep them
 (`--models-dir` names another folder).
 

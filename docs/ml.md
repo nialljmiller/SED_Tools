@@ -73,8 +73,12 @@ grid folder. `--models-dir DIR` names another folder. SED_Tools 0.6.0 and
 earlier kept the menus' models in `./models`, in the folder the command was
 run in. Those models are not moved: a menu says so when `./models` holds
 trained models, and `--models-dir models` uses them. The menus ask questions
-that no option answers, so without a terminal they stop with exit status 2;
-`ml_generator --auto` and the Python calls on this page run unattended.
+that no option answers, so without a terminal they stop with exit status 2.
+The message then names the Python calls on this page (`SED.ml_completer()`
+with `train`, `load` and `extend`; `SED.ml_generator()` with `train`, `load`,
+`generate` and `generate_with_outputs`; `MLGenerator.list_models()`) and the
+interactive menu (`sed-tools` with no command). Those calls and
+`ml_generator --auto` run unattended.
 
 ## The generator
 

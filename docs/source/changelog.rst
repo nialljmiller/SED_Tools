@@ -340,7 +340,12 @@ Changed behaviour
   reads answers piped to it (``printf 'q\n' | sed-tools ml_completer``); the
   menu (``sed-tools`` alone) still does. ``sed-tools grids`` with no
   ``--grids`` stops before any source is asked for its list, and its message
-  names ``--grids`` (0.6.0 exited 1 after listing the sources' grids).
+  names ``--grids`` (0.6.0 exited 1 after listing the sources' grids). The two
+  ML menus (``ml_completer``, and ``ml_generator`` without ``--auto``), whose
+  questions have no options, stop with a message of their own, which names
+  the Python calls that do their tasks (``SED.ml_completer()``,
+  ``SED.ml_generator()`` and their methods) and the interactive menu
+  (``sed-tools`` with no command) (Nill, 9 Dec 2026).
 - **The photometric-system error** now reads "Photometric system must be
   'AB', 'ST' or 'Vega'" (it was "must be either 'AB' or 'Vega'").
 - **Misuse is not pre-checked (PR #67).** SED_Tools no longer checks

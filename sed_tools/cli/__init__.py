@@ -565,13 +565,37 @@ def _models_dir(base, given=None) -> str:
     return os.path.join(base, "models")
 
 
+#: What does each ML menu's tasks without a terminal: the Python interface, as docs/ml.md names it.
+_ML_FROM_PYTHON = {
+    "ml_completer": ("from sed_tools.api import SED",
+                     "SED.ml_completer().train(...) trains a model, .load(...) opens a saved one and .extend(...) "
+                     "extends a grid's spectra", "ML SED Completer"),
+    "ml_generator": ("from sed_tools.api import SED, MLGenerator",
+                     "SED.ml_generator().train(...) trains a model, .load(...) opens a saved one, .generate(...) and "
+                     ".generate_with_outputs(...) make a spectrum and MLGenerator.list_models() lists the saved "
+                     "models", "ML SED Generator"),
+}
+
+
+def _ml_menu(command: str, flow, args) -> int:
+    """An ML menu. Its questions have no options, so without a terminal the stop (NoAnswer, exit 2) names the two
+    ways that do its tasks: the Python interface and the sed-tools menu (Nill, 9 Dec 2026)."""
+    try:
+        return flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
+    except NoAnswer:
+        imports, python, entry = _ML_FROM_PYTHON[command]
+        raise NoAnswer("it asks questions that no option answers, and no terminal is attached to answer them. "
+                       f"Use the Python interface ({imports}): {python}. Or run sed-tools with no command, "
+                       f"which opens the interactive menu, and choose {entry}") from None
+
+
 def _cmd_ml_completer(args, parser):
-    return run_ml_completer_flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
+    return _ml_menu("ml_completer", run_ml_completer_flow, args)
 
 
 def _cmd_ml_generator(args, parser):
     if not args.auto:
-        return run_ml_generator_flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
+        return _ml_menu("ml_generator", run_ml_generator_flow, args)
     if refused_without("torch", "sklearn", "optuna"):
         return 1
     from ..ml.tuning import AutoTrainer

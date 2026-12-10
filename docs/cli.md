@@ -82,7 +82,10 @@ The following ask questions, but only in a terminal:
 - the pickers
 - the two ML menus (`ml_completer`, and `ml_generator` without `--auto`),
   which have no options to answer them with, so without a terminal they stop
-  with exit status 2
+  with exit status 2 and a message that names the two ways that do their
+  tasks: the Python interface (`SED.ml_completer()`, `SED.ml_generator()`;
+  [Machine learning](ml.md)) and the interactive menu (`sed-tools` with no
+  command)
 - `combine`
 - `rebuild` without `--grids`
 - `mesa_prepare` without options
@@ -149,6 +152,9 @@ and system. It runs `sed_tools.photometry_table`
 - A usage error prints the command's usage line and a plain message, and exits 2.
 - A command that asks a question with no terminal to answer it exits 2, with
   `sed-tools <command>: error: it asked a question with no terminal attached`.
+  The two ML menus exit 2 with `sed-tools ml_completer: error: it asks
+  questions that no option answers, and no terminal is attached to answer
+  them`, followed by the Python calls and the menu entry to use instead.
 - A failed command prints `sed-tools: error: <message>` on stderr and exits 1.
 - The interactive menu exits 1 at quit if any workflow failed.
 - Ctrl-C prints `sed-tools: interrupted`.
