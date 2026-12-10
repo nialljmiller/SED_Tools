@@ -128,6 +128,11 @@ folder, and never constructs a wavelength axis from row counts. If those files
 cannot be reached, the download fails. `BOSZ-2024-rorig` carries its
 wavelength column in each file and does not need them.
 
+BOSZ files hold the Eddington flux H_λ in erg/s/cm²/Å, which is the surface
+flux divided by 4π, and declare no flux unit, so a BOSZ grid cleaned with
+`--flux-unit flam` keeps the shape of its spectra but its flux is 4π (12.57
+times) too low; no accepted unit corrects this.
+
 ## Split grids and the all-axes cube
 
 Some grids have more parameters than Teff, log g and [M/H]. Kurucz2003all
