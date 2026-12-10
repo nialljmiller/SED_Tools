@@ -295,7 +295,8 @@ def _add_grid_build_parsers(sub) -> None:
     _add_models_dir_option(gp)
     gp.add_argument("--auto", action="store_true", help="Run optimized auto-training with hyperparameter search")
     gp.add_argument("--library", help="Library path for auto-training")
-    gp.add_argument("--output", help="Output directory for auto-training")
+    gp.add_argument("--output", help="Output directory for auto-training (default: "
+                                         "sed_generator_<library folder name> in the models directory)")
     gp.add_argument("--trials", type=int, default=None,
                     help="With --auto: number of hyperparameter search trials (default 20)")
     gp.add_argument("--epochs", type=int, default=None,
@@ -319,10 +320,11 @@ def _add_grid_tool_parsers(sub) -> None:
                          "Kurucz2003all_alpha_0p40_lh_1p25_vtur_2_km_s); prompted if omitted")
     pp.add_argument("--output", default=None, help="Output directory for the exported variant; prompted if omitted")
 
-    mpp = sub.add_parser("mesa-path", help="Print the MESA colors inlist line(s) for a local spectral grid or "
-                                           "filter set")
+    mpp = sub.add_parser("mesa-path", help="Print the MESA colors inlist line(s) for a local spectral grid, "
+                                           "filter set or Vega spectrum")
     mpp.add_argument("path", help="The grid's folder (e.g. ~/.sed_tools/data/stellar_models/Kurucz2003all) or the "
-                                  "filter set's (e.g. ~/.sed_tools/data/filters/Generic/Johnson)")
+                                  "filter set's (e.g. ~/.sed_tools/data/filters/Generic/Johnson), or the Vega "
+                                  "spectrum file (e.g. ~/.sed_tools/data/vega/vega_flam.csv)")
     _add_json_option(mpp, "the line(s)")
 
     cfg_p = sub.add_parser("config", help="Show or set the data directory")
