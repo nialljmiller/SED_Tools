@@ -258,7 +258,9 @@ strongest evidence to the weakest, are:
 Types set by SED_Tools' own tools (`user` overrides, `composed` products and
 `component` files) are outside this order and are never replaced.
 `load_filter_curve` reads the type (`FilterCurve.detector_type`), and every
-band average uses it. An untagged file is treated as energy-counting.
+band average uses it. A file that states no `DetectorType` is read as
+photon-counting, as MESA reads it (up to 0.6.0 it was read as
+energy-counting).
 
 ### Tagging existing files
 

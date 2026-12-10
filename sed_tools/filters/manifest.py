@@ -16,7 +16,9 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 
-from .curve_metadata import ENERGY, detector_type_before_conversion, normalize_detector_type, read_filter_header
+from .curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
+from .curve_metadata import (UNSTATED_DETECTOR_TYPE, detector_type_before_conversion, normalize_detector_type,
+                             read_filter_header)
 from .sites import instrument_sites, is_ground_based, own_site, platform
 
 logger = logging.getLogger(__name__)
@@ -334,7 +336,7 @@ class InstrumentManifest:
     published: Dict[str, str] = field(default_factory=dict)
     published_bands: Dict[str, str] = field(default_factory=dict)  # band -> recipe of its published curve
     components: Dict[str, Dict[str, str]] = field(default_factory=dict)
-    detector_type: str = ENERGY
+    detector_type: str = UNSTATED_DETECTOR_TYPE  # the one type its bands state, else what a band stating none is
     detector_types: Dict[str, str] = field(default_factory=dict)
     detector_type_sources: Dict[str, str] = field(default_factory=dict)
     ground_based: Optional[bool] = None
@@ -485,7 +487,7 @@ class InstrumentManifest:
             published=published,
             published_bands=published_bands,
             components={FILTER: filter_components} if filter_components else {},
-            detector_type=detector_types.pop() if len(detector_types) == 1 else ENERGY,
+            detector_type=detector_types.pop() if len(detector_types) == 1 else UNSTATED_DETECTOR_TYPE,
             detector_types=band_detectors,
             detector_type_sources=band_detector_sources,
         )

@@ -64,7 +64,7 @@ from typing import Dict, Optional, Tuple, Union
 
 import numpy as np
 
-from .curve_metadata import read_filter_header
+from .curve_metadata import UNSTATED_DETECTOR_TYPE, read_filter_header
 from ..photometry import (SPEED_OF_LIGHT_ANG_PER_S, ST_FLAM, band_average_flux_lambda_from_arrays, band_grid,
                           band_integral,
                           load_filter_curve, load_spectrum, on_band_grid, pivot_wavelength)
@@ -289,7 +289,7 @@ def properties_record(path: PathLike, vega: Optional[Spectrum] = None,
     except ValueError as exc:
         record = {"error": str(exc)}
     header = read_filter_header(path)
-    record["DetectorType"] = header.get("DetectorType", "energy")
+    record["DetectorType"] = header.get("DetectorType", UNSTATED_DETECTOR_TYPE)
     record["DetectorTypeSource"] = header.get("DetectorTypeSource", "assumed")
     return record
 

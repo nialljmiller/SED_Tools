@@ -14,7 +14,8 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 import numpy as np
 
-from .filters.curve_metadata import ENERGY, PHOTON, normalize_detector_type, read_filter_header
+from .filters.curve_metadata import (ENERGY, PHOTON, UNSTATED_DETECTOR_TYPE, normalize_detector_type,
+                                     read_filter_header)
 
 logger = logging.getLogger(__name__)
 
@@ -232,8 +233,7 @@ def load_filter_curve(
     transmission = np.asarray(raw_transmission, dtype=float)[order]
     detector_type = normalize_detector_type(metadata.get("detectortype"))
     if detector_type is None:
-        # Untagged file: keep the historical energy-counting behaviour.
-        detector_type = ENERGY
+        detector_type = UNSTATED_DETECTOR_TYPE
         metadata.setdefault("detectortypesource", "assumed")
     return FilterCurve(name or Path(path).stem, wavelength, transmission, metadata,
                        wavelength_unit="angstrom", detector_type=detector_type, path=str(path))

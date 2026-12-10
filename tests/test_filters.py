@@ -4687,3 +4687,44 @@ def a_spectrum_given_in_any_order_is_read_by_wavelength(t):
     for order in (slice(None, None, -1), shuffled):
         assert band_average_flux_lambda(wl[order], flux[order], curve) == pytest.approx(expected, rel=1e-12)
         assert band_magnitude(wl[order], flux[order], curve, "AB") == pytest.approx(band_magnitude(wl, flux, curve, "AB"))
+
+
+@row
+def a_curve_that_states_no_detector_type_is_read_as_photon_counting(t):
+    # Up to 0.6.0 it was read as energy-counting, and MESA's colors module reads it as photon-counting, so the
+    # two disagreed by up to about 0.06 mag on such a curve (stratus run 3, group M). Nill, 9 Dec 2026: photon.
+    # A curve that states a type, whatever its source, is read as that type.
+    from sed_tools.filters.compose import product_detector_type
+    from sed_tools.photometry import band_magnitude
+
+    samples = "".join(f"{w:.1f},{tr:.6f}\n" for w, tr in zip(WL, gauss(5000, 600) * (1 + (WL - 5000) / 4000)))
+    folder = t.tmp / "Fac" / "Cam"
+    folder.mkdir(parents=True)
+    tags = {"untagged": "", "photon": "DetectorType=photon;DetectorTypeSource=user;",
+            "energy": "DetectorType=energy;DetectorTypeSource=assumed;"}
+    curves, records = {}, {}
+    for name, tag in tags.items():
+        (folder / f"{name}.dat").write_text(f"Wavelength,Transmission,{tag}WavelengthUnit=Angstrom\n{samples}")
+        curves[name] = load_filter_curve(str(folder / f"{name}.dat"))
+        records[name] = fp.properties_record(folder / f"{name}.dat")
+    assert [curves[name].detector_type for name in tags] == [PHOTON, PHOTON, ENERGY]
+    assert curves["untagged"].metadata["detectortypesource"] == SOURCE_ASSUMED
+    assert (folder / "untagged.dat").read_text().splitlines()[0] == "Wavelength,Transmission,WavelengthUnit=Angstrom"
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -4
+    for system in ("AB", "ST"):
+        untagged, photon, energy = (band_magnitude(wl, flux, curves[name], system) for name in tags)
+        assert untagged == photon and untagged[1] != pytest.approx(energy[1], abs=1e-3), system
+    # the properties NJM's properties.json would give it, and their label
+    shared = {key: value for key, value in records["photon"].items() if key != "DetectorTypeSource"}
+    assert {key: value for key, value in records["untagged"].items() if key != "DetectorTypeSource"} == shared
+    assert (records["untagged"]["DetectorType"], records["untagged"]["DetectorTypeSource"]) == (PHOTON, "assumed")
+    assert records["energy"]["DetectorType"] == ENERGY and records["energy"]["WavelengthPivot"] != shared["WavelengthPivot"]
+    # an instrument whose bands state none is described and composed as photon-counting; SVO's record with no
+    # type is given to the manifest as an empty DetectorType with the source "assumed" (FilterLibrary)
+    for headers in ({"g": {}}, {"g": {"DetectorType": "", "DetectorTypeSource": "assumed"}}):
+        manifest = InstrumentManifest.from_headers("Fac", "Cam", headers)
+        assert manifest.describe()["detector_type"] == PHOTON == product_detector_type((FILTER,), manifest)
+    stated = InstrumentManifest.from_headers("Fac", "Cam", {"g": {"DetectorType": "energy",
+                                                                  "DetectorTypeSource": "assumed"}})
+    assert stated.describe()["detector_type"] == ENERGY == product_detector_type((FILTER,), stated)

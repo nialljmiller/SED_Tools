@@ -318,6 +318,13 @@ Added
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
 
+- **A filter curve that states no ``DetectorType`` is read as
+  photon-counting**, where it was read as energy-counting (Nill, 9 Dec 2026).
+  Magnitudes from such curves change by up to about 0.06 mag from 0.6.0
+  (0.057 mag in APASS g, 0.064 in TESS Red, 0.028 in Johnson V on untagged
+  copies) and now agree with MESA, which reads them as photon-counting. Its
+  ``DetectorTypeSource`` is still ``assumed``. A curve that states a type is
+  read as before, whatever the type's source; NJM serves no untagged curve.
 - **A star beside an empty grid point is no longer mixed with zeros.** Where
   the cubic interpolation of a star would use a grid point that has no
   spectrum, ``SED.local``, ``photometry_table``, ``sed-tools photometry`` and
