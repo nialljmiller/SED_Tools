@@ -14,6 +14,7 @@ Rows that need torch, scikit-learn, optuna or MPS skip without them; the rest ar
 import functools
 import json
 import logging
+import types
 
 import numpy as np
 import pytest
@@ -259,10 +260,14 @@ ENDING_ANSWERS = {
     "completer_workflow_is_cancelled_by_n_at_start_training": (mc, ["1", "1", "", "", "", "n"], "Cancelled"),
     "generator_workflow_is_cancelled_by_n_at_start_training": (mg, ["1", "1", "", "", "", "n"], "Cancelled"),
     "completer_workflow_is_cancelled_by_n_at_start_extension": (mc, ["2", "1", "1", "", "", "n"], "Cancelled"),
-    "completer_workflow_rejects_bad_answers_invalid_choice": (mc, ["9"], "Invalid choice"),
-    "completer_workflow_rejects_bad_answers_invalid_model_number": (mc, ["2", "x"], "Invalid selection"),
-    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (mg, ["3", "0"], "Invalid selection"),
-    "generator_workflow_rejects_zero_and_negative_menu_numbers_minus_1": (mg, ["3", "-1"], "Invalid selection")}
+    # an answer that is no listed number asks again (it ended the task: Niall, 10 Dec 2026); 0 goes back
+    "completer_workflow_rejects_bad_answers_invalid_choice": (
+        mc, ["9", "", "0"], "  Enter a number from 1 to 3, or 0 to go back.\n> 0"),
+    "completer_workflow_rejects_bad_answers_invalid_model_number": (
+        mc, ["2", "x", "2", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n> 0"),
+    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (mg, ["3", "0"], "\nSelect generator: > 0"),
+    "generator_workflow_rejects_zero_and_negative_menu_numbers_minus_1": (
+        mg, ["3", "-1", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n\nSelect generator: > 0")}
 MISSING_COLUMN = {f"extend_catalog_raises_when_a_column_is_missing_{name}": name for name in ("teff", "file_name")}
 NOT_EXTENDED = {
     "extend_catalog_raises_what_the_model_could_not_extend_lists_a_spectrum_the_model_rejects": (
@@ -348,6 +353,19 @@ def train_complete_and_generate_run_on_mps(t):
     for model in (generator, mg.SEDGenerator(t.tmp / "generator")):
         wl_out, flux_out = model.generate(5000.0, 4.2, -0.2)
         assert np.all(np.isfinite(flux_out)) and len(flux_out) == len(wl_out) == 1000
+
+
+@row
+def the_blackbody_is_normalised_on_scipy_1_14_which_takes_x_by_keyword_only(t):
+    # scipy 1.14.0 and 1.14.1, the floor of the [full] extra: simpson(y, *, x=None, dx=1.0, axis=-1). x given by
+    # position was "TypeError: simpson() takes 1 positional argument but 2 were given" (final review, R1 S4).
+    import scipy.integrate
+
+    simpson = scipy.integrate.simpson
+    t.mp.setattr(scipy.integrate, "simpson", lambda y, *, x=None, dx=1.0, axis=-1: simpson(y, x=x, dx=dx, axis=axis))
+    wl = np.geomspace(100.0, 1e6, 4000)
+    flux = mc.planck_function(wl, 5800.0)
+    assert simpson(flux, x=wl) == pytest.approx(5.670374419e-5 * 5800.0**4, rel=1e-6)
 
 
 @row
@@ -532,12 +550,13 @@ def completer_complete_sed_values(t):
     below, above = grid < wl[0], grid > wl[-1]
     np.testing.assert_array_equal(wl_out, np.concatenate([grid[below], wl, grid[above]]))
     np.testing.assert_array_equal(flux_out[below.sum():below.sum() + len(wl)], flux)
-    # The added points keep the values they had before 0.5.0.
+    # The added points keep the values they had before 0.5.0, except those inside the
+    # network's input window (150 and 300), which take its prediction there (0.7.0).
     on_grid = np.full(grid.size, np.nan)
     on_grid[below] = flux_out[:below.sum()]
     on_grid[above] = flux_out[below.sum() + len(wl):]
     assert on_grid[[0, 150, 300, 900, 999]] == pytest.approx([
-        410416.9146332419, 1687776.9083537995, 3334628.567953557, 2839454.620631518, 2065668.2893293651,
+        410416.9146332419, 667464.3547651888, 675953.6046477171, 2839454.620631518, 2065668.2893293651,
     ], rel=1e-5)
 
 
@@ -698,12 +717,12 @@ def completer_workflow_warns_about_unreadable_lookup_tables(t):
     write_config(t.tmp / "models" / "cm1", {"architecture": {}})
     t.mp.setattr(mc.SEDCompleter, "load", lambda self, path: setattr(self, "model", object()))
 
-    answer(t.mp, "1", "x", echo=True)
+    answer(t.mp, "1", "0", echo=True)
     mc.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
     assert "   1) gridA                          (? SEDs)" in t.capsys.readouterr().out
     assert f"Could not count the SEDs in {stellar_dir / 'gridA' / 'lookup_table.csv'}" in t.caplog.text
 
-    answer(t.mp, "2", "1", "x", echo=True)
+    answer(t.mp, "2", "1", "0", echo=True)
     mc.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
     out = t.capsys.readouterr().out
     assert "gridC" not in out and "   1) gridB" in out
@@ -715,7 +734,7 @@ def completer_workflow_warns_about_unreadable_lookup_tables(t):
 def generator_workflow_warns_about_an_unreadable_lookup_table(t):
     stellar_dir = stellar_grids(t)
     (stellar_dir / "gridA" / "lookup_table.csv").write_text("")
-    answer(t.mp, "1", "x", echo=True)
+    answer(t.mp, "1", "0", echo=True)
 
     mg.run_interactive_workflow(str(stellar_dir), str(t.tmp / "models"))
 
@@ -937,9 +956,10 @@ def extend_menu_takes_the_range_typed(t):
 
 
 @row
-def a_reversed_range_raises_in_the_menus_and_the_api(t):
-    # One rule (ui_utils.ordered_range): the extend menu asked again; complete_sed returned wavelengths out of
-    # order; extend_catalog copied every spectrum as already covering the range; the axis-cut prompt swapped them.
+def a_reversed_range_is_asked_for_again_in_the_menus_and_raises_in_the_api(t):
+    # One rule (ui_utils.ordered_range): complete_sed returned wavelengths out of order; extend_catalog copied every
+    # spectrum as already covering the range; the axis-cut prompt swapped them. A menu question asks again (Niall,
+    # 10 Dec 2026); the API raises.
     from sed_tools.ui_utils import ask_range
 
     wl = np.logspace(np.log10(3000.0), np.log10(20000.0), 50)
@@ -950,13 +970,29 @@ def a_reversed_range_raises_in_the_menus_and_the_api(t):
     with pytest.raises(ValueError, match="reversed"):
         completer.extend_catalog(str(three_spectra(t)), str(t.tmp / "out"), extension_range=(60000.0, 500.0))
     assert completer._completer.calls == [] and not (t.tmp / "out").exists()
-    with pytest.raises(ValueError, match="reversed"):
-        extend_menu(t, "2", "1", "1", "50", "40")  # asked once; extend_catalog is never reached
-    answer(t.mp, "8000,3500")
-    with pytest.raises(ValueError, match="reversed"):
-        ask_range("Teff range: ")
+    # the longest wavelength is asked for again until it is not below the shortest; then the range is used
+    assert extend_menu(t, "2", "1", "1", "50", "40", "x", "60", "") == [(50.0, 60.0)]
+    assert t.capsys.readouterr().out.count("  Enter a number of 50 or more, or press Enter for the default.\n") == 2
+    prompts = answer(t.mp, "8000,3500", "3500,8000")
+    assert ask_range("Teff range: ") == (3500.0, 8000.0) and prompts == ["Teff range: "] * 2
     answer(t.mp, "5000,5000")
     assert ask_range("Teff range: ") == (5000.0, 5000.0)  # one value is a range, not a reversed one
+
+
+@row
+def the_training_questions_ask_again_after_an_answer_that_is_not_valid(t):
+    base = t.tmp / "stellar"
+    one_point_grid(base / "grid")
+    calls = []
+    t.mp.setattr(mc.SEDCompleter, "train", lambda self, **kw: calls.append(kw) or {})
+    # train, the library; epochs; the batch size (a whole number), then its default; the name; start
+    prompts = answer(t.mp, "1", "1", "many", "7", "2.5", "", "", "perhaps", "")
+    mc.run_interactive_workflow(str(base), str(t.tmp / "models"))
+    assert [(c["epochs"], c["batch_size"]) for c in calls] == [(7, 32)]
+    asked_twice = ("  Epochs [100]: ", "  Batch size [32]: ", "\nStart training? [Y/n]: ")
+    assert [prompts.count(prompt) for prompt in asked_twice] == [2, 2, 2]
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a whole number, or press Enter for the default.\n") == 2 and "Cancelled" not in out
 
 
 @row
@@ -998,6 +1034,26 @@ def window_coverage_warns_below_the_80_percent_training_required(t):
         _warn_window_coverage(window, np.array([0.0, 6.0]))
     assert "covers 70% of the network's input window (0-9 Å); the other 30% is filled with 1e-20" in t.caplog.text
     assert "Training required at least 80% coverage" in t.caplog.text
+
+
+@row
+def complete_sed_gives_each_added_wavelength_the_prediction_at_that_wavelength(t):
+    # Between the SED's edge and the edge of the network's input window (796 to 12,563 Å), every added wavelength
+    # took the one prediction at the window's edge: with a network that returns the true spectrum, a 3,000 to
+    # 10,000 Å SED got 0.002 to 0.62 of the true flux below it and 0.55 to 0.89 above (final review, R5 3.4; Nill,
+    # 8 Dec 2026). Beyond the SED the prediction still fades into the black body, which here is the truth.
+    completer = mc.SEDCompleter()
+    completer.wavelength_grid = np.logspace(2, 5, 1000)
+    completer._use_central_window()
+    completer.model = types.SimpleNamespace(eval=lambda: None)
+    truth = mc.planck_function(completer.wavelength_grid, 6000.0)
+    t.mp.setattr(completer, "_predict_grid_flux", lambda *args: truth)
+    wl_in = np.linspace(3000.0, 10000.0, 300)
+    wl, flux = completer.complete_sed(wl_in, np.interp(wl_in, completer.wavelength_grid, truth), 6000.0, 4.0, 0.0,
+                                      extension_range=(1000.0, 50000.0))
+    added = (wl < 3000.0) | (wl > 10000.0)
+    assert added.sum() > 300 and (wl[added] > 796.0).any() and (wl[added] < 12563.0).any()
+    np.testing.assert_allclose(flux[added], np.interp(wl[added], completer.wavelength_grid, truth), rtol=0.01)
 
 
 @row

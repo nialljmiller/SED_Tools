@@ -60,8 +60,8 @@ from sed_tools.filters.svo import Facility, FilterRow, Instrument, SVOFilterBrow
 from sed_tools.photometry import infer_unit_from_values, load_filter_curve, load_spectrum, load_two_column_file
 from sed_tools.ui_utils import prompt_choice
 
-from support import (CURVE, NJM, STALE, WL, Resp, Session, answer, atmosphere_site, derived, gauss, njm_index,
-                     published_set, run_cli, scenarios, team_site)
+from support import (CURVE, NJM, STALE, WL, Resp, Session, answer, atmosphere_site, derived, gauss, narrow_terminal,
+                     njm_index, published_set, run_cli, scenarios, team_site)
 
 SCENARIOS, row = scenarios()
 NJM_OFFLINE, njm_offline_row = scenarios()
@@ -88,6 +88,7 @@ def test_filters(rows):
     rows(MIRROR_DOWNLOAD, _mirror_download)
     rows(INFER_UNIT, _infer_unit)
     rows(FILTER_CURVE_UNIT, _filter_curve_unit)
+    rows(VEGA_PROPERTIES_STATING_NONE, _vega_properties_stating_none)
 
 
 # ======================================================================
@@ -774,6 +775,20 @@ def vega_is_downloaded_from_njm_where_mesa_can_read_it(t):
     written = t.tmp / "mesa" / "vega_flam.csv"
     assert written.read_text() == served
     assert t.capsys.readouterr().out.endswith(f"MESA colors inlist: vega_sed = '{written}'\n")
+    assert run_cli(t.mp, "vega", "--out", str(t.tmp / "mesa"), "--json") == 0  # --json: the path alone on stdout
+    captured = t.capsys.readouterr()
+    assert json.loads(captured.out) == {"path": str(written)} and f"[vega] Wrote {written}" in captured.err
+    # A relative --out was printed as given, which MESA reads from MESA_DIR, and an apostrophe was not doubled,
+    # which stops MESA's namelist read (review 8 Dec 2026, R3 S2): the line is absolute and quoted as mesa-path's.
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "vega", "--out", "it's") == 0
+    assert t.capsys.readouterr().out.endswith(f"MESA colors inlist: vega_sed = '{t.tmp}/it''s/vega_flam.csv'\n")
+    # --json and the Python call gave the path as --out gave it; both give the absolute path the line holds
+    assert run_cli(t.mp, "vega", "--out", "it's", "--json") == 0
+    captured = t.capsys.readouterr()
+    absolute = f"{t.tmp}/it's/vega_flam.csv"
+    assert json.loads(captured.out) == {"path": absolute} and f"[vega] Wrote {absolute}\n" in captured.err
+    assert Filters.fetch_vega("it's") == Path(absolute)
     assert len(njm.fetched("vega/vega_flam.csv")) == 1  # the second copy came from the catalogue's cache
     njm.fail = True  # NJM down, nothing cached: the error named index.json, not the Vega file
     down = t.tmp / "down" / "filters"
@@ -933,8 +948,11 @@ def skycalc_build_writes_grid_and_resumes(t):
 G, R, I = gauss(4800.0, 300.0) * 0.9, gauss(5300.0, 300.0) * 0.7, gauss(5600.0, 200.0) * 0.8  # noqa: E741
 REFERENCE = Path(__file__).parent / "golden" / "inputs" / "reference"  # NJM's vega_flam.csv and sun_flam.csv
 SPECTRA = {"vega_spectrum": "vega/vega_flam.csv", "sun_spectrum": "sun/sun_flam.csv"}
-QUESTION = ("This filter set is labelled for photon-counting detectors (svo). "
-            "Do you wish to edit/correct this? [y/N] ")
+QUESTION = ("This filter set is labelled photon-counting (from SVO).\n"
+            "  1) Keep it as it is  [Enter]\n"
+            "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+            "     values\n"
+            "  3) Convert the curve values to energy-counting, and relabel\n")  # on an 80-column terminal
 
 
 def spectra_cached(t):
@@ -1166,39 +1184,100 @@ def build_product_detector_type_still_only_relabels(t):
 def review_default_changes_nothing(t):
     inst = sdss(root := spectra_cached(t))
     before = (inst / "g.dat").read_bytes()
+    narrow_terminal(t)
     prompts = answer(t.mp, "")
     review_detector_types(inst, root)
-    assert prompts == [QUESTION] and (inst / "g.dat").read_bytes() == before
+    assert prompts == ["> "] and (inst / "g.dat").read_bytes() == before
+    assert t.capsys.readouterr().out == QUESTION
 
 
 @row
 def review_correct(t):
     inst = sdss(root := spectra_cached(t))
     before = samples(inst / "g.dat")
-    prompts = answer(t.mp, "y", "correct")
+    narrow_terminal(t)
+    prompts = answer(t.mp, "2")
     review_detector_types(inst, root)
-    assert prompts == [QUESTION, "Correct the label only, or convert the curves? [correct/convert]: "]
+    assert prompts == ["> "] and t.capsys.readouterr().out.startswith(QUESTION)
     assert read_filter_header(inst / "g.dat")["DetectorType"] == ENERGY and samples(inst / "g.dat") == before
 
 
 @row
 def review_convert(t):
     inst = sdss(root := spectra_cached(t))
-    answer(t.mp, "y", "convert")
+    answer(t.mp, "3")
     review_detector_types(inst, root)
     assert ("Converting to energy-counting with T_E(λ) = T_P(λ)·λ, rescaled to the same peak."
             in t.capsys.readouterr().out)
     assert read_filter_header(inst / "r.dat")["DetectorTypeConversion"] == "lambda"
 
 
+#: After an edit of the detector type by each of its four routes, "Filter set information" (filters-info) and
+#: every record beside the curves say what the curves say. It showed "Detector : photon-counting" after a
+#: conversion to energy-counting: the line was the detector's type, which a conversion leaves as it was.
+DETECTOR_EDITS = {
+    "the_menu": lambda t, inst, root, convert: (answer(t.mp, "3" if convert else "2"),
+                                                 review_detector_types(inst, root)),
+    "filters-detector": lambda t, inst, root, convert: run_cli(
+        t.mp, "filters-detector", str(inst), "--convert" if convert else "--correct", "energy"),
+    "the_api": lambda t, inst, root, convert: (Filters.convert_detector_type if convert
+                                               else Filters.correct_detector_type)(inst, "energy"),
+}
+
+
+@row
+def after_any_edit_of_the_detector_type_the_set_information_agrees_with_the_curves(t):
+    root = spectra_cached(t)
+    for convert in (True, False):
+        for route, edit in DETECTOR_EDITS.items():
+            inst = sdss(root)
+            edit(t, inst, root, convert)
+            what = f"{'converted' if convert else 'relabelled'} by {route}"
+            labels = {band: read_filter_header(inst / f"{band}.dat")["DetectorType"] for band in "gr"}
+            assert labels == dict.fromkeys("gr", ENERGY), what
+            info = Filters.available("SLOAN", "SDSS", filter_root=root, include_remote=False)
+            assert info["curve_detector_types"] == labels, f"{what}: the report gives the curves' own label"
+            for name in ("info.json", "properties.json"):
+                bands = json.loads((inst / name).read_text())["bands"]
+                assert {b: (bands[b].get("curve") or bands[b])["DetectorType"] for b in "gr"} == labels, \
+                    f"{what}: {name} agrees with the curves"
+            line = next(line for line in _filters_info_text(t, root).splitlines() if line.startswith("  Detector  "))
+            assert line.split(": ", 1)[1] == (
+                "energy-counting (the curves were converted from photon-counting)" if convert
+                else "energy-counting"), f"{what}: the information block says what the curves are"
+            shutil.rmtree(inst)
+    # Some bands converted: each is named. An unedited set reads as before.
+    inst = sdss(root)
+    assert "  Detector                 : photon-counting\n" in _filters_info_text(t, root)
+    Filters.convert_detector_type(inst, "energy", bands=["r"])
+    assert "  : photon-counting; r converted to energy-counting\n" in _filters_info_text(t, root).replace(
+        "Detector                 ", "")
+
+
+def _filters_info_text(t, root):
+    t.capsys.readouterr()
+    t.mp.setenv("COLUMNS", "120")
+    assert run_cli(t.mp, "filters-info", "SLOAN/SDSS", "--base", str(root), "--offline") == 0
+    return t.capsys.readouterr().out
+
+
 @row
 def review_of_a_mixed_set_asks_for_the_type(t):
     inst = sdss(root := spectra_cached(t), energy_band=True)
-    prompts = answer(t.mp, "y", "convert", "energy")
+    narrow_terminal(t)
+    prompts = answer(t.mp, "4")  # the target type is a numbered choice too: convert to energy
     review_detector_types(inst, root, "This product")
-    assert prompts[0] == ("This product is labelled for photon-counting detectors (svo) for g, r and "
-                          "energy-counting detectors (svo) for i. Do you wish to edit/correct this? [y/N] ")
-    assert prompts[2] == "Change them to energy or photon: "
+    assert prompts == ["> "]
+    assert t.capsys.readouterr().out.startswith(
+        "This product is labelled photon-counting (from SVO) for g, r and is labelled\n"
+        "energy-counting (from SVO) for i.\n"
+        "  1) Keep it as it is  [Enter]\n"
+        "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+        "     values\n"
+        "  3) The label is wrong: change the label to photon-counting, keep the curve\n"
+        "     values\n"
+        "  4) Convert the curve values to energy-counting, and relabel\n"
+        "  5) Convert the curve values to photon-counting, and relabel\n")
     assert {b: read_filter_header(inst / f"{b}.dat")["DetectorType"] for b in "gri"} == dict.fromkeys("gri", ENERGY)
     assert "DetectorTypeConversion" not in read_filter_header(inst / "i.dat")
 
@@ -1211,16 +1290,25 @@ def filters_detector_correct_and_convert_options(t):
     assert read_filter_header(inst / "g.dat")["DetectorTypeConversion"] == "lambda"
     run_cli(t.mp, "filters-detector", str(inst / "r.dat"), "--correct", "energy")
     assert read_filter_header(inst / "r.dat")["DetectorType"] == ENERGY
+    t.capsys.readouterr()
+    assert run_cli(t.mp, "filters-detector", str(inst / "r.dat"), "--correct", "photon", "--json") == 0
+    captured = t.capsys.readouterr()  # --json: one record per file on stdout, the summary on stderr
+    assert json.loads(captured.out) == [{"path": str(inst / "r.dat"), "band": "r", "detector_type": "photon",
+                                         "previous": "energy", "changed": True}]
+    assert "1 files, 1 changed" in captured.err
 
 
 @row
-def download_flow_reviews_the_detector_type(t):
+def download_flow_does_not_ask_about_the_detector_type(t):
+    # It asked "Do you wish to edit/correct this?" after every download; the question is now asked only under
+    # "Filter set information" (Niall, 10 Dec 2026). answer() fails the row on any further prompt.
     inst = sdss(root := spectra_cached(t))
-    prompts = answer(t.mp, "y", "correct", "")  # then decline the composed version
+    before = (inst / "g.dat").read_bytes()
+    prompts = answer(t.mp, "")  # decline the composed version
     failures = []
     _fetch_instrument(SimpleNamespace(published=lambda f, i: inst, root=root), "SLOAN", "SDSS", failures, offer=True)
-    assert prompts[0] == QUESTION and prompts[-1].startswith("Build a composed version") and not failures
-    assert read_filter_header(inst / "g.dat")["DetectorType"] == ENERGY
+    assert len(prompts) == 1 and prompts[0].startswith("Build a composed version") and not failures
+    assert "is labelled" not in t.capsys.readouterr().out and (inst / "g.dat").read_bytes() == before
 
 
 # ======================================================================
@@ -1290,7 +1378,7 @@ def curve_mismatch_is_not_accepted(t):
                         "GAIA/GAIA0.G": svo_record("GAIA/GAIA0.G", PHOTON, [5000.0, 5500.0, 6000.0], [0.5, 1, 0.6])},
                        listing=["GAIA/GAIA2.G", "GAIA/GAIA3.G", "GAIA/GAIA0.G"])
     result = tag_filter_file(path, client=client)
-    assert (result.detector_type, result.source) == (ENERGY, SOURCE_ASSUMED)
+    assert (result.detector_type, result.source) == (PHOTON, SOURCE_ASSUMED)  # as it is read untagged; was energy
     assert result.note == "curve matches SVO filters with conflicting detector types (GAIA/GAIA2.G, GAIA/GAIA3.G)"
 
 
@@ -1343,6 +1431,12 @@ def cli_tags_an_installed_set_by_its_name(t):
     t.mp.chdir(t.tmp)
     run_cli(t.mp, "filters-detector", "Paranal/NACO", "--dry-run")
     assert "1 files, 0 would change" in t.capsys.readouterr().out
+    assert run_cli(t.mp, "filters-detector", "Paranal/NACO", "--dry-run", "--json") == 0
+    captured = t.capsys.readouterr()  # --json: one record per file on stdout, the summary on stderr
+    [record] = json.loads(captured.out)
+    assert Path(record["path"]).name == "H_CONICA.dat" and "1 files, 0 would change" in captured.err
+    assert (record["detector_type"], record["source"], record["changed"], record["kept"]) == (
+        PHOTON, SOURCE_INFERRED, False, False)
     with pytest.raises(FileNotFoundError, match="No filter file or set at"):
         Filters.tag_detector_types("Paranal/Nothing", dry_run=True)
 
@@ -1722,6 +1816,16 @@ def ab_zero_points_from_first_principles(t):
     wl = np.linspace(3000.0, 7000.0, 40001)
     magnitude = _band_magnitude(wl, 3631e-23 * c / wl**2, FilterCurve("box", lam, tr, {}), "AB", None)[2]
     assert magnitude == pytest.approx(0.0, abs=1e-6)
+    # ST, also from its definition: m_ST = -2.5 log10(f_lambda / 3.631e-9 erg/s/cm2/A), f_lambda the band's average
+    # over wavelength. A flat spectrum of 3.631e-9 is magnitude 0 and one of twice that -2.5 log10 2; averaged over
+    # frequency instead, the flux is of order 1e-20 and the magnitude about +28 (review 8 Dec 2026, tests S4).
+    from sed_tools.photometry import band_magnitude
+
+    flat = np.full(wl.size, 3.631e-9)
+    assert band_magnitude(wl, flat, FilterCurve("box", lam, tr, {}), "ST") == (
+        pytest.approx(3.631e-9, rel=1e-12), pytest.approx(0.0, abs=1e-12)), "ST magnitude of the ST zero-point flux"
+    assert band_magnitude(wl, 2 * flat, FilterCurve("box", lam, tr, {}), "ST")[1] == pytest.approx(
+        -2.5 * math.log10(2.0), abs=1e-12), "ST magnitude of twice the ST zero-point flux"
 
 
 @row
@@ -1961,6 +2065,29 @@ def _coverage_error(t, site_kw, match):
     team_atmosphere(t.tmp / "atm", "short_team", [(1.2, None, ([4500.0, 7000.0], [0.8, 0.8]))], **site_kw)
     with pytest.raises(ComponentCoverageError, match=match):
         compose_band(inst, "g", [FILTER], atmosphere={"airmass": 1.2}, atmosphere_root=t.tmp / "atm")
+
+
+@row
+def the_atmosphere_named_as_a_component_without_conditions_is_refused_in_words(t):
+    # The recipe "atmosphere" alone ended as "[Errno 17] File exists: '.../.compose-xxxxxxxx'" (the product had no
+    # name, so its staging folder was the temporary folder itself), and filter,atmosphere as "AttributeError:
+    # 'NoneType' object has no attribute 'site'". One cause: the role without an atmosphere chosen.
+    inst = site_camera(t.tmp / "filters", default_site="short_team")
+    team_atmosphere(t.tmp / "atm", "short_team", [(1.2, None, ([3000.0, 9000.0], [0.8, 0.8]))])
+    said = ("Test/Camera: the components name the atmosphere, but no atmosphere was chosen. Give its airmass, with "
+            "the PWV and the site where the instrument's atmospheres have them")
+    for components in ("atmosphere", "filter,atmosphere", ["published", "atmosphere"]):
+        with pytest.raises(ComponentError) as refused:
+            build_product(inst, components, atmosphere_root=t.tmp / "atm")
+        assert str(refused.value) == said, components
+        with pytest.raises(ComponentError) as refused:
+            compose_band(inst, "g", components, atmosphere_root=t.tmp / "atm")
+        assert str(refused.value) == said, components
+    assert not (inst / "products").exists() or not any((inst / "products").iterdir()), "nothing is left behind"
+    assert not list(inst.glob(".compose-*"))
+    # With its conditions the atmosphere alone is built, as before.
+    out = build_product(inst, "atmosphere", atmosphere={"airmass": 1.2}, atmosphere_root=t.tmp / "atm")
+    assert out.name == "+atm_short_team_am1.2" and read_filter_header(out / "g.dat")["Components"] == "atmosphere"
 
 
 @row
@@ -3313,6 +3440,41 @@ def an_error_answer_to_one_catalogue_is_not_an_outage_for_the_next(t):
         FilterCatalogue(t.tmp / "filters", mirror=mirror(lambda url, **kwargs: Resp('{"generated": "x"}'))).index()
 
 
+@row
+def njm_refuses_a_listed_curve_name_that_would_be_saved_outside_the_set(t):
+    # R9 S1 (8 Dec 2026): a curve name from NJM's index or listing of a set was joined onto the set's folder
+    # unchecked. The rule of the grid client (njm_mirror.inside), before the folder is made or a curve fetched.
+    page = '<a href="/sed_tools/filters/Fac/">Parent Directory</a><a href="g.dat">g.dat</a><a href="x/../../../out.dat">o</a>'
+    cases = {"index_dotdot": ({"filters/Fac/Cam/Cam": "g.dat\n../../out.dat\n"}, None, "../../out.dat"),
+             "index_absolute": ({"filters/Fac/Cam/Cam": "g.dat\n{out}\n"}, None, "{out}"),
+             "index_nested": ({"filters/Fac/Cam/Cam": "g.dat\nsub/g.dat\n"}, None, "sub/g.dat"),
+             "listing": ({"filters/Fac/Cam/": page}, None, "x/../../../out.dat"),
+             "asked_for": ({"filters/Fac/Cam/Cam": "g.dat\n"}, ["../../out"], "../../out.dat")}
+    for case, (files, asked, entry) in cases.items():
+        root = t.tmp / case / "filters"
+        out = root / "out.dat"
+        files = {key: text.format(out=out) for key, text in files.items()}
+        entry = entry.format(out=out)
+        grabber = njm_filters(t, root, {**files, "filters/Fac/Cam/g.dat": MIRROR_CURVE,
+                                        "filters/Fac/Cam/out.dat": MIRROR_CURVE})
+        with pytest.raises(ValueError) as err:
+            grabber.download_filters("Fac", "Cam", asked)
+        assert repr(entry) in str(err.value) and "Fac/Cam" in str(err.value), case
+        assert not out.exists() and not (root / "Fac").exists(), case
+        assert not any(call.endswith(".dat") for call in grabber.session.calls), case
+    # The facility, the instrument and an atmosphere site are names from NJM's lists, and folders' names here.
+    grabber = njm_filters(t, t.tmp / "names" / "filters", {})
+    for facility, instrument in (("../Fac", "Cam"), ("Fac", "../../Cam"), ("Fac", "a/Cam"), (str(t.tmp / "Fac"), "Cam")):
+        for call in (grabber.download_filters, grabber.download_components, grabber.download_catalogue_files):
+            with pytest.raises(ValueError, match="NJM's list of filter sets .* is not the name of a file or folder inside"):
+                call(facility, instrument)
+    for site, filename in (("../paranal", None), ("paranal", "../grid.dat"), ("paranal", str(t.tmp / "grid.dat"))):
+        with pytest.raises(ValueError, match="NJM's (list of atmosphere sites|atmosphere manifest of paranal)"):
+            grabber.download_atmosphere(str(t.tmp / "names" / "atmospheres"), site, filename)
+    assert grabber.session.calls == [] and sorted(p.name for p in (t.tmp / "names").iterdir()) == ["filters"]
+    assert list((t.tmp / "names" / "filters").iterdir()) == []
+
+
 # Installed curves are checked against NJM only when there is a reason
 @row
 def a_retry_after_a_partial_download_fetches_only_what_is_missing(t):
@@ -3341,7 +3503,7 @@ def a_download_replaces_a_copy_that_is_not_text_and_says_which_types_are_assumed
     with t.caplog.at_level(logging.WARNING):
         assert grabber.download_filters("Fac", "Cam") == 2
     assert "replaced g.dat with NJM's copies, which differ" in t.caplog.text
-    assert ("[warn] g.dat: detector type unverified, assuming energy (no SVO filter with band 'g' under facility 'Fac')"
+    assert ("[warn] g.dat: detector type unverified, assuming photon (no SVO filter with band 'g' under facility 'Fac')"
             in t.capsys.readouterr().out)
     assert read_filter_header(t.tmp / "filters" / "Fac" / "Cam" / "g.dat")["DetectorTypeSource"] == SOURCE_ASSUMED
 
@@ -3438,6 +3600,12 @@ def _cli_old_spelling(t, given, njm):
     out = t.capsys.readouterr().out
     assert "products/filter" in out
     assert njm_curve_requests(served, njm)[0] == [f"filters/{njm[0]}/{njm[1]}/b.dat"]
+    # --json: the set's folder, or the product's, alone on stdout (spelled as the library found it).
+    for command, inside in (("filters", ()), ("filters-compose", ("products", "filter"))):
+        assert run_cli(t.mp, command, target, "--base", base, "--json") == 0
+        result = json.loads(t.capsys.readouterr().out)
+        assert list(result) == ["path"] and (Path(result["path"]) / "b.dat").is_file(), (command, result)
+        assert Path(result["path"]).is_relative_to(root) and Path(result["path"]).parts[-2:][2 - len(inside):] == inside
 
 
 @row
@@ -3848,12 +4016,14 @@ def svo_pages_are_read_for_their_own_links_and_rows_only(t):
 
 
 @default_svo_row
-def an_svo_curve_without_a_detector_type_is_saved_as_assumed_energy(t):
+def an_svo_curve_without_a_detector_type_is_saved_as_assumed_photon(t):
+    # It was saved as assumed energy, and so read as energy; a curve that states no type is now read as
+    # photon-counting, and a curve SVO gives no type for is saved as what it would be read as (Nill, 9 Dec 2026).
     browser = svo_browser(t.tmp, {("Fac", "Cam"): ["g"]}, detector=None)
     browser.download_filters(browser.list_filters("Fac", "Cam"))
-    assert "[warn] SVO gives no DetectorType for Fac/Cam.g; assuming energy" in t.capsys.readouterr().out
+    assert "[warn] SVO gives no DetectorType for Fac/Cam.g; assuming photon" in t.capsys.readouterr().out
     header = read_filter_header(t.tmp / "Fac" / "Cam" / "g.dat")
-    assert (header["DetectorType"], header["DetectorTypeSource"]) == (ENERGY, SOURCE_ASSUMED)
+    assert (header["DetectorType"], header["DetectorTypeSource"]) == (PHOTON, SOURCE_ASSUMED)
 
 
 # ======================================================================
@@ -4076,6 +4246,10 @@ SOURCES = {
         "https://e/H.dat (T_FILTER; ESA V1.0, https://doi.org/10.5270/x) | Hewett et al. 2006 Table 1",
         "https://e/H.dat (T_FILTER; ESA V1.0, https://doi.org/10.5270/x) | Hewett et al. 2006 Table 1"),
     "sources_drop_empty_and_repeated_items": ("https://a |  | https://a | b", "https://a | b"),
+    # A joining word is removed only as a word of its own: "x" and "and" ending a URL's path are part of the URL.
+    "sources_keep_a_url_that_ends_in_a_joining_word": (
+        "https://a.org/x; https://b.org/and + https://c.org/y x https://d.org/z",
+        "https://a.org/x | https://b.org/and | https://c.org/y | https://d.org/z"),
 }
 
 
@@ -4133,10 +4307,13 @@ def label_check_finds_every_broken_rule_and_a_rebuild_undoing_a_correction(t):
 
     found = {(path.name, message.split(" ")[0]) for path, message in label_check.problems(new, old)}
     assert found == {("r.dat", "DetectorType"), ("i.dat", "DetectorTypeSource"), ("z.dat", "Components"),
-                     ("g_filter.dat", "named"), ("g_filter.dat", "is"), ("bad.dat", str(ins / "bad.dat") + ":"),
+                     ("g_filter.dat", "named"), ("g_filter.dat", "is"), ("bad.dat", "throughput"),
                      ("g.dat", "DetectorType"), ("y.dat", "DetectorType"), ("w.dat", "Sources"),
                      ("k.dat", "ComponentsSource"), ("h.dat", "WavelengthUnit")}, found
     messages = [m for _, m in label_check.problems(new, old)]
+    # Rule 1's value check by its whole message: r.dat's rule 5 message also starts with "DetectorType".
+    assert [m for p, m in label_check.problems(new, old) if p.name == "r.dat" and "neither" in m] == [
+        "DetectorType 'both' is neither energy nor photon"]
     assert "DetectorType energy (manual) became photon (svo), which does not outrank it" in messages
     assert "DetectorType energy (svo) became photon (svo), which does not outrank it" in messages
     assert "DetectorType photon (svo) became unlabelled (svo), which does not outrank it" in messages
@@ -4397,7 +4574,8 @@ FILTER_CURVE_UNIT = {f"filter_curve_wavelength_unit_{name}": case for name, case
         "", None, [(4600.0, 0.0), (5500.0, 1.0), (7400.0, 0.0)], 1.0, "inferred", "declares no wavelength unit"),
     **{f"header_{name}": (f"# WavelengthUnit: {unit}\n", None, [(2.0, 1.0), (3.0, 1.0)], factor, "header", "")
        for name, unit, factor in [("angstrom", "Angstrom", 1.0), ("nm", "nm", 10.0), ("um", "um", 1e4),
-                                  ("a_with_a_ring", "Å", 1.0), ("microns", "microns", 1e4)]},
+                                  ("a_with_a_ring", "Å", 1.0), ("microns", "microns", 1e4),
+                                  ("nanometers", "nanometers", 10.0), ("micrometres", "Micrometres", 1e4)]},
     # A K-band curve in nm is indistinguishable from a UV curve in A by value alone.
     "argument_overrides_inference": ("", "nm", [(1950.0, 1.0), (2400.0, 1.0)], 10.0, "argument", ""),
 }.items()}
@@ -4429,6 +4607,43 @@ def spectrum_accepts_explicit_unit(t):
 
 
 @row
+def the_vega_file_sed_tools_writes_is_read_without_a_warning(t):
+    # `photometry --vega-sed <the vega_flam.csv sed-tools vega wrote>` warned that the file "declares no wavelength
+    # unit" and named an internal function. The format (MESA's, known by its column row) states Å.
+    from sed_tools.photometry import is_flam_csv
+
+    with t.caplog.at_level(logging.WARNING):
+        vega = load_spectrum(str(REFERENCE / "vega_flam.csv"))
+        sun = load_spectrum(str(REFERENCE / "sun_flam.csv"))
+    assert t.caplog.text == "", "the format sed-tools writes and MESA ships is read without a warning"
+    assert vega.metadata["wavelength_unit_source"] == sun.metadata["wavelength_unit_source"] == "header"
+    assert vega.wavelength[0] == pytest.approx(900.3887265718822), "in Å, as the file gives them"
+    short = t.tmp / "any_name.txt"  # known by its columns, in any case, whatever its values and name
+    short.write_text("Wavelength, Flux\n500,1.0\n600,2.0\n")
+    with t.caplog.at_level(logging.WARNING):
+        np.testing.assert_allclose(load_spectrum(str(short)).wavelength, [500.0, 600.0])
+        np.testing.assert_allclose(load_spectrum(str(short), wavelength_unit="nm").wavelength, [5000.0, 6000.0])
+    assert t.caplog.text == "" and is_flam_csv(short) and not is_flam_csv(t.tmp / "missing.csv")
+    # A file of another format that states no unit is still warned about, without internal names, and what the
+    # warning says to do ends it.
+    other = t.tmp / "other.txt"
+    other.write_text("lambda flux\n500 1.0\n600 2.0\n")
+    (t.tmp / "binary.csv").write_bytes(b"\xff\xfe\x00")
+    assert not is_flam_csv(other) and not is_flam_csv(t.tmp / "binary.csv")
+    with t.caplog.at_level(logging.WARNING):
+        assert load_spectrum(str(other)).metadata["wavelength_unit_source"] == "inferred"
+    warning = t.caplog.text
+    assert f"{other} declares no wavelength unit; assuming nanometer from its values." in warning
+    assert "'# WavelengthUnit: Angstrom'" in warning and "wavelength_unit=" in warning
+    assert "write_filter_header" not in warning and "sed_tools." not in warning.split("declares")[1]
+    t.caplog.clear()
+    other.write_text("# WavelengthUnit: Angstrom\nlambda flux\n500 1.0\n600 2.0\n")
+    with t.caplog.at_level(logging.WARNING):
+        np.testing.assert_allclose(load_spectrum(str(other)).wavelength, [500.0, 600.0])
+    assert t.caplog.text == ""
+
+
+@row
 def a_band_with_no_weight_or_a_grid_of_one_wavelength(t):
     from sed_tools.photometry import FilterCurve, band_average_flux_lambda_from_arrays, band_sampling
 
@@ -4440,3 +4655,242 @@ def a_band_with_no_weight_or_a_grid_of_one_wavelength(t):
     one = band_sampling(np.array([5000.0]), FilterCurve("g", WL, gauss(5000, 300), {}))
     assert (one.inside, one.outside, one.coarse) == (1, 1.0, 0.0) and not one.sampled
     assert one.describe() == "1 grid wavelength where it transmits, 100% of its weight beyond the grid"
+
+
+# ======================================================================
+# Edge cases of the final review (8 Dec 2026, R4-filters): loading, headers, combining, the label checker
+# ======================================================================
+def stairs(steps=20):
+    """A curve of vertical steps, every wavelength twice: (wavelength in Å, transmission), in file order."""
+    return np.repeat(np.arange(1, steps + 1) * 500.0, 2), np.arange(1.0, 2 * steps + 1) / (2 * steps)
+
+
+@row
+def a_repeated_wavelength_keeps_its_file_order(t):
+    # numpy's default sort may swap the two samples of a vertical edge, differently from one machine to another.
+    lam, tr = stairs()
+    path = t.tmp / "stairs.dat"
+    path.write_text("Wavelength,Transmission,WavelengthUnit=Angstrom\n" + "".join(f"{w},{v}\n" for w, v in zip(lam, tr)))
+    curve = load_filter_curve(str(path))
+    assert list(curve.wavelength) == list(lam) and list(curve.transmission) == list(tr)
+    # Properties and display colours: as for the same steps a hair wide, which any sort leaves in order.
+    apart = lam + np.tile([0.0, 1e-6], lam.size // 2)
+    wide = filter_properties(apart, tr)
+    for key, value in filter_properties(lam, tr).items():
+        assert value == (wide[key] if wide[key] is None else pytest.approx(wide[key], rel=1e-8)), key
+    from sed_tools.filters.display import _arrays
+
+    assert [list(a) for a in _arrays(lam, tr)] == [list(lam), list(tr)]
+
+
+@row
+def header_values_keep_every_white_space_and_control_character(t):
+    # A non-breaking space (as text copied from a web page has), a form feed, U+2028 and the like were written as
+    # they are: the field was then two tokens or two lines for some reader, and one ending the value was lost.
+    path = t.tmp / "c.dat"
+    for c in " \f\v\x1c\x1f\x00\x7f\u0085  　":
+        value = f"a{c}b %41{c}"
+        write_filter_file(path, [1.0, 2.0], [1.0, 1.0], detector_type=PHOTON, source="user", extra={"Recipe": value})
+        assert read_filter_header(path)["Recipe"] == value, repr(c)
+        text = path.read_text(encoding="utf-8")
+        assert len(text.splitlines()) == 3 and len(text.splitlines()[0].split()) == 1, repr(c)
+        assert list(load_filter_curve(str(path), wavelength_unit="angstrom").wavelength) == [1.0, 2.0]
+
+
+@row
+def a_byte_order_mark_is_not_part_of_the_first_line(t):
+    # A file starting with a byte-order mark and a sample: the sample was taken for a column row and lost.
+    path = t.tmp / "bom.dat"
+    path.write_bytes(b"\xef\xbb\xbf4000 0\n5000 1\n6000 0\n")
+    assert list(load_filter_curve(str(path)).wavelength) == [4000.0, 5000.0, 6000.0]
+    assert list(load_spectrum(str(path)).flux) == [0.0, 1.0, 0.0]
+    assert list(fm._read_curve(path)[0]) == [4000.0, 5000.0, 6000.0]
+    assert not has_column_row(path) and not released_mesa_reads(path)  # MESA discards line 1, here a sample
+    assert write_filter_header(path, {"DetectorType": "photon"}) is False
+    # With a column row, its metadata is read and written as for any file.
+    path.write_bytes(b"\xef\xbb\xbfWavelength,Transmission,DetectorType=photon\n4000 0\n5000 1\n")
+    assert has_column_row(path) and read_filter_header(path) == {"DetectorType": "photon"}
+    assert write_filter_header(path, {"DetectorType": "energy"})
+    assert read_filter_header(path) == {"DetectorType": "energy"} and released_mesa_reads(path)
+    assert list(load_filter_curve(str(path)).wavelength) == [4000.0, 5000.0]
+
+
+VEGA_PROPERTIES_STATING_NONE = {f"a_properties_file_that_states_no_vega_zero_point_{name}": text for name, text in {
+    "empty_object": "{}", "list": "[]", "not_json": "{not json", "bands_a_list": '{"bands": []}',
+    "band_a_number": '{"bands": {"f": 3}}', "zero_point_a_word": '{"bands": {"f": {"ZeroPointVega_flam": "bright"}}}',
+    "another_band": '{"bands": {"g": {"ZeroPointVega_flam": 1e-9}}}', "not_text": b"\xff\xfe\x00",
+}.items()}
+
+
+def _vega_properties_stating_none(t, text):
+    # A properties.json that is not NJM's, beside a user's curve, raised KeyError, TypeError or JSONDecodeError.
+    from sed_tools.photometry import vega_zero_point
+
+    path = three_samples(t.tmp / "f.dat")
+    (t.tmp / "properties.json").write_bytes(text if isinstance(text, bytes) else text.encode())
+    # The message names the argument of both routes: Python's and the command line's.
+    with pytest.raises(ValueError, match=r"states no Vega zero point.*vega_spectrum= in Python.*--vega-sed on the "
+                                         "command line"):
+        vega_zero_point(load_filter_curve(str(path)))
+
+
+@row
+def combine_decides_clashes_on_the_band_name_mesa_uses(t):
+    # MESA names a band after the text before the first dot: g.x.dat and g.y.dat are both its column "g".
+    def bands(out):
+        return sorted(p.name for p in out.glob("*.dat"))
+
+    one = put(t.tmp / "A" / "One", {"g.x.dat": "Wavelength,Transmission\n1,1\n"})
+    two = put(t.tmp / "B" / "Two", {"g.y.dat": "Wavelength,Transmission\n2,1\n"})
+    for _ in range(2):  # run again, each curve finds its own earlier copy
+        out = Filters.combine("Combined/G", one, two, filter_root=t.tmp)
+        assert bands(out) == ["B_Two_gpy.dat", "g.x.dat"] and (out / "G").read_text().splitlines() == bands(out)
+        assert (out / "B_Two_gpy.dat").read_text() == "Wavelength,Transmission\n2,1\n"
+    with pytest.raises(FileExistsError, match="conflict while combining: g.y.dat"):
+        Filters.combine("Combined/E", one, two, on_conflict="error", filter_root=t.tmp)
+    out = Filters.combine("Combined/O", one, two, on_conflict="overwrite", filter_root=t.tmp)
+    assert bands(out) == ["g.y.dat"] and (out / "O").read_text().splitlines() == ["g.y.dat"]
+    # on_conflict is one of its three words, with or without a clash (0.6.0 checked this; the check was lost).
+    with pytest.raises(ValueError, match="on_conflict must be one of: 'rename', 'overwrite', 'error'"):
+        combine_filter_sets("Combined/W", [one], on_conflict="skip", filter_root=t.tmp)
+    assert not (t.tmp / "Combined" / "W").exists()
+
+
+@row
+def label_check_reports_a_manifest_it_cannot_follow(t):
+    # An unknown component key, a registered component that cannot be read and a manifest that is not JSON each
+    # stopped the checker with a traceback; each is one reported problem, and the other folders are still checked.
+    from sed_tools.filters import label_check
+
+    def folder(name, manifest, files=None):
+        directory = put(t.tmp / "tree" / "Fac" / name, {"g.dat": CURVE, "manifest.json": manifest, **(files or {})})
+        write_filter_header(directory / "g.dat", {"DetectorType": "photon", "DetectorTypeSource": "svo",
+                                                  "WavelengthUnit": "Angstrom"})
+        return directory / "manifest.json"
+
+    key = folder("Key", json.dumps({"components": {"lens": {"g": "components/lens/g.dat"}}}))
+    bad = folder("Bad", json.dumps({"components": {"filter": {"g": "components/filter/g.dat"}}}))
+    put(bad.parent / "components" / "filter", {"g.dat": "Wavelength,Transmission,WavelengthUnit=Angstrom\n5000,1\n4000,-1\n"})
+    text = folder("Text", "{not json")
+    shape = folder("Shape", json.dumps({"components": {"filter": 3}}))
+    found = dict(label_check.problems(t.tmp / "tree"))
+    assert set(found) == {key, bad.parent / "components/filter/g.dat", text, shape}, found
+    assert found[key] == "component key 'lens': Unknown filter component: 'lens'"
+    # Run 4 (O5): the line named the component file twice, the curve reader's message starting with it as well.
+    component = bad.parent / "components/filter/g.dat"
+    assert found[component] == "throughput needs increasing positive wavelengths and finite nonnegative values"
+    assert found[text].startswith("cannot be read (") and found[shape].startswith("cannot be read (")
+    assert label_check.main([str(t.tmp / "tree")]) == 1
+    err = t.capsys.readouterr().err
+    assert "4 problems in 4" in err and err.count(str(component)) == 1
+    assert f"ERROR {component}: throughput needs increasing positive wavelengths" in err
+    # The set check reports a manifest whose archived_bands is a number, as it does one that is not JSON.
+    numbered = put(t.tmp / "Fac" / "Num", {"g.dat": CURVE, "Num": "g.dat\n", "manifest.json": '{"archived_bands": 3}'})
+    assert [line.split(" cannot be read")[0] for line in set_problems(numbered)] == [str(numbered / "manifest.json")]
+
+
+@row
+def a_wavelength_of_zero_is_refused_in_words(t):
+    # "negative dimensions are not allowed" from a division by zero; a conversion to photon counting wrote nan.
+    from sed_tools.photometry import band_grid
+
+    with pytest.raises(ValueError, match="wavelengths must be positive"):
+        band_grid([0.0, 5000.0], [1.0, 1.0])
+    path = t.tmp / "Fac" / "Cam" / "g.dat"
+    path.parent.mkdir(parents=True)
+    write_filter_file(path, [0.0, 4000.0, 5000.0], [0.0, 1.0, 1.0], detector_type=ENERGY, source="user",
+                      wavelength_unit="Angstrom")
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="wavelengths must be positive"):
+        Filters.convert_detector_type(path, "photon")
+    assert path.read_bytes() == before
+
+
+@row
+def a_spectrum_given_in_any_order_is_read_by_wavelength(t):
+    # Arrays passed directly with wavelengths decreasing (a spectrum converted from frequency) or unsorted gave a
+    # band flux of 0 and magnitude inf with no error; load_spectrum has always sorted a file's.
+    from sed_tools.photometry import FilterCurve, band_average_flux_lambda, band_magnitude
+
+    curve = FilterCurve("g", WL, gauss(5000, 300), {})
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -2
+    expected = band_average_flux_lambda(wl, flux, curve)
+    shuffled = np.random.default_rng(1).permutation(wl.size)
+    assert expected > 0
+    for order in (slice(None, None, -1), shuffled):
+        assert band_average_flux_lambda(wl[order], flux[order], curve) == pytest.approx(expected, rel=1e-12)
+        assert band_magnitude(wl[order], flux[order], curve, "AB") == pytest.approx(band_magnitude(wl, flux, curve, "AB"))
+
+
+@row
+def a_curve_that_states_no_detector_type_is_read_as_photon_counting(t):
+    # Up to 0.6.0 it was read as energy-counting, and MESA's colors module reads it as photon-counting, so the
+    # two disagreed by up to about 0.06 mag on such a curve (stratus run 3, group M). Nill, 9 Dec 2026: photon.
+    # A curve that states a type, whatever its source, is read as that type.
+    from sed_tools.filters.compose import product_detector_type
+    from sed_tools.photometry import band_magnitude
+
+    samples = "".join(f"{w:.1f},{tr:.6f}\n" for w, tr in zip(WL, gauss(5000, 600) * (1 + (WL - 5000) / 4000)))
+    folder = t.tmp / "Fac" / "Cam"
+    folder.mkdir(parents=True)
+    tags = {"untagged": "", "photon": "DetectorType=photon;DetectorTypeSource=user;",
+            "energy": "DetectorType=energy;DetectorTypeSource=assumed;"}
+    curves, records = {}, {}
+    for name, tag in tags.items():
+        (folder / f"{name}.dat").write_text(f"Wavelength,Transmission,{tag}WavelengthUnit=Angstrom\n{samples}")
+        curves[name] = load_filter_curve(str(folder / f"{name}.dat"))
+        records[name] = fp.properties_record(folder / f"{name}.dat")
+    assert [curves[name].detector_type for name in tags] == [PHOTON, PHOTON, ENERGY]
+    assert curves["untagged"].metadata["detectortypesource"] == SOURCE_ASSUMED
+    assert (folder / "untagged.dat").read_text().splitlines()[0] == "Wavelength,Transmission,WavelengthUnit=Angstrom"
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -4
+    for system in ("AB", "ST"):
+        untagged, photon, energy = (band_magnitude(wl, flux, curves[name], system) for name in tags)
+        assert untagged == photon and untagged[1] != pytest.approx(energy[1], abs=1e-3), system
+    # the properties NJM's properties.json would give it, and their label
+    shared = {key: value for key, value in records["photon"].items() if key != "DetectorTypeSource"}
+    assert {key: value for key, value in records["untagged"].items() if key != "DetectorTypeSource"} == shared
+    assert (records["untagged"]["DetectorType"], records["untagged"]["DetectorTypeSource"]) == (PHOTON, "assumed")
+    assert records["energy"]["DetectorType"] == ENERGY
+    assert records["energy"]["WavelengthPivot"] != shared["WavelengthPivot"]
+    # an instrument whose bands state none is described and composed as photon-counting; SVO's record with no
+    # type is given to the manifest as an empty DetectorType with the source "assumed" (FilterLibrary)
+    for headers in ({"g": {}}, {"g": {"DetectorType": "", "DetectorTypeSource": "assumed"}}):
+        manifest = InstrumentManifest.from_headers("Fac", "Cam", headers)
+        assert manifest.describe()["detector_type"] == PHOTON == product_detector_type((FILTER,), manifest)
+    stated = InstrumentManifest.from_headers("Fac", "Cam", {"g": {"DetectorType": "energy",
+                                                                  "DetectorTypeSource": "assumed"}})
+    assert stated.describe()["detector_type"] == ENERGY == product_detector_type((FILTER,), stated)
+
+
+@row
+def a_curve_given_to_python_without_a_detector_type_is_photon_counting(t):
+    # One rule for a curve with no type stated, a file's or Python's (Nill, 9 Dec 2026): these defaults were energy.
+    import inspect
+
+    from sed_tools import photometry
+    from sed_tools.photometry import FilterCurve, band_magnitude
+
+    tr = gauss(5000, 600) * (1 + (WL - 5000) / 4000)
+    for function in (photometry.band_average_flux_lambda_from_arrays, photometry.pivot_wavelength,
+                     photometry.band_share, filter_properties):
+        assert inspect.signature(function).parameters["detector_type"].default == PHOTON, function.__name__
+    plain, photon, energy = (FilterCurve("g", WL, tr, {}, **given)
+                             for given in ({}, {"detector_type": PHOTON}, {"detector_type": ENERGY}))
+    assert plain.detector_type == PHOTON
+    wl = np.linspace(3000.0, 8000.0, 501)
+    flux = 1e-9 * (wl / 5000.0) ** -4
+    assert band_magnitude(wl, flux, plain, "AB") == band_magnitude(wl, flux, photon, "AB")
+    as_energy = band_magnitude(wl, flux, energy, "AB")[1]
+    assert band_magnitude(wl, flux, plain, "AB")[1] != pytest.approx(as_energy, abs=1e-3)
+    assert photometry.pivot_wavelength(WL, tr) == photometry.pivot_wavelength(WL, tr, PHOTON)
+    assert photometry.pivot_wavelength(WL, tr) != pytest.approx(photometry.pivot_wavelength(WL, tr, ENERGY), abs=1.0)
+    red = lambda x: x > 5000  # noqa: E731
+    assert photometry.band_share(WL, tr, red) == photometry.band_share(WL, tr, red, PHOTON)
+    assert filter_properties(WL, tr) == filter_properties(WL, tr, PHOTON) != filter_properties(WL, tr, ENERGY)
+    grid, on_grid = photometry.band_grid(WL, tr, wl)
+    spectrum = np.interp(grid, wl, flux)
+    assert (photometry.band_average_flux_lambda_from_arrays(grid, spectrum, on_grid)
+            == photometry.band_average_flux_lambda_from_arrays(grid, spectrum, on_grid, PHOTON))

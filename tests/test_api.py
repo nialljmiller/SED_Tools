@@ -286,6 +286,26 @@ def import_dry_run_counts_spectra_lacking_a_parameter(t):
 
 
 @row
+def import_counts_a_spectrum_as_readable_by_the_parameters_its_grid_has(t):
+    # A blackbody grid states Teff alone and imports whole, but import --json gave n_parseable 0: the count wanted
+    # Teff, log g and [M/H] of every spectrum (stratus run 3, 8 Dec 2026, D5).
+    src = t.tmp / "bb"
+    src.mkdir()
+    for teff in (4000.0, 5000.0, 6000.0):
+        _spectrum(teff=teff, logg=float("nan"), metallicity=float("nan")).save(src / f"bb_{teff:.0f}.txt")
+    assert run_cli(t.mp, "import", "--path", str(src), "--base", str(t.tmp / "models"), "--dry-run", "--json") == 0
+    captured = t.capsys.readouterr()
+    report = json.loads(captured.out)
+    assert (report["n_files"], report["n_parseable"], report["n_missing"]) == (3, 3, 0)
+    assert "[import] parseable Teff headers: 3/3\n" in captured.err and "missing one or more" not in captured.err
+    # log g stated by one spectrum is a parameter of the grid: those without it are counted, which the import refuses
+    _spectrum(teff=7000.0, metallicity=float("nan")).save(src / "bb_7000.txt")
+    report = SED.import_grid(src, model_root=t.tmp / "models", dry_run=True)
+    assert (report["n_parseable"], report["n_missing"]) == (1, 3)
+    assert "[import] parseable Teff+logg headers: 1/4\n" in t.capsys.readouterr().out
+
+
+@row
 def import_bundles_and_builds_the_cube_of_the_spectra_it_copied(t):
     src = t.tmp / "src"
     src.mkdir()

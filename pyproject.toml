@@ -1,12 +1,14 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sed-tools"
-version = "0.6.0"
+version = "0.7.0"
 description = "Stellar spectra, filter curves and synthetic photometry from one library: consistent units, detector conventions and provenance, ready for pipelines and MESA"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Niall Miller" }]
 requires-python = ">=3.10"
 keywords = [
@@ -18,7 +20,6 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -27,13 +28,13 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=2.0",
-    "pandas>=1.5",
+    "pandas>=2.2.2",
     "tqdm>=4.66",
     "requests>=2.31",
     "beautifulsoup4>=4.12",
-    "h5py>=3.10",
+    "h5py>=3.11",
     "astropy>=6.1",
-    "matplotlib>=3.7",
+    "matplotlib>=3.8.4",
     "tomli>=2.0; python_version < '3.11'",
 ]
 

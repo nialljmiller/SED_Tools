@@ -6,7 +6,8 @@ energy-counting curves, ``T·λ`` for photon-counting ones; Bessell &
 Murphy 2012, PASP 124, 140).  Every integral is photometry's one rule,
 :func:`sed_tools.photometry.band_integral`: the exact integral with the
 transmission linear between the curve's samples and a reference spectrum (Vega,
-the Sun) linear between its own.
+the Sun) log-linear between its own positive samples (linear next to a zero or
+negative one; :func:`sed_tools.photometry.resample_to_grid`).
 
 =================  ==============================================================
 WavelengthMean     ∫ λ T dλ / ∫ T dλ
@@ -63,7 +64,7 @@ from typing import Dict, Optional, Tuple, Union
 
 import numpy as np
 
-from .curve_metadata import read_filter_header
+from .curve_metadata import UNSTATED_DETECTOR_TYPE, read_filter_header
 from ..photometry import (SPEED_OF_LIGHT_ANG_PER_S, ST_FLAM, band_average_flux_lambda_from_arrays, band_grid,
                           band_integral,
                           load_filter_curve, load_spectrum, on_band_grid, pivot_wavelength)
@@ -188,7 +189,7 @@ def _on_band(spectrum: Optional[Spectrum], lam: np.ndarray, t: np.ndarray, lo: f
 def filter_properties(
     wavelength,
     transmission,
-    detector_type: str = "energy",
+    detector_type: str = UNSTATED_DETECTOR_TYPE,
     vega: Optional[Spectrum] = None,
     sun: Optional[Spectrum] = None,
 ) -> Dict[str, Optional[float]]:
@@ -199,7 +200,7 @@ def filter_properties(
     """
     lam = np.asarray(wavelength, dtype=float)
     t = np.asarray(transmission, dtype=float)
-    order = np.argsort(lam)
+    order = np.argsort(lam, kind="stable")  # a repeated wavelength (a vertical edge) keeps its order
     lam, t = lam[order], t[order]
     if lam.size < 2 or not np.all(np.isfinite(lam)) or not np.all(np.isfinite(t)) or np.any(lam <= 0):
         raise ValueError("a filter curve needs at least two finite, positive wavelengths")
@@ -288,7 +289,7 @@ def properties_record(path: PathLike, vega: Optional[Spectrum] = None,
     except ValueError as exc:
         record = {"error": str(exc)}
     header = read_filter_header(path)
-    record["DetectorType"] = header.get("DetectorType", "energy")
+    record["DetectorType"] = header.get("DetectorType", UNSTATED_DETECTOR_TYPE)
     record["DetectorTypeSource"] = header.get("DetectorTypeSource", "assumed")
     return record
 

@@ -14,7 +14,8 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 import numpy as np
 
-from .filters.curve_metadata import ENERGY, PHOTON, normalize_detector_type, read_filter_header
+from .filters.curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
+from .filters.curve_metadata import PHOTON, UNSTATED_DETECTOR_TYPE, normalize_detector_type, read_filter_header
 
 logger = logging.getLogger(__name__)
 
@@ -26,13 +27,14 @@ RSUN_TO_M = 6.957e8
 SPEED_OF_LIGHT_ANG_PER_S = 2.99792458e18  # speed of light in Angstrom/s
 AB_ZERO_FLUX = 3.631e-20  # 3631 Jy expressed in erg s^-1 cm^-2 Hz^-1
 ST_FLAM = 3.631e-9  # the ST zero point, erg s^-1 cm^-2 Å^-1 (m_ST = -2.5 log10 f_λ - 21.10)
-UNIT_TO_ANGSTROM: Dict[str, float] = {name: factor for factor, names in (
-    (1.0, ("angstrom", "angstroms", "\u00e5", "ang", "a", "aa")),
-    (10.0, ("nanometer", "nanometre", "nm")),
-    (1.0e4, ("micrometer", "micrometre", "micron", "microns", "\u00b5m", "\u03bcm", "um")),
-    (1.0e7, ("millimeter", "millimetre", "mm")),
-    (1.0e10, ("meter", "metre", "m")),
-) for name in names}
+#: Each unit's names, lower case; a name written out is also read in the plural ("nanometers", "microns").
+UNIT_TO_ANGSTROM: Dict[str, float] = {name: factor for factor, words, symbols in (
+    (1.0, ("angstrom",), ("\u00e5", "ang", "a", "aa")),
+    (10.0, ("nanometer", "nanometre"), ("nm",)),
+    (1.0e4, ("micrometer", "micrometre", "micron"), ("\u00b5m", "\u03bcm", "um")),
+    (1.0e7, ("millimeter", "millimetre"), ("mm",)),
+    (1.0e10, ("meter", "metre"), ("m",)),
+) for name in (*words, *(word + "s" for word in words), *symbols)}
 VEGA_ZP_KEYS = [
     "zp_vega", "vega_zp", "vega_flux", "zero_point_flux_vega", "zero_point_flux", "zeropointflux",
     "zeropoint_flux", "zeropointflux_ergcm2sa", "zeropointflux_ergcm2sang", "zeropointfluxergcm2sa",
@@ -41,12 +43,15 @@ VEGA_ZP_KEYS = [
 
 @dataclass
 class FilterCurve:
+    """A filter curve. ``detector_type`` is "energy" or "photon"; one built without it is photon-counting, as a file
+    that states no DetectorType is read (curve_metadata.UNSTATED_DETECTOR_TYPE)."""
+
     name: str
     wavelength: np.ndarray
     transmission: np.ndarray
     metadata: Dict[str, object]
     wavelength_unit: str = "angstrom"
-    detector_type: str = ENERGY
+    detector_type: str = UNSTATED_DETECTOR_TYPE
     path: str | None = None  # the file it was read from
 
 
@@ -102,7 +107,7 @@ def standardize_wavelength_array(
     arr = np.asarray(values, dtype=float)
     if arr.size == 0:
         raise ValueError("No wavelength data found in file")
-    order = np.argsort(arr)
+    order = np.argsort(arr, kind="stable")  # a repeated wavelength (a vertical edge) keeps its order
     arr = arr[order]
     unit_key = (unit_hint or "").strip().lower() or infer_unit_from_values(arr)
     if unit_key not in UNIT_TO_ANGSTROM:
@@ -120,7 +125,7 @@ def load_two_column_file(path: str) -> Tuple[List[float], List[float], Dict[str,
     y_values: List[float] = []
     metadata: Dict[str, object] = {}
 
-    with open(path, "r", encoding="utf-8") as fh:
+    with open(path, "r", encoding="utf-8-sig") as fh:  # a byte-order mark is not part of line 1
         for line_no, raw_line in enumerate(fh, start=1):
             line = raw_line.strip()
             if not line:
@@ -206,9 +211,9 @@ def _standardize_file_wavelengths(
     else:
         metadata["wavelength_unit_source"] = "inferred"
         logger.warning(
-            "%s declares no wavelength unit; assuming %s from its values. "
-            "Declare WavelengthUnit (filter curves: on the column row, via "
-            "sed_tools.filters.curve_metadata.write_filter_header) or pass wavelength_unit= to be explicit.", path, unit_key)
+            "%s declares no wavelength unit; assuming %s from its values. To state the unit, put a line such as "
+            "'# WavelengthUnit: Angstrom' (or nm, um, mm, m) at the top of the file, or in Python pass "
+            "wavelength_unit=.", path, unit_key)
     metadata["wavelength_unit_inferred"] = unit_key
     metadata["wavelength_unit_resolved"] = "angstrom"
     return wavelength, order
@@ -231,8 +236,7 @@ def load_filter_curve(
     transmission = np.asarray(raw_transmission, dtype=float)[order]
     detector_type = normalize_detector_type(metadata.get("detectortype"))
     if detector_type is None:
-        # Untagged file: keep the historical energy-counting behaviour.
-        detector_type = ENERGY
+        detector_type = UNSTATED_DETECTOR_TYPE
         metadata.setdefault("detectortypesource", "assumed")
     return FilterCurve(name or Path(path).stem, wavelength, transmission, metadata,
                        wavelength_unit="angstrom", detector_type=detector_type, path=str(path))
@@ -250,11 +254,13 @@ def band_grid(
 
     They are the curve's samples, the ``points`` (a spectrum's wavelengths) within the curve's range, and evenly spaced
     points that split each step longer than lambda / :data:`BAND_RESOLVING_POWER`.  The transmission is linear between
-    the curve's samples, on every step however long.  The curve's wavelengths increase; one may repeat (a vertical
-    edge), and keeps its order.
+    the curve's samples, on every step however long.  The curve's wavelengths are positive and increase; one may
+    repeat (a vertical edge), and keeps its order.
     """
     lam = np.asarray(wavelength, dtype=float)
     t = np.asarray(transmission, dtype=float)
+    if not lam[0] > 0:  # the steps are relative to the wavelength
+        raise ValueError(f"A filter curve's wavelengths must be positive; the first is {lam[0]:g}")
     points = np.asarray(points, dtype=float)
     added = points[(points > lam[0]) & (points < lam[-1])]
     added = added[~np.isin(added, lam)]
@@ -311,7 +317,7 @@ def band_average_flux_lambda_from_arrays(
     wavelength: np.ndarray,
     flux: np.ndarray,
     transmission: np.ndarray,
-    detector_type: str = ENERGY,
+    detector_type: str = UNSTATED_DETECTOR_TYPE,
 ) -> float:
     """∫ F W dλ / ∫ W dλ by :func:`band_integral` on the given wavelengths (a :func:`band_grid`), W the weight."""
     k = _weight_power(detector_type)
@@ -321,7 +327,8 @@ def band_average_flux_lambda_from_arrays(
     return band_integral(wavelength, transmission, flux, k) / denom
 
 
-def pivot_wavelength(wavelength: Sequence[float], transmission: Sequence[float], detector_type: str = ENERGY) -> float:
+def pivot_wavelength(wavelength: Sequence[float], transmission: Sequence[float],
+                     detector_type: str = UNSTATED_DETECTOR_TYPE) -> float:
     """sqrt(∫ W dλ / ∫ W λ⁻² dλ) by :func:`band_integral`, W the weight: the band-averaged f_ν is f_λ λp² / c."""
     k = _weight_power(detector_type)
     grid, t = band_grid(wavelength, transmission)
@@ -337,7 +344,8 @@ def _band_steps(wavelength, transmission, detector_type):
     return (grid[1:] + grid[:-1]) / 2, _step_integrals(grid, t, None, _weight_power(detector_type))
 
 
-def band_share(wavelength: Sequence[float], transmission: Sequence[float], where, detector_type: str = ENERGY) -> float:
+def band_share(wavelength: Sequence[float], transmission: Sequence[float], where,
+               detector_type: str = UNSTATED_DETECTOR_TYPE) -> float:
     """The share of a band's weight ∫ W dλ (by :func:`band_integral`) in the steps of the band grid whose middle
     wavelength ``where`` accepts (negative transmission counts as zero); NaN for a band whose weight integrates to
     zero."""
@@ -451,8 +459,9 @@ def resample_to_grid(wl_src: Sequence[float], fl_src: Sequence[float], wl_tgt: S
     Between two samples that are both positive, log flux is linear in wavelength, which is closer than linear flux
     on coarsely sampled continua; between two where either is zero or negative, the flux is linear (Nill, 25 Nov
     2026, Q12). A sample keeps its own value: a positive one as ``10**log10`` of it, as cubes have always stored
-    it, and a zero or negative one as it is. Outside the spectrum's range the flux is zero: no flux is invented
-    beyond a spectrum's coverage. ``wl_src`` increases.
+    it, and a zero or negative one as it is (a flux_cube.bin then holds 0 for a negative one:
+    cube.fileio.write_flux). Outside the spectrum's range the flux is zero: no flux is invented beyond a spectrum's
+    coverage. ``wl_src`` increases.
     """
     wl = np.asarray(wl_src, dtype=np.float64)
     fl = np.asarray(fl_src, dtype=np.float64)
@@ -476,9 +485,13 @@ def on_band_grid(
     flux linear next to a zero or negative one), the curve linearly between its own samples, and the spectrum is
     zero beyond its range: an end of the spectrum inside the band is a vertical edge (its wavelength twice, the
     second with flux 0), so no flux is ramped down beyond it.  A coarsely tabulated curve (Johnson U: 13 samples)
-    then sees every spectral feature in its band, not the spectrum at its 13 wavelengths.
+    then sees every spectral feature in its band, not the spectrum at its 13 wavelengths.  A spectrum given with
+    its wavelengths decreasing or in no order is read in order of wavelength.
     """
     sed_wavelength = np.asarray(sed_wavelength, dtype=float)
+    if np.any(np.diff(sed_wavelength) < 0):
+        order = np.argsort(sed_wavelength, kind="stable")
+        sed_wavelength, sed_flux = sed_wavelength[order], np.asarray(sed_flux, dtype=float)[order]
     grid, t = band_grid(wavelength, transmission, sed_wavelength)
     flux = resample_to_grid(sed_wavelength, sed_flux, grid)
     blue = np.searchsorted(grid, sed_wavelength[0], side="left")  # its ends inside the curve are on the grid
@@ -507,8 +520,25 @@ def band_average_flux_nu(
     pivot = pivot_wavelength(curve.wavelength, curve.transmission, curve.detector_type)
     return band_average_flux_lambda(sed_wavelength, sed_flux, curve) * pivot**2 / SPEED_OF_LIGHT_ANG_PER_S
 
+def is_flam_csv(path) -> bool:
+    """Whether the file at ``path`` opens with the column row ``WAVELENGTH,FLUX`` (any case, further columns
+    allowed): the format of the Vega spectrum MESA's colors module reads as ``vega_sed``, which MESA ships and
+    ``sed-tools vega`` writes as vega_flam.csv. The format states its units: Å and erg/s/cm²/Å."""
+    try:
+        with open(path, "r", encoding="utf-8-sig") as fh:
+            columns = fh.readline().upper().split(",")
+    except (OSError, UnicodeDecodeError):
+        return False
+    return [column.strip() for column in columns[:2]] == ["WAVELENGTH", "FLUX"]
+
+
 def load_spectrum(path: str, wavelength_unit: str | None = None) -> Spectrum:
+    """The spectrum in the two-column text file ``path``, its wavelengths in Å: from ``wavelength_unit``, else the
+    unit the file states (a ``# WavelengthUnit:`` line, or the :func:`is_flam_csv` format), else inferred from the
+    values, with a warning."""
     wavelengths, fluxes, metadata = load_two_column_file(path)
+    if is_flam_csv(path):
+        metadata.setdefault("wavelength_unit", "angstrom")
     wavelength, order = _standardize_file_wavelengths(path, wavelengths, metadata, wavelength_unit)
     return Spectrum(wavelength, np.asarray(fluxes, dtype=float)[order], metadata, wavelength_unit="angstrom")
 
@@ -540,18 +570,22 @@ def vega_zero_point(curve: FilterCurve, vega: Spectrum | None = None, find_vega=
             return stated
         if find_vega is None:
             raise ValueError(f"Filter '{curve.name}' states no Vega zero point, in its header or a properties.json "
-                             "beside it. Supply a Vega spectrum via the 'vega_spectrum' argument.")
+                             "beside it. Supply a Vega spectrum: vega_spectrum= in Python, --vega-sed on the "
+                             "command line.")
         vega = find_vega()
     return band_average_flux_lambda(vega.wavelength, vega.flux, curve)
 
 
 def _published_vega_zero_point(path: Path) -> float | None:
-    """``ZeroPointVega_flam`` of the band named as the file ``path`` in the ``properties.json`` beside it, if any."""
-    properties = path.with_name("properties.json")
-    if not properties.is_file():
+    """``ZeroPointVega_flam`` of the band named as the file ``path`` in the ``properties.json`` beside it, if any.
+
+    A file that is missing, unreadable or of another layout than NJM's (a user's own, beside a user's curve)
+    states none."""
+    try:
+        return float(json.loads(path.with_name("properties.json").read_text(encoding="utf-8"))
+                     ["bands"][path.stem]["ZeroPointVega_flam"])
+    except (OSError, ValueError, LookupError, TypeError):  # ValueError: not JSON, not UTF-8 or not a number
         return None
-    value = (json.loads(properties.read_text(encoding="utf-8"))["bands"].get(path.stem) or {}).get("ZeroPointVega_flam")
-    return None if value is None else float(value)
 
 
 def photometric_system(name: str) -> str:

@@ -10,8 +10,9 @@ Cite the archived software on Zenodo. The concept DOI,
 every version and always resolves to the latest release.
 
 Each release also has its own DOI, listed on the Zenodo record under
-‘Versions’. Cite that one to name the exact version you used (e.g. 0.6.0 is
-[10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)).
+‘Versions’ and, for the current version, in the
+[README](https://github.com/nialljmiller/SED_Tools#citation). Cite that one
+to name the exact version you used.
 Machine-readable metadata are in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff),
 which GitHub turns into a ‘Cite this repository’ entry.

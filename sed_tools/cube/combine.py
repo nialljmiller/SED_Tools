@@ -23,8 +23,9 @@ from .build import _write_cube as _write_cube_in_parts
 from .build import compute_common_wavelengths, resample_to_grid
 from .collision import _normalise_key, _value, discover_extra_axes
 from .variants import _end_split, _link_spectra, _subdir_names, write_all_axes_cube
-from ..ui_utils import banner
-from ..grids.lookup import find_logg_column, find_metallicity_column, find_teff_column, write_lookup_csv
+from ..ui_utils import ask, banner, numbered
+from ..grids.lookup import (find_logg_column, find_metallicity_column, find_teff_column, mesa_would_split,
+                            write_lookup_csv, write_lookup_frame)
 from ..grids.spectrum_io import read_text_spectrum
 
 
@@ -83,9 +84,9 @@ def _count_spectra(lookup_file):
 
 
 def select_models_interactive(model_dirs):
-    """Present spectral grid options and ask once for 'all', distinct grid numbers, or q/b.
+    """Present spectral grid options and ask for 'all', distinct grid numbers, or q/b.
 
-    The grids are returned in the order typed; q or b (back) returns []; any other answer raises ValueError.
+    The grids are returned in the order typed; q or b (back) returns []; any other answer asks again.
     """
     print("\nAvailable stellar spectral grids:")
     print("-" * 50)
@@ -98,17 +99,20 @@ def select_models_interactive(model_dirs):
         print(f"{idx}. {name} ({n_models} model spectra)")
 
     print("\nEnter spectral grid numbers (comma-separated) or 'all'; q or b to go back:")
-    user_input = input("> ").strip()
-    if user_input.lower() == "all":
-        return model_dirs
-    if user_input.lower() in ("q", "quit", "exit", "b", "back"):  # as in the pickers
-        return []
-    tokens = [x.strip() for x in user_input.split(",")]
-    valid = all(t.isdecimal() and 1 <= int(t) <= len(model_dirs) for t in tokens)
-    if not valid or len(set(map(int, tokens))) != len(tokens):
-        raise ValueError(f"Invalid selection {user_input!r}: enter distinct numbers from 1 to "
-                         f"{len(model_dirs)}, comma-separated, or 'all'.")
-    return [model_dirs[int(t) - 1] for t in tokens]
+
+    def read(raw):
+        if raw.lower() == "all":
+            return model_dirs
+        if raw.lower() in ("q", "quit", "exit", "b", "back"):  # as in the pickers
+            return []
+        tokens = [token.strip() for token in raw.split(",")]
+        chosen = [numbered(token, model_dirs) for token in tokens]
+        if len(set(map(int, tokens))) != len(tokens):
+            raise ValueError(raw)
+        return chosen
+
+    return ask("> ", read, f"Enter distinct numbers from 1 to {len(model_dirs)}, comma-separated, or all; "
+                           "q or b to go back.")
 
 
 def load_model_data(model_path):
@@ -295,9 +299,7 @@ def _write_cube(path, grids, wavelength_grid, flux_cube):
 
 
 def _write_lookup(path, lookup_df):
-    with open(path, "w") as f:
-        f.write("#" + ",".join(lookup_df.columns) + "\n")
-        lookup_df.to_csv(f, index=False, header=False)
+    write_lookup_frame(lookup_df, path, comment=True)
     print(f"Saved lookup table: {path}")
     print(f"Total model spectra: {len(lookup_df)}")
 
@@ -442,18 +444,21 @@ def write_combined_grid(all_models_data, output_dir, visualization=True):
     extra-axis values, variants_index.csv and the all-axes flux_cube_nd.bin of every variant, and each variant is a
     subgrid folder with its lookup table, links to its spectra and its flux_cube.bin, so no spectrum collides with or
     overwrites another variant's. Every cube is built before anything is written: a spectrum that cannot be read or
-    placed stops the combine with nothing written. The copies and variants index an earlier combine wrote in
+    placed stops the combine with nothing written, and so does a folder name its tables could not hold
+    (:func:`_refuse_folder_names_mesa_would_split`). The copies and variants index an earlier combine wrote in
     output_dir are then replaced (:func:`_remove_previous_output`).
 
     The cubes are built on disk, in a hidden folder beside output_dir that is removed at the end, and written in
     parts, so memory holds about one spectrum and one part (_PART_BYTES) at a time, however large the cubes.
     """
+    variants = _variants(all_models_data)
+    _refuse_folder_names_mesa_would_split(all_models_data, output_dir, split=len(variants) > 1)
     wavelength_grid = create_common_wavelength_grid(all_models_data)
     parent = os.path.dirname(os.path.abspath(output_dir))
     os.makedirs(parent, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".combine-", dir=parent) as work:
         built = []
-        for number, (key, grids) in enumerate(_variants(all_models_data)):
+        for number, (key, grids) in enumerate(variants):
             if key:
                 print("\nVariant " + ", ".join(f"{column} = {value}" for column, value in key))
             axes = create_unified_grid(grids)
@@ -464,6 +469,19 @@ def write_combined_grid(all_models_data, output_dir, visualization=True):
             built.append((key, grids, axes, path, source_map))
         _remove_previous_output(output_dir)
         _write_combination(built, all_models_data, output_dir, wavelength_grid, visualization)
+
+
+def _refuse_folder_names_mesa_would_split(all_models_data, output_dir, split) -> None:
+    """ValueError, before anything is built or written, for a folder whose name the combination's tables would hold
+    and MESA would split (a comma, a double quote or a line break): each copied spectrum is named after its grid's
+    folder (:func:`_copy_names`), and each variant's folder of a split combination after the output folder."""
+    named = [(model_data["model_dir"], "its copied spectra") for model_data in all_models_data]
+    for folder, what in named + ([(output_dir, "its variant folders")] if split else []):
+        folder = os.path.abspath(folder)
+        if mesa_would_split(os.path.basename(folder)):
+            raise ValueError(f"Nothing was combined: {what} would be named after the folder {folder}, and MESA cannot "
+                             "read a name with a comma, a double quote or a line break from the combined grid's "
+                             f"tables. Rename the grid folder {folder}.")
 
 
 def _built_cube(path, axes, wavelength_grid):

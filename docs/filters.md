@@ -232,7 +232,8 @@ Bessell's Johnson–Cousins curves) or for a photon-counting one (CCDs, e.g.
 Gaia DR3, JWST). Synthetic photometry weights the integrand by `T(λ)` in the
 first case and by `T(λ)·λ` in the second
 ([Bessell & Murphy 2012](https://ui.adsabs.harvard.edu/abs/2012PASP..124..140B/abstract),
-eq. A9). Using the wrong one shifts Gaia G by about 0.035 mag.
+eq. A9). Using the wrong one shifts Gaia G by about 0.1 mag for a Sun-like
+star.
 
 The detector and the curve are different things. The 2MASS detectors count
 photons, but the published 2MASS curves include a λ factor and so are
@@ -249,15 +250,22 @@ strongest evidence to the weakest, are:
 3. `svo`: taken from the SVO record for `FilterID`.
 4. `svo-curve-match`: the file was identified by matching its curve point by
    point against SVO.
-5. `assumed`: unverified. `filters-detector` writes `energy` with this source
-   when a file has no `DetectorType` and cannot be identified. The
+5. `assumed`: unverified. `filters-detector` writes `photon` with this source
+   when a file has no `DetectorType` and cannot be identified, and an SVO
+   download does the same when SVO's record gives no type: that is what such
+   a file is read as without the tag (0.6.0 wrote `energy`). The
    original-source builders write the convention set for the instrument
    (`photon` by default).
 
 Types set by SED_Tools' own tools (`user` overrides, `composed` products and
 `component` files) are outside this order and are never replaced.
 `load_filter_curve` reads the type (`FilterCurve.detector_type`), and every
-band average uses it. An untagged file is treated as energy-counting.
+band average uses it. A curve with no detector type stated is taken as
+photon-counting, as MESA takes it: a file that states no `DetectorType`, and
+a curve given to Python without one (`FilterCurve(...)`,
+`pivot_wavelength`, `band_share`, `band_average_flux_lambda_from_arrays` and
+`filter_properties` have `detector_type="photon"` as their default). Up to
+0.6.0 it was energy-counting.
 
 ### Tagging existing files
 
@@ -328,7 +336,12 @@ MESA divides an energy-counting curve by λ and restores its peak, so the
 converted curve gives the same MESA photometry. The header records
 `DetectorTypeConversion` (`lambda` or `1/lambda`, and none after converting
 back). The detector itself and the manifest are unchanged, and composition
-starts from the unconverted numbers.
+starts from the unconverted numbers. "Filter set information" and
+`filters-info` then show what the installed curves are, with the detector's
+type beside it: `Detector : photon-counting (the curves were converted from
+energy-counting)`, or `energy-counting; r converted to photon-counting` when
+only some bands were converted. In Python, `Filters.available()` gives the
+curves' own labels as `curve_detector_types`.
 
 Both update the `info.json` and `properties.json` beside the curves for the
 edited bands. A conversion changes only their detector fields. A correction
@@ -336,9 +349,10 @@ recomputes every property as NJM does, with NJM's Vega and Sun spectra
 (cached after the first fetch). If NJM cannot be reached and they are not
 cached, the Vega- and Sun-based values are left unknown and the reason is
 printed. Both take
-`filter_root=`, as the other `Filters` methods do. The interactive menu
-reports the detector type of each downloaded set and each new product, and
-asks whether to correct or convert it (default no).
+`filter_root=`, as the other `Filters` methods do. In the interactive menu,
+"Filter set information" asks the same of an installed set after showing its
+information: keep it (Enter), change the label, or convert the curve values.
+It is not asked after a download or a build.
 
 A loaded `SED` reads the curves from disk at each `photometry` call, and so
 uses the edited curves at once.

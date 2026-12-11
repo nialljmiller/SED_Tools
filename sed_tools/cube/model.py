@@ -214,6 +214,11 @@ class SEDModel:
             wavelength, flux = cube.interpolate_spectrum([teff_val, logg_val, meta_val, *positions])
         return EvaluatedSED(wavelength=wavelength, flux=flux, metadata=metadata, _model=self)
 
+    def _extra_axes_text(self) -> str:
+        """The extra axes with their values, for a message: ``alpha (0 to 0.4); atm (ap, MS)``."""
+        return "; ".join(f"{name} ({', '.join(values)})" if isinstance(values, list)
+                         else f"{name} ({values[0]:g} to {values[-1]:g})" for name, values in self.extra_axes.items())
+
     def _extra_positions(self, given: Mapping[str, Union[Number, str]], metadata: Dict) -> List[float]:
         """Each extra axis's value from ``given`` (keywords matched by collision._normalise_key): a number, clamped
         as Teff is, or a label's index; each is added to ``metadata`` under the axis's name. ValueError naming the
@@ -222,10 +227,9 @@ class SEDModel:
         unknown = set(by_key) - {_normalise_key(name) for name in self.extra_axes}
         missing = [name for name in self.extra_axes if _normalise_key(name) not in by_key]
         if unknown or missing:
-            axes = "; ".join(f"{name} ({', '.join(values)})" if isinstance(values, list)
-                             else f"{name} ({values[0]:g} to {values[-1]:g})" for name, values in self.extra_axes.items())
             not_axes = f". Not axes: {', '.join(sorted(by_key[k] for k in unknown))}" if unknown else ""
-            raise ValueError(f"{self.name} needs a value for each of its extra axes, by keyword: {axes}{not_axes}")
+            raise ValueError(f"{self.name} needs a value for each of its extra axes, by keyword: "
+                             f"{self._extra_axes_text()}{not_axes}")
         positions = []
         for name, values in self.extra_axes.items():
             value = given[by_key[_normalise_key(name)]]

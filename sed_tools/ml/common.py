@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-from ..ui_utils import refused_without
+from ..ui_utils import ask_yes, menu_choice, refused_without
 
 DEFAULT_WL_MIN = 100.0      # Angstroms
 DEFAULT_WL_MAX = 100000.0   # Angstroms
@@ -370,9 +370,8 @@ def print_libraries(libraries: List[Dict[str, Any]], title: str) -> None:
 
 
 def confirmed(prompt: str) -> bool:
-    """The menus' "Start ...? [Y/n]" question: an empty or y... answer is yes; any other prints "Cancelled"."""
-    answer = input(prompt).strip().lower()
-    if answer and not answer.startswith('y'):
+    """The menus' "Start ...? [Y/n]" question: Enter or y is yes; n prints "Cancelled"."""
+    if not ask_yes(prompt, default=True):
         print("Cancelled")
         return False
     return True
@@ -387,14 +386,11 @@ def action_menu(actions) -> Optional[int]:
     for number, (label, _, _) in enumerate(actions, 1):
         print(f"  {number}) {label}")
     print("  0) Back")
-    choice = input("> ").strip()
-    if choice == "0":
+    chosen = menu_choice(actions)
+    if chosen is None:
         return None
-    for number, (_, packages, run) in enumerate(actions, 1):
-        if choice == str(number):
-            if packages and refused_without(*packages):
-                return 1
-            run()
-            return None
-    print("Invalid choice")
+    _, packages, run = chosen
+    if packages and refused_without(*packages):
+        return 1
+    run()
     return None

@@ -212,8 +212,7 @@ class MSGSpectraGrabber:
 
         url = self.model_urls.get(model_name)
         if not url:
-            raise RuntimeError(f"MSG grid {model_name} is unknown to this grabber; "
-                               "call discover_models() first and check the name")
+            raise RuntimeError(f"MSG's list of grids, as read, has no grid named {model_name}; check the name")
 
         if not os.path.exists(h5_path):
             print(f"    Downloading {model_name}.h5 ...")

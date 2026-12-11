@@ -14,8 +14,9 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Uni
 
 import numpy as np
 
-from .curve_metadata import (ENERGY, PHOTON, SOURCES_SEPARATOR, detector_type_before_conversion,
-                             normalize_detector_type, read_filter_header, write_filter_file)
+from .curve_metadata import (ENERGY, PHOTON, SOURCES_SEPARATOR, UNSTATED_DETECTOR_TYPE,
+                             detector_type_before_conversion, normalize_detector_type, read_filter_header,
+                             write_filter_file)
 from .detector_edit import unconverted_transmission
 from .manifest import (
     ATMOSPHERE, COMPOSABLE_ROLES, FILTER, INSTRUMENT, MANIFEST_NAME, OPTICS, PUBLISHED, QE, SHARED, _VARIANT_NAME,
@@ -203,6 +204,9 @@ def resolve_atmosphere(manifest: InstrumentManifest, spec: Optional[AtmosphereSp
     sites = manifest.sites()
     if not sites:
         raise ComponentError(f"{owner} has no atmosphere site of its own, so no telluric component is offered")
+    if spec is None:  # the role alone: "atmosphere" among the components, and no conditions
+        raise ComponentError(f"{owner}: the components name the atmosphere, but no atmosphere was chosen. Give its "
+                             "airmass, with the PWV and the site where the instrument's atmospheres have them")
     if spec.site and spec.site not in sites:
         raise ComponentError(
             f"{owner} observes from {', '.join(sites)}; atmospheres from other sites ({spec.site}) are not mixed in"
@@ -219,7 +223,7 @@ def product_detector_type(roles: Iterable[str], manifest: InstrumentManifest) ->
     Without QE the product describes the same detector as the published
     curve, so its detector type is inherited.
     """
-    return PHOTON if QE in set(roles) else (normalize_detector_type(manifest.detector_type) or ENERGY)
+    return PHOTON if QE in set(roles) else (normalize_detector_type(manifest.detector_type) or UNSTATED_DETECTOR_TYPE)
 
 
 def _band_detector_type(instrument_dir: Path, band: str, roles: Sequence[str], manifest: InstrumentManifest) -> str:
@@ -385,9 +389,9 @@ def build_product(
     instrument_dir = Path(instrument_dir)
     manifest = InstrumentManifest.load(instrument_dir)
     spec = AtmosphereSpec.coerce(atmosphere)
-    if spec is not None:
-        spec = resolve_atmosphere(manifest, spec)
     roles = parse_components(components)
+    if spec is not None or ATMOSPHERE in roles:  # as compose_band: the role alone asks for an atmosphere too
+        spec = resolve_atmosphere(manifest, spec)
     override = normalize_detector_type(detector_type)
     if detector_type is not None and override is None:
         raise ComponentError(f"Unknown detector type: {detector_type!r}; choose energy or photon")

@@ -26,7 +26,7 @@ import numpy as np
 import pytest
 import requests
 
-from sed_tools import cli
+from sed_tools import cli, ui_utils
 from sed_tools.api import SED, Filters
 from sed_tools.filters.compose import ComponentError
 
@@ -170,7 +170,20 @@ def photometry_prints_the_table_as_csv_or_as_json_with_null_for_inf(t):
     assert run_cli(t.mp, *argv, "--json") == 0
     records = json.loads(t.capsys.readouterr().out)
     assert [r["id"] for r in records] == ["a", "b"] and records[0]["Far_ST"] is None
-    assert records[0]["V_AB"] == table["V_AB"][0]
+    # the same number read back twice: to a relative 1e-12, not exactly, because pandas before 3.0 reads a printed
+    # number to within one unit in the last place (-21.078273759065095 as ...098 on Python 3.10, CI, 9 Dec 2026)
+    assert records[0]["V_AB"] == pytest.approx(table["V_AB"][0], rel=1e-12, abs=0)
+    # a table the command cannot use ends in one line and exit status 1, as docs/pipelines.md says, not in a
+    # traceback (final review, R5, and stratus run 3: KeyError: 'logg')
+    for stars, message in (("id,teff,metallicity\na,5000,0\n", "The table of stars has no logg column"),
+                           ("id,teff,logg,metallicity\na,5000,4.5,0\nb,,4.2,0.1\n", "Star 2 of the table (teff=nan"),
+                           ("V_AB,teff,logg,metallicity\n1,5000,4.5,0\n",
+                            "The table of stars already has a column named V_AB")):
+        (t.tmp / "stars.csv").write_text(stars)
+        assert run_cli(t.mp, *argv) == 1, message
+        captured = t.capsys.readouterr()
+        assert captured.err.startswith(f"sed-tools: error: {message}") and captured.err.count("\n") == 1, captured.err
+        assert captured.out == "", message
 
 
 @row
@@ -202,10 +215,67 @@ def a_subcommand_that_asks_without_a_terminal_exits_2_at_once(t):
     t.mp.setattr("sys.stdin", Stdin(False))
     assert run_cli(t.mp, "coverage") == 2
     assert "sed-tools coverage: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+    # Standard input closed (a shell's <&-) leaves sys.stdin None: every subcommand ended with "AttributeError:
+    # 'NoneType' object has no attribute 'isatty'" (stratus run 3, 8 Dec 2026). It is no terminal either.
+    t.mp.setattr("sys.stdin", None)
+    assert run_cli(t.mp, "coverage") == 2 and sys.stdin is None
+    assert "sed-tools coverage: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+    assert run_cli(t.mp, "config") == 0 and "Data directory :" in t.capsys.readouterr().out
     terminal = Stdin(True)
     t.mp.setattr("sys.stdin", terminal)
     t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: 0 if sys.stdin is terminal else 1)
     assert run_cli(t.mp, "coverage") == 0
+
+
+@row
+def an_ml_menu_without_a_terminal_exits_2_naming_the_python_interface_and_the_menu(t):
+    # The two ML menus have no options for their questions, so the general message ("give the answer as an option
+    # (see --help), or run it in a terminal") pointed to options that do not exist. Nill, 9 Dec 2026: they keep
+    # stopping with exit status 2, and say what still does every ML task.
+    import sed_tools.api as api
+
+    t.mp.setattr("sys.stdin", Stdin(False))
+    for command, imports, calls, entry in (
+            ("ml_completer", "from sed_tools.api import SED",
+             "SED.ml_completer().train(...) trains a model, .load(...) opens a saved one and .extend(...) extends a "
+             "grid's spectra", "ML SED Completer"),
+            ("ml_generator", "from sed_tools.api import SED, MLGenerator",
+             "SED.ml_generator().train(...) trains a model, .load(...) opens a saved one, .generate(...) and "
+             ".generate_with_outputs(...) make a spectrum and MLGenerator.list_models() lists the saved models",
+             "ML SED Generator")):
+        assert run_cli(t.mp, command, "--base", str(t.tmp)) == 2
+        captured = t.capsys.readouterr()
+        assert captured.err == (
+            f"sed-tools {command}: error: it asks questions that no option answers, and no terminal is attached to "
+            f"answer them. Use the Python interface ({imports}): {calls}. Or run sed-tools with no command, which "
+            f"opens the interactive menu, and choose {entry}\n")
+        # what the message names exists: the menu's entry, and each call of the Python interface
+        assert any(key == command and label.startswith(entry)
+                   for _, entries in cli._MENU for key, label in entries)
+        made = getattr(api.SED, command)(models_dir=str(t.tmp / "models"))
+        names = re.findall(r"\.(\w+)\(\.\.\.\)", calls)
+        assert names[:2] == ["train", "load"] and all(callable(getattr(made, name)) for name in names), names
+    assert callable(api.MLGenerator.list_models)
+    # ml_generator --auto asks nothing, so it is not stopped
+    t.mp.setattr(cli, "refused_without", lambda *names: True)
+    assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out") == 1
+
+
+@row
+def grids_without_its_grids_and_without_a_terminal_exits_2_at_once_naming_the_option(t):
+    # It asked every source for its grids and printed the whole list before stopping at the picker's question with
+    # the general message; 0.6.0 stopped at once and named --grids (stratus run 3, 8 Dec 2026, D4).
+    flows = []
+    t.mp.setattr(cli, "run_spectra_flow", lambda **given: flows.append(given["models"]))
+    t.mp.setattr("sys.stdin", Stdin(False))
+    assert run_cli(t.mp, "grids") == 2
+    captured = t.capsys.readouterr()
+    assert captured.out == "" and flows == [] and captured.err == (
+        "sed-tools grids: error: it asked a question with no terminal attached to answer it: which spectral grids to "
+        "download. Name them with --grids NAME ... (or --grids all), or run it in a terminal\n")
+    assert run_cli(t.mp, "grids", "--grids", "all") == 0 and flows == [["all"]]  # named: no question
+    t.mp.setattr("sys.stdin", Stdin(True))
+    assert run_cli(t.mp, "grids") == 0 and flows == [["all"], None]  # in a terminal the picker is opened
 
 
 @row
@@ -368,10 +438,13 @@ def axis_cut_prompt_takes_ranges_and_never_reads_a_typo_as_no_cut(t):
     answer(t.mp, "3500,8000", "", "", "")
     cuts = cli.grids.prompt_njm_axis_cuts("Grid", grabber)
     assert cuts == {"teff_range": (3500.0, 8000.0), "logg_range": None, "meta_range": None, "wl_range": None}
-    answer(t.mp, "3500 to 8000")
-    with pytest.raises(ValueError):  # not None, which would download the whole grid
-        cli.grids.prompt_njm_axis_cuts("Grid", grabber)
     t.capsys.readouterr()
+    # a typo and a reversed range are not None, which would download the whole grid: the question is asked again
+    prompts = answer(t.mp, "3500 to 8000", "8000,3500", "3500,8000", "", "", "")
+    assert cli.grids.prompt_njm_axis_cuts("Grid", grabber)["teff_range"] == (3500.0, 8000.0)
+    assert prompts[:3] == ["  Teff range (e.g. '3500,8000') or blank for all: "] * 3
+    assert t.capsys.readouterr().out.count(
+        "  Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut.\n") == 2
     info = {"n_spectra": 12, "teff_min": 5750.0, "teff_max": 6250.0, "teff_unique": 3, "logg_min": 4.0,
             "logg_max": 4.5, "logg_unique": 2, "meta_min": -0.5, "meta_max": 0.0, "meta_unique": 2}
     answer(t.mp, "", "", "", "")
@@ -658,6 +731,45 @@ def picker_pages_filters_and_ignores_numbers_it_does_not_list(t):
     assert t.capsys.readouterr().out.endswith("No Things options available.\n")
 
 
+#: A value an option cannot read: the usage error says so in plain words. It named the function that reads the
+#: value ("invalid _airmass_arg value: 'high'", "invalid photometric_system value: 'Johnson'").
+BAD_VALUES = (
+    (("filters", "2MASS/2MASS", "--airmass", "high"), "argument --airmass: 'high' is not a number or 'unstated'"),
+    (("filters-compose", "2MASS/2MASS", "--airmass", ""), "argument --airmass: '' is not a number or 'unstated'"),
+    (("photometry", "stars.csv", "--grid", "G", "--filters", "V", "--system", "Johnson"),
+     "argument --system: 'Johnson' is not a photometric system: choose from AB, ST, Vega"),
+)
+
+
+@row
+def a_value_an_option_cannot_read_is_named_in_plain_words(t):
+    for argv, said in BAD_VALUES:
+        with pytest.raises(SystemExit) as stop:
+            run_cli(t.mp, *argv)
+        err = t.capsys.readouterr().err
+        assert stop.value.code == 2 and err.endswith(f"sed-tools {argv[0]}: error: {said}\n"), err
+        assert "_arg" not in err and "photometric_system" not in err
+    parsed = cli._build_parser().parse_args(["filters", "A/B", "--airmass", "Unstated"])  # read as before
+    assert parsed.airmass == "unstated"
+    parsed = cli._build_parser().parse_args(["photometry", "s.csv", "--grid", "G", "--filters", "V", "--system",
+                                             "vega", "ab", "--no-fill-gaps"])
+    assert parsed.system == ["Vega", "AB"] and cli._build_parser().parse_args(
+        ["filters", "A/B", "--airmass", "1.5"]).airmass == 1.5
+
+
+@row
+def composing_a_set_named_by_one_word_says_what_a_set_is_named_by(t):
+    # filters-compose 2MASS answered "No source can provide filters/2MASS: ... SVO facility not found: filters":
+    # the filter folder's own name was read as the facility.
+    root = t.tmp / "filters"
+    (root / "2MASS").mkdir(parents=True)
+    assert run_cli(t.mp, "filters-compose", "2MASS", "--base", str(root)) == 1
+    captured = t.capsys.readouterr()
+    assert captured.out == ("[filters] 2MASS is not a filter set: give its facility and instrument, as "
+                            "Facility/Instrument, or the folder of an installed set\n")
+    assert "not found: filters" not in captured.out + captured.err
+
+
 @row
 def ml_generator_auto_fails_at_once_without_optuna(t):
     find_spec = importlib.util.find_spec
@@ -733,13 +845,20 @@ def filters_combine_command_writes_the_combined_set(t):
     assert t.capsys.readouterr().out == (f"[filters] Combined filter set written to {t.tmp / 'Mine' / 'Set'}\n\n"
                                          f"The MESA colors inlist path for this is:\n"
                                          f"    instrument = '{t.tmp / 'Mine' / 'Set'}'\n")
+    assert run_cli(t.mp, "filters-combine", "Mine/Set", "Generic/Johnson", "--base", str(t.tmp), "--json") == 0
+    captured = t.capsys.readouterr()  # --json: the set's folder alone on stdout, the rest on stderr
+    assert json.loads(captured.out) == {"path": str(t.tmp / "Mine" / "Set")}
+    assert "[filters] Combined filter set written to" in captured.err
 
 
 @main_row
 def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
     # Nill, 14 Nov 2026: a download says its MESA colors inlist path; of many variants, the first two, "…" and the
     # last. MESA reads a relative path from MESA_DIR and opens <instrument>/<its last name>: absolute, no slash.
+    # mesa-path is asked for the lines, so it prints every one: of 5 variants it printed 3, and the other 2 could
+    # not be copied (review 8 Dec 2026, R3 C3).
     from sed_tools import mesa_inlist_lines
+    from sed_tools.mesa_inlist import _print_mesa_inlist
 
     split = t.tmp / "models" / "G"
     split.mkdir(parents=True)
@@ -751,18 +870,56 @@ def mesa_path_prints_the_inlist_lines_of_a_grid_or_a_filter_set(t):
     _johnson(t, "V", "5000,0\n5500,1\n6000,0\n")
     (t.tmp / "Generic" / "Johnson" / "Johnson").write_text("V.dat\n")
     assert mesa_inlist_lines("models/G") == [f"stellar_atm = '{split / v}'" for v in variants]
-    printed = {"models/G": [*(f"stellar_atm = '{split / v}'" for v in variants[:2]), "…",
-                            f"stellar_atm = '{split / variants[-1]}'"],
+    note = "  (one line per variant: MESA reads one, so use one of these 5; variants_index.csv lists them)"
+    printed = {"models/G": [*(f"stellar_atm = '{split / v}'" for v in variants)],
                "models/U/": [f"stellar_atm = '{t.tmp / 'models' / 'U'}'"],
                "Generic/Johnson/": [f"instrument = '{t.tmp / 'Generic' / 'Johnson'}'"]}
     for path, lines in printed.items():
         assert run_cli(t.mp, "mesa-path", path) == 0
         out = t.capsys.readouterr().out.splitlines()
         assert out[1:] == ["The MESA colors inlist path for this is:", *(f"    {line}" for line in lines),
-                           *(["  (one line per variant: MESA reads one, so use one of these 5; variants_index.csv "
-                              "lists them)"] if path == "models/G" else [])]
+                           *([note] if path == "models/G" else [])]
+    _print_mesa_inlist("models/G")  # as a download prints them
+    assert t.capsys.readouterr().out.splitlines()[1:] == [
+        "The MESA colors inlist path for this is:", *(f"    stellar_atm = '{split / v}'" for v in variants[:2]),
+        "    …", f"    stellar_atm = '{split / variants[-1]}'", note]
     assert run_cli(t.mp, "mesa-path", "Generic") == 1
     assert f"{t.tmp / 'Generic'} is neither a spectral grid" in t.capsys.readouterr().err
+
+
+@row
+def mesa_path_gives_the_vega_sed_line_for_a_vega_spectrum(t):
+    # It exited 1 saying MESA cannot read the file, which MESA reads as vega_sed. The file is known by its columns.
+    t.mp.chdir(t.tmp)
+    (t.tmp / "vega").mkdir()
+    for name in ("vega/vega_flam.csv", "my's.txt"):
+        (t.tmp / name).write_text("WAVELENGTH,FLUX,CONTINUUM\n900.4,1.2E-17,1.7E-17\n901.3,1.7E-17,1.7E-17\n")
+    line = f"vega_sed = '{t.tmp / 'vega' / 'vega_flam.csv'}'"
+    assert run_cli(t.mp, "mesa-path", "vega/vega_flam.csv") == 0
+    assert t.capsys.readouterr().out == f"\nThe MESA colors inlist path for this is:\n    {line}\n"
+    assert run_cli(t.mp, "mesa-path", "my's.txt", "--json") == 0, "whatever the file is called"
+    assert json.loads(t.capsys.readouterr().out)["inlist_lines"] == [f"vega_sed = '{t.tmp}/my''s.txt'"]
+    (t.tmp / "vega" / "vega_flam.csv").write_text("# teff = 9600\n900.4 1.2E-17\n")  # the name alone is not enough
+    assert run_cli(t.mp, "mesa-path", "vega/vega_flam.csv") == 1
+    assert t.capsys.readouterr().err == (
+        f"sed-tools: error: {t.tmp / 'vega' / 'vega_flam.csv'} is neither a spectral grid (it has no "
+        "lookup_table.csv) nor a filter set (it has no index file vega_flam.csv) nor a Vega spectrum (a file whose "
+        "first line is WAVELENGTH,FLUX), so MESA cannot read it\n")
+
+
+@row
+def mesa_path_says_that_a_folder_does_not_exist(t):
+    # It said the folder was "neither a spectral grid ... nor a filter set", as for a folder that is there (stratus
+    # run 3, 8 Dec 2026, D6).
+    from sed_tools.mesa_inlist import _print_mesa_inlist
+
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "mesa-path", "models/gone") == 1
+    captured = t.capsys.readouterr()
+    assert captured.err == f"sed-tools: error: {t.tmp / 'models' / 'gone'} does not exist, so MESA cannot read it\n"
+    assert captured.out == ""
+    _print_mesa_inlist("models/gone")  # after a download that left no folder: nothing, as before
+    assert t.capsys.readouterr().out == ""
 
 
 @main_row
@@ -830,6 +987,25 @@ def the_coverage_menu_reports_the_grid_chosen(t):
 # ----------------------------------------------------------------------
 def _no_banner(t):
     t.mp.setattr(cli, "_print_banner", lambda: None)
+
+
+@row
+def the_menu_banner_shows_the_version_beside_the_logo_with_and_without_colour(t):
+    # Niall, 10 Dec 2026: the version stands on the logo's bottom line, two spaces after the art, bold without a
+    # colour of its own, and as plain text when colour is off.
+    import sed_tools
+    version = f"v{sed_tools.__version__}"
+    for colour in (False, True):
+        t.mp.setattr(cli, "terminal_color_enabled", lambda mode: colour)
+        cli._print_banner()
+        lines = t.capsys.readouterr().out.splitlines()
+        logo = lines[-3:]
+        bold, reset, blue = ("\x1b[1m", "\x1b[0m", cli._ansi(True, "blue")[0]) if colour else ("", "", "")
+        assert logo[2] == f"{bold}{blue}▄▌▙▖▙▘▄▖▐ ▙▌▙▌▐▖▄▌{reset}  {bold}{version}{reset}"
+        assert logo[2].endswith(version + reset) and version not in logo[0] + logo[1]
+        assert ("\x1b" in "".join(lines)) == colour
+        assert [line.replace(bold, "").replace(reset, "") for line in lines[:3]] == ["", "", "=" * 50]
+    assert lines[-3].endswith("▄▖▄▖▄   ▄▖    ▜   " + reset) and "▚ ▙▖▌▌  ▐ ▛▌▛▌▐ ▛▘" in lines[-2]
 
 
 def _menu_choices(t, *choices):
@@ -1248,6 +1424,10 @@ def non_interactive_combine_leaves_out_earlier_combined_grids(t):
 COMBINE_REFUSES = {
     "combine_refuses_unknown_grids_and_combining_into_an_input_output": (
         ["--grids", "Kurucz", "combined_models"], "The output grid combined_models is also one of the grids"),
+    # was a traceback ending in KeyError: 'nosuch' (final review, R5)
+    "combine_refuses_a_grid_name_that_is_not_there": (
+        ["--grids", "Kurucz", "nosuch", "nor_this"],
+        "sed-tools: error: No spectral grid named nosuch, nor_this in"),
 }
 
 
@@ -1287,21 +1467,82 @@ def njm_cuts_are_asked_in_a_terminal(t):
     assert cli.grids._download_cuts("G", "njm", None, {"model_url": "u"}, {}) == {"teff_range": (1.0, 2.0)}
 
 
-@menu_row
-def auto_training_takes_trials_and_epochs(t):
+def _auto_trainer(t):
+    """ml_generator --auto with a stand-in trainer (optuna-free): the keyword arguments of each training."""
     calls = []
 
     class AutoTrainer:
         def train_best(self, **kwargs):
             calls.append(kwargs)
 
+        train_best.__signature__ = inspect.signature(lambda self, library_path, output_path, n_trials=20, epochs=100: 0)
+
     t.mp.setattr(importlib.util, "find_spec", lambda name, *a: object())
-    t.mp.setitem(sys.modules, "sed_tools.ml.tuning", SimpleNamespace(AutoTrainer=AutoTrainer))  # optuna-free
+    t.mp.setitem(sys.modules, "sed_tools.ml.tuning", SimpleNamespace(AutoTrainer=AutoTrainer))
+    return calls
+
+
+@menu_row
+def auto_training_takes_trials_and_epochs(t):
+    calls = _auto_trainer(t)
     assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out",
                    "--trials", "2", "--epochs", "1") == 0
     assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out") == 0
     assert calls == [{"library_path": "lib", "output_path": "out", "n_trials": 2, "epochs": 1},
                      {"library_path": "lib", "output_path": "out"}]
+    assert t.capsys.readouterr().err == "", "nothing was replaced, so no default is announced"
+
+
+#: The --trials and --epochs given (None: not given), the limits the training gets and the line on stderr. 0 is
+#: replaced by the default, as before, and no longer without a word (Niall, 10 Dec 2026).
+AUTO_DEFAULTS = (
+    ((0, None), {}, "using defaults: 20 trials\n"),
+    ((None, 0), {}, "using defaults: 100 epochs\n"),
+    ((0, 0), {}, "using defaults: 20 trials, 100 epochs\n"),
+    ((0, 7), {"epochs": 7}, "using defaults: 20 trials\n"),
+    ((3, 0), {"n_trials": 3}, "using defaults: 100 epochs\n"),
+)
+
+
+@menu_row
+def a_given_value_replaced_by_a_default_is_announced(t):
+    calls = _auto_trainer(t)
+    for (trials, epochs), limits, line in AUTO_DEFAULTS:
+        given = [arg for option, value in (("--trials", trials), ("--epochs", epochs)) if value is not None
+                 for arg in (option, str(value))]
+        assert run_cli(t.mp, "ml_generator", "--auto", "--library", "lib", "--output", "out", *given) == 0
+        assert calls.pop() == {"library_path": "lib", "output_path": "out", **limits}, f"{given}: the limits passed on"
+        assert t.capsys.readouterr().err == line, f"{given}: only the values replaced are named"
+    # The same rule for every option a command replaces: an empty --raw is the source's own, and it says so.
+    built = []
+    t.mp.setattr(cli, "get_builder", lambda name: lambda base, raw=None, *, instrument="System": built.append(raw))
+    assert run_cli(t.mp, "filters-build-components", "argus", "--base", str(t.tmp), "--raw", "",
+                   "--instrument", "") == 0
+    assert built == [None] and t.capsys.readouterr().err == "using defaults: no --raw, --instrument System\n"
+    assert run_cli(t.mp, "filters-build-components", "argus", "--base", str(t.tmp), "--raw", "r") == 0
+    assert built == [None, "r"] and t.capsys.readouterr().err == ""
+
+
+@menu_row
+def auto_training_without_an_output_folder_saves_where_the_menu_would_and_says_where(t):
+    # Without --output it trained to the end and then failed with a TypeError: nothing was saved.
+    calls = _auto_trainer(t)
+    base = t.tmp / "stellar_models"
+    library = base / "Kurucz2003all" / "Kurucz2003all_alpha_0p00"
+    t.mp.chdir(t.tmp)
+    assert run_cli(t.mp, "ml_generator", "--auto", "--base", str(base), "--library", f"{library}/") == 0
+    saved = base / "models" / "sed_generator_Kurucz2003all_alpha_0p00"
+    assert calls == [{"library_path": f"{library}/", "output_path": str(saved)}]
+    assert t.capsys.readouterr().out.endswith(f"Generator saved to: {saved.resolve()}\n")
+    assert run_cli(t.mp, "ml_generator", "--auto", "--base", str(base), "--models-dir", str(t.tmp / "kept"),
+                   "--library", str(library)) == 0
+    assert calls[1]["output_path"] == str(t.tmp / "kept" / "sed_generator_Kurucz2003all_alpha_0p00")
+    assert run_cli(t.mp, "ml_generator", "--auto", "--library", str(library), "--output", str(t.tmp / "mine")) == 0
+    assert calls[2]["output_path"] == str(t.tmp / "mine"), "--output is used as given"
+    from sed_tools.ml.generator import default_model_path
+
+    assert Path(default_model_path("models", "Kurucz2003all/Kurucz2003all_alpha_0p00")) == Path(
+        "models", "sed_generator_Kurucz2003all_alpha_0p00"), "the menu's default name: the variant's folder name"
 
 
 @menu_row
@@ -1398,6 +1639,64 @@ def _listing_models_works_with_any_partial_install(t, install):
     assert captured.err == ""
 
 
+@row
+def ml_menus_keep_models_where_the_python_api_does(t):
+    # The ML commands and menu entries 8 and 9 kept models in ./models of the folder they were run in, the Python
+    # API in <grid folder>/models: a model trained from Python was not listed, and opening a menu left an empty
+    # ./models behind (review 8 Dec 2026, R5 item 8). --models-dir is still taken as given, for models kept elsewhere.
+    def model(folder, name, config):
+        (folder / name).mkdir(parents=True)
+        (folder / name / "config.json").write_text(config)
+
+    base, run = t.tmp / "grids", t.tmp / "run"
+    model(base / "models", "api_completer", '{"version": "1", "framework": "pytorch"}')
+    model(base / "models", "api_generator", '{"model_type": "sed_generator"}')
+    run.mkdir()
+    t.mp.chdir(run)
+    for command, choice, listed in (("ml_completer", "3", "api_completer"), ("ml_generator", "4", "api_generator")):
+        answer(t.mp, choice)
+        assert run_cli(t.mp, command, "--base", str(base)) == 0
+        out = t.capsys.readouterr().out
+        assert listed in out and "--models-dir" not in out and not (run / "models").exists()
+    # models an earlier version's menus saved in ./models: said once, and listed when the folder is given
+    model(run / "models", "old_generator", '{"model_type": "sed_generator"}')
+    answer(t.mp, "4")
+    assert run_cli(t.mp, "ml_generator", "--base", str(base)) == 0
+    out = t.capsys.readouterr().out
+    assert "api_generator" in out and "old_generator" not in out
+    assert out.count(f"{run / 'models'} also holds trained models (SED_Tools 0.6.0 and earlier kept them in the "
+                     "folder it was run in): use them with --models-dir models") == 1
+    answer(t.mp, "4")
+    assert run_cli(t.mp, "ml_generator", "--base", str(base), "--models-dir", "models") == 0
+    out = t.capsys.readouterr().out
+    assert "old_generator" in out and "api_generator" not in out and "also holds" not in out
+    # Run 4 (O2): started inside the grid folder, ./models is the folder in use, and the line said it "also holds
+    # trained models ... use them with --models-dir models". It is not printed about the folder in use, by whatever
+    # path the grid folder is given.
+    t.mp.chdir(base)
+    for given in (str(base), ".", str(run / ".." / "grids")):
+        answer(t.mp, "4")
+        assert run_cli(t.mp, "ml_generator", "--base", given) == 0
+        out = t.capsys.readouterr().out
+        assert "api_generator" in out and "also holds" not in out and "--models-dir" not in out
+    t.mp.chdir(run)
+    # the two functions behind the commands, called from Python without a models folder, use the same one
+    for flow, choice, listed in ((cli.grids.run_ml_completer_flow, "3", "api_completer"),
+                                 (cli.grids.run_ml_generator_flow, "4", "api_generator")):
+        answer(t.mp, choice)
+        assert not flow(base_dir=str(base))
+        out = t.capsys.readouterr().out
+        assert listed in out and "old_generator" not in out
+    # the menu's entries use the default grid folder's models, as SED.ml_generator() does
+    t.mp.setattr(cli, "STELLAR_DIR_DEFAULT", base)
+    seen = []
+    for name in ("run_ml_completer_flow", "run_ml_generator_flow"):
+        t.mp.setattr(cli, name, lambda models_dir, name=name: seen.append((name, models_dir)))
+    answer(t.mp, "8", "9", "q")
+    assert cli._run_menu() == 0
+    assert seen == [("run_ml_completer_flow", str(base / "models")), ("run_ml_generator_flow", str(base / "models"))]
+
+
 def _an_ml_action_is_refused_when_chosen_if_it_needs_a_missing_package(t, command, choice, lacking, install):
     _without(t, *INSTALLS[install])
     answer(t.mp, choice)  # refused before any of the action's questions (a further one fails)
@@ -1430,7 +1729,7 @@ def densify_with_an_ml_model_without_torch_says_what_to_install(t):
 def _menu_ml_flows_in_the_row_folder(t):
     """Point menu options 8, 9 and 10 at the row's folder: they create their grid and models folders."""
     for name in ("run_ml_completer_flow", "run_ml_generator_flow"):
-        t.mp.setattr(cli, name, lambda flow=getattr(cli, name): flow(str(t.tmp), str(t.tmp / "models")))
+        t.mp.setattr(cli, name, lambda flow=getattr(cli, name), **_: flow(str(t.tmp), str(t.tmp / "models")))
     densifier = cli.run_grid_densifier_flow
     t.mp.setattr(cli, "run_grid_densifier_flow", lambda: densifier(base_dir=str(t.tmp)))
 
@@ -1466,13 +1765,51 @@ def a_flow_without_scipy_says_what_to_install(t):
 
 
 @row
-def a_missing_module_that_is_not_optional_keeps_its_traceback(t):
+def a_missing_module_that_is_not_optional_prints_one_line_like_any_other_error(t):
     typo = ModuleNotFoundError("No module named 'sed_tools_typo'", name="sed_tools_typo")
-    with pytest.raises(ModuleNotFoundError):
-        cli._run_menu_flow(lambda: _raise(typo))
+    assert cli._run_menu_flow(lambda: _raise(typo)) is False
     t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser: _raise(typo))
-    with pytest.raises(ModuleNotFoundError):
-        run_cli(t.mp, "coverage")
+    assert run_cli(t.mp, "coverage") == 1
+    assert t.capsys.readouterr().err == "sed-tools: error: No module named 'sed_tools_typo'\n" * 2
+
+
+#: An error of any type, as a command or a menu task raises it: the one line printed for it. One with no message
+#: is named by its kind in plain words.
+ANY_ERROR = (
+    (KeyError("nosuch"), "sed-tools: error: 'nosuch'"),
+    (ZeroDivisionError("integer modulo by zero"), "sed-tools: error: integer modulo by zero"),
+    (TypeError("expected str, bytes or os.PathLike object, not NoneType"),
+     "sed-tools: error: expected str, bytes or os.PathLike object, not NoneType"),
+    (AttributeError("'NoneType' object has no attribute 'site'"),
+     "sed-tools: error: 'NoneType' object has no attribute 'site'"),
+    (FileNotFoundError("No local spectral grids found under /x"),
+     "sed-tools: error: No local spectral grids found under /x"),
+    (EOFError(), "sed-tools: error: no more input"),
+    (EOFError("EOF when reading a line"), "sed-tools: error: no more input"),
+    (EOFError("12 variants exceed the auto-split threshold"),
+     "sed-tools: error: 12 variants exceed the auto-split threshold"),
+    (ZeroDivisionError(), "sed-tools: error: zero division error"),
+    (AssertionError(), "sed-tools: error: assertion error"),
+)
+
+
+@row
+def an_error_of_any_type_prints_one_line_exits_1_and_leaves_the_menu_open(t):
+    for error, line in ANY_ERROR:
+        t.mp.setitem(cli._COMMANDS, "coverage", lambda args, parser, error=error: _raise(error))
+        assert run_cli(t.mp, "coverage") == 1, f"a command that raises {error!r} exits 1"
+        assert t.capsys.readouterr().err == line + "\n", f"{error!r} prints one line and no traceback"
+        ran = []
+        _menu_choices(t, "coverage", "config", "quit")
+        t.mp.setattr(cli, "run_coverage_flow", lambda error=error: _raise(error))
+        t.mp.setattr(cli, "run_config_flow", lambda: ran.append("config"))
+        assert cli._run_menu() == 1 and ran == ["config"], f"after {error!r} only the task ends: the menu goes on"
+        assert t.capsys.readouterr().err == line + "\n", f"the menu prints the same line for {error!r}"
+    t.mp.setenv("SED_TOOLS_DEBUG", "1")
+    assert run_cli(t.mp, "coverage") == 1
+    err = t.capsys.readouterr().err
+    assert err.startswith("Traceback (most recent call last)") and err.endswith("\n" + line + "\n"), \
+        "SED_TOOLS_DEBUG=1 puts the traceback before the line, for an error of any type"
 
 
 # ----------------------------------------------------------------------
@@ -1516,7 +1853,7 @@ def picker_shows_the_longest_label_in_full(t):
 
 
 # ----------------------------------------------------------------------
-# Prompts and pickers: numbers asked once, names only, descriptions once, full names in
+# Prompts and pickers: numbers, names only, descriptions once, full names in
 # columns, long labels cut with an ellipsis, and a count before downloading several
 # ----------------------------------------------------------------------
 @menu_row
@@ -1598,11 +1935,16 @@ def a_detector_type_edit_that_fails_says_the_curves_are_not_changed(t):
     (t.tmp / "Fac" / "Cam" / "g.dat").write_text(CURVE)
     t.mp.setattr(Filters, "correct_detector_type",
                  classmethod(lambda cls, *a, **k: _raise(ValueError("g.dat is not writable"))))
-    prompts = answer(t.mp, "y", "correct")
+    prompts = answer(t.mp, "2")
     cli.filters.review_detector_types(t.tmp / "Fac" / "Cam", t.tmp)
-    assert prompts[0] == ("This filter set is labelled for photon-counting detectors (original). "
-                          "Do you wish to edit/correct this? [y/N] ")
-    assert t.capsys.readouterr().out == "  Not changed: g.dat is not writable\n"
+    assert prompts == ["> "]
+    assert t.capsys.readouterr().out == (
+        "This filter set is labelled photon-counting (stated by the original source).\n"
+        "  1) Keep it as it is  [Enter]\n"
+        "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+        "     values\n"
+        "  3) Convert the curve values to energy-counting, and relabel\n"
+        "  Not changed: g.dat is not writable\n")
 
 
 @menu_row
@@ -1659,6 +2001,190 @@ def every_number_question_is_the_same_one(t):
     assert cli.filters._ask_number is generator._ask_number is completer._ask_number is ui_utils.ask_number
 
 
+# ----------------------------------------------------------------------
+# Every menu question (Niall, 10 Dec 2026): Enter takes the default shown, an answer that is not valid asks the
+# same question again after one line listing the valid answers, and the end of input ends the question. The
+# detector-type question is asked only under "Filter set information".
+# ----------------------------------------------------------------------
+#: What Enter gives for a question without a default: it is not a valid answer, so the question is asked again.
+NO_ENTER = object()
+
+#: name: (the question, answers that are not valid, (a valid answer, what it gives), what Enter gives, the line
+#: listing the valid answers)
+QUESTIONS = {
+    "a_yes_or_no_question": (
+        lambda: ui_utils.ask_yes("Build it? [y/N] "), ["maybe", "5"], ("YES", True), False,
+        "Answer y or n, or press Enter for no."),
+    "a_yes_or_no_question_that_defaults_to_yes": (
+        lambda: ui_utils.ask_yes("Proceed? [Y/n] ", default=True), ["x", "0"], ("n", False), True,
+        "Answer y or n, or press Enter for yes."),
+    "a_numbered_choice": (
+        lambda: ui_utils.ask_choice(["keep", "change"], default=0), ["0", "3", "one"], ("2", 1), 0,
+        "Enter a number from 1 to 2, or press Enter for 1."),
+    "a_numbered_choice_without_a_default": (
+        lambda: ui_utils.ask_choice(["split", "abort"], words=("s", "a")), ["", "3"], ("A", 1), NO_ENTER,
+        "Enter a number from 1 to 2."),
+    "a_number_or_name_from_a_list": (
+        lambda: ui_utils.ask_option("Atmosphere [0, none]: ", ["0", "1", "paranal"], default="0"),
+        ["2", "lasilla"], ("Paranal", "paranal"), "0", "Valid answers: 0, 1, paranal; Enter for 0."),
+    "a_number": (
+        lambda: ui_utils.ask_number("Airmass [1]: ", 1.0), ["high", "1,2"], ("1.5", 1.5), 1.0,
+        "Enter a number, or press Enter for the default."),
+    "a_whole_number_without_a_default": (
+        lambda: ui_utils.ask_number("Epochs: ", whole=True), ["", "2.5"], ("7", 7), NO_ENTER,
+        "Enter a whole number."),
+    "a_number_or_a_word": (
+        lambda: ui_utils.ask_number("Airmass: ", words=("unstated",)), ["", "none"], ("Unstated", "unstated"),
+        NO_ENTER, "Enter a number, or unstated."),
+    "a_number_with_a_lower_limit": (
+        lambda: ui_utils.ask_number("Longest wavelength [60]: ", 60.0, at_least=50.0), ["40", "long"], ("50", 50.0),
+        60.0, "Enter a number of 50 or more, or press Enter for the default."),
+    "a_list_of_numbers": (
+        lambda: ui_utils.ask_numbers("Teff values: "), ["", "5000;5500"], ("5000, 5500", [5000.0, 5500.0]), NO_ENTER,
+        "Enter numbers separated by commas, like 5000,5500,6000."),
+    "a_range": (
+        lambda: ui_utils.ask_range("Teff range: "), ["3500 to 8000", "8000,3500", "5000"],
+        ("3500,8000", (3500.0, 8000.0)), None,
+        "Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut."),
+    "a_number_from_a_list_already_printed": (
+        lambda: ui_utils.menu_choice(["a", "b"], "Select: > "), ["", "3", "-1", "b"], ("2", "b"), NO_ENTER,
+        "Enter a number from 1 to 2, or 0 to go back."),
+}
+
+
+def _question(t, ask, bad, good, enter, line):
+    reply, result = good
+    prompts = answer(t.mp, *bad, reply)
+    assert ask() == result, "a valid answer is taken after answers that are not valid"
+    assert len(prompts) == len(bad) + 1 and len(set(prompts)) == 1, "a bad answer asks the same question again"
+    assert t.capsys.readouterr().out.count(f"  {line}\n") == len(bad), "one line lists the valid answers"
+    if enter is not NO_ENTER:
+        prompts = answer(t.mp, "")
+        assert ask() == enter and len(prompts) == 1, "Enter takes the default"
+    asked = []
+    t.mp.setattr("builtins.input",
+                 lambda prompt="": bad[0] if asked.append(prompt) or len(asked) == 1 else _raise(EOFError()))
+    with pytest.raises(EOFError):
+        ask()
+    assert len(asked) == 2, "the end of input ends the question: it does not loop"
+
+
+@menu_row
+def a_question_in_a_menu_task_ends_with_the_input_and_the_menu_quits(t):
+    _no_banner(t)
+    t.mp.setattr(cli, "run_rebuild_flow", lambda: ui_utils.ask_yes("Rebuild? [y/N] "))
+    asked, replies = [], iter(["6", "maybe"])  # the menu's Rebuild, a bad answer, then the input ends
+
+    def typed(prompt=""):
+        asked.append(prompt)
+        return next(replies) if len(asked) <= 2 else _raise(EOFError())
+
+    t.mp.setattr("builtins.input", typed)
+    assert cli._run_menu() == 1
+    assert asked == ["> ", "Rebuild? [y/N] ", "Rebuild? [y/N] ", "> "], "end of input does not loop: the menu quits"
+    assert "sed-tools: error: no more input\n" in t.capsys.readouterr().err
+
+
+@menu_row
+def building_from_parts_does_not_ask_about_the_detector_type(t):
+    # "This product is labelled for ... Do you wish to edit/correct this?" was asked after every build.
+    composed = _composed(t)
+    (t.tmp / "product").mkdir()
+    (t.tmp / "product" / "g.dat").write_text(CURVE)
+    t.mp.setattr(Filters, "available", classmethod(lambda cls, *a, **k: availability()))
+    prompts = answer(t.mp, "y", "1")  # build it, recipe 1; answer() fails the row on any further question
+    cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
+    assert len(composed) == 1 and len(prompts) == 2
+    assert "is labelled" not in t.capsys.readouterr().out, "the detector question is not asked after a build"
+    answer(t.mp)  # and a folder without curves has no detector type to ask about
+    cli.filters.review_detector_types(t.tmp / "Fac" / "Cam", t.tmp)
+    assert t.capsys.readouterr().out == ""
+
+
+@menu_row
+def filter_set_information_asks_about_the_detector_type_of_an_installed_set(t):
+    gaia(t)
+    _no_banner(t)
+    summary_inputs(t.mp, availability(facility="GAIA", instrument="GAIA0"),
+                   {"info": None, "properties": None, "errors": []})
+    installed = t.tmp / "GAIA" / "GAIA0"
+    installed.mkdir(parents=True)
+    (installed / "g.dat").write_text(CURVE)
+    t.mp.setattr(cli.filters, "_picked_names", lambda library, facility, instrument: ("GAIA", "GAIA0", installed))
+    edits = []
+    t.mp.setattr(Filters, "correct_detector_type",
+                 classmethod(lambda cls, directory, target, **k: edits.append((directory, target))))
+    # Filter set information, GAIA, GAIA0; a bad answer, then "the label is wrong"; no other instrument; quit
+    prompts = answer(t.mp, "3", "1", "4", "x", "2", "n", "q", "q")
+    assert cli._run_menu() == 0
+    out = t.capsys.readouterr().out
+    question = ("GAIA/GAIA0 is labelled photon-counting (stated by the original source).\n"
+                "  1) Keep it as it is  [Enter]\n"
+                "  2) The label is wrong: change the label to energy-counting, keep the curve\n"
+                "     values\n"
+                "  3) Convert the curve values to energy-counting, and relabel\n")
+    assert question in out, "the detector question is asked under Filter set information"
+    assert out.index("Published curves contain") < out.index(question), "after the set's information is shown"
+    assert out.count("  Enter a number from 1 to 3, or press Enter for 1.\n") == 1 and prompts[3:5] == ["> ", "> "]
+    assert edits == [(installed, "energy")]
+
+
+@row
+def building_from_parts_asks_each_question_again_after_an_answer_that_is_not_valid(t):
+    built = []
+    filters = _paranal(t, lambda cls, *a, **k: {})
+    t.mp.setattr(filters, "compose", classmethod(
+        lambda cls, *a, **k: built.append((k["components"], k["atmosphere"])) or t.tmp / "product"))
+    # build it; the recipe; the atmosphere; the airmass (no default here, so Enter asks again); the PWV
+    prompts = answer(t.mp, "what", "y", "filter,bogus", "9", "1", "7", "lasilla", "paranal", "high", "", "1.2",
+                     "wet", "")
+    cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
+    assert built == [(["filter"], {"site": "paranal", "airmass": 1.2, "pwv": None})]
+    assert [prompts.count(prompt) for prompt in dict.fromkeys(prompts)] == [2, 3, 3, 3, 2]
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a number from 1 to 2, roles such as published,optics, or press Enter for 1.\n") == 2
+    assert out.count("  Valid answers: 0, 1, paranal; Enter for 0.\n") == 2
+
+
+@row
+def filter_combine_wizard_numbers_the_duplicate_band_choices_and_asks_again(t):
+    for folder, wl in (("GAIA/GAIA", 1), ("Other/Cam", 2)):
+        (t.tmp / folder).mkdir(parents=True)
+        (t.tmp / folder / "G.dat").write_text(f"Wavelength,Transmission\n{wl},1\n")
+    # the base dir, both sets, a name, the default facility and folder; "overwrite" was a word to type, and a
+    # mistyped one failed only after "Proceed?"
+    prompts = answer(t.mp, "", "1,2", "Both", "", "", "overwrit", "2", "maybe", "y")
+    cli.run_filter_combine_flow(base_dir=str(t.tmp))
+    out = t.capsys.readouterr().out
+    assert ("If two sets have a band of the same name:\n"
+            "  1) rename: keep both, the later curve under a new name  [Enter]\n"
+            "  2) overwrite: the later curve replaces the earlier one\n"
+            "  3) error: stop, and combine nothing\n"
+            "  Enter a number from 1 to 3, or press Enter for 1.\n") in out
+    assert "  Conflicts : overwrite\n" in out and prompts.count("Proceed? [Y/n] ") == 2
+    assert [p.name for p in (t.tmp / "Combined" / "Both").glob("*.dat")] == ["G.dat"]
+
+
+@menu_row
+def the_download_question_asks_again_after_an_answer_that_is_not_y_or_n(t):
+    fetched = catalogue(t)
+    prompts = answer(t.mp, "1", "1", "5", "", "n", "q")  # "5" used to download; Enter is the default, yes
+    assert cli.run_filters_flow(str(t.tmp)) == 0
+    assert fetched == ["Gaia/DR2"] and prompts.count("Download Gaia/DR2? [Y/n] ") == 2
+
+
+@row
+def rebuild_selection_asks_again_after_numbers_it_cannot_use(t):
+    prompts = answer(t.mp, "x", "9", "0", "2,1")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"] and prompts == ["> "] * 4
+    assert t.capsys.readouterr().out.count(
+        "  Enter numbers from 1 to 2, like 1,3-6, or all; press Enter to select none.\n") == 3
+    answer(t.mp, "ALL")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"]
+    answer(t.mp, "")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == []
+
+
 def _narrow(t, scenario):
     narrow_terminal(t)
     scenario(t)
@@ -1672,6 +2198,8 @@ def test_cli(rows):
     rows(MAINS, _in_its_folder_run)
     rows(MENUS, _narrow)
     rows(MENU_EXITS, _menu_survives_a_workflow_that_exits)
+    rows({f"{name}_asks_again_after_a_bad_answer_takes_enter_as_its_default_and_ends_with_the_input": data
+          for name, data in QUESTIONS.items()}, _question)
     rows(AVAILABILITY, _availability_lists)
     rows(AIRMASS, _airmass_defaults)
     rows(COMBINE_REFUSES, _combine_refuses)

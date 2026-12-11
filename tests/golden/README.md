@@ -21,7 +21,7 @@ downloaders, the original-source builders' downloads, or SkyCalc.
 **Running.** The last bits of some outputs depend on the platform and on the
 numpy and scipy versions; the environment they were recorded on is stored in
 `expected/environment.json`. There every file must match byte for byte. On any
-other environment (CI runs Linux with Python 3.10, 3.12 and 3.14) every file must
+other environment (CI runs Linux with Python 3.10 to 3.14) every file must
 still match byte for byte except those listed in `TOLERANT` in
 `tests/test_golden.py` (flux cubes, interpolated spectra, band quantities):
 their headers and text must be identical and their numbers equal to within a

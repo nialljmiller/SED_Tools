@@ -41,9 +41,22 @@ sed-tools grids --help
 ```
 
 Option 3 gives the `sed-tools filters-info` output for an instrument picked
-from the lists. Option 4 asks the composition questions that follow a
-download. The menu comes back when a workflow ends or fails, and Ctrl-C in a
-workflow returns to it.
+from the lists. For an installed set it then asks about the detector type its
+curves are labelled with: keep it (Enter), change the label, or convert the
+curve values ([Filters](filters.md)). Option 4 asks the composition questions
+that follow a download. The menu comes back when a workflow ends or fails, and
+Ctrl-C in a workflow returns to it.
+
+Every question in the menu and its workflows is answered the same way:
+
+- choices are numbered, and the number is typed;
+- Enter takes the default, which the question shows in brackets or marks
+  `[Enter]`;
+- an answer that is not valid prints one line listing the valid answers, and
+  the same question is asked again. Nothing answered before it is lost.
+
+When the input ends (Ctrl-D, or a closed stdin) the question is not repeated:
+the workflow stops and the menu quits.
 
 ## Commands
 
@@ -75,11 +88,20 @@ Two modules also run as commands.
 - `python -m sed_tools.filters.label_check` ([Filters](filters.md)).
 - `python -m sed_tools.cube.tool --flux-cube PATH` evaluates a spectrum from a
   flux cube, with its bolometric magnitude and its magnitudes in the installed
-  filters. It asks for anything not given and saves a plot to `plots/`.
+  filters. It asks for anything not given and saves a plot to `plots/`. Its
+  distance question takes pc, kpc, Mpc, ly, AU, km, m or cm, and its radius
+  question Rsun, Rjup, Rearth, km, m or cm. A number alone is in pc or Rsun,
+  and any other unit asks again.
 
 The following ask questions, but only in a terminal:
 
 - the pickers
+- the two ML menus (`ml_completer`, and `ml_generator` without `--auto`),
+  which have no options to answer them with, so without a terminal they stop
+  with exit status 2 and a message that names the two ways that do their
+  tasks: the Python interface (`SED.ml_completer()`, `SED.ml_generator()`;
+  [Machine learning](ml.md)) and the interactive menu (`sed-tools` with no
+  command)
 - `combine`
 - `rebuild` without `--grids`
 - `mesa_prepare` without options
@@ -102,6 +124,7 @@ sed-tools filters-inventory --offline --json > inventory.json
 | `--base DIR` | grid and filter commands | Use this folder instead of the data directory's `stellar_models/` or `filters/` |
 | `--grids NAME ...` (`--models`) | `grids`, `rebuild`, `combine`, `coverage` | The grids to work on |
 | `--flux-unit UNIT` | `grids`, `rebuild`, `import` | Flux unit of spectra whose headers do not declare one (`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or `normalized`) |
+| `--models-dir DIR` | `ml_completer`, `ml_generator` | Folder of trained models. Default: `models` in the `--base` folder (`~/.sed_tools/data/stellar_models/models/`), as the Python API. `--models-dir models` uses the `./models` that 0.6.0 and earlier kept ([Machine learning](ml.md)) |
 | `--no-cube` | `grids`, `rebuild`, `import` | Skip the flux cube |
 | `--no-h5` | `rebuild`, `import` | Skip the HDF5 bundle (`grids` keeps a bundle that holds every spectrum and rebuilds any other) |
 | `--workers N` | `grids` | Parallel downloads |
@@ -111,13 +134,18 @@ sed-tools filters-inventory --offline --json > inventory.json
 
 ## Pipelines and JSON
 
-Every command runs without a terminal, and its exit status says how it ended
-(below). With `--json`, stdout holds only the result as one JSON document,
+Every command except the two ML menus runs without a terminal, and its exit
+status says how it ended (below). With `--json`, stdout holds only the result
+as one JSON document,
 and the progress lines go to stderr. NaN and infinite numbers, such as the
 magnitude in a band the spectrum does not reach, are written as `null`, so any
 JSON parser reads the output.
 
 ```bash
+cat > stars.csv <<'EOF'
+name,teff,logg,metallicity,alpha,radius,distance
+Sun,5777,4.44,0.0,0.0,1.0,10.0
+EOF
 sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA Generic/Johnson \
     --system AB Vega > magnitudes.csv
 sed-tools photometry stars.csv --grid Kurucz2003all --filters GAIA --json > magnitudes.json
@@ -128,7 +156,7 @@ sed-tools coverage --grids Kurucz2003all --no-plot --json
 `sed-tools photometry` reads a CSV with a row per star and these columns:
 
 - `teff`, `logg` and `metallicity`
-- one per extra axis of a split grid
+- one per extra axis of a split grid (`alpha` for Kurucz2003all)
 - optionally `radius` in R☉ and `distance` in pc
 
 It prints the same table with a magnitude column, `<band>_<system>`, per band
@@ -140,10 +168,20 @@ and system. It runs `sed_tools.photometry_table`
 - A usage error prints the command's usage line and a plain message, and exits 2.
 - A command that asks a question with no terminal to answer it exits 2, with
   `sed-tools <command>: error: it asked a question with no terminal attached`.
-- A failed command prints `sed-tools: error: <message>` on stderr and exits 1.
-- The interactive menu exits 1 at quit if any workflow failed.
-- Ctrl-C prints `sed-tools: interrupted`.
-- Set `SED_TOOLS_DEBUG=1` to see the Python traceback of an error.
+  The two ML menus exit 2 with `sed-tools ml_completer: error: it asks
+  questions that no option answers, and no terminal is attached to answer
+  them`, followed by the Python calls and the menu entry to use instead.
+- A failed command prints one line, `sed-tools: error: <message>`, on stderr
+  and exits 1. This holds for an error of any kind: none ends in a Python
+  traceback. A missing optional package is named with the `pip install` line
+  that provides it. `python -m sed_tools.cube.tool` follows the same rule.
+- In the interactive menu an error ends only the task that raised it. The menu
+  goes on, and exits 1 at quit if any task failed.
+- Ctrl-C prints `sed-tools: interrupted` (exit status 130). In the menu it
+  ends the task and returns to the menu.
+- Set `SED_TOOLS_DEBUG=1` to see the Python traceback before the error line.
+- An option given as 0 or empty that takes its default says so on stderr:
+  `using defaults: 20 trials, 100 epochs`.
 
 ```bash
 SED_TOOLS_DEBUG=1 sed-tools config
@@ -151,8 +189,8 @@ SED_TOOLS_DEBUG=1 sed-tools config
 
 ## Environment variables
 
-These are read when `sed_tools` is imported, so set them before starting
-Python or the command.
+Set them before starting Python or the command: the three directories are
+read when `sed_tools` is imported.
 
 | Variable | Effect |
 |---|---|
@@ -161,6 +199,7 @@ Python or the command.
 | `SED_FILTER_DIR` | Use this folder for filter sets instead of `<data dir>/filters` (the default of `--base` and of `filter_root`) |
 | `SED_SVO_FPS_URL` | Use another SVO Filter Profile Service endpoint (`fps.php`) |
 | `SED_TOOLS_DEBUG=1` | Show tracebacks |
+| `SED_VEGA_SPECTRUM`, `SED_FLUX_CUBE`, `SED_FLUX_CUBE_DIR` | Where `python -m sed_tools.cube.tool` looks first for a Vega spectrum and for flux cubes |
 
 SVO filter requests give up after a 10 s connect timeout. If the service is
 unreachable, use the NJM mirror or the original-source builders instead, or

@@ -16,9 +16,13 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
-from ..grids.lookup import find_file_column, find_logg_column, find_metallicity_column, find_teff_column
+from ..grids.lookup import (find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
+                            write_lookup_frame)
 from ..mesa_inlist import _print_mesa_inlist
+from ..ui_utils import ask, numbered
 from .collision import discover_extra_axes
+from ..grids.spectrum_io import write_atomically
+from .fileio import check_length, copy_cube
 from .model import STELLAR_DIR_DEFAULT, _read_flux_cube_header
 
 @dataclass
@@ -240,7 +244,7 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
 
     * One ``.txt`` spectrum file per SED (copied from the source spectral grid directory)
     * ``lookup_table.csv`` — filtered to only this variant's spectra
-    * ``flux_cube.bin``    — copied from the variant's pre-built cube
+    * ``flux_cube.bin``    — the variant's pre-built cube, with 0 for any negative value
 
     Parameters
     ----------
@@ -257,7 +261,10 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
 
     Raises ``FileNotFoundError``, before writing anything, if any of the
     variant's spectra is missing from the source directory, or its flux cube
-    has not been built.
+    has not been built; and ``ValueError``, also before writing anything, if
+    that cube is shorter than its own header says or is not a 3-axis cube.
+    ``flux_cube.bin`` is written under a temporary name in the output folder
+    and renamed when complete, so the folder never holds a partial cube.
     """
     out = Path(output_dir)
     src = variant.source_model_dir
@@ -279,6 +286,12 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
             "nothing was exported. Build it with 'sed-tools rebuild'."
         )
 
+    try:
+        check_length(variant.flux_cube_path)  # a check of the data read here, not of anything the user chose
+    except ValueError as exc:
+        raise ValueError(f"The flux cube of variant '{variant.label}' cannot be exported: {exc}. Nothing was "
+                         "exported. Build it again with 'sed-tools rebuild'.") from exc
+
     out.mkdir(parents=True, exist_ok=True)
 
     print(f"  Copying {len(filenames)} spectrum files...")
@@ -286,11 +299,12 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
         shutil.copy2(src / fname, out / fname)
     print(f"  Copied {len(filenames)} spectrum files.")
 
-    variant.lookup_rows.to_csv(out / "lookup_table.csv", index=False)
+    write_lookup_frame(variant.lookup_rows, out / "lookup_table.csv")
     print(f"  Written lookup_table.csv ({len(variant.lookup_rows)} rows)")
 
     dest_cube = out / "flux_cube.bin"
-    shutil.copy2(variant.flux_cube_path, dest_cube)
+    # through the cube writers' one rule (0 for a negative value), whole or not at all
+    write_atomically(dest_cube, lambda part: copy_cube(variant.flux_cube_path, part))
     print(f"  Copied flux_cube.bin ({dest_cube.stat().st_size / 1024**2:.1f} MiB)")
 
     print(f"\n  Done. MESA-ready folder: {out}")
@@ -301,7 +315,7 @@ def export_variant(variant: VariantInfo, output_dir: str | os.PathLike) -> Path:
 
 
 def _choose_grid(base_path: Path) -> str:
-    """Prompt for one of the spectral grids in *base_path*; exits with status 1 if none can be chosen."""
+    """Prompt for one of the spectral grids in *base_path*, by number or name; exits with status 1 if there is none."""
     available = sorted(d.name for d in base_path.iterdir() if d.is_dir() and (d / "lookup_table.csv").exists())
     if not available:
         raise SystemExit(f"Error: no spectral grids found in {base_path}. Run 'sed-tools grids' first.")
@@ -309,14 +323,9 @@ def _choose_grid(base_path: Path) -> str:
     print("\nAvailable spectral grids:")
     for i, name in enumerate(available, 1):
         print(f"  [{i}] {name}")
-    raw = input("\nSelect spectral grid number (or type name): ").strip()
-
-    if raw.isdigit() and 1 <= int(raw) <= len(available):
-        return available[int(raw) - 1]
-    if raw in available:
-        return raw
-    raise SystemExit(f"Error: invalid spectral grid selection {raw!r}.\n"
-                     f"Enter a number from 1 to {len(available)} or a grid name. Nothing was exported.")
+    return ask("\nSelect spectral grid number (or type name): ",
+               lambda raw: raw if raw in available else numbered(raw, available),
+               f"Enter a number from 1 to {len(available)}, or a grid's name.")
 
 
 def _named_variant(variants: List[VariantInfo], model: str, name: str) -> VariantInfo:
@@ -330,12 +339,9 @@ def _named_variant(variants: List[VariantInfo], model: str, name: str) -> Varian
 
 
 def _choose_variant(variants: List[VariantInfo]) -> VariantInfo:
-    """Prompt for one of *variants*; exits with status 1 on an invalid choice."""
-    raw = input("\nSelect variant number: ").strip()
-    if not raw.isdigit() or not (1 <= int(raw) <= len(variants)):
-        raise SystemExit(f"Error: invalid variant selection {raw!r}; "
-                         f"enter a number from 1 to {len(variants)}. Nothing was exported.")
-    return variants[int(raw) - 1]
+    """Prompt for one of *variants*, by its number."""
+    return ask("\nSelect variant number: ", lambda raw: numbered(raw, variants),
+               f"Enter a number from 1 to {len(variants)}.")
 
 
 def run_interactive(base_dir: str = None, model=None, output=None, variant=None):

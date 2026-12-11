@@ -14,8 +14,8 @@ a third field of its column-name row, the one line released MESA (25.12.1,
     3200.0,2.37366962e-08
     ...
 
-The field holds no whitespace and no raw commas (``%``, space, tab, CR, LF,
-``,``, ``;``, ``"`` and ``#`` in values are percent-escaped), so CSV readers still see
+The field holds no whitespace and no raw commas (``%``, ``,``, ``;``, ``"``, ``#``
+and every white-space or control character in values are percent-escaped), so CSV readers still see
 the ``Wavelength`` and ``Transmission`` columns, and line-splitting readers see
 a single token.  A curve without metadata has the bare ``Wavelength,Transmission``
 row of earlier releases.
@@ -41,8 +41,9 @@ weakest (:data:`DETECTOR_SOURCE_PRECEDENCE`):
     The file had no ``FilterID``; its curve was matched point-by-point against
     the SVO candidates with the same facility and band.
 ``assumed``
-    Unverified.  :func:`tag_filter_file` writes ``energy`` with this source
-    when a file has no ``DetectorType`` and nothing resolves; the
+    Unverified.  :func:`tag_filter_file` writes ``photon`` with this source
+    when a file has no ``DetectorType`` and nothing resolves (what such a
+    file is read as; up to 0.6.0 it wrote ``energy``); the
     original-source builders write the convention set for the instrument
     (``photon`` by default) with this source.
 
@@ -73,7 +74,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 import numpy as np
 import requests
@@ -83,6 +84,12 @@ logger = logging.getLogger(__name__)
 ENERGY = "energy"
 PHOTON = "photon"
 DETECTOR_TYPES = (ENERGY, PHOTON)
+#: What a curve with no detector type stated is taken as: a file whose header states no DetectorType (its
+#: DetectorTypeSource is then "assumed"), and a curve given to Python without one (FilterCurve, the band integrals,
+#: pivot_wavelength, filter_properties). MESA's colors module reads such a curve as photon-counting, so SED_Tools
+#: does too (Nill, 9 Dec 2026); up to 0.6.0 it was energy-counting. A type that is stated, whatever its source, is
+#: used as it is.
+UNSTATED_DETECTOR_TYPE = PHOTON
 
 SOURCE_ORIGINAL = "original"
 SOURCE_INFERRED = "inferred"
@@ -184,14 +191,21 @@ COLUMN_ROW = "Wavelength,Transmission"
 _HEADER_RE = re.compile(r"^#\s*([A-Za-z]+)\s*[:=]\s*(.*?)\s*$")
 # A metadata key on the column row; keys beyond ``HEADER_KEYS`` come from newer writers.
 _KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
-# Characters that would split the metadata field, or the line, for some reader.
-_ESCAPES = {c: f"%{ord(c):02X}" for c in '% \t\r\n,;"#'}
+
+
+def _escaped(value: str) -> str:
+    """``value`` with every character that would split the metadata field, or the line, for some reader
+    percent-encoded (``unquote`` reads it back): ``%,;"#``, every white-space character (a non-breaking space and
+    U+2028 among them) and every control character."""
+    return "".join(quote(c, safe="") if c in '%,;"#' or c.isspace() or ord(c) < 32 or 127 <= ord(c) < 160 else c
+                   for c in value)
 
 
 #: The separator between the references a curve's ``Sources`` lists.
 SOURCES_SEPARATOR = " | "
 _URL_RE = re.compile(r"(?:https?|ftp)://[^\s|()<>]*[^\s|()<>.,;:]")
-_TRAILING_JOINER = re.compile(r"(?:\s*(?:[;,+&]|\band\b|\bx\b))+\s*$")
+# A joining sign, or a joining word standing as a word of its own ("x" or "and" ending a URL's path is the URL's).
+_TRAILING_JOINER = re.compile(r"(?:\s*[;,+&]|\s+(?:and|x)\b)+\s*$")
 
 
 def normalize_sources(value: str) -> str:
@@ -235,7 +249,7 @@ def format_metadata_field(fields: Mapping[str, Optional[str]]) -> str:
     for key in keys:
         if not _KEY_RE.match(key):
             raise ValueError(f"Invalid filter metadata key: {key!r}")
-    return ";".join(f"{key}={''.join(_ESCAPES.get(c, c) for c in str(fields[key]))}" for key in keys)
+    return ";".join(f"{key}={_escaped(str(fields[key]))}" for key in keys)
 
 
 def _parse_metadata_field(text: str) -> Optional[Dict[str, str]]:
@@ -274,12 +288,17 @@ class _Layout:
     fields: Dict[str, str] = field(default_factory=dict)  # metadata on the column row
 
 
+def _line_text(line: bytes) -> str:
+    """A line of a curve file as text, without its line ending or a byte-order mark (which may begin a file)."""
+    return line.decode("utf-8", "replace").lstrip("\ufeff").rstrip("\r\n")
+
+
 def _layout(path: PathLike) -> _Layout:
     with open(path, "rb") as fh:
         lines = fh.read().splitlines(keepends=True)
     layout = _Layout(lines, {}, [])
     for i, raw in enumerate(lines):
-        text = raw.decode("utf-8", "replace").strip()
+        text = _line_text(raw).strip()
         if not text:
             continue
         if text.startswith("#"):
@@ -345,7 +364,7 @@ def _rewritten(layout: _Layout, fields: Mapping[str, Optional[str]]) -> List[byt
 
 
 def _released_mesa_reads_lines(lines: Sequence[bytes]) -> bool:
-    text = [line.decode("utf-8", "replace").rstrip("\r\n") for line in lines]
+    text = [_line_text(line) for line in lines]
     i = 0
     while i < len(text) and text[i][:1] == "#":
         i += 1
@@ -375,7 +394,7 @@ def released_mesa_reads(path: PathLike, *, after_migration: bool = False) -> boo
 def _first_sample_skipped(lines: Sequence[bytes]) -> bool:
     """Whether the line released MESA skips as the column row is a sample."""
     for line in lines:
-        text = line.decode("utf-8", "replace").rstrip("\r\n")
+        text = _line_text(line)
         if text[:1] != "#":
             return _is_sample_row(text)
     return False
@@ -443,7 +462,7 @@ def write_filter_file(
 def _read_curve(path: PathLike) -> Tuple[np.ndarray, np.ndarray]:
     """A curve's samples in its own units; ValueError for a line after them that is not a sample, blank or ``#``."""
     rows: List[List[str]] = []
-    with open(path, "r", encoding="utf-8") as fh:
+    with open(path, "r", encoding="utf-8-sig") as fh:  # a byte-order mark is not part of line 1
         for number, line in enumerate(fh, 1):
             if _is_sample_row(line):
                 rows.append(line.replace(",", " ").split()[:2])
@@ -702,10 +721,10 @@ def tag_filter_file(
     if detector_type is None:
         if existing:
             # SVO having no answer cannot replace an explicit source
-            # assumption with the historical energy default.
+            # assumption with the default for a curve that states no type.
             return DetectorTypeResult(path, existing, existing_source or "header", header.get("FilterID"),
                                       note=note, migrated=migrated)
-        detector_type, source = ENERGY, SOURCE_ASSUMED
+        detector_type, source = UNSTATED_DETECTOR_TYPE, SOURCE_ASSUMED  # what it was read as without the tag
     elif source == SOURCE_SVO and existing_source == SOURCE_SVO_MATCH:
         # The FilterID itself came from a curve match; keep that provenance.
         source = SOURCE_SVO_MATCH

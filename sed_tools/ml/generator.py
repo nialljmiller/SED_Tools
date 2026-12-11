@@ -584,6 +584,13 @@ def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[s
     return _menu_choice(generators, "\nSelect generator: > ")
 
 
+def default_model_path(models_dir: str, library: str) -> str:
+    """Where a generator trained on ``library`` is saved when no folder is named: ``sed_generator_<the library's
+    folder name>`` in ``models_dir`` (a variant's folder name names its grid). The menu's "Train new generator"
+    and ``sed-tools ml_generator --auto`` both use it."""
+    return os.path.join(models_dir, f"sed_generator_{os.path.basename(os.path.normpath(os.fspath(library)))}")
+
+
 def _ask_output_dir(default: str) -> str:
     print(f"Output directory [{default}]: ", end="")
     return input().strip() or default
@@ -603,7 +610,7 @@ def _train_menu(base_dir: str, models_dir: str) -> None:
 
     epochs = _ask_number("  Epochs [200]: ", 200, whole=True)
     batch_size = _ask_number("  Batch size [64]: ", 64, whole=True)
-    default_name = f"sed_generator_{os.path.basename(selected['name'])}"  # a variant's folder name names its grid
+    default_name = os.path.basename(default_model_path(models_dir, selected['name']))
     model_name = input(f"  Model name [{default_name}]: ").strip() or default_name
     output_path = os.path.join(models_dir, model_name)
     print(f"\nModel will be saved to: {output_path}/")

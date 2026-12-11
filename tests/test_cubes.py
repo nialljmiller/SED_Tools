@@ -21,9 +21,9 @@ import warnings
 import numpy as np
 import pytest
 
-from sed_tools import _constants
+from sed_tools import _constants, cli
 from sed_tools.api import _build_flux_cube, _flux_cube_shortfall
-from sed_tools.cube import fileio, mesa_export, tool
+from sed_tools.cube import fileio, mesa_export, tool, variants
 from sed_tools.cube.build import resample_to_grid, spectra_not_in_cube
 from sed_tools.cube.collision import CollisionConfig, copy_global_config_to_model, load_config, match_filter_value
 from sed_tools.cube.densify import densify_grid
@@ -35,7 +35,7 @@ from sed_tools.grids.clean import clean_model_dir
 from sed_tools.grids.lookup import regenerate_lookup_table
 from sed_tools.photometry import PC_TO_M, RSUN_TO_M
 
-from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, scenarios, wide_lines,
+from support import (GOLDEN_MODELS, GRID, KURUCZ, affine_cube, answer, copy_without_times, run_cli, scenarios, wide_lines,
                      write_flux_cube, write_lookup)
 
 SCENARIOS, row = scenarios()
@@ -384,16 +384,51 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
     assert "Aborted. No flux cube built." in t.capsys.readouterr().out and not list(model.glob("Grid_*"))
     prompts = answer(t.mp, "s")
     _build(model)
-    assert prompts == ["  Choice [s/a]: "]
+    assert prompts == ["  Choice: "]
     assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
 
 
 @row
-def non_interactive_split_over_threshold_raises(t):
+def a_split_grid_keeps_the_users_own_links_and_sub_folders_and_refuses_only_names_that_escape(t):
+    # The rule for names from a listing (njm_mirror.inside, R9 S1) is about the name as written: where a user's own
+    # link leads, or a sub-folder in a user's own lookup table, is the user's choice and keeps working.
+    model = _build(_two_variant_grid(t.tmp / "models" / "Grid"))
+    moved = (model / "Grid_alpha_0p40").rename(t.tmp / "another_disk")  # a variant moved away and linked back
+    (model / "Grid_alpha_0p40").symlink_to(moved)
+    assert SED(model_root=t.tmp / "models").available_grids() == ["Grid/Grid_alpha_0p00", "Grid/Grid_alpha_0p40"]
+    assert fileio.read_header(variants.write_all_axes_cube(str(model))).all_axes
+
+    nested = t.tmp / "Nested"  # spectra in a sub-folder of the grid, named so in its lookup table
+    rows = [(f"sub/{name}", teff, 4.0, 0.0, alpha) for alpha in ("0.0", "0.4") for name, teff in
+            ((f"a{alpha}.txt", 5000.0), (f"b{alpha}.txt", 6000.0))]
+    (nested / "sub").mkdir(parents=True)
+    _build(_write_grid(nested, rows, (*COLUMNS, "alpha")))
+    link = nested / "Nested_alpha_0p40" / "sub" / "a0.4.txt"
+    assert link.is_symlink() and link.resolve() == (nested / "sub" / "a0.4.txt").resolve()
+    assert "Could not link" not in t.caplog.text
+
+    for name in ("../a.txt", "sub/../../a.txt", str(t.tmp / "a.txt")):  # a name that escapes is still refused
+        with pytest.raises(ValueError, match=re.escape(f"lookup_table.csv lists {name!r}")):
+            variants._link_spectra(str(model / "Grid_alpha_0p00"), ["a0.txt", name])
+    (model / "variants_index.csv").write_text("variant_name,alpha,n_spectra,path\nv,0.0,1,../another_disk\n")
+    with pytest.raises(ValueError, match="variants_index.csv lists '../another_disk'"):
+        SED(model_root=t.tmp / "models").available_grids()
+
+
+@row
+def a_split_over_the_threshold_without_a_terminal_exits_2_and_builds_nothing(t):
+    # R5 4.7 (8 Dec 2026): the question raised RuntimeError without a terminal, so the command exited 1 where
+    # docs/cli.md gives 2 for a question nobody can answer. It is asked like any other question now.
     model = _two_variant_grid(t.tmp / "Grid")
     t.mp.setattr(pcf, "SPLIT_THRESHOLD", 1)
     t.mp.setattr("sys.stdin", io.StringIO())
-    with pytest.raises(RuntimeError, match="exceed the auto-split threshold"):
+    t.mp.setitem(cli._COMMANDS, "rebuild", lambda args, parser: _build(model))
+    assert run_cli(t.mp, "rebuild") == 2
+    err = t.capsys.readouterr().err
+    assert "sed-tools rebuild: error: it asked a question with no terminal attached" in err
+    assert "2 extra-axis combinations exceed the auto-split threshold (1); no flux cube was built" in err
+    assert 'set strategy = "filter" or "mean" under [on_collision] in mesa_config.toml' in err
+    with pytest.raises(EOFError, match="exceed the auto-split threshold"):  # from Python, with stdin at its end
         _build(model)
     assert not list(model.glob("Grid_*"))
 
@@ -693,14 +728,17 @@ def the_all_axes_cube_equals_each_variant_cube_at_that_variants_nodes(t):
 @row
 def the_all_axes_cube_holds_text_axes_as_labels_and_zeros_where_no_variant_is(t):
     # D2, D3: atm is text (matched exactly, ignoring case), lh constant (no axis); (alpha 0.4, MS) has no variant,
-    # so its block is zero.
+    # so its block is zero in the file, and a star on it gets no value (NaN; Nill, 9 Dec 2026).
     grid = _write_grid(t.tmp / "G", [(f"{alpha}{atm}{teff}.txt", teff, 4.0, 0.0, alpha, atm, 1.25)
                                      for alpha, atm in (("0.0", "ap"), ("0.0", "MS"), ("0.4", "ap"))
                                      for teff in (5000.0, 6000.0)], (*COLUMNS, "alpha", "atm", "lh"))
     _build(grid)
     model = SEDModel("G", grid / ND)
     assert model.extra_axes["atm"] == ["ap", "MS"] and model.extra_axes["alpha"].tolist() == [0.0, 0.4]
-    assert not model(5000, 4.0, 0.0, alpha=0.4, atm="ms").flux.any()
+    header = fileio.read_header(grid / ND)
+    stored = np.fromfile(grid / ND, dtype="<f8", offset=header.offset).reshape(header.shape)
+    assert header.labels == {4: ["ap", "MS"]} and not stored[1, 1].any() and stored[0].all() and stored[1, 0].all()
+    assert np.isnan(model(5000, 4.0, 0.0, alpha=0.4, atm="ms").flux).all()
     assert model(5000, 4.0, 0.0, alpha=0.4, ATM="AP").flux.all()
     with pytest.raises(ValueError, match="Requested value nan is outside interpolation range"):
         model(float("nan"), 4.0, 0.0, alpha=0.4, atm="ap")  # NaN passes the clamp, as for a 3-axis cube
@@ -712,8 +750,10 @@ def the_all_axes_cube_holds_text_axes_as_labels_and_zeros_where_no_variant_is(t)
 
 @row
 def the_all_axes_cube_interpolates_every_numeric_axis_as_the_3_axis_cube_does(t):
-    # D3: cubic Hermite on every axis, FluxCube's; D2: the empty node (6000 K, alpha 0.3) is blended in as zero;
-    # beyond an axis the value is clamped, as for Teff.
+    # D3: cubic Hermite on every axis, FluxCube's; beyond an axis the value is clamped, as for Teff. D2: the node
+    # (6000 K, alpha 0.3) is empty, and a star whose Hermite would use it follows the rule for empty grid points on
+    # the extra axis as on Teff (Nill, 9 Dec 2026): the linear value of its cell's filled corners, or NaN where
+    # they carry less than half of the weight. It was blended in as zero.
     rng = np.random.default_rng(0)
     nodes = [(teff, alpha) for teff in (4000.0, 5000.0, 6000.0, 7000.0, 8000.0) for alpha in ("0.0", "0.1", "0.3", "0.6")
              if (teff, alpha) != (6000.0, "0.3")]
@@ -727,11 +767,20 @@ def the_all_axes_cube_interpolates_every_numeric_axis_as_the_3_axis_cube_does(t)
     stored = np.fromfile(grid / ND, dtype="<f8", offset=header.offset).reshape(header.shape)
     assert not stored[2, 0, 0, 2].any()  # alpha 0.3, Teff 6000
     model, hermite = SEDModel("G", grid / ND), FluxCube(*header.axes[:3], header.wavelengths, None)
-    for point in ((5500.0, 4.0, 0.0, 0.2), (7999.0, 4.0, 0.0, 0.05), (6000.0, 4.0, 0.0, 0.3)):
+    by_node = stored.transpose(3, 2, 1, 0, 4)[:, 0, 0]  # (Teff, alpha, wavelength)
+    for point in ((5000.0, 4.0, 0.0, 0.2), (7000.0, 4.0, 0.0, 0.05), (8000.0, 4.0, 0.0, 0.6)):  # Hermite in alpha
         expected = stored.transpose(3, 2, 1, 0, 4)
         for axis, x in zip(header.axes, point):
             expected = hermite._hermite_interp_axis(expected, axis, x, axis=0)
         np.testing.assert_allclose(model(*point[:3], alpha=point[3]).flux, expected, rtol=1e-12, atol=0)
+    # the cell of (5500 K, 0.2) is 5000 and 6000 K by alpha 0.1 and 0.3: three filled corners of equal weight
+    np.testing.assert_allclose(model(5500.0, 4.0, 0.0, alpha=0.2).flux,
+                               (by_node[1, 1] + by_node[1, 2] + by_node[2, 1]) / 3, rtol=1e-12, atol=0)
+    # only the wider stencil of (7500 K, 0.05) reaches the empty node: linear over its cell's four corners
+    np.testing.assert_allclose(model(7500.0, 4.0, 0.0, alpha=0.05).flux, by_node[3:5, 0:2].mean(axis=(0, 1)),
+                               rtol=1e-12, atol=0)
+    for teff, alpha in ((6000.0, 0.3), (5900.0, 0.28), (6400.0, 0.3)):  # on it; it carries 0.81 and 0.6 of the weight
+        assert np.isnan(model(teff, 4.0, 0.0, alpha=alpha).flux).all(), (teff, alpha)
     assert np.array_equal(model(9000, 4.0, 0.0, alpha=0.9).flux, model(8000, 4.0, 0.0, alpha=0.6).flux)
 
 
@@ -834,6 +883,11 @@ def variant_cubes_on_different_wavelengths_get_no_all_axes_cube(t):
 
     grid = _build(_two_variant_grid(t.tmp / "G"))
     before = (grid / ND).read_bytes()
+    # Written a part of the wavelengths at a time (one wavelength, then a few, where a grid this small takes one
+    # part): each part lands at its own wavelengths, to the same bytes (review 8 Dec 2026, tests C3).
+    for part_bytes in (1, 100):
+        write_all_axes_cube(str(grid), part_bytes=part_bytes)
+        assert (grid / ND).read_bytes() == before, f"the all-axes cube written in parts of {part_bytes} bytes"
     _small_cube(grid / "G_alpha_0p40" / "flux_cube.bin")
     with pytest.raises(ValueError, match="have different wavelengths.*rebuild the grid"):
         write_all_axes_cube(str(grid))
@@ -1095,6 +1149,36 @@ def combine_refuses_to_write_into_one_of_its_grids(t):
 
 
 @row
+def combine_refuses_a_folder_name_its_tables_cannot_hold_before_writing_anything(t):
+    # The copies of a grid's spectra are named after its folder. For a folder "b, old" the combine wrote the cube and
+    # the copies and then stopped at the lookup table, telling the user to rename "the spectrum file" (8 Dec 2026).
+    from sed_tools.api import SED
+
+    models = t.tmp / "models"
+    _planck_grid(t, "a", [(5000.0, 4.5, 0.0)])
+    _planck_grid(t, "b, old", [(6000.0, 4.5, 0.0)])
+    _planck_grid(t, "alpha", [(5000.0, 4.5, 0.0, 0.0), (5000.0, 4.5, 0.0, 0.4)],
+                 columns=("teff", "logg", "metallicity", "alpha"))
+    before = sorted(str(p.relative_to(t.tmp)) for p in t.tmp.rglob("*"))
+    grid, out = models / "b, old", models / "new, mix"
+    for grids, output, message in (
+            (["a", "b, old"], "mix", f"Nothing was combined: its copied spectra would be named after the folder {grid}, "
+             "and MESA cannot read a name with a comma, a double quote or a line break from the combined grid's "
+             f"tables. Rename the grid folder {grid}."),
+            # a split combination names each variant's folder after the output folder, in variants_index.csv
+            (["a", "alpha"], "new, mix", f"Nothing was combined: its variant folders would be named after the folder "
+             f"{out}, and MESA cannot read a name with a comma, a double quote or a line break from the combined "
+             f"grid's tables. Rename the grid folder {out}.")):
+        with pytest.raises(ValueError) as refused:
+            SED.combine(grids, output=output, model_root=models, visualization=False)
+        assert str(refused.value) == message
+        assert sorted(str(p.relative_to(t.tmp)) for p in t.tmp.rglob("*")) == before  # no cube, no copy, no folder
+    _planck_grid(t, "b", [(6000.0, 4.5, 0.0)])
+    SED.combine(["a", "b"], output="new, mix", model_root=models, visualization=False)  # one cube: no table names it
+    assert (out / "flux_cube.bin").is_file() and '"' not in (out / "lookup_table.csv").read_text()
+
+
+@row
 def combining_again_into_a_folder_replaces_the_earlier_combination(t):
     # A rerun kept what the earlier one wrote: combining [a, b] then [b, a] left a_000002.txt, listed at 4000 K,
     # holding a's 6000 K spectrum, with four stale copies beside it. An earlier combination's cubes and variant
@@ -1333,6 +1417,22 @@ def densify_of_a_cube_of_one_wavelength_leaves_its_synthetic_nodes_empty(t):
     assert dense.teff_grid.tolist() == [5000.0, 6000.0, 7000.0] and dense.flux.ravel().tolist() == [1.0, 0.0, 1.0]
 
 
+@row
+def densify_of_a_cube_of_one_teff_writes_it_and_any_teff_above_it(t):
+    # One Teff has no gap to report: "zero-size array to reduction operation maximum" (final review, R5). It is
+    # densified as any cube is: its plane as it is, and the blackbody plane at the next multiple of the spacing.
+    for name, teff, dense_teff in (("on", 6000.0, [6000.0]), ("off", 5777.0, [5777.0, 6000.0])):
+        wl = np.linspace(3000.0, 9000.0, 7)
+        write_flux_cube(t.tmp / f"{name}.bin", [teff], [4.0], [0.0], wl,
+                        _constants.planck_flam(wl, teff)[None, None, None])
+        densify_grid(str(t.tmp / f"{name}.bin"), str(t.tmp / f"{name}-dense.bin"), teff_spacing=1000.0)
+        dense = FluxCube.from_file(str(t.tmp / f"{name}-dense.bin"))
+        assert dense.teff_grid.tolist() == dense_teff, name
+        assert np.array_equal(dense.flux[0], FluxCube.from_file(str(t.tmp / f"{name}.bin")).flux[0]), name
+        assert "One Teff: no gap" in t.capsys.readouterr().out, name
+    np.testing.assert_allclose(dense.flux[1, 0, 0], _constants.planck_flam(wl, 6000.0), rtol=1e-12)
+
+
 def _ml_generator(t, generate):
     """sed_tools.ml.generator's SEDGenerator replaced by one whose ``generate`` is this function."""
     fake = types.ModuleType("sed_tools.ml.generator")
@@ -1357,6 +1457,34 @@ def densify_stops_when_ml_generation_fails_and_leaves_the_output_as_it_was(t):
     assert (t.tmp / "out" / "dense.bin").read_bytes() == b"an earlier cube"
 
 
+@row
+def densify_fills_the_wavelengths_an_ml_model_does_not_reach_with_its_scaled_blackbody(t):
+    # A generator's SED stops at its own wavelengths (100 to 100,000 Å); the cube's beyond them were written as zero
+    # in every plane it filled, so MESA read no flux there and under half of it beside those planes (final review,
+    # R5). They now hold the blackbody of the plane's Teff, scaled to the generated SED over the generator's range.
+    model_wl = np.geomspace(100.0, 1e5, 1000)
+
+    def generate(self, teff, logg, meta, check_bounds=True):
+        return model_wl.copy(), 0.8 * _constants.planck_flam(model_wl, teff)
+
+    _ml_generator(t, generate)
+    wl = np.geomspace(95.0, 1.6e6, 60)
+    teff = [4000.0, 6000.0, 8000.0]
+    write_flux_cube(t.tmp / "src.bin", teff, [4.0], [0.0], wl,
+                    np.array([0.8 * _constants.planck_flam(wl, te) for te in teff])[:, None, None])
+    densify_grid(str(t.tmp / "src.bin"), str(t.tmp / "dense.bin"), teff_spacing=1000.0, ml_model="fake")
+    dense = FluxCube.from_file(str(t.tmp / "dense.bin"))
+    assert dense.teff_grid.tolist() == [4000.0, 5000.0, 6000.0, 7000.0, 8000.0]
+    beyond = (wl < 100.0) | (wl > 1e5)
+    assert beyond[0] and beyond[-10:].all() and not beyond[1:30].any()
+    for i_t, te in ((1, 5000.0), (3, 7000.0)):
+        truth = 0.8 * _constants.planck_flam(wl, te)
+        np.testing.assert_allclose(dense.flux[i_t, 0, 0][beyond], truth[beyond], rtol=1e-12, err_msg=str(te))
+        np.testing.assert_allclose(dense.flux[i_t, 0, 0][~beyond], truth[~beyond], rtol=1e-2, err_msg=str(te))
+    for i_t, i_src in ((0, 0), (2, 1), (4, 2)):  # the source planes, as they were
+        assert np.array_equal(dense.flux[i_t], FluxCube.from_file(str(t.tmp / "src.bin")).flux[i_src])
+
+
 #: name: the cube chosen from a menu of two. "0" and negative numbers used to pick cubes from the end of the list.
 DENSIFIER_CHOICES = {f"densifier_menu_rejects_out_of_range_choice_{name}": reply
                      for name, reply in (("0", "0"), ("minus_1", "-1"), ("3", "3"), ("x", "x"))}
@@ -1367,10 +1495,12 @@ def _densifier_rejects(t, reply):
 
     for name in ("a", "b"):
         _small_cube(t.tmp / name / "flux_cube.bin")
-    t.mp.setattr("builtins.input", lambda prompt="": reply)
+    prompts = answer(t.mp, reply, "0")  # 0 goes back; any other answer that is no listed number asks again
     t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: pytest.fail("must not run"))
-    run_interactive_workflow(str(t.tmp))
-    assert "Invalid selection." in t.capsys.readouterr().out
+    assert run_interactive_workflow(str(t.tmp)) is None
+    asked_again = "  Enter a number from 1 to 2, or 0 to go back.\n" in t.capsys.readouterr().out
+    assert prompts == ["\nSelect cube (0 to go back): > "] * (1 if reply == "0" else 2)
+    assert asked_again == (reply != "0"), "an answer that is no listed cube asks again, and 0 goes back"
 
 
 @row
@@ -1430,9 +1560,14 @@ def mesa_prepare_exits_1_without_spectral_grids(t):
 
 
 @row
-def mesa_prepare_exits_1_on_an_invalid_grid_choice(t):
-    message = _mesa_exits(t, _variant_grid(t), "9")
-    assert message.startswith("Error: invalid spectral grid selection '9'")
+def mesa_prepare_asks_again_on_an_invalid_grid_choice(t):
+    # It exited with status 1 ("invalid spectral grid selection"); a menu question is asked again (Niall, 10 Dec 2026).
+    base = _variant_grid(t)
+    prompts = answer(t.mp, "9", "", "Grid", "1")  # no listed number, Enter, then the grid by name; variant 1
+    mesa_export.run_interactive(base_dir=str(base), output=str(base / "out"))
+    assert prompts == ["\nSelect spectral grid number (or type name): "] * 3 + ["\nSelect variant number: "]
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 1, or a grid's name.\n") == 2
+    assert sorted(p.name for p in (base / "out").iterdir()) == ["a.txt", "flux_cube.bin", "lookup_table.csv"]
 
 
 @row
@@ -1446,11 +1581,17 @@ def mesa_prepare_exits_1_for_a_single_grid_without_a_flux_cube(t):
 
 
 @row
-def mesa_prepare_exits_1_on_an_invalid_variant_choice(t):
+def mesa_prepare_asks_again_on_an_invalid_variant_choice(t):
+    # It exited with status 1 ("invalid variant selection"); a menu question is asked again (Niall, 10 Dec 2026).
     base = _variant_grid(t)
-    message = _mesa_exits(t, base, "3", model="Grid", output=str(base / "out"))
-    assert message.startswith("Error: invalid variant selection '3'")
-    assert not (base / "out").exists()
+    exported = []
+    t.mp.setattr(mesa_export, "export_variant", lambda chosen, output_dir: exported.append(
+        ((base / "out").exists(), chosen.flux_cube_path.parent.name)))
+    prompts = answer(t.mp, "3", "0", "x", "", "2")
+    mesa_export.run_interactive(base_dir=str(base), model="Grid", output=str(base / "out"))
+    assert prompts == ["\nSelect variant number: "] * 5
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 4
+    assert exported == [(False, "alpha_0.4")]  # nothing was written before the valid answer
 
 
 @row
@@ -1479,21 +1620,18 @@ def mesa_prepare_still_exports_the_chosen_variant(t):
 
 
 @row
-def combine_menu_asks_once_and_raises_on_a_selection_it_cannot_use(t):
+def combine_menu_asks_again_on_a_selection_it_cannot_use(t):
     from sed_tools.cube.combine import select_models_interactive
 
     grids = [(name, str(t.tmp / name)) for name in ("A", "B", "C")]
     # Empty input and a bad token used to combine every grid; out-of-range numbers were dropped silently. A
-    # repeated grid is refused too. It then asked again; it now asks once, as every menu question does.
-    for reply in ("", "two", "1,", "0", "4", "1,9", "2,2"):
-        answer(t.mp, reply)
-        with pytest.raises(ValueError) as refused:
-            select_models_interactive(grids)
-        assert str(refused.value) == (f"Invalid selection {reply!r}: enter distinct numbers from 1 to 3, "
-                                      "comma-separated, or 'all'.")
-    answer(t.mp, "3,1")
+    # repeated grid is refused too. Each is asked again, as every menu question is (Niall, 10 Dec 2026).
+    refused = ("", "two", "1,", "0", "4", "1,9", "2,2")
+    prompts = answer(t.mp, *refused, "3,1")
     assert select_models_interactive(grids) == [grids[2], grids[0]]  # in the order typed
-    assert "Using all" not in t.capsys.readouterr().out
+    out = t.capsys.readouterr().out
+    assert prompts == ["> "] * 8 and "Using all" not in out
+    assert out.count("  Enter distinct numbers from 1 to 3, comma-separated, or all; q or b to go back.\n") == 7
 
 
 @row
@@ -1524,7 +1662,9 @@ def model_photometry_warns_once_about_filters_past_the_model(t):
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.photometry"):
         sed.photometry(flat_filter("V"), flat_filter("B"), system="AB")
     [warning] = [r.getMessage() for r in t.caplog.records]
-    assert warning.endswith("so these bands are biased low: V (50%), B (50%).")
+    # the share is of the band's weight: a curve given without a detector type is photon-counting (T λ), so the
+    # half of each flat band beyond 5000 Å holds 55 % of it (50 % when such a curve was energy-counting)
+    assert warning.endswith("so these bands are biased low: V (55%), B (55%).")
 
 
 def _averaged_rows(model_dir, caplog, **override):
@@ -1603,7 +1743,7 @@ def densifier_cube_list_fits_80_columns(t):
     name = "a-rather-long-spectral-grid-name_dense"
     write_flux_cube(t.tmp / name / "flux_cube.bin", [5750, 6000, 6250], [4.0], [0.0], [1000.0, 2000.0],
                     np.ones((3, 1, 1, 2)))
-    answer(t.mp, "")
+    answer(t.mp, "", "0")  # Enter picks nothing: asked again; 0 goes back
     run_interactive_workflow(base_dir=str(t.tmp))
     out = t.capsys.readouterr().out
     assert f"   1) {name}/flux_cube.bin\n      Teff 5750–6250 K  max gap 250 K  (3 pts)\n" in out
@@ -1624,10 +1764,11 @@ def densifier_without_a_folder_searches_the_stellar_models_folder_and_says_it_ha
 def mesa_prepare_invalid_choice_fits_80_columns(t):
     (t.tmp / "Kurucz").mkdir()
     (t.tmp / "Kurucz" / "lookup_table.csv").write_text("file_name,teff,logg,metallicity\na.txt,5000,4,0\n")
-    message = _mesa_exits(t, t.tmp, "")
-    assert message == ("Error: invalid spectral grid selection ''.\n"
-                       "Enter a number from 1 to 1 or a grid name. Nothing was exported.")
-    assert wide_lines(message) == []  # was 107 wide
+    message = _mesa_exits(t, t.tmp, "", "1")  # asked again after Enter; the grid then has no flux cube to export
+    assert "has no flux_cube.bin" in message
+    out = t.capsys.readouterr().out
+    assert "  Enter a number from 1 to 1, or a grid's name.\n" in out
+    assert wide_lines(out, str(t.tmp)) == []  # the line for an invalid choice was 107 wide
 
 
 @row
@@ -1752,6 +1893,72 @@ def export_variant_refuses_a_missing_cube_before_writing(t):
     with pytest.raises(FileNotFoundError, match="does not exist; nothing was exported"):
         mesa_export.export_variant(variant, t.tmp / "out")
     assert not (t.tmp / "out").exists()
+
+
+#: name: what is left of the variant's cube. Run 4 (F3): the variant export copied a cube shorter than its own header
+#: says (a half-length cube came out as a 32 MB flux_cube.bin for MESA, exit 0), and where it did stop (an all-axes
+#: cube in the variant's place) it left a 0-byte flux_cube.bin, having opened it before reading the source. The
+#: length is now checked against the header before anything is written, and the cube is written under a temporary
+#: name and renamed when complete.
+SHORT_CUBES = {
+    "export_variant_refuses_a_cube_of_half_its_length_before_writing": "half",
+    "export_variant_refuses_a_cube_missing_its_last_3_bytes_before_writing": "last 3 bytes",
+    "export_variant_refuses_a_cube_of_header_and_axes_only_before_writing": "no flux",
+    "export_variant_refuses_a_cube_of_its_16_byte_header_only_before_writing": "16 bytes",
+    "export_variant_refuses_an_all_axes_cube_in_a_variants_place_before_writing": "all-axes",
+}
+
+
+def _short_cube(t, left):
+    rows = [("a.txt", 5000.0, 4.0, 0.0), ("b.txt", 6000.0, 4.0, 0.0)]
+    grid = _build(_write_grid(t.tmp / "Plain", rows))
+    cube = grid / "flux_cube.bin"
+    whole = cube.read_bytes()
+    assert len(whole) == 16 + 8 * (2 + 1 + 1 + 20) + 8 * 2 * 20
+    (variant,) = mesa_export.list_variants(grid)
+    cube.write_bytes({"half": whole[:len(whole) // 2], "last 3 bytes": whole[:-3], "no flux": whole[:16 + 8 * 24],
+                      "16 bytes": whole[:16], "all-axes": struct.pack("<i", -1) + whole[4:]}[left])
+    said = {"half": f"{cube} is cut short: it holds 264 bytes where its header says 528",
+            "last 3 bytes": f"{cube} is cut short: it holds 525 bytes where its header says 528",
+            "no flux": f"{cube} is cut short: it holds 208 bytes where its header says 528",
+            "16 bytes": f"{cube} is cut short: it holds 16 bytes where its header says 528",
+            "all-axes": f"{cube} is the all-axes flux cube of a split grid"}[left]
+    with pytest.raises(ValueError) as error:
+        mesa_export.export_variant(variant, t.tmp / "out")
+    message = str(error.value)
+    assert message.startswith(f"The flux cube of variant 'full_grid' cannot be exported: {said}")
+    assert message.endswith("Nothing was exported. Build it again with 'sed-tools rebuild'.") and "\n" not in message
+    assert not (t.tmp / "out").exists()
+    with pytest.raises(ValueError):
+        fileio.copy_cube(cube, t.tmp / "copy.bin")
+    assert not (t.tmp / "copy.bin").exists()
+    # the whole cube is exported byte for byte, and one with bytes after its flux as well (read with a warning)
+    for full in (whole, whole + b"tail"):
+        cube.write_bytes(full)
+        assert (mesa_export.export_variant(variant, t.tmp / "out") / "flux_cube.bin").read_bytes() == full
+    assert sorted(p.name for p in (t.tmp / "out").iterdir()) == ["a.txt", "b.txt", "flux_cube.bin", "lookup_table.csv"]
+
+
+@row
+def export_variant_that_fails_while_writing_the_cube_leaves_no_partial_cube(t):
+    """Run 4 (F3): flux_cube.bin was written in place, so a failure part-way left a cube cut short (0 bytes in run
+    4's case) under the name MESA reads. It is written under a temporary name and renamed when complete."""
+    grid = _build(_write_grid(t.tmp / "Plain", [("a.txt", 5000.0, 4.0, 0.0), ("b.txt", 6000.0, 4.0, 0.0)]))
+    (variant,) = mesa_export.list_variants(grid)
+    whole = (grid / "flux_cube.bin").read_bytes()
+    for earlier in (None, b"an earlier export's cube"):
+        out = t.tmp / f"out{earlier is not None}"
+        if earlier:
+            out.mkdir()
+            (out / "flux_cube.bin").write_bytes(earlier)
+        with t.mp.context() as mp:
+            mp.setattr(fileio, "write_flux", lambda fh, flux: (_ for _ in ()).throw(OSError("disk full")))
+            with pytest.raises(OSError, match="disk full"):
+                mesa_export.export_variant(variant, out)
+        assert sorted(p.name for p in out.iterdir()) == ["a.txt", "b.txt", *(["flux_cube.bin"] if earlier else []),
+                                                         "lookup_table.csv"]
+        assert earlier is None or (out / "flux_cube.bin").read_bytes() == earlier
+        assert (mesa_export.export_variant(variant, out) / "flux_cube.bin").read_bytes() == whole
 
 
 @row
@@ -1946,6 +2153,223 @@ def photometry_table_gives_each_star_the_magnitudes_photometry_gives_it(t):
         photometry_table(stars, "tiny", v, model_root=t.tmp / "stellar", fill_gaps=False)
 
 
+#: name: (the table of stars, the ValueError's message). Final review, R5: a missing column was a KeyError (a
+#: traceback from sed-tools photometry); a blank or text value stopped the table without saying which star, or
+#: passed unseen on an axis of one value; a column named as a result column came back twice.
+_STAR_B = {"id": "b", "teff": 5000.0, "logg": 4.5, "metallicity": 0.0}
+TABLE_REFUSALS = {
+    "photometry_table_names_a_missing_logg_column": (
+        [{"id": "a", "teff": 5000.0, "metallicity": 0.0}],
+        r"^The table of stars has no logg column: it needs teff, logg, metallicity \(its columns: id, teff, "
+        r"metallicity\)$"),
+    "photometry_table_names_every_missing_column": (
+        [{"Teff": 5000.0, "logg": 4.5}], r"has no teff or metallicity column.*its columns: Teff, logg"),
+    "photometry_table_names_the_star_with_a_blank_teff": (
+        [_STAR_B, {**_STAR_B, "teff": None}],
+        r"^Star 2 of the table \(teff=nan, logg=4\.5, metallicity=0\.0\): teff, logg, metallicity must each be a "
+        r"number$"),
+    "photometry_table_names_the_star_with_a_text_teff": (
+        [_STAR_B, _STAR_B, {**_STAR_B, "teff": "hot"}],
+        r"^Star 3 of the table \(teff='hot', logg=4\.5, metallicity=0\.0\): could not convert string to float"),
+    "photometry_table_names_the_star_with_a_blank_value_on_an_axis_of_one_value": (
+        [{**_STAR_B, "metallicity": float("nan")}], r"^Star 1 of the table \(.*metallicity=nan\)"),
+    "photometry_table_refuses_a_column_named_as_a_result_column": (
+        [{**_STAR_B, "johnson_v_AB": 1.0}],
+        r"^The table of stars already has a column named johnson_v_AB, which is the name of a magnitude column"),
+}
+
+
+def _table_refuses(t, stars, message):
+    from sed_tools import photometry_table
+
+    wave = np.arange(3000.0, 8001.0, 100.0)
+    write_flux_cube(t.tmp / "stellar" / "tiny" / "flux_cube.bin", [4000.0, 6000.0], [4.0, 5.0], [0.0], wave,
+                    np.ones((2, 2, 1, wave.size)))
+    with pytest.raises(ValueError, match=message):
+        photometry_table(stars, "tiny", _bands(t)[0], model_root=t.tmp / "stellar")
+
+
+@row
+def interpolation_reads_the_nodes_it_uses_and_copies_no_more_of_the_cube(t):
+    # Each star's spectrum copied the whole cube six times (np.take on the cube as read, which is not contiguous):
+    # 0.2 s a star on a 65 MB cube in sed-tools photometry (final review, R5). The numbers are np.take's, bit for bit.
+    import tracemalloc
+
+    rng = np.random.default_rng(5)
+    teff, logg, meta = np.linspace(4000, 9000, 20), np.linspace(3, 5, 5), [-1.0, 0.0, 0.5]
+    wl = np.linspace(1e3, 1e4, 400)
+    write_flux_cube(t.tmp / "cube.bin", teff, logg, meta, wl, rng.uniform(1.0, 2.0, size=(20, 5, 3, 400)))
+    cube = FluxCube.from_file(str(t.tmp / "cube.bin"))
+    assert not cube.flux.flags.c_contiguous
+    points = [(5555.0, 4.1, -0.3), (4000.0, 3.0, -1.0), (9000.0, 5.0, 0.5), (float(teff[7]), 3.5, 0.0)]
+    tracemalloc.start()
+    spectra = [cube.interpolate_spectrum(*point)[1] for point in points]
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert peak < cube.flux.nbytes / 2, (peak, cube.flux.nbytes)  # was 1.26 times the cube
+
+    def hermite(values, grid, x):
+        """The interpolation along the first axis as it was written, with np.take."""
+        i = max(0, min(int(np.searchsorted(grid, x) - 1), len(grid) - 2))
+        h = grid[i + 1] - grid[i]
+        s = (x - grid[i]) / h
+
+        def slope(k):
+            lo, hi = max(k - 1, 0), min(k + 1, len(grid) - 1)
+            return (np.take(values, hi, axis=0) - np.take(values, lo, axis=0)) / (grid[hi] - grid[lo])
+
+        return ((2 * s**3 - 3 * s**2 + 1) * np.take(values, i, axis=0) + (s**3 - 2 * s**2 + s) * h * slope(i)
+                + (-2 * s**3 + 3 * s**2) * np.take(values, i + 1, axis=0) + (s**3 - s**2) * h * slope(i + 1))
+
+    for point, spectrum in zip(points, spectra):
+        expected = cube.flux
+        for grid, x in zip((cube.teff_grid, cube.logg_grid, cube.meta_grid), point):
+            expected = hermite(expected, grid, x)
+        assert spectrum.tobytes() == expected.tobytes(), point
+    # a cube of one node gives its spectrum as a copy, not as a view of the cube
+    write_flux_cube(t.tmp / "one.bin", [5000.0], [4.0], [0.0], wl, np.ones((1, 1, 1, 400)))
+    one = FluxCube.from_file(str(t.tmp / "one.bin"))
+    one.interpolate_spectrum(5000.0, 4.0, 0.0)[1][:] = 7.0
+    assert (one.flux == 1.0).all()
+
+
+#: name: whether the grid's spectra hold negative samples (5 % of the local flux, as R3's test grid S1).
+CUBE_WRITERS = {
+    "every_cube_writer_writes_0_for_a_negative_flux_value_and_leaves_the_spectrum_files_as_they_are": True,
+    "every_cube_writer_writes_a_cube_without_negative_values_to_the_same_bytes_as_before": False,
+}
+
+
+def _cube_writers(t, negative):
+    # 0.7.0 stored a negative sample as it is (Q12, 25 Nov 2026), and MESA main and the photon-counting branch
+    # stopped on such a cube (MESA_ERROR linear_interp.f90:230; R3 S1). Nill, 9 Dec 2026: every writer of a
+    # flux_cube.bin writes 0 for a negative value. The writers: the build, combine, the densifier and the variant
+    # export. Zeros and positive values are written as before, so a cube without negatives has the same bytes.
+    from sed_tools.api import SED as API
+    from sed_tools.photometry import resample_to_grid
+
+    rng = np.random.default_rng(11)
+    wl = np.linspace(3000.0, 9000.0, 31)
+    nodes = [(teff, logg) for teff in (5000.0, 6000.0) for logg in (4.0, 5.0)]
+    samples = rng.uniform(1.0, 2.0, size=(4, wl.size)) * 1e6
+    samples[:, 20] = 0.0  # a zero sample stays zero
+    if negative:
+        samples[0, 3:9:2] *= -0.05
+        samples[3, 4] *= -0.05
+    grid = _write_grid(t.tmp / "models" / "G", [(f"s{i}.txt", *node, 0.0) for i, node in enumerate(nodes)])
+    for i, spectrum in enumerate(samples):
+        np.savetxt(grid / f"s{i}.txt", np.column_stack([wl, spectrum]))
+    files = {path.name: path.read_bytes() for path in grid.glob("*.txt")}
+    as_stored = np.array([resample_to_grid(wl, spectrum, wl) for spectrum in samples]).reshape(2, 2, 1, wl.size)
+    assert (as_stored < 0).any() == negative and (as_stored < 0).sum() == (4 if negative else 0)
+    expected = np.where(as_stored < 0, 0.0, as_stored)
+    axes = ([5000.0, 6000.0], [4.0, 5.0], [0.0], wl)
+
+    def cube_bytes(flux, teff=axes[0]):
+        write_flux_cube(t.tmp / "expected.bin", teff, *axes[1:], flux)
+        return (t.tmp / "expected.bin").read_bytes()
+
+    # the build: 0 at exactly the negative samples, every other value as it was written before
+    assert (_build(grid) / "flux_cube.bin").read_bytes() == cube_bytes(expected)
+    assert ((expected == 0) == (as_stored <= 0)).all()
+    # combine, with a second grid at other Teffs
+    other = _write_grid(t.tmp / "models" / "H", [(f"h{i}.txt", teff, logg, 0.0)
+                                                 for i, (teff, logg) in enumerate([(7000.0, 4.0), (7000.0, 5.0)])])
+    for i in range(2):
+        np.savetxt(other / f"h{i}.txt", np.column_stack([wl, np.full(wl.size, 3e6)]))
+    _build(other)
+    API.combine(["G", "H"], output="GH", model_root=t.tmp / "models", visualization=False)
+    combined = fileio.load(t.tmp / "models" / "GH" / "flux_cube.bin")[4].transpose(3, 2, 1, 0)
+    assert combined[:2].tobytes() == expected.tobytes() and not (combined < 0).any()
+    # a cube an earlier version wrote, its negative samples as they are: the densifier and the variant export
+    old = t.tmp / "old" / "flux_cube.bin"
+    write_flux_cube(old, *axes, as_stored)
+    shutil.copy2(grid / "lookup_table.csv", old.parent / "lookup_table.csv")
+    for name, data in files.items():
+        (old.parent / name).write_bytes(data)
+    densify_grid(str(old), str(t.tmp / "dense" / "flux_cube.bin"), teff_spacing=500.0)
+    teff, _, _, _, dense = fileio.load(t.tmp / "dense" / "flux_cube.bin")
+    assert teff.tolist() == [5000.0, 5500.0, 6000.0] and not (dense < 0).any()
+    assert dense.transpose(3, 2, 1, 0)[::2].tobytes() == expected.tobytes()
+    exported = mesa_export.export_variant(list_variants(old.parent)[0], t.tmp / "exported")
+    assert (exported / "flux_cube.bin").read_bytes() == cube_bytes(expected)
+    assert (old.read_bytes() == cube_bytes(expected)) == (not negative)  # the source cube is not rewritten
+    # a cube with bytes after its flux (read with a warning) is exported whole, in parts of any size
+    old.write_bytes(old.read_bytes() + b"tail")
+    fileio.copy_cube(old, t.tmp / "copied.bin", part_bytes=100)
+    assert (t.tmp / "copied.bin").read_bytes() == cube_bytes(expected) + b"tail"
+    # no spectrum file was changed
+    for folder in (grid, old.parent, exported):
+        assert {path.name: path.read_bytes() for path in folder.glob("*.txt")} == files
+
+
+#: A cube of Teff 4000 to 8000 K by log g 2 to 5 with a ragged edge: no model at 7000 and 8000 K with log g 2 or 3.
+#: name: (the star's Teff and log g, what it gets). "hermite" is the cubic Hermite as it was, bit for bit; a dict
+#: gives the weight of each filled corner of the star's cell (Teff, log g), which sum to 1; None is no value (NaN).
+EMPTY_POINTS = {
+    "a_star_on_a_ragged_edge_gets_the_linear_value_of_its_cells_filled_corners": (
+        (6500.0, 3.25), {(6000.0, 3.0): 0.375 / 0.625, (6000.0, 4.0): 0.125 / 0.625, (7000.0, 4.0): 0.125 / 0.625}),
+    "a_star_whose_cell_is_complete_but_whose_wider_stencil_reaches_an_empty_point_gets_the_linear_value": (
+        (5500.0, 3.5), {(5000.0, 3.0): 0.25, (5000.0, 4.0): 0.25, (6000.0, 3.0): 0.25, (6000.0, 4.0): 0.25}),
+    "a_star_whose_filled_corners_carry_half_of_the_weight_gets_their_linear_value": (
+        (6500.0, 2.5), {(6000.0, 2.0): 0.5, (6000.0, 3.0): 0.5}),
+    "a_star_whose_filled_corners_carry_less_than_half_of_the_weight_gets_no_value": ((6600.0, 2.5), None),
+    "a_star_in_a_cell_with_no_filled_corner_gets_no_value": ((7500.0, 2.5), None),
+    "a_star_on_an_empty_grid_point_gets_no_value": ((7000.0, 3.0), None),
+    "a_star_away_from_empty_points_is_unchanged_bit_for_bit": ((4400.0, 4.6), "hermite"),
+    "a_star_on_a_filled_grid_point_beside_an_empty_one_gets_that_points_spectrum": ((7000.0, 4.0), "hermite"),
+}
+
+
+def _beside_empty(t, star, expected):
+    # The empty points were mixed in as zeros: a star beside one came out too faint (by 1.4 mag at the 90th
+    # percentile of the research's test stars) and one on it got inf. Nill chose the rule on 9 Dec 2026
+    # (empty-grid-points-research.md, option (b) with the half-weight limit).
+    import pandas as pd
+
+    from support import run_cli
+
+    rng = np.random.default_rng(3)
+    teff, logg, wl = np.arange(4000.0, 8001.0, 1000.0), np.arange(2.0, 5.1, 1.0), np.arange(3000.0, 8001.0, 100.0)
+    flux = rng.uniform(1.0, 2.0, size=(5, 4, 1, wl.size))
+    flux[3:, :2] = 0.0
+    path = t.tmp / "stellar" / "ragged" / "flux_cube.bin"
+    write_flux_cube(path, teff, logg, [0.0], wl, flux)
+    before = path.read_bytes()
+    cube = FluxCube.from_file(str(path))
+    spectrum = cube.interpolate_spectrum(*star, 0.0)[1]
+    hermite = cube.flux
+    for grid, x in zip((cube.teff_grid, cube.logg_grid, cube.meta_grid), (*star, 0.0)):
+        hermite = cube._hermite_interp_axis(hermite, grid, x, axis=0)
+    if expected == "hermite":
+        assert spectrum.tobytes() == np.array(hermite).tobytes() and np.isfinite(spectrum).all()
+    elif expected is None:
+        assert np.isnan(spectrum).all()
+    else:
+        assert sum(expected.values()) == pytest.approx(1.0, abs=1e-15)
+        linear = sum(weight * flux[list(teff).index(te), list(logg).index(lg), 0] for (te, lg), weight in expected.items())
+        np.testing.assert_allclose(spectrum, linear, rtol=1e-12, atol=0)  # an independent sum: not to the bit
+        assert not np.allclose(spectrum, hermite, rtol=1e-3)  # not the Hermite with the zeros mixed in
+    # the table command: a magnitude from that spectrum, or an empty one (null in JSON) where there is no value
+    v = _box_filter(t.tmp / "V.dat", ANGSTROM, edges=(4900.0, 5000.0, 6000.0, 6100.0))
+    (t.tmp / "stars.csv").write_text(f"teff,logg,metallicity\n{star[0]},{star[1]},0\n")
+    argv = ("photometry", str(t.tmp / "stars.csv"), "--grid", "ragged", "--base", str(t.tmp / "stellar"),
+            "--filters", str(v))
+    assert run_cli(t.mp, *argv) == 0
+    printed = t.capsys.readouterr().out
+    magnitude = pd.read_csv(io.StringIO(printed))["V_AB"][0]
+    assert run_cli(t.mp, *argv, "--json") == 0
+    as_json = json.loads(t.capsys.readouterr().out)[0]["V_AB"]
+    if expected is None:
+        assert printed.splitlines()[1].endswith(",0,") and np.isnan(magnitude) and as_json is None
+    else:
+        # three routes to one number (the CSV read by pandas, the JSON, the API): to a relative 1e-12, not exactly,
+        # because pandas before 3.0 reads a printed number to within one unit in the last place (CI on Python 3.10)
+        own = SEDModel("ragged", path)(*star, 0.0).photometry(("V", v))["V"].magnitude
+        assert np.isfinite(own) and [magnitude, as_json] == pytest.approx([own, own], rel=1e-12, abs=0)
+    assert path.read_bytes() == before  # the file MESA reads is not touched
+
+
 @row
 def photometry_table_takes_a_split_grids_extra_axes_from_their_columns(t):
     from sed_tools import photometry_table
@@ -1959,9 +2383,20 @@ def photometry_table_takes_a_split_grids_extra_axes_from_their_columns(t):
     sed = API.local("KuruczAlpha", model_root=t.tmp / "stellar")
     assert list(table["V_AB"]) == [sed(5500.0, 4.5, 0.0, alpha=0.4).photometry(v)["V"].magnitude,
                                    sed(5750.0, 4.0, 0.0, alpha=0.0).photometry(v)["V"].magnitude]
-    with pytest.raises(ValueError, match="KuruczAlpha needs a value for each of its extra axes"):
-        photometry_table({k: stars[k] for k in ("teff", "logg", "metallicity")}, "KuruczAlpha", v,
-                         model_root=t.tmp / "stellar")
+    # Without the column the table is told what it needs, in the table's own terms: it said "needs a value for
+    # each of its extra axes, by keyword: alpha", and the photometry command has no keywords.
+    said = ("The table of stars has no alpha column, and KuruczAlpha is split by alpha (0 to 0.4): add a column of "
+            "that name with each star's value, or give one variant as the grid (KuruczAlpha/<variant folder>)")
+    import pandas as pd
+
+    three = pd.DataFrame({k: stars[k] for k in ("teff", "logg", "metallicity")})
+    with pytest.raises(ValueError) as refused:
+        photometry_table(three, "KuruczAlpha", v, model_root=t.tmp / "stellar")
+    assert str(refused.value) == said
+    three.to_csv(t.tmp / "stars.csv", index=False)
+    assert run_cli(t.mp, "photometry", str(t.tmp / "stars.csv"), "--grid", "KuruczAlpha", "--filters", str(v),
+                   "--base", str(t.tmp / "stellar")) == 1
+    assert t.capsys.readouterr().err.endswith(f"sed-tools: error: {said}\n")
 
 
 @row
@@ -2044,9 +2479,13 @@ def several_flux_cubes_are_offered_by_number(t):
     answer(t.mp, "2")
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
     assert "Discovered flux cube files:" in t.capsys.readouterr().out
-    answer(t.mp, "3")  # not listed: asked once, so it raises (it asked again)
-    with pytest.raises(KeyError):
-        tool.prompt_for_flux_cube_path([t.tmp / "grids"])
+    # not listed, or a path with no cube (which says so): it asks again
+    prompts = answer(t.mp, "3", "0", str(t.tmp / "nowhere"), "2")
+    assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
+    assert prompts == ["Select a flux cube by number or enter a path (or 'q' to quit): "] * 4
+    out = t.capsys.readouterr().out
+    assert out.count("  Enter a number from 1 to 2, a path, or q to quit.\n") == 3
+    assert f"Flux cube path '{t.tmp / 'nowhere'}' does not exist\n" in out
     answer(t.mp, str(grid))  # or a path: a folder holding one cube
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == grid / "flux_cube.bin"
     # a folder holding both, or none, is no answer
@@ -2058,13 +2497,16 @@ def several_flux_cubes_are_offered_by_number(t):
 
 
 @row
-def with_no_flux_cube_found_a_path_is_asked_for_once(t):
+def with_no_flux_cube_found_a_path_is_asked_for_until_it_holds_a_cube(t):
     grid = _tool_grid(t)
     answer(t.mp, str(grid / "flux_cube.bin"))
     assert tool.prompt_for_flux_cube_path() == grid / "flux_cube.bin"
-    answer(t.mp, "missing")  # it asked again after a path with no cube, and after a blank answer
-    with pytest.raises(FileNotFoundError, match="Flux cube path 'missing' does not exist"):
-        tool.prompt_for_flux_cube_path()
+    prompts = answer(t.mp, "missing", str(grid / "flux_cube.bin"))  # a path with no cube says so and asks again
+    assert tool.prompt_for_flux_cube_path() == grid / "flux_cube.bin"
+    assert prompts == ["Enter path to flux_cube.bin (or 'q' to quit): "] * 2
+    assert t.capsys.readouterr().out == (
+        "Flux cube path 'missing' does not exist\n"
+        "  Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit.\n")
     for reply in ("", "q"):
         answer(t.mp, reply)
         with pytest.raises(SystemExit, match="No flux cube selected; aborting."):
@@ -2072,7 +2514,7 @@ def with_no_flux_cube_found_a_path_is_asked_for_once(t):
 
 
 @row
-def several_filter_systems_are_offered_by_number_once(t):
+def several_filter_systems_are_offered_by_number(t):
     t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
     entries = [("Gaia/G.dat", t.tmp / "G.dat"), ("Johnson/B.dat", t.tmp / "B.dat"), ("Johnson/V.dat", t.tmp / "V.dat")]
     answer(t.mp, "2")
@@ -2080,9 +2522,65 @@ def several_filter_systems_are_offered_by_number_once(t):
     assert "  1) Gaia (1 filters)\n  2) Johnson (2 filters)\n  0) All systems" in t.capsys.readouterr().out
     answer(t.mp, "")
     assert tool.prompt_for_filter_system(entries, None) == (None, entries)
-    answer(t.mp, "3")  # not listed: it asked again
-    with pytest.raises(KeyError):
-        tool.prompt_for_filter_system(entries, None)
+    t.capsys.readouterr()
+    prompts = answer(t.mp, "3", "x", "1")  # not listed: it asks again
+    assert tool.prompt_for_filter_system(entries, None) == ("Gaia", entries[:1])
+    assert prompts == ["Select a filter system by number (or '0' for all) [0]: "] * 3
+    assert t.capsys.readouterr().out.count("  Enter a number from 0 to 2, or press Enter for 0.\n") == 2
+
+
+@row
+def the_split_question_numbers_its_choices_and_asks_again(t):
+    # Anything but "s" aborted, Enter and a typo included.
+    model = _two_variant_grid(t.tmp / "Grid")
+    t.mp.setattr(pcf, "SPLIT_THRESHOLD", 1)
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    prompts = answer(t.mp, "", "y", "2")
+    _build(model)
+    out = t.capsys.readouterr().out
+    assert ("  1) Split all 2 combinations into subgrid directories\n  2) Abort — no flux cube built\n"
+            "  Enter a number from 1 to 2.\n") in out
+    assert prompts == ["  Choice: "] * 3 and "Aborted. No flux cube built." in out and not list(model.glob("Grid_*"))
+    answer(t.mp, "1")
+    _build(model)
+    assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
+
+
+@row
+def mesa_prepare_without_a_terminal_exits_2_at_its_first_question(t):
+    base = _variant_grid(t)
+    t.mp.setattr("sys.stdin", io.StringIO("9\n"))
+    assert run_cli(t.mp, "mesa_prepare", "--base", str(base)) == 2, "a question nobody can answer is not repeated"
+    assert "sed-tools mesa_prepare: error: it asked a question with no terminal attached" in t.capsys.readouterr().err
+
+
+@row
+def the_flux_cube_tool_asks_again_and_numbers_the_magnitude_systems(t):
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    prompts = answer(t.mp, "ten pc", "", "10 pc")  # no number: it raised ValueError, or IndexError for Enter
+    assert tool.prompt_distance_m() == 10 * PC_TO_M and len(prompts) == 3
+    assert t.capsys.readouterr().out.count(DISTANCE_UNITS_LINE) == 2
+    assert prompts[0] == "Enter distance (units: pc, kpc, Mpc, ly, AU, km, m, cm; default pc): "
+    prompts = answer(t.mp, "hot", "", "5777")
+    assert tool.prompt_for_parameter("effective temperature", "K", np.array([5000.0, 6000.0]), None) == 5777.0
+    assert len(prompts) == 3 and t.capsys.readouterr().out.count("  Enter a number.\n") == 2
+    prompts = answer(t.mp, "perhaps", "y")  # anything but y or yes was no
+    assert tool.prompt_scale_choice() is True and len(prompts) == 2
+    answer(t.mp, "")
+    assert tool.prompt_scale_choice() is False
+    t.capsys.readouterr()
+    answer(t.mp, "")
+    assert tool.prompt_for_photometric_system(None) == "AB"
+    assert t.capsys.readouterr().out == "Compute magnitudes in which system?\n  1) AB  [Enter]\n  2) Vega\n"
+    prompts = answer(t.mp, "3", "2")  # any other answer raised KeyError
+    assert tool.prompt_for_photometric_system(None) == "Vega" and prompts == ["> "] * 2
+    answer(t.mp, "vega")
+    assert tool.prompt_for_photometric_system(None) == "Vega"
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: False))
+    answer(t.mp)  # without a terminal a question with a default is not asked
+    assert tool.prompt_for_photometric_system(None) == "AB" and tool.prompt_scale_choice() is False
+    entries = [("Gaia/G.dat", t.tmp / "G.dat"), ("Johnson/B.dat", t.tmp / "B.dat")]
+    assert tool.prompt_for_filter_system(entries, None) == (None, entries)
 
 
 @row
@@ -2111,15 +2609,48 @@ def vega_spectra_near_the_cube_are_found_and_offered_by_number(t):
     answer(t.mp, "2")  # listed nearest first
     assert tool.resolve_vega_spectrum_path(None, cube) == second.resolve()
     assert "Discovered potential Vega spectra:" in t.capsys.readouterr().out
-    for reply in ("x", "3"):  # not listed: asked once, so it raises (it asked again)
-        answer(t.mp, reply)
-        with pytest.raises(KeyError):
-            tool.resolve_vega_spectrum_path(None, cube)
+    prompts = answer(t.mp, "x", "3", "", "1")  # not listed: it asks again
+    assert tool.resolve_vega_spectrum_path(None, cube) == first.resolve()
+    assert prompts == ["Select Vega spectrum by number: "] * 4
+    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 3
 
 
 #: name: (what is typed, the radius in metres). A bare number is in R☉, as the prompt says (it was taken as metres).
 RADII = {"radius_prompt_takes_a_bare_number_in_solar_radii_1_5": ("1.5", 1.5 * RSUN_TO_M),
          "radius_prompt_takes_a_bare_number_in_solar_radii_7e8_m": ("7e8 m", 7e8)}
+
+DISTANCE_UNITS_LINE = "  Enter a number, then pc, kpc, Mpc, ly, AU, km, m or cm (no unit: pc).\n"
+RADIUS_UNITS_LINE = "  Enter a number, then Rsun, Rjup, Rearth, km, m or cm (no unit: Rsun).\n"
+
+#: (the question, what is typed, the length in metres): every unit the two questions list, in its usual spelling
+#: and in another case. Any other unit was read as metres ("10 kpc" was 10 m).
+LENGTHS = (
+    ("distance", "10", 10 * PC_TO_M), ("distance", "10 pc", 10 * PC_TO_M), ("distance", "10 kpc", 1e4 * PC_TO_M),
+    ("distance", "2 Mpc", 2e6 * PC_TO_M), ("distance", "2 mpc", 2e6 * PC_TO_M),
+    ("distance", "4.2 ly", 4.2 * 9.4607304725808e15), ("distance", "1 AU", 1.495978707e11),
+    ("distance", "1 au", 1.495978707e11), ("distance", "3 km", 3e3), ("distance", "3.1e17 m", 3.1e17),
+    ("distance", "5 cm", 0.05), ("distance", "10 KPC", 1e4 * PC_TO_M),
+    ("radius", "2", 2 * RSUN_TO_M), ("radius", "2 Rsun", 2 * RSUN_TO_M), ("radius", "2 rsun", 2 * RSUN_TO_M),
+    ("radius", "1 R☉", RSUN_TO_M), ("radius", "1 R_sun", RSUN_TO_M), ("radius", "1 Rjup", 7.1492e7),
+    ("radius", "1 Rearth", 6.3781e6), ("radius", "7e5 km", 7e8), ("radius", "7e8 m", 7e8), ("radius", "7e10 cm", 7e8),
+)
+
+
+@row
+def the_flux_cube_tool_reads_each_listed_unit_and_asks_again_for_any_other(t):
+    ask = {"distance": tool.prompt_distance_m, "radius": tool.prompt_radius_m}
+    for question, typed, metres in LENGTHS:
+        answer(t.mp, typed)
+        assert ask[question]() == pytest.approx(metres, rel=1e-12), f"{question} {typed!r} is {metres:g} m"
+    t.capsys.readouterr()
+    prompts = answer(t.mp, "10 parsecs", "10 Rsun", "1 furlong", "10 kpc")
+    assert tool.prompt_distance_m() == 1e4 * PC_TO_M and len(set(prompts)) == 1 and len(prompts) == 4, \
+        "a unit the distance question does not list asks again: it is not read as metres"
+    assert t.capsys.readouterr().out.count(DISTANCE_UNITS_LINE) == 3
+    prompts = answer(t.mp, "1 pc", "1 Rsol", "1 Rjup")
+    assert tool.prompt_radius_m() == 7.1492e7 and len(prompts) == 3, "a unit the radius question lacks asks again"
+    assert prompts[0] == "Enter stellar radius (units: Rsun, Rjup, Rearth, km, m, cm; default Rsun): "
+    assert t.capsys.readouterr().out.count(RADIUS_UNITS_LINE) == 2
 
 
 def _radius(t, typed, metres):
@@ -2181,6 +2712,30 @@ def flux_cube_tool_asks_for_the_parameters_not_given_and_takes_the_cube_the_envi
     assert "Interpolated SED at Teff=5500.0, logg=4.25, [M/H]=0.0" in out
     assert "Bolometric magnitude: undefined (non-positive flux or reference flux)" in out
     assert "No filter files found; skipping filter photometry." in out and (t.tmp / "sed.png").is_file()
+
+
+@row
+def the_flux_cube_tool_ends_an_error_of_any_type_with_one_line_and_status_1(t):
+    # Each of these ended the tool with a traceback: an option naming nothing, a temperature outside the grid, a
+    # distance of 0, and the end of the input at a question.
+    grid = _tool_grid(t)
+    star = ["--model-dir", str(grid), "--teff", "5000", "--logg", "4.0", "--metallicity", "0"]
+    plot = ["--plot", str(t.tmp / "sed.png")]
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: False))
+    assert tool.main(["--flux-cube", str(t.tmp / "nowhere")]) == 1
+    assert tool.main(star + ["--filters", str(t.tmp / "nowhere.dat")] + plot) == 1
+    assert tool.main(["--model-dir", str(grid), "--teff", "9000", "--logg", "4.0", "--metallicity", "0"]) == 1
+    t.mp.setattr("sys.stdin", io.StringIO(""))
+    assert tool.main(["--model-dir", str(grid)]) == 1, "the temperature is asked for, and the input is at its end"
+    t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
+    answer(t.mp, "y", "0", "1")
+    assert tool.main(star + plot) == 1, "distance 0"
+    lines = t.capsys.readouterr().err.splitlines()
+    assert len(lines) == 5 and all(line.startswith("sed-tools: error: ") and len(line) > 18 for line in lines), lines
+    assert "nowhere.dat" in lines[1] and "9000" in lines[2], "the message is the error's own"
+    assert lines[3] == "sed-tools: error: no more input" and lines[4].endswith("division by zero")
+    t.mp.setattr(tool, "_run", lambda args: (_ for _ in ()).throw(KeyboardInterrupt))  # Ctrl-C
+    assert tool.main(star) == 130 and t.capsys.readouterr().err == "\nsed-tools: interrupted\n"
 
 
 @row
@@ -2619,6 +3174,10 @@ def test_cubes(rows):
     rows(SEARCHES, _unsearchable)
     rows(COMBINE_MISSING, _combine_missing)
     rows(DENSIFIER_CHOICES, _densifier_rejects)
+    rows(TABLE_REFUSALS, _table_refuses)
+    rows(EMPTY_POINTS, _beside_empty)
+    rows(CUBE_WRITERS, _cube_writers)
+    rows(SHORT_CUBES, _short_cube)
     rows(GOES_BACK, _goes_back)
     rows(RADII, _radius)
     rows(MATCHES, _match)

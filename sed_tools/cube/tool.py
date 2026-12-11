@@ -24,31 +24,44 @@ from ..photometry import (
     bolometric_magnitude, load_filter_curve, load_spectrum,
 )
 
+from ..ui_utils import ask, ask_choice, ask_yes, numbered, run_command
+
 logger = logging.getLogger(__name__)
 
-def _ask(prompt: str) -> str:
-    """input(prompt), or the blank answer (each question's default) without a terminal: the tool runs unattended."""
-    return input(prompt) if sys.stdin.isatty() else ""
+def _unattended() -> bool:
+    """Without a terminal the tool runs unattended: a question that has a default is not asked and takes it."""
+    return not sys.stdin.isatty()
 
 
 def prompt_scale_choice() -> bool:
-    resp = _ask("\nScale flux for distance (apparent magnitudes)? [y/N]: ").strip().lower()
-    return resp in ("y", "yes")
+    return not _unattended() and ask_yes("\nScale flux for distance (apparent magnitudes)? [y/N]: ")
 
-def _prompt_length(prompt: str, default_unit: str, unit_names: Tuple[str, ...], factor: float) -> float:
-    """A number and optional unit typed at *prompt*; multiplied by *factor* when the unit is one of *unit_names*."""
-    parts = input(prompt).strip().split()
-    value = float(parts[0])
-    unit = (parts[1] if len(parts) > 1 else default_unit).lower()
-    return value * factor if unit in unit_names else value
+#: Metres in each unit a distance and a radius may be typed in, under the unit's usual spelling (any case is
+#: taken); the first of each is the unit of a bare number. IAU values: the astronomical unit and the Julian light
+#: year, and the nominal equatorial radii of Jupiter and Earth.
+DISTANCE_UNITS = {"pc": PC_TO_M, "kpc": 1e3 * PC_TO_M, "Mpc": 1e6 * PC_TO_M, "ly": 9.4607304725808e15,
+                  "AU": 1.495978707e11, "km": 1e3, "m": 1.0, "cm": 1e-2}
+RADIUS_UNITS = {"Rsun": RSUN_TO_M, "Rjup": 7.1492e7, "Rearth": 6.3781e6, "km": 1e3, "m": 1.0, "cm": 1e-2}
+
+
+def _prompt_length(what: str, units: Dict[str, float], **also: float) -> float:
+    """The *what* typed, a number with one of *units* after it (the first when none is typed), in metres; *also*
+    are further spellings. A unit that is not listed is not read as metres: the question is asked again."""
+    names = list(units)
+    metres = {**{name.lower(): factor for name, factor in units.items()}, **also}
+
+    def read(raw):
+        value, unit = (raw.split() + [names[0]])[:2]
+        return float(value) * metres[unit.lower()]
+
+    return ask(f"Enter {what} (units: {', '.join(names)}; default {names[0]}): ", read,
+               f"Enter a number, then {', '.join(names[:-1])} or {names[-1]} (no unit: {names[0]}).")
 
 def prompt_distance_m() -> float:
-    return _prompt_length("Enter distance (append unit 'pc' or 'm', e.g. '10 pc' or '3.1e17 m'): ",
-                          "pc", ("pc",), PC_TO_M)
+    return _prompt_length("distance", DISTANCE_UNITS)
 
 def prompt_radius_m() -> float:
-    return _prompt_length("Enter stellar radius (append unit 'Rsun' or 'm', e.g. '1 Rsun' or '7e8 m'): ",
-                          "Rsun", ("rsun", "r☉", "r_sun"), RSUN_TO_M)
+    return _prompt_length("stellar radius", RADIUS_UNITS, **{"r☉": RSUN_TO_M, "r_sun": RSUN_TO_M})
 
 
 def plot_sed(
@@ -128,7 +141,7 @@ def prompt_for_parameter(name: str, units: str, grid: np.ndarray, provided: floa
     if provided is not None:
         return provided
     lower, upper = float(np.min(grid)), float(np.max(grid))
-    return float(input(f"Enter target {name} in {units} (range: {lower:g}–{upper:g} {units}): "))
+    return ask(f"Enter target {name} in {units} (range: {lower:g}–{upper:g} {units}): ", float, "Enter a number.")
 
 
 def infer_filter_directories(flux_cube_path: str) -> List[Path]:
@@ -228,18 +241,21 @@ def prompt_for_filter_system(
         print(f"  {idx}) {system} ({count} filters)")
     print("  0) All systems")
 
-    response = _ask("Select a filter system by number (or '0' for all): ").strip()
-    if response.lower() in {"", "0", "all", "a", "*"}:
+    if _unattended():
         return None, filter_entries
-    system = {str(idx): name for idx, (name, _) in enumerate(ordered, start=1)}[response]  # else KeyError
-    return system, systems[system]
+    picked = ask("Select a filter system by number (or '0' for all) [0]: ",
+                 lambda raw: None if raw.lower() in {"", "0", "all", "a", "*"} else numbered(raw, ordered),
+                 f"Enter a number from 0 to {len(ordered)}, or press Enter for 0.")
+    return (None, filter_entries) if picked is None else (picked[0], systems[picked[0]])
 
 
 def prompt_for_photometric_system(provided: str | None) -> str:
     if provided:
         return {"ab": "AB", "vega": "Vega"}[provided.strip().lower()]
-    answers = {"": "AB", "ab": "AB", "a": "AB", "vega": "Vega", "v": "Vega"}
-    return answers[_ask("Compute magnitudes in the AB or Vega system? [AB/Vega]: ").strip().lower()]
+    if _unattended():
+        return "AB"
+    print("Compute magnitudes in which system?")
+    return ("AB", "Vega")[ask_choice(["AB", "Vega"], default=0, words=("AB", "Vega"))]
 
 
 def discover_vega_candidates(search_roots: Sequence[Path]) -> List[Path]:
@@ -294,8 +310,8 @@ def resolve_vega_spectrum_path(
     for idx, path in enumerate(candidates, start=1):
         print(f"  {idx}) {path}")
 
-    choice = input("Select Vega spectrum by number: ").strip()
-    return {str(idx): path for idx, path in enumerate(candidates, start=1)}[choice]  # any other answer: KeyError
+    return ask("Select Vega spectrum by number: ", lambda raw: numbered(raw, candidates),
+               f"Enter a number from 1 to {len(candidates)}.")
 
 
 def discover_flux_cube_files(hints: Sequence[str | os.PathLike[str]] | None = None) -> List[Path]:
@@ -370,10 +386,10 @@ def resolve_flux_cube_path(path: str) -> Path:
 
 
 def prompt_for_flux_cube_path(hints: Sequence[str | os.PathLike[str]] | None = None) -> Path:
-    """Interactively determine which flux cube file to use, asking once.
+    """Interactively determine which flux cube file to use.
 
     A listed number or a path (resolve_flux_cube_path) picks the cube; a blank answer or q stops with
-    SystemExit; an unlisted number raises KeyError, and a path with no cube FileNotFoundError.
+    SystemExit; an unlisted number asks again, and so does a path with no cube, after saying what was found there.
     """
     candidates = discover_flux_cube_files(hints)
     if len(candidates) == 1:
@@ -383,14 +399,24 @@ def prompt_for_flux_cube_path(hints: Sequence[str | os.PathLike[str]] | None = N
         print("Discovered flux cube files:")
         for idx, candidate in enumerate(candidates, start=1):
             print(f"  {idx}. {candidate}")
-        response = input("Select a flux cube by number or enter a path (or 'q' to quit): ").strip()
+        prompt = "Select a flux cube by number or enter a path (or 'q' to quit): "
+        valid = f"Enter a number from 1 to {len(candidates)}, a path, or q to quit."
     else:
-        response = input("Enter path to flux_cube.bin (or 'q' to quit): ").strip()
-    if response.lower() in {"", "q", "quit", "exit"}:
-        raise SystemExit("No flux cube selected; aborting.")
-    if candidates and response.isdigit():
-        return {str(idx): path for idx, path in enumerate(candidates, start=1)}[response]
-    return resolve_flux_cube_path(response)
+        prompt = "Enter path to flux_cube.bin (or 'q' to quit): "
+        valid = "Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit."
+
+    def read(raw):
+        if raw.lower() in {"", "q", "quit", "exit"}:
+            raise SystemExit("No flux cube selected; aborting.")
+        if candidates and raw.isdigit():
+            return numbered(raw, candidates)
+        try:
+            return resolve_flux_cube_path(raw)
+        except FileNotFoundError as exc:
+            print(exc)
+            raise ValueError(raw) from exc
+
+    return ask(prompt, read, valid)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -418,8 +444,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Run the tool; an error ends it as it ends a sed-tools command: one line, exit status 1 (run_command)."""
     args = _build_parser().parse_args(argv)
+    return run_command(lambda: _run(args))
 
+
+def _run(args: argparse.Namespace) -> int:
     if args.flux_cube or args.model_dir:
         flux_cube_path = resolve_flux_cube_path(args.flux_cube or args.model_dir)
         print(f"Using flux cube: {flux_cube_path.resolve()}")

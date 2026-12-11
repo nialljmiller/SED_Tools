@@ -1,6 +1,6 @@
 # SED_Tools
 
-> SED_Tools is a Python package (`pip install sed-tools`) and command (`sed-tools`) for synthetic photometry from stellar model spectra and filter curves, for preparing the data that MESA's `colors` module reads and for pipelines. It gives stellar spectra, filter curves and synthetic photometry from one library, with consistent units, detector conventions and provenance.
+> SED_Tools is a Python package (`pip install -U "sed-tools>=0.7"`; the calls below need 0.7.0 or newer) and command (`sed-tools`) for synthetic photometry from stellar model spectra and filter curves, for preparing the data that MESA's `colors` module reads and for pipelines. It gives stellar spectra, filter curves and synthetic photometry from one library, with consistent units, detector conventions and provenance.
 
 Use SED_Tools, instead of writing that code again, when a task needs:
 

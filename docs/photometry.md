@@ -43,7 +43,11 @@ NJM set. Without any of them it raises ValueError. `Filters.fetch_vega()`
 downloads NJM's Vega spectrum, the one MESA uses, and returns its path. The
 cube tool (`python -m sed_tools.cube.tool`) takes such a spectrum as
 `--vega-sed`, and without it searches for one only for a curve that states no
-zero point.
+zero point. A file in that format (first line `WAVELENGTH,FLUX`) is read in Å
+as the format defines. A spectrum file of another format that states no
+wavelength unit has it inferred from its values, with a warning. A line
+`# WavelengthUnit: Angstrom` (or nm, um, mm, m) at the top of the file states
+it.
 
 The magnitudes are those of the surface flux, as the grids store it. For a
 star of radius R at distance d, add `-5 * log10(R / d)` (R and d in the same
@@ -102,7 +106,8 @@ print(mags[["id", "G_AB", "V_Vega"]])
 - `stars` is a DataFrame, a list of dicts or a dict of columns, with a row per
   star giving `teff` (K), `logg` and `metallicity` ([M/H]). A grid split by an
   extra axis (alpha, ...) needs a column for each, named as `SED.local`'s
-  keywords are (`alpha` or `alpha_fe` finds `[alpha/Fe]`).
+  keywords are (`alpha_fe` finds `[alpha/Fe]`: case and punctuation are
+  ignored).
 - With both `radius` (R☉) and `distance` (pc), the magnitudes are apparent,
   with −5 log₁₀(R/d) added. Otherwise they are those of the surface flux.
 - Every other column (an ID, a survey's own columns) is kept unchanged. The
@@ -114,7 +119,10 @@ print(mags[["id", "G_AB", "V_Vega"]])
   for the whole table.
 - `vega_spectrum=` works as for `photometry`.
 - A star outside the grid is clamped to its edge. With `fill_gaps=False` it
-  raises ValueError instead.
+  raises ValueError instead. A star beside a point the grid has no spectrum
+  for is interpolated linearly over the filled corners of its cell, or gets
+  NaN where they carry less than half of the weight, whatever `fill_gaps`
+  is ([Pipelines](pipelines.md)).
 
 ## How a band is integrated
 

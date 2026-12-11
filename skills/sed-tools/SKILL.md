@@ -11,7 +11,7 @@ it rather than writing photometry code. The band integral, the zero points,
 the unit conversions and each curve's detector convention are implemented and
 tested there; a hand-written version differs from them by amounts that are
 easy to miss (a wrong detector weighting alone moves Gaia G by about
-0.035 mag).
+0.1 mag for a Sun-like star).
 
 ## Do not re-derive these
 
@@ -44,7 +44,7 @@ Each line names what SED_Tools already does. Call it; do not write it.
 ## Setting up
 
 ```bash
-pip install sed-tools                 # Python >= 3.10
+pip install -U "sed-tools>=0.7"       # Python >= 3.10; these calls need 0.7.0 or newer
 sed-tools filters GAIA/GAIA           # a filter set
 sed-tools filters Generic/Johnson
 sed-tools vega                        # the Vega spectrum
@@ -61,9 +61,9 @@ test: `bbody` and `Husfeld`.
 | Task | Python | Command line |
 |---|---|---|
 | Magnitudes for a table of stars | `sed_tools.photometry_table(stars, grid, filters, systems)` | `sed-tools photometry stars.csv --grid G --filters F ... --system AB Vega [--json]` |
-| Magnitudes of one spectrum | `SED.local(grid)(teff, logg, metallicity).photometry(*filters, system=...)` | |
-| A model spectrum | `SED.local(grid)(teff, logg, metallicity)`: `.wavelength`, `.flux`, `.save(path)` | |
-| Find a band | `Filters.search(wavelength=..., facility=..., pivot=(lo, hi))` | `sed-tools filters-inventory --json` |
+| Magnitudes of one spectrum | `SED.local(grid)(teff, logg, metallicity).photometry(*filters, system=...)`; a split grid also needs each extra axis by keyword (Kurucz2003all: `alpha=0.0`) | |
+| A model spectrum | `SED.local(grid)(teff, logg, metallicity)`, with a split grid's extra axes as above: `.wavelength`, `.flux`, `.save(path)` | |
+| Find a band | `Filters.search(wavelength=..., facility=..., pivot=(lo, hi))` | `sed-tools filters-inventory --json` (instruments, not bands) |
 | Install a filter set | `Filters.fetch("GAIA", "GAIA")` | `sed-tools filters GAIA/GAIA` |
 | A set's contents and provenance | `Filters.available(...)`, `Filters.info(...)` | `sed-tools filters-info GAIA/GAIA --json` |
 | Zero points, pivot, FWHM | `Filters.properties("2MASS", "2MASS")["bands"]["Ks"]` | |
@@ -103,8 +103,9 @@ several files raises an error listing them; pass the folder instead.
 
 ## Split grids
 
-A grid split into variants (Kurucz2003all: [alpha/M] 0 and 0.4) is either
-loaded whole, with the extra axis as a keyword or column
+A grid split into variants (Kurucz2003all: [alpha/M] 0 and 0.4; Husfeld:
+`yhe`) is either loaded whole, with each extra axis as a keyword or column,
+without which the call raises ValueError naming the axes
 (`SED.local("Kurucz2003all")(5777, 4.44, 0.0, alpha=0.2)`), or as one variant
 folder (`"Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"`).
 MESA reads one variant; `mesa-path` prints one line per variant.
@@ -112,8 +113,9 @@ MESA reads one variant; `mesa-path` prints one line per variant.
 ## Command line in scripts
 
 - `--json` prints the result as JSON on stdout, and messages on stderr.
-- Exit codes: 0 done, 1 failed (`sed-tools: error: <message>` on stderr),
-  2 usage error, or a question asked with no terminal to answer it.
+- Exit codes: 0 done, 1 failed (one line, `sed-tools: error: <message>`, on
+  stderr, for an error of any kind), 2 usage error, or a question asked with
+  no terminal to answer it.
 - `SED_TOOLS_DEBUG=1` shows the traceback of an error.
 
 ## More

@@ -16,9 +16,10 @@ import requests
 from bs4 import BeautifulSoup
 
 from .manifest import ComponentError, InstrumentManifest, archived_bands, curve_source, write_filter_index
-from .curve_metadata import (ENERGY, SOURCE_ASSUMED, SVO_ALTERNATIVES, SVOMetadataClient, SVOUnreachableError,
-                             read_filter_header, svo_components_header, svo_detector, svo_fps_url, svo_get,
-                             write_filter_file)
+from .curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
+from .curve_metadata import (SOURCE_ASSUMED, SVO_ALTERNATIVES, UNSTATED_DETECTOR_TYPE, SVOMetadataClient,
+                             SVOUnreachableError, read_filter_header, svo_components_header, svo_detector,
+                             svo_fps_url, svo_get, write_filter_file)
 
 SVO_READ_TIMEOUT = 300  # give a connected SVO a generous time to respond
 #: Seconds SVO is left alone, by every browser in the process, after it did not answer.
@@ -256,9 +257,9 @@ class SVOFilterBrowser:
         record = self.metadata_client.get_filter(row.filter_id)
         if record is None or record.wavelength.size == 0:
             raise ValueError("SVO returned no transmission data")
-        detector_type, source = svo_detector(record, ENERGY)
+        detector_type, source = svo_detector(record, UNSTATED_DETECTOR_TYPE)
         if source == SOURCE_ASSUMED:
-            print(f"    [warn] SVO gives no DetectorType for {row.filter_id}; assuming energy")
+            print(f"    [warn] SVO gives no DetectorType for {row.filter_id}; assuming {detector_type}")
         write_filter_file(out_path, record.wavelength, record.transmission, detector_type=detector_type, source=source,
                           filter_id=row.filter_id, wavelength_unit=record.wavelength_unit,
                           extra=svo_components_header(record.components, row.filter_id))

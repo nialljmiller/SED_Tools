@@ -1,6 +1,7 @@
 """Densify a flux cube's Teff grid: SEDGenerator SEDs at evenly spaced Teffs between the grid's own, so MESA's
 Hermite interpolation has intervals short enough that the photometry jumps disappear. Without an ML model, and
-outside the source Teff range, a blackbody (π·B_λ) scaled to the nearest real SED's bolometric flux is used.
+outside the source Teff range, a blackbody (π·B_λ) scaled to the nearest real SED's bolometric flux is used; at the
+wavelengths of the cube that an ML model does not reach, the same blackbody scaled to the model's own SED.
 The dense cube is written a block of wavelengths at a time (contiguous in the file), sized to half the RAM.
 """
 
@@ -18,7 +19,7 @@ import numpy as np
 from .._constants import available_memory_bytes as _available_ram_bytes
 from .._constants import planck_flam as _blackbody
 from .build import resample_to_grid
-from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_header
+from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_flux, write_header
 from ..ui_utils import banner
 
 
@@ -72,10 +73,17 @@ def _source_rows(teff_orig, teff_dense):
 
 
 def _ml_sed(generator, teff, logg, meta, wavelengths, dst):
-    """SEDGenerator output at one node, resampled onto the cube's wavelengths."""
+    """SEDGenerator output at one node, resampled onto the cube's wavelengths. Where they reach beyond the
+    generator's own, the blackbody of this Teff, scaled to the generated SED's flux over the generator's range: the
+    rule of a node without a model, with the node's own SED as the real one. (resample_to_grid gives zero there.)"""
     try:
         wl_ml, fl_ml = generator.generate(teff=teff, logg=logg, meta=meta, check_bounds=False)
-        return resample_to_grid(wl_ml, fl_ml, wavelengths)
+        sed = resample_to_grid(wl_ml, fl_ml, wavelengths)
+        beyond = (wavelengths < wl_ml[0]) | (wavelengths > wl_ml[-1])
+        if beyond.any():
+            scale = np.trapezoid(fl_ml, wl_ml) / np.trapezoid(_blackbody(wl_ml, teff), wl_ml)
+            sed[beyond] = scale * _blackbody(wavelengths[beyond], teff)
+        return sed
     except Exception as exc:
         raise RuntimeError(
             f"ML generation failed for Teff={teff:.0f} logg={logg:.2f} meta={meta:.2f}: {exc}. "
@@ -124,7 +132,7 @@ def _write_dense_flux(f, flux_orig, source_rows, teff_dense, teff_orig, logg_gri
         for idx_d, t_new, i_near, use_ml in synthetic:
             block[..., idx_d] = _synthetic_seds(t_new, i_near, use_ml, wavelengths[w0:w1],
                                                 logg_grid, meta_grid, bb_scale, generator, dst)
-        block.tofile(f)
+        write_flux(f, block)
 
         elapsed = time.time() - t_start
         eta = (n_blocks - count) * elapsed / count
@@ -166,7 +174,7 @@ def densify_grid(
     print(f"done  ({nt_orig} × {nl} × {nm} × {nw})")
     gaps = np.diff(teff_orig)
     print(f"  Teff range : {teff_orig[0]:.0f} – {teff_orig[-1]:.0f} K")
-    print(f"  Largest gap: {gaps.max():.0f} K  (mean {gaps.mean():.0f} K)")
+    print(f"  Largest gap: {gaps.max():.0f} K  (mean {gaps.mean():.0f} K)" if gaps.size else "  One Teff: no gap")
 
     flux_orig = np.memmap(src, dtype=np.float64, mode="r", offset=flux_offset(nt_orig, nl, nm, nw),
                           shape=(nw, nm, nl, nt_orig))
@@ -209,7 +217,7 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
     """Choose a cube, spacing, ML model and output, then densify; 1 when a model is given without torch."""
     import glob
 
-    from ..ui_utils import ask_number as _ask_number, refused_without
+    from ..ui_utils import ask_number as _ask_number, menu_choice, refused_without
 
     if base_dir is None:
         from .model import STELLAR_DIR_DEFAULT
@@ -233,11 +241,9 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
         print(f"  {i:2d}) {os.path.relpath(c, base_dir)}")
         print(f"      Teff {teff[0]:.0f}–{teff[-1]:.0f} K  {gap_str}  ({len(teff)} pts)")
 
-    sel = input("\nSelect cube: > ").strip()
-    if not sel.isdecimal() or not 1 <= int(sel) <= len(cubes):
-        print("Invalid selection.")
+    src = menu_choice(cubes, "\nSelect cube (0 to go back): > ")
+    if src is None:
         return
-    src = cubes[int(sel) - 1]
 
     spacing  = _ask_number("Target Teff spacing in K [1000]: ", 1000.0)
     ml_model = input("ML model path (leave blank for blackbody only): ").strip() or None

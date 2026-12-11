@@ -40,6 +40,16 @@ PYTHON_TEXT = ("public_interface",)
 NUMBER = re.compile(rb"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 
 
+def mode_line():
+    """One line for the test run's output: whether golden compared byte for byte or with tolerance, and why."""
+    now = environment()
+    if now == RECORDED:
+        return "golden: every file compared byte for byte (this is the recorded environment)"
+    differs = ", ".join(f"{key} {now[key]} (recorded {RECORDED[key]})" for key in RECORDED if now[key] != RECORDED[key])
+    return (f"golden: compared with tolerance (the files in TOLERANT to a relative {RTOL:g}, every other file byte "
+            f"for byte), because this is not the recorded environment: {differs}")
+
+
 def _from_this_checkout(t):
     import sed_tools
 
