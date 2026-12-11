@@ -30,6 +30,15 @@ that leaves part of the window empty (an optical spectrum from 3,000 to
 10,000 Å, or one that stops at 1 µm) gives unreliable results: the added flux
 can be wrong by orders of magnitude.
 
+Even for an input that fills the window, the added flux is an estimate.
+Trained on Kurucz2003all and tested on stars left out of training, the J, H
+and Ks magnitudes of extended spectra were off by a median of 0.36 mag with
+the default 100 epochs, 0.61 mag with 50 and 0.32 mag with 200. The worst
+single star was off by 2.3, 3.4 and 1.8 mag. A larger training grid (2,845
+spectra) brought the median to 0.14 mag and the worst star to 0.51 mag.
+Compare extended spectra with a known spectrum of the same kind before
+relying on them.
+
 To try it, download the part of Kurucz2003all from 700 Å to 1.3 µm, which
 covers the whole window, into another folder. Then train the completer on
 the full-range variant and extend the short one:
@@ -45,7 +54,7 @@ from sed_tools.api import SED
 
 completer = SED.ml_completer()
 completer.train(grid="Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s",
-                epochs=50, save_name="kurucz_completer")
+                epochs=200, save_name="kurucz_completer")
 
 short = Path.home() / "short_grids/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"
 extended = completer.extend(str(short), wavelength_range=(500, 50000),

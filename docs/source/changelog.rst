@@ -1406,6 +1406,11 @@ Packaging and scripts
 Documentation
 ~~~~~~~~~~~~~
 
+- ``docs/ml.md`` states the completer's measured accuracy for an input that
+  fills its window (J, H and Ks off by a median of 0.36 mag with the default
+  100 epochs, up to 2.3 mag for single stars), and its example trains for 200
+  epochs instead of 50. Notebook 07 says its 35 % check covers only the three
+  stars it prints.
 - The README is short (about 150 lines: what SED_Tools does, getting
   started on the command line, in Python and in MESA, what it does, install
   options, a list of guides, citation and licence). The rest is in topic pages under ``docs/``:
