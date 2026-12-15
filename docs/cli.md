@@ -78,7 +78,7 @@ the workflow stops and the menu quits.
 
 | Command | What it does | Guide |
 |---|---|---|
-| `grids` (alias `spectra`) | Download spectral grids, whole or cut by `--teff`, `--logg`, `--meta`, `--wavelength`, and build them | [Spectral grids](grids.md) |
+| `grids` (alias `spectra`) | Download spectral grids, whole or cut by `--teff`, `--logg`, `--meta` or `--wavelength`, and build them | [Spectral grids](grids.md) |
 | `rebuild` | Build the lookup table, HDF5 bundle and flux cubes from a grid's spectra | [Spectral grids](grids.md) |
 | `combine` | Combine local grids into one | [Spectral grids](grids.md) |
 | `densify` | Add Teff planes to a 3-axis flux cube | [Spectral grids](grids.md) |

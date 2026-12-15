@@ -180,7 +180,7 @@ Removed: aliases, command lines, parameters and functions
   ``sed-tools ml_completer`` and ``ml_generator`` menus (``--auto`` for the
   optuna search), or the engines' ``SEDCompleter.train`` and
   ``SEDGenerator.train``. Removed: ``sed_tools.ml.train_completer``,
-  ``Completer.train``, ``sed_tools.ml.auto_train_generator``, and the 0.4.1
+  ``Completer.train``, ``sed_tools.ml.auto_train_generator`` and the 0.4.1 functions
   ``ml_sed_completer.train_model``, ``load_model`` and ``extend_catalog``
   functions. ``AutoTrainer()`` takes no arguments. Models saved by earlier
   versions load and give the same results.
@@ -276,7 +276,7 @@ Added
   rebuild``, ``combine``, ``filters-combine`` and ``mesa_prepare`` print the
   same lines in place of their own advice.
 - **The all-axes flux cube of a split grid is** ``flux_cube_nd.bin``. A split
-  (``sed-tools rebuild``, a split combination, or a whole split grid from NJM)
+  (``sed-tools rebuild``, a split combination or a whole split grid from NJM)
   writes it at the grid's top, and the top folder holds no ``flux_cube.bin``:
   MESA opens ``<stellar_atm>/flux_cube.bin`` by that name, so no MESA release
   meets the all-axes file. MESA 25.12.1 used to spin on it, and copying a
@@ -704,7 +704,7 @@ Changed behaviour
     is item 1, marked ``[Enter]``, so Enter gives what it gave. The sites and
     the filter systems are numbered from 2, and ``0`` leaves the list.
   - In a picker with no list before it (facilities, local filter sets) ``b``
-    was a search for names containing "b". It goes back. Searches are typed as
+    was a search for names containing ``b``. It goes back. Searches are typed as
     ``/text``, ``!text`` or ``//regex`` as before, and any other word typed on
     its own still searches. ``q`` in the list of instruments goes back to the
     facilities, as ``b`` does; it returned to the menu.
@@ -746,7 +746,7 @@ Changed behaviour
   now asks "Fill the new Teff planes with:" and numbers the choices:
   blackbodies first, which Enter takes, then each generator saved in the
   models folder (``~/.sed_tools/data/stellar_models/models/``, where the
-  menu's ML SED Generator saves them) with its Teff range. With no generator
+  menu's ‘ML SED Generator’ saves them) with its Teff range. With no generator
   saved there it asks nothing and says that blackbodies are used. A model in
   any other folder is given to ``sed-tools densify --ml-model PATH``, which is
   unchanged.
@@ -1132,7 +1132,7 @@ Fixed
   Husfeld although its variant cubes had not been downloaded
   (``mesa_prepare`` then failed). ``variants_index.csv`` now decides, and the
   client downloads the variant folders (above).
-- **Variants are told apart by value** ("0" and "0.0" are one variant) and get
+- **Variants are told apart by value** (``0`` and ``0.0`` are one variant) and get
   folders of their own: an axis's values are written with two decimals, or as
   many more as keep them apart (0.001 and 0.004). Two variants used to share a
   folder, the second overwriting the first.
@@ -1390,7 +1390,7 @@ Checks and guards
   lambda/delta-lambda < 16; otherwise a band average, MESA's or SED_Tools',
   is not determined by the grid. ATLAS9 (Kurucz, Kurucz2003all), for
   example, has no wavelengths between 10.02 and 20 µm, so in MESA MIRI
-  F1130W–F1550C and F2550W come back as its "no data" placeholder.
+  F1130W–F1550C and F2550W come back as its ‘no data’ placeholder.
   Photometry and band averages are unchanged.
 - Building a flux cube prints how many spectra had wavelengths off the
   cube's axis and so were interpolated onto it.
@@ -1447,7 +1447,7 @@ Checks and guards
   folder's records disagree: no index named after the folder, an index and
   curves that differ, a manifest naming another set or declaring bands the
   index does not list, and, for a set whose source instruments are known
-  (NJM's claims), a curve of another set's instrument, or a copy of any other
+  (NJM's claims), a curve of another set's instrument or a copy of any other
   source's record (its ``Sources`` cite SVO, or it has none) unless the set is
   named after that source (``copied_from_source``): NJM's ingests had filed
   SVO's NOT/NOT filter list in NOT/ALFOSC. A publisher's curve may name an
@@ -1459,7 +1459,7 @@ Checks and guards
   is regenerated from NJM's index of 13 Nov 2026: 809 instruments in 221
   facilities, with the 16 folders NJM's misfiled curves moved to, KPNO/Mosaic's
   ``Us``, and NJM's removals (CFHT/WFC, BOK/90prime's copies of BOK/BASS's
-  curves, Lick ``6570_70``, and the WIYN/Hydra and IRTF/NSFCam curves of other
+  curves, Lick ``6570_70`` and the WIYN/Hydra and IRTF/NSFCam curves of other
   filters). 691 instruments now name their SVO equivalents (336 before), so
   they can be filled from SVO under NJM's band names while NJM is down.
 - The label checker (``python -m sed_tools.filters.label_check``) reports a

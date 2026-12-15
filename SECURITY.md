@@ -9,7 +9,7 @@ If you discover a security vulnerability in SED_Tools, please report it privatel
 - **Email:** niall.j.miller@gmail.com
 - **GitHub:** Use the [private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability) feature on this repository
 
-Include as much detail as possible: a description of the vulnerability, steps to reproduce it, and any potential impact you have identified.
+Include as much detail as possible: a description of the vulnerability, steps to reproduce it and any potential impact you have identified.
 
 ## Disclosure
 
