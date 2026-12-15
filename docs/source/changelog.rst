@@ -619,6 +619,15 @@ Changed behaviour
   densifier. When the input ends, a question is not repeated: the menu quits,
   and a subcommand without a terminal exits with status 2 as before. The
   Python API and the command options are unchanged.
+- **The Grid Densifier of the menu lists the trained ML generators** (Niall,
+  14 Dec 2026). It asked for a model path to type, blank for blackbodies. It
+  now asks "Fill the new Teff planes with:" and numbers the choices:
+  blackbodies first, which Enter takes, then each generator saved in the
+  models folder (``~/.sed_tools/data/stellar_models/models/``, where the
+  menu's ML SED Generator saves them) with its Teff range. With no generator
+  saved there it asks nothing and says that blackbodies are used. A model in
+  any other folder is given to ``sed-tools densify --ml-model PATH``, which is
+  unchanged.
 - **The detector-type question is not asked after a download or a build.**
   0.6.0 asked "Do you wish to edit/correct this?" after every downloaded set
   and every product built from parts. It is asked only under the menu's

@@ -1503,6 +1503,39 @@ def _densifier_rejects(t, reply):
     assert asked_again == (reply != "0"), "an answer that is no listed cube asks again, and 0 goes back"
 
 
+#: name: (a generator is saved in the models folder, the answers to "Fill the new Teff planes with:", the model
+#: folder densify_grid is given: None for blackbodies). The typed model path became this list (Niall, 14 Dec 2026).
+DENSIFIER_FILLS = {
+    "densifier_enter_fills_the_new_planes_with_blackbodies": (True, [""], None),
+    "densifier_passes_a_listed_generator_on_as_its_folder": (True, ["2"], "gen"),
+    "densifier_asks_again_after_a_number_that_is_not_listed": (True, ["3", "0", "x", "2"], "gen"),
+    "densifier_with_no_generator_saved_asks_nothing_and_says_blackbodies": (False, [], None),
+}
+
+
+def _densifier_fills(t, saved, replies, model):
+    from sed_tools.cube.densify import run_interactive_workflow
+
+    _small_cube(t.tmp / "grid" / "flux_cube.bin")
+    models = t.tmp / "models"  # <base>/models, the folder the menu's ML SED Generator saves to
+    for name, config in (("gen", {"model_type": "sed_generator", "parameter_ranges": {"teff": [3500, 8000]}}),
+                         ("completer", {"version": "1", "framework": "pytorch"})) if saved else ():
+        (models / name).mkdir(parents=True)  # a completer cannot fill a Teff plane: it is not listed
+        (models / name / "config.json").write_text(json.dumps(config))
+    calls = []
+    t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: calls.append(kw))
+    prompts = answer(t.mp, "1", "", *replies, "")
+    assert run_interactive_workflow(str(t.tmp)) is None
+    out = t.capsys.readouterr().out
+    assert [c["ml_model"] for c in calls] == [model and str(models / model)], "the generator chosen, as its folder"
+    assert prompts[2:-1] == ["> "] * len(replies) and "ML model path" not in "".join(prompts)
+    listed = "\nFill the new Teff planes with:\n  1) Blackbodies only  [Enter]\n  2) gen  (Teff 3500-8000 K)\n"
+    nothing_saved = f"No trained ML generators in {models}: the new Teff planes are filled with blackbodies.\n"
+    assert (listed in out, nothing_saved in out) == (saved, not saved), "the list, or the line that there is none"
+    assert out.count("  Enter a number from 1 to 2, or press Enter for 1.\n") == len(replies[:-1]), \
+        "an answer that is no listed number asks again"
+
+
 @row
 def densified_ml_nodes_do_not_depend_on_the_block_size(t):
     model_wl = np.geomspace(900.0, 60000.0, 200)
@@ -1779,7 +1812,7 @@ def densifier_spacing_prompt_takes_the_spacing_typed(t):
                     np.ones((2, 1, 1, 2)))
     calls = []
     t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: calls.append(kw))
-    answer(t.mp, "1", "250", "", "")
+    answer(t.mp, "1", "250", "")  # the cube, the spacing and the output path: no generator is saved, so no list
     run_interactive_workflow(str(t.tmp))
     assert [c["teff_spacing"] for c in calls] == [250.0]
 
@@ -3174,6 +3207,7 @@ def test_cubes(rows):
     rows(SEARCHES, _unsearchable)
     rows(COMBINE_MISSING, _combine_missing)
     rows(DENSIFIER_CHOICES, _densifier_rejects)
+    rows(DENSIFIER_FILLS, _densifier_fills)
     rows(TABLE_REFUSALS, _table_refuses)
     rows(EMPTY_POINTS, _beside_empty)
     rows(CUBE_WRITERS, _cube_writers)

@@ -433,10 +433,11 @@ def run_ml_generator_flow(
     return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir or os.path.join(base_dir, "models"))
 
 
-def run_grid_densifier_flow(base_dir: str = STELLAR_DIR_DEFAULT) -> Optional[int]:
-    """Run Grid Densifier interactive workflow; 1 when an ML model is given and torch is missing."""
+def run_grid_densifier_flow(base_dir: str = STELLAR_DIR_DEFAULT, models_dir: Optional[str] = None) -> Optional[int]:
+    """Run Grid Densifier interactive workflow; 1 when an ML generator is chosen and torch is missing. It lists the
+    generators in ``models_dir``, ``<base_dir>/models`` when not given."""
     from ..cube.densify import run_interactive_workflow
-    return run_interactive_workflow(base_dir=base_dir)
+    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir)
 
 
 def run_mesa_prepare_flow(

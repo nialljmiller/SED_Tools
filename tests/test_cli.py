@@ -1711,8 +1711,9 @@ def _an_ml_action_is_refused_when_chosen_if_it_needs_a_missing_package(t, comman
 def _densifier_inputs(t):
     write_flux_cube(t.tmp / "Kurucz" / "flux_cube.bin", [5000, 7000], [4.0], [0.0], [1000.0, 2000.0],
                     np.ones((2, 1, 1, 2)))
-    model = t.tmp / "models" / "gen"
+    model = t.tmp / "models" / "gen"  # a saved generator, as the densifier's menu lists it
     model.mkdir(parents=True)
+    (model / "config.json").write_text('{"model_type": "sed_generator"}')
     return model
 
 
@@ -1731,20 +1732,20 @@ def _menu_ml_flows_in_the_row_folder(t):
     for name in ("run_ml_completer_flow", "run_ml_generator_flow"):
         t.mp.setattr(cli, name, lambda flow=getattr(cli, name), **_: flow(str(t.tmp), str(t.tmp / "models")))
     densifier = cli.run_grid_densifier_flow
-    t.mp.setattr(cli, "run_grid_densifier_flow", lambda: densifier(base_dir=str(t.tmp)))
+    t.mp.setattr(cli, "run_grid_densifier_flow", lambda **_: densifier(base_dir=str(t.tmp)))
 
 
 @row
 def menu_ml_options_open_and_refuse_only_the_action_that_needs_a_package(t):
     _without(t, *INSTALLS["none"])
-    model = _densifier_inputs(t)
+    _densifier_inputs(t)
     _menu_ml_flows_in_the_row_folder(t)
     answer(t.mp, "9", "0", "q")
     assert cli._run_menu() == 0  # nothing refused: the session ends with status 0, as in 0.4.1
     assert t.capsys.readouterr().err == ""
     # 8 and 9 open and go back with 0, as in 0.4.1; their training is refused when chosen; 10 is refused
-    # once an ML model is named, before the output question
-    answer(t.mp, "8", "0", "9", "0", "8", "1", "9", "1", "10", "1", "", str(model), "q")
+    # once a listed ML generator is chosen (2: the one saved), before the output question
+    answer(t.mp, "8", "0", "9", "0", "8", "1", "9", "1", "10", "1", "", "2", "q")
     assert cli._run_menu() == 1  # the refused actions failed, so the session ends with status 1
     captured = t.capsys.readouterr()
     assert captured.err.splitlines() == [f"Error: missing torch, scikit-learn: {FULL}"] * 2 + [

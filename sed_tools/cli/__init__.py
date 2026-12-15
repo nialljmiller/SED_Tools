@@ -764,7 +764,7 @@ def _run_menu() -> int:
         "combine": run_combine_flow,
         "ml_completer": lambda: run_ml_completer_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
         "ml_generator": lambda: run_ml_generator_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
-        "grid_densifier": run_grid_densifier_flow,
+        "grid_densifier": lambda: run_grid_densifier_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
         "mesa_prepare": run_mesa_prepare_flow,
         "config": run_config_flow,
         "coverage": run_coverage_flow,

@@ -568,6 +568,12 @@ def run_interactive_workflow(base_dir: str, models_dir: str = "models") -> Optio
     ])
 
 
+def teff_range(generator: Dict[str, Any]) -> str:
+    """The Teff range a generator of ``SEDGenerator.list_models`` was trained on, like '3500-8000 K'."""
+    low, high = generator.get('parameter_ranges', {}).get('teff', [0, 0])
+    return f"{low:.0f}-{high:.0f} K"
+
+
 def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[str, Any]]:
     """List the generators in models_dir and read the user's choice."""
     generators = SEDGenerator.list_models(models_dir)
@@ -577,8 +583,7 @@ def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[s
     print("\nAvailable generators:")
     for i, g in enumerate(generators, 1):
         if show_teff_range:
-            teff_r = g.get('parameter_ranges', {}).get('teff', [0, 0])
-            print(f"  {i}) {g['name']} (Teff: {teff_r[0]:.0f}-{teff_r[1]:.0f} K)")
+            print(f"  {i}) {g['name']} (Teff: {teff_range(g)})")
         else:
             print(f"  {i}) {g['name']}")
     return _menu_choice(generators, "\nSelect generator: > ")

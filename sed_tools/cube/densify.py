@@ -213,15 +213,19 @@ def densify_grid(
     print(f"{'='*60}\n")
 
 
-def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
-    """Choose a cube, spacing, ML model and output, then densify; 1 when a model is given without torch."""
+def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Optional[int]:
+    """Choose a cube, spacing, what fills the new Teff planes (blackbodies, or one of the trained ML generators in
+    ``models_dir``, ``<base_dir>/models`` when not given) and output, then densify; 1 when a generator is chosen
+    without torch."""
     import glob
 
-    from ..ui_utils import ask_number as _ask_number, menu_choice, refused_without
+    from ..ml.generator import SEDGenerator, teff_range
+    from ..ui_utils import ask_choice, ask_number as _ask_number, menu_choice, refused_without
 
     if base_dir is None:
         from .model import STELLAR_DIR_DEFAULT
         base_dir = str(STELLAR_DIR_DEFAULT)
+    models_dir = models_dir or os.path.join(base_dir, "models")
 
     banner("GRID DENSIFIER")
 
@@ -246,9 +250,18 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
         return
 
     spacing  = _ask_number("Target Teff spacing in K [1000]: ", 1000.0)
-    ml_model = input("ML model path (leave blank for blackbody only): ").strip() or None
-    if ml_model is not None and refused_without("torch"):
-        return 1
+    generators = SEDGenerator.list_models(models_dir)  # reads each folder's config.json: no torch
+    ml_model = None
+    if generators:
+        print("\nFill the new Teff planes with:")
+        chosen = ask_choice(["Blackbodies only"] + [f"{g['name']}  (Teff {teff_range(g)})" for g in generators],
+                            default=0)
+        if chosen:
+            if refused_without("torch"):
+                return 1
+            ml_model = generators[chosen - 1]["path"]
+    else:
+        print(f"No trained ML generators in {models_dir}: the new Teff planes are filled with blackbodies.")
 
     src_dir     = os.path.dirname(src)
     default_dst = os.path.join(os.path.dirname(src_dir), os.path.basename(src_dir) + "_dense", "flux_cube.bin")
