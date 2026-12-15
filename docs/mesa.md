@@ -125,7 +125,7 @@ every variant, so the result is not that of any one variant.
 ## Keeping a copy for MESA
 
 MESA reads the printed paths wherever they are. To keep one variant as a
-folder of its own (e.g. inside MESA's tree or on another machine), export it
+self-contained folder (e.g. inside MESA's tree or on another machine), export it
 with `mesa_prepare`:
 
 ```bash
@@ -143,11 +143,11 @@ for the new folder.
   name are replaced and the folder's other files stay.
 - Without options, it asks for the grid, the variant and the output folder.
 - It stops, before writing anything, on a variant cube that is shorter than
-  its own header says (a cube cut short) or is not a 3-axis cube. The error
+  its header says (a cube cut short) or is not a 3-axis cube. The error
   names the file. `flux_cube.bin` is written under a temporary name and
   renamed when complete, so the output folder never holds a partial cube.
-- A grid that is not split is already MESA-ready. `mesa_prepare` says so and
-  prints the grid's own line.
+- A grid that is not split is already MESA-ready. `mesa_prepare` prints that
+  it is and exports nothing, then prints the grid's `stellar_atm` line.
 
 Do not copy or link a whole split grid into
 `$MESA_DIR/data/colors_data/stellar_models/`. MESA ships its own

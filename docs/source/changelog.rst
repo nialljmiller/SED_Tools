@@ -1416,7 +1416,7 @@ Checks and guards
   - every curve declares its ``WavelengthUnit``, since a curve without one is
     read by a guess. On NJM's filters of 13 Nov 2026 this rule and the
     ``ComponentsSource`` words flagged 63 curves (29 under
-    ``ComponentsSource=eso-original``, 34 without a unit); NJM's data was
+    ``ComponentsSource=eso-original``, 34 without a unit); NJM's data were
     fixed before this release, and its tree now passes.
 
   With ``--against``, it also checks that a changed ``DetectorType`` rests on
@@ -1988,8 +1988,8 @@ Flux units
   at Earth, and converted silently: a surface-flux grid was read as Jansky,
   and a 3500 K π·B_λ spectrum came out scaled by 3e-13 to 3e-12 and tilted 11
   times over 3000-10000 Å. A grid's flux unit counts as declared when every
-  sampled spectrum not yet standardized declares it in its header. Grids
-  whose headers declare their units (SVO, MSG) and standardized grids (NJM)
+  sampled spectrum not yet standardised declares it in its header. Grids
+  whose headers declare their units (SVO, MSG) and standardised grids (NJM)
   clean exactly as before.
 - Python: ``clean_model_dir``, ``SED.fetch`` and ``SED.import_grid`` take
   ``flux_unit=``, the unit of spectra that do not declare one: ``flam``
@@ -3276,7 +3276,7 @@ Legacy-safe filter metadata
 Public terminology
 ~~~~~~~~~~~~~~~~~~
 
-Use "spectral grids" for parameterized collections and "model spectrum"
+Use "spectral grids" for parameterised collections and "model spectrum"
 for an individual synthetic spectrum across documentation, CLI help,
 menus and API descriptions. Add ``sed-tools grids``, ``--grids`` and
 ``--grid`` as preferred CLI names, with the existing commands and options

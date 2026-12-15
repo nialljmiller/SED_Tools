@@ -42,13 +42,13 @@ sed-tools filters-info GAIA/GAIA        # licence and the number of references
 
 For the services and grids that SED_Tools reads, please cite
 
-- the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
+- the [Spanish Virtual Observatory (SVO) Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
   (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO
 - the [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) and
   each grid's own paper for SVO grids
-- Rich Townsend's [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
-  grids and the papers of the underlying models
-- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library (MAST) for BOSZ
-  grids
+- Rich Townsend's [Multidimensional Spectral Grids (MSG)](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
+  and the papers of the underlying models
+- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library of the Mikulski
+  Archive for Space Telescopes (MAST) for BOSZ grids
 - [dust_extinction](https://doi.org/10.21105/joss.07023) (Gordon 2024) and
   Fitzpatrick (1999) when you use `AfAv`

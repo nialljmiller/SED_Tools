@@ -16,18 +16,20 @@ It serves:
   file as MESA's) and `sun/sun_flam.csv`.
 
 Its website lists the served grids and filter sets, with each instrument's
-band properties, references and licence. These pages are the manual. The
-mirror is a single server, so please do not script large repeated downloads
-from it.
+band properties, references and licence. How to use them is described in
+these documentation pages, not on the website. The mirror is a single server,
+so please do not script large repeated downloads from it.
 
 ## Order of sources
 
 - **Filters:** an installed copy, then NJM, then the instrument team's original
-  files (the original-source builders), then the SVO Filter Profile Service.
+  files (the original-source builders), then the Spanish Virtual Observatory
+  (SVO) Filter Profile Service.
   NJM and the builders are asked under their own spelling of a name, matched
   without regard to case or punctuation, so `CTIO/S-PLUS` fetches NJM's
   `CTIO/S_PLUS`.
-- **Spectral grids:** NJM, then SVO, MSG and MAST.
+- **Spectral grids:** NJM, then SVO, Multidimensional Spectral Grids (MSG) and
+  the Mikulski Archive for Space Telescopes (MAST).
 - **Atmospheres:** installed grids, then NJM, then the team's original files or
   ESO SkyCalc.
 
@@ -44,7 +46,7 @@ Catalogue files are cached in `~/.sed_tools/data/cache/njm/`. `index.json` is
 checked again daily, and the other files are revalidated (by ETag) only when
 it changes. Without the mirror, the cached copies are used.
 `filters-info --offline` and `offline=True` in Python never contact it, and
-`refresh=True` asks again.
+`refresh=True` asks NJM again, however recent the cached copy.
 
 ```bash
 sed-tools filters-info GAIA/GAIA --offline
@@ -87,9 +89,10 @@ curves.
 - `Filters.properties` gives an installed set's band properties without NJM.
   It reads the `properties.json` beside the curves or, for a set that did not
   come from NJM, computes the same quantities from the curves (its
-  `definitions["source"]` then says so). `Fsun` is left empty, since only NJM
-  serves the solar spectrum. A set installed from SVO takes the detector type
-  its team states where SED_Tools records one (`2MASS/2MASS` is
+  `definitions["source"]` then reads
+  `computed by SED_Tools from the curves in <folder>`). `Fsun` is left empty,
+  since only NJM serves the solar spectrum. A set installed from SVO takes
+  the detector type its team states where SED_Tools records one (`2MASS/2MASS` is
   energy-counting from both sources, though SVO's record says
   photon-counting; see [Filters](filters.md)). Elsewhere SVO's label is kept,
   and it is not always NJM's, so the properties can differ.

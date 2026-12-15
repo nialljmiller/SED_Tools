@@ -59,7 +59,8 @@ sed-tools config --set ~/sed_data --move           # move it, with everything in
 
 `sed-tools config` also names the configuration file
 (`~/.sed_tools/config.toml`). If the environment variable `SED_DATA_DIR` is
-set, it overrides the configured directory and `sed-tools config` says so.
+set, it overrides the configured directory and `sed-tools config` shows
+`[environment variable SED_DATA_DIR]` beside the data directory.
 `SED_STELLAR_DIR` and `SED_FILTER_DIR` move only the grids' or only the
 filters' folder ([Command line](cli.md)).
 
@@ -67,10 +68,11 @@ Throughout these pages, `~/.sed_tools/data` stands for your data directory.
 
 ## Network access
 
-SED_Tools reads from the NJM mirror, SVO, MSG, MAST and the instrument teams'
-own sites. None of them is needed to work with data that are already
-installed, and [NJM mirror](njm.md) sets out what happens when a source does
-not answer.
+SED_Tools reads from the NJM mirror, the Spanish Virtual Observatory (SVO),
+Multidimensional Spectral Grids (MSG), the Mikulski Archive for Space
+Telescopes (MAST) and the instrument teams' own sites. None of them is needed
+to work with data that are already installed, and [NJM mirror](njm.md) sets
+out what happens when a source does not answer.
 
 If downloads fail or time out, lower the number of parallel workers or name
 the source:

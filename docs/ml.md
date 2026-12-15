@@ -80,9 +80,10 @@ their models where the Python API does: in `models` in the grid folder, which
 is `~/.sed_tools/data/stellar_models/models/` unless `--base` names another
 grid folder. `--models-dir DIR` names another folder. SED_Tools 0.6.0 and
 earlier kept the menus' models in `./models`, in the folder the command was
-run in. Those models are not moved: a menu says so when `./models` holds
-trained models, and `--models-dir models` uses them. The menus ask questions
-that no option answers, so without a terminal they stop with exit status 2.
+run in. Those models are not moved: when `./models` holds trained models, a
+menu prints a line pointing them out, and `--models-dir models` uses them.
+The menus ask questions that no option answers, so without a terminal they
+stop with exit status 2.
 The message then names the Python calls on this page (`SED.ml_completer()`
 with `train`, `load` and `extend`; `SED.ml_generator()` with `train`, `load`,
 `generate` and `generate_with_outputs`; `MLGenerator.list_models()`) and the
@@ -140,7 +141,7 @@ sed-tools ml_generator --auto \
 
 `--trials` (default 20) sets the number of search trials and `--epochs`
 (default 100) the longest final training. Given as 0, each takes its default
-and the command says so (`using defaults: 20 trials, 100 epochs`). Without
+and the command prints `using defaults: 20 trials, 100 epochs`. Without
 `--output` the generator is saved where the menu saves one, in
 `sed_generator_<library folder>` under the models folder
 (`~/.sed_tools/data/stellar_models/models/`, or `--models-dir`). The command

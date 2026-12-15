@@ -43,7 +43,8 @@ sed = SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, log
 workers=5, clean=True, model_root=None, flux_unit=None)` downloads the grid,
 converts and builds it, prints the MESA lines and returns a `SED`. The
 grid's folder is left the same whichever source supplied it, so `SED.local`
-works after a fetch from SVO or MSG as after one from NJM.
+works after a fetch from the Spanish Virtual Observatory (SVO) or
+Multidimensional Spectral Grids (MSG) as after one from NJM.
 
 [Spectral grids](grids.md) gives the rules for partial downloads. After
 fetching a split grid, load a variant or the all-axes cube with `SED.local`.
@@ -255,7 +256,7 @@ combined = SED.combine(["Husfeld_hot", "bbody_warm"], output="bb_husfeld_hot")
 | `sed-tools grids` (the list) | `SED.query()` |
 | `sed-tools grids --grids X` | `SED.fetch("X")` |
 | `sed-tools grids --grids X --flux-unit flam` | `SED.fetch("X", flux_unit="flam")` |
-| `sed-tools rebuild --grids X` | `sed_tools.precompute_flux_cube(folder, folder + "/flux_cube.bin")` builds the cubes, and `grid.write(path)` writes a copy with its own |
+| `sed-tools rebuild --grids X` | `sed_tools.precompute_flux_cube(folder, folder + "/flux_cube.bin")` builds the cubes, and `grid.write(path)` writes a copy with its own cubes |
 | `sed-tools combine --grids A B --output C` | `SED.combine(["A", "B"], output="C")` |
 | `sed-tools densify --flux-cube F --output O` | `sed_tools.cube.densify.densify_grid(F, O)` |
 | `sed-tools import --path P --name N` | `SED.import_grid("P", name="N")` |

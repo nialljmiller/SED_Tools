@@ -55,7 +55,7 @@ Every question in the menu and its workflows is answered the same way:
 - Enter takes the default, which a list marks `[Enter]` and any other
   question shows in brackets. A list that marks no default asks again after
   Enter, and a picker shows its list again;
-- the prompt of a numbered list says what it takes, in one form:
+- the prompt of a numbered list says what it takes, always in the same form:
   `[1-5, Enter = 1, 0/q/b = back] >`. A list that also takes something else
   names it there, such as a grid's name, a path or several numbers
   (`1,3-6`, `all`);
@@ -89,7 +89,7 @@ the workflow stops and the menu quits.
 | `filters-combine` | Combine filter sets into one MESA instrument folder | [Filters](filters.md) |
 | `filters-compose` | Compose an instrument's components and atmosphere into a product | [Filters](filters.md) |
 | `filters-detector` | Tag curves' detector type, or correct or convert it in place | [Filters](filters.md) |
-| `filters-inventory` | List every SVO, NJM, local and registered instrument | [Filters](filters.md) |
+| `filters-inventory` | List every Spanish Virtual Observatory (SVO), NJM, local and registered instrument | [Filters](filters.md) |
 | `filters-build-components` | Build components and atmospheres from their original sources (mirror curation) | [NJM mirror](njm.md) |
 | `vega` | Download NJM's Vega spectrum and print the `vega_sed` line | [MESA](mesa.md) |
 | `mesa-path` | Print the MESA inlist line(s) for a local grid or filter set | [MESA](mesa.md) |
@@ -196,8 +196,8 @@ and system. It runs `sed_tools.photometry_table`
 - Ctrl-C prints `sed-tools: interrupted` (exit status 130). In the menu it
   ends the task and returns to the menu.
 - Set `SED_TOOLS_DEBUG=1` to see the Python traceback before the error line.
-- An option given as 0 or empty that takes its default says so on stderr:
-  `using defaults: 20 trials, 100 epochs`.
+- An option given as 0 or empty takes its default, and one line on stderr
+  names each default taken: `using defaults: 20 trials, 100 epochs`.
 
 ```bash
 SED_TOOLS_DEBUG=1 sed-tools config

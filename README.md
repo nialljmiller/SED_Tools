@@ -14,11 +14,12 @@
   <a href="https://doi.org/10.5281/zenodo.18321943"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.18321943.svg" alt="DOI"></a>
 </p>
 
-SED_Tools fetches stellar model spectra and photometric filter curves from the
-main archives, puts them in one set of units and computes synthetic photometry
-from them. It also writes them in the form that the `colors` module of
-[MESA](https://docs.mesastar.org/) reads. Everything can be done from the
-command line (`sed-tools`) or from Python.
+SED_Tools fetches stellar model spectra, i.e. spectral energy distributions
+(SEDs), and photometric filter curves from the main archives, puts them in one
+set of units and computes synthetic photometry from them. It also writes them
+in the form that the `colors` module of [MESA](https://docs.mesastar.org/)
+reads. Everything can be done from the command line (`sed-tools`) or from
+Python.
 
 ## Getting started
 
@@ -68,7 +69,9 @@ this location and can move it.
 ## What it does
 
 **Spectral grids**
-- Fetched from the NJM mirror, SVO, MSG or MAST (BOSZ).
+- Fetched from the NJM mirror of ready-made grids (see below), the Spanish
+  Virtual Observatory (SVO), Multidimensional Spectral Grids (MSG) or, for
+  BOSZ, the Mikulski Archive for Space Telescopes (MAST).
 - A grid can be downloaded whole, or only the spectra within a range of Teff,
   log g, [M/H] or wavelength.
 - Once on disk, grids can be rebuilt, combined, densified and interpolated, and
@@ -78,8 +81,9 @@ this location and can move it.
 - Fetched from the NJM mirror, the instrument teams' own files or SVO.
 - Each file records whether the detector counts photons or energy. Mixing the
   two up changes how the spectrum is weighted across the band.
-- Where a team publishes the filter, optics, detector QE and site atmosphere
-  separately, SED_Tools keeps them separate and multiplies them only when asked.
+- Where a team publishes the filter, optics, detector quantum efficiency (QE)
+  and site atmosphere separately, SED_Tools keeps them separate and multiplies
+  them only when asked.
 
 **Photometry**
 - AB and Vega magnitudes of a spectrum through a filter set.

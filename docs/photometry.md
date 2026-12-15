@@ -115,7 +115,7 @@ print(mags[["id", "G_AB", "V_Vega"]])
   system, named `<band>_<system>` such as `G_AB` and `V_Vega` (or
   `Johnson/J_AB` where two sets share a band name).
 - `grid` is a local grid's name, `<grid>/<variant>` or its folder. `filters`
-  takes what `photometry` takes (see "Naming the filters" above), read once
+  takes what `photometry` takes (see ‘Naming the filters’ above), read once
   for the whole table.
 - `vega_spectrum=` works as for `photometry`.
 - A star outside the grid is clamped to its edge. With `fill_gaps=False` it
@@ -132,18 +132,18 @@ uses one rule, in `sed_tools.photometry.band_integral`:
 1. The integral is taken on the curve's own samples, the spectrum's
    wavelengths inside the band and extra points that split any step longer
    than λ/R, with R = `BAND_RESOLVING_POWER`.
-2. The spectrum is put onto those wavelengths by the one rule SED_Tools uses
-   between a spectrum's samples, in the cube builders too
+2. The spectrum is put onto those wavelengths by the rule SED_Tools uses
+   everywhere between a spectrum's samples, in the cube builders too
    (`sed_tools.photometry.resample_to_grid`). Log F is linear in λ between two
    positive samples, and F is linear between two where either is zero or
    negative. On coarsely sampled continua the log rule is the closer of the
    two (Johnson M on a Husfeld-like sampling is 0.02 mag off instead of 0.10).
 3. T and F are taken as linear between those wavelengths, and the integral of
-   their product (times λ for a photon-counting curve) is exact. That is exact
-   for T. For F it follows the log rule to about 1e-6 on a smooth continuum
-   and 1e-3 on a steep step longer than λ/R (a factor 5 over 100 Å). Where a
-   spectrum's own steps are shorter than λ/R, the wavelengths are its own
-   samples and nothing is approximated.
+   their product (times λ for a photon-counting curve) is exact. The linear
+   form is exact for T. For F it follows the log rule to about 1e-6 on a
+   smooth continuum and 1e-3 on a steep step longer than λ/R (a factor 5
+   over 100 Å). Where a spectrum's own steps are shorter than λ/R, the
+   wavelengths are its own samples and nothing is approximated.
 4. An energy-counting curve is weighted by T(λ) and a photon-counting one by
    T(λ)·λ. [Filters](filters.md) explains `DetectorType`.
 
@@ -154,8 +154,8 @@ coverage --filters` uses it ([Spectral grids](grids.md)).
 
 ## Filter properties and zero points
 
-`sed_tools.filters.properties` computes the values the SVO Filter Profile
-Service lists for a curve:
+`sed_tools.filters.properties` computes the values the Spanish Virtual
+Observatory (SVO) Filter Profile Service lists for a curve:
 
 - Mean, pivot, peak, central, minimum and maximum wavelengths.
 - FWHM and effective width.
