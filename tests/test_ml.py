@@ -260,14 +260,21 @@ ENDING_ANSWERS = {
     "completer_workflow_is_cancelled_by_n_at_start_training": (mc, ["1", "1", "", "", "", "n"], "Cancelled"),
     "generator_workflow_is_cancelled_by_n_at_start_training": (mg, ["1", "1", "", "", "", "n"], "Cancelled"),
     "completer_workflow_is_cancelled_by_n_at_start_extension": (mc, ["2", "1", "1", "", "", "n"], "Cancelled"),
-    # an answer that is no listed number asks again (it ended the task: Niall, 10 Dec 2026); 0 goes back
+    # an answer that is no listed number asks again (it ended the task: Niall, 10 Dec 2026); 0, q or b goes back
     "completer_workflow_rejects_bad_answers_invalid_choice": (
-        mc, ["9", "", "0"], "  Enter a number from 1 to 3, or 0 to go back.\n> 0"),
+        mc, ["9", "", "0"], "  Valid answers: 1-3, 0/q/b = back.\n[1-3, 0/q/b = back] > 0"),
     "completer_workflow_rejects_bad_answers_invalid_model_number": (
-        mc, ["2", "x", "2", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n> 0"),
-    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (mg, ["3", "0"], "\nSelect generator: > 0"),
+        mc, ["2", "x", "2", "0"], "  Valid answers: 1, 0/q/b = back.\n[1, 0/q/b = back] > 0"),
+    "generator_workflow_rejects_zero_and_negative_menu_numbers_0": (
+        mg, ["3", "0"], "\nSelect generator:\n[1, 0/q/b = back] > 0"),
     "generator_workflow_rejects_zero_and_negative_menu_numbers_minus_1": (
-        mg, ["3", "-1", "0"], "  Enter a number from 1 to 1, or 0 to go back.\n\nSelect generator: > 0")}
+        mg, ["3", "-1", "0"], "  Valid answers: 1, 0/q/b = back.\n[1, 0/q/b = back] > 0"),
+    "completer_menu_goes_back_on_q": (mc, ["q"], "  3) List available models\n[1-3, 0/q/b = back] > q"),
+    "completer_model_list_goes_back_on_b": (mc, ["2", "b"], "[1, 0/q/b = back] > b"),
+    "completer_grid_list_goes_back_on_q": (mc, ["2", "1", "q"], "[1-2, 0/q/b = back] > q"),
+    "generator_menu_goes_back_on_b": (mg, ["b"], "[1-4, 0/q/b = back] > b"),
+    "generator_training_list_goes_back_on_q": (mg, ["1", "q"], "\nSelect library:\n[1-2, 0/q/b = back] > q"),
+    "generator_list_goes_back_on_b": (mg, ["2", "b"], "\nSelect generator:\n[1, 0/q/b = back] > b")}
 MISSING_COLUMN = {f"extend_catalog_raises_when_a_column_is_missing_{name}": name for name in ("teff", "file_name")}
 NOT_EXTENDED = {
     "extend_catalog_raises_what_the_model_could_not_extend_lists_a_spectrum_the_model_rejects": (

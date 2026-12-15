@@ -385,7 +385,6 @@ def action_menu(actions) -> Optional[int]:
     print("\nWhat would you like to do?")
     for number, (label, _, _) in enumerate(actions, 1):
         print(f"  {number}) {label}")
-    print("  0) Back")
     chosen = menu_choice(actions)
     if chosen is None:
         return None

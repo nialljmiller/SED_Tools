@@ -1267,8 +1267,12 @@ def review_default_changes_nothing(t):
     narrow_terminal(t)
     prompts = answer(t.mp, "")
     review_detector_types(inst, root)
-    assert prompts == ["> "] and (inst / "g.dat").read_bytes() == before
+    assert prompts == ["[1-3, Enter = 1, 0/q/b = back] > "] and (inst / "g.dat").read_bytes() == before
     assert t.capsys.readouterr().out == QUESTION
+    for back in "0qb":  # leaving the question keeps the curves as they are, as Enter does
+        answer(t.mp, back)
+        review_detector_types(inst, root)
+        assert (inst / "g.dat").read_bytes() == before
 
 
 @row
@@ -1278,7 +1282,7 @@ def review_correct(t):
     narrow_terminal(t)
     prompts = answer(t.mp, "2")
     review_detector_types(inst, root)
-    assert prompts == ["> "] and t.capsys.readouterr().out.startswith(QUESTION)
+    assert prompts == ["[1-3, Enter = 1, 0/q/b = back] > "] and t.capsys.readouterr().out.startswith(QUESTION)
     assert read_filter_header(inst / "g.dat")["DetectorType"] == ENERGY and samples(inst / "g.dat") == before
 
 
@@ -1347,7 +1351,7 @@ def review_of_a_mixed_set_asks_for_the_type(t):
     narrow_terminal(t)
     prompts = answer(t.mp, "4")  # the target type is a numbered choice too: convert to energy
     review_detector_types(inst, root, "This product")
-    assert prompts == ["> "]
+    assert prompts == ["[1-5, Enter = 1, 0/q/b = back] > "]
     assert t.capsys.readouterr().out.startswith(
         "This product is labelled photon-counting (from SVO) for g, r and is labelled\n"
         "energy-counting (from SVO) for i.\n"

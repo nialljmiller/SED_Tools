@@ -24,7 +24,7 @@ from ..photometry import (
     bolometric_magnitude, load_filter_curve, load_spectrum,
 )
 
-from ..ui_utils import ask, ask_choice, ask_yes, numbered, run_command
+from ..ui_utils import ask, ask_choice, ask_yes, menu_choice, numbered, run_command
 
 logger = logging.getLogger(__name__)
 
@@ -236,17 +236,29 @@ def prompt_for_filter_system(
         return next(iter(systems), None), filter_entries
 
     print("\nDiscovered filter systems:")
-    ordered = sorted((system, len(entries)) for system, entries in systems.items())
-    for idx, (system, count) in enumerate(ordered, start=1):
-        print(f"  {idx}) {system} ({count} filters)")
-    print("  0) All systems")
+    print("  1) All systems  [Enter]")
+    ordered = [None, *sorted(systems)]  # None is all of them
+    for idx, system in enumerate(ordered[1:], start=2):
+        print(f"  {idx}) {system} ({len(systems[system])} filters)")
 
     if _unattended():
         return None, filter_entries
-    picked = ask("Select a filter system by number (or '0' for all) [0]: ",
-                 lambda raw: None if raw.lower() in {"", "0", "all", "a", "*"} else numbered(raw, ordered),
-                 f"Enter a number from 0 to {len(ordered)}, or press Enter for 0.")
-    return (None, filter_entries) if picked is None else (picked[0], systems[picked[0]])
+    picked = menu_choice(range(len(ordered)), default=0, also="all", leave=_QUIT,
+                         read=lambda raw: 0 if raw.lower() in {"all", "a", "*"} else numbered(raw, range(len(ordered))))
+    picked = _or_stop(picked, "filter system")
+    return (None, filter_entries) if picked == 0 else (ordered[picked], systems[ordered[picked]])
+
+
+#: What 0, q or b does at the tool's numbered lists, as their prompts say: the tool has no list before it to go back
+#: to, so it stops.
+_QUIT = "0/q/b = quit"
+
+
+def _or_stop(answer, what: str):
+    """``answer`` to one of the tool's numbered lists; SystemExit when the list was left (0, q or b gave None)."""
+    if answer is None:
+        raise SystemExit(f"No {what} selected; aborting.")
+    return answer
 
 
 def prompt_for_photometric_system(provided: str | None) -> str:
@@ -255,7 +267,8 @@ def prompt_for_photometric_system(provided: str | None) -> str:
     if _unattended():
         return "AB"
     print("Compute magnitudes in which system?")
-    return ("AB", "Vega")[ask_choice(["AB", "Vega"], default=0, words=("AB", "Vega"))]
+    return ("AB", "Vega")[_or_stop(ask_choice(["AB", "Vega"], default=0, words=("AB", "Vega"), leave=_QUIT),
+                                   "photometric system")]
 
 
 def discover_vega_candidates(search_roots: Sequence[Path]) -> List[Path]:
@@ -310,8 +323,7 @@ def resolve_vega_spectrum_path(
     for idx, path in enumerate(candidates, start=1):
         print(f"  {idx}) {path}")
 
-    return ask("Select Vega spectrum by number: ", lambda raw: numbered(raw, candidates),
-               f"Enter a number from 1 to {len(candidates)}.")
+    return _or_stop(menu_choice(candidates, leave=_QUIT), "Vega spectrum")
 
 
 def discover_flux_cube_files(hints: Sequence[str | os.PathLike[str]] | None = None) -> List[Path]:
@@ -388,35 +400,33 @@ def resolve_flux_cube_path(path: str) -> Path:
 def prompt_for_flux_cube_path(hints: Sequence[str | os.PathLike[str]] | None = None) -> Path:
     """Interactively determine which flux cube file to use.
 
-    A listed number or a path (resolve_flux_cube_path) picks the cube; a blank answer or q stops with
-    SystemExit; an unlisted number asks again, and so does a path with no cube, after saying what was found there.
+    A listed number or a path (resolve_flux_cube_path) picks the cube; 0, q or b stops with SystemExit, as it
+    leaves any numbered list; an unlisted number asks again, and so do Enter and a path with no cube, after saying
+    what was found there. With no cube to list, the question is a path: a blank answer or q stops.
     """
     candidates = discover_flux_cube_files(hints)
     if len(candidates) == 1:
         print(f"Using flux cube: {candidates[0]}")
         return candidates[0]
-    if candidates:
-        print("Discovered flux cube files:")
-        for idx, candidate in enumerate(candidates, start=1):
-            print(f"  {idx}. {candidate}")
-        prompt = "Select a flux cube by number or enter a path (or 'q' to quit): "
-        valid = f"Enter a number from 1 to {len(candidates)}, a path, or q to quit."
-    else:
-        prompt = "Enter path to flux_cube.bin (or 'q' to quit): "
-        valid = "Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit."
 
-    def read(raw):
+    def path(raw):
         if raw.lower() in {"", "q", "quit", "exit"}:
             raise SystemExit("No flux cube selected; aborting.")
-        if candidates and raw.isdigit():
-            return numbered(raw, candidates)
         try:
             return resolve_flux_cube_path(raw)
         except FileNotFoundError as exc:
             print(exc)
             raise ValueError(raw) from exc
 
-    return ask(prompt, read, valid)
+    if not candidates:
+        return ask("Enter path to flux_cube.bin (or 'q' to quit): ", path,
+                   "Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit.")
+    print("Discovered flux cube files:")
+    for idx, candidate in enumerate(candidates, start=1):
+        print(f"  {idx}. {candidate}")
+    return _or_stop(menu_choice(candidates, also="a path", leave=_QUIT,
+                                read=lambda raw: numbered(raw, candidates) if raw.isdigit() else path(raw)),
+                    "flux cube")
 
 
 def _build_parser() -> argparse.ArgumentParser:

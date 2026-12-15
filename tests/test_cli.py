@@ -585,7 +585,8 @@ def filter_browser_reports_a_failed_build_when_browsing_ends(t):
     _filter_browser(t)
     t.mp.setattr(cli.filters, "_offer_composition", lambda directory: _raise(
         ValueError("Airmass and PWV must be numbers (could not convert string to float: 'x')")))
-    answer(t.mp, "1", "1", "y", "y", "q")  # facility A, instrument 1, download, then quit from the instrument list
+    # facility A, instrument 1, download, another; then q goes back from the instrument list, and from the facilities
+    answer(t.mp, "1", "1", "y", "y", "q", "q")
     assert cli.run_filters_flow() == 1
     out = t.capsys.readouterr().out
     assert "Composed product of A/Cam1 not built: Airmass and PWV must be numbers" in out
@@ -621,7 +622,7 @@ def offer_composition_folds_in_the_site_and_airmass_typed(t):
     filters = _paranal(t, lambda cls, *a, **k: {})
     t.mp.setattr(filters, "compose",
                  classmethod(lambda cls, *a, **k: built.append(k["atmosphere"]) or t.tmp / "product"))
-    answer(t.mp, "y", "1", "1", "1.2", "")  # site 1 of the numbered atmosphere choice
+    answer(t.mp, "y", "1", "2", "1.2", "")  # the site, item 2 of the numbered atmosphere choice (1 is none)
     cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
     assert built == [{"site": "paranal", "airmass": 1.2, "pwv": None}]
 
@@ -724,7 +725,12 @@ def picker_pages_filters_and_ignores_numbers_it_does_not_list(t):
     # First, then after '//' (which clears the regex), 'id 99', '99' and the Enter that clears 'zzz'
     assert out.count("Page 1/3\n") == 5
     assert out.count("No matches for filter.") == 2
-    assert prompts.count("Press Enter to clear filter or 'q' to quit: ") == 2
+    assert prompts.count("Press Enter to clear the filter [0/q/b = back]: ") == 2
+    assert "\nn, p, g <page>, /text, !text, //regex, id <N> (or just N), clear, 0/q/b = back\n" in out
+    for back in ("0", "q", "b", "B", "zzz\nb"):  # every numbered list is left the same way; b is no search for "b"
+        answer(t.mp, *back.split("\n"))
+        assert prompt_choice(["able", "baker"], "Things", multi=back == "0", use_color=False) is None, back
+    assert "No matches for filter." in t.capsys.readouterr().out, "b also leaves the line that clears a filter"
     answer(t.mp, ",", "2")  # an empty list picks nothing
     assert prompt_choice(["a", "b"], "Things", multi=True, use_color=False) == [1]
     assert prompt_choice([], "Things") is None
@@ -1064,9 +1070,10 @@ def menu_returns_after_ctrl_c_in_a_workflow(t):
 @menu_row
 def menu_says_unknown_option_and_asks_again(t):
     _no_banner(t)
-    answer(t.mp, "x", "q")
+    prompts = answer(t.mp, "x", "b", "", "q")  # the menu has nothing before it: b goes nowhere, and Enter marks nothing
     assert cli._run_menu() == 0
-    assert t.capsys.readouterr().out.count("Unknown option: enter a number from the menu, or q to quit.") == 1
+    assert t.capsys.readouterr().out.count("Unknown option: enter a number from the menu, or q to quit.") == 3
+    assert prompts == ["[1-14, 0/q = quit] > "] * 4
 
 
 @menu_row
@@ -1194,12 +1201,12 @@ def pressing_enter_at_the_atmosphere_choice_folds_in_none(t):
         atmosphere=True, atmosphere_site="lsst_std", atmosphere_sites=["lsst_std"])))
     prompts = answer(t.mp, "y", "1", "")
     cli.filters._offer_composition(t.tmp / "LSST" / "LSST")
-    assert [p for p in prompts if p.startswith("Atmosphere")] == ["Atmosphere [0, none]: "]
+    assert prompts[2:] == ["[1-2, a site's name, Enter = 1, 0/q/b = back] > "]
     assert composed[0][1]["atmosphere"] is None and listings == [True]  # one listing; installed sites are checked daily
     out = t.capsys.readouterr().out
     assert ("Atmosphere to fold in:\n"
-            "  0. none                     the curve without atmosphere\n"
-            "  1. lsst_std (default site)  Rubin fiducial atmosphere (MODTRAN, with aerosols…\n"
+            "  1. none                     the curve without atmosphere  [Enter]\n"
+            "  2. lsst_std (default site)  Rubin fiducial atmosphere (MODTRAN, with aerosols…\n"
             ) in out
 
 
@@ -1360,8 +1367,9 @@ def menu_4_builds_a_curve_from_the_parts_of_a_picked_instrument(t):
     out = t.capsys.readouterr().out
     assert ("  3) Filter set information\n"
             "  4) Build a filter curve from its parts (filter, optics, camera, atmosphere)\n") in out
-    assert "  1. filter\n  2. filter,optics,qe (only g)\n  3. published\n" in out
-    assert prompts[3:] == ["Choose a recipe [1]: ", "> "]  # no detector question before building
+    assert "  1. filter  [Enter]\n  2. filter,optics,qe (only g)\n  3. published\n" in out
+    # no detector question before building
+    assert prompts[3:] == ["[1-3, roles such as published,optics, Enter = 1, 0/q/b = back] > ", "[1-14, 0/q = quit] > "]
     assert composed == [((t.tmp / "LSST" / "LSST",), {"filter_root": t.tmp, "components": ["filter", "optics", "qe"],
                                                        "allow_heavy": False, "atmosphere": None})]
 
@@ -1908,7 +1916,7 @@ def composition_offers_the_bands_that_work(t):
 @menu_row
 def the_pickers_show_names_only(t):
     gaia(t)
-    answer(t.mp, "1", "q")
+    answer(t.mp, "1", "q", "q")  # q goes back from the instruments to the facilities, and from those it leaves
     assert cli.run_filters_flow(str(t.tmp)) == 0
     out = t.capsys.readouterr().out
     assert "   1. GAIA" in out and "Gaia mission" not in out  # no facility descriptions are invented
@@ -1938,7 +1946,7 @@ def a_detector_type_edit_that_fails_says_the_curves_are_not_changed(t):
                  classmethod(lambda cls, *a, **k: _raise(ValueError("g.dat is not writable"))))
     prompts = answer(t.mp, "2")
     cli.filters.review_detector_types(t.tmp / "Fac" / "Cam", t.tmp)
-    assert prompts == ["> "]
+    assert prompts == ["[1-3, Enter = 1, 0/q/b = back] > "]
     assert t.capsys.readouterr().out == (
         "This filter set is labelled photon-counting (stated by the original source).\n"
         "  1) Keep it as it is  [Enter]\n"
@@ -1951,7 +1959,7 @@ def a_detector_type_edit_that_fails_says_the_curves_are_not_changed(t):
 @menu_row
 def picking_a_facility_lists_its_instruments_with_their_descriptions_once(t):
     gaia(t)
-    answer(t.mp, "1", "/DR2", "q")
+    answer(t.mp, "1", "/DR2", "q", "q")
     cli.run_filters_flow(str(t.tmp))
     out = t.capsys.readouterr().out
     block = out.split("\nGAIA: 5 instruments\n")[1].split("\n\nInstruments for GAIA")[0]
@@ -1967,7 +1975,7 @@ def picking_a_facility_lists_its_instruments_with_their_descriptions_once(t):
 @menu_row
 def the_instrument_picker_shows_full_names_in_columns(t):
     gaia(t)
-    answer(t.mp, "1", "q")
+    answer(t.mp, "1", "q", "q")
     cli.run_filters_flow(str(t.tmp))
     rows = t.capsys.readouterr().out.split("Instruments for GAIA\n")[1].splitlines()[1:3]
     assert re.fullmatch(r"\s+1\. DR2\s+3\. GAIA\s+5\. Gaia2m\s*", rows[0])  # 0.4.1 cut these to 'D', 'GA', 'Gaia'
@@ -2020,11 +2028,11 @@ QUESTIONS = {
         lambda: ui_utils.ask_yes("Proceed? [Y/n] ", default=True), ["x", "0"], ("n", False), True,
         "Answer y or n, or press Enter for yes."),
     "a_numbered_choice": (
-        lambda: ui_utils.ask_choice(["keep", "change"], default=0), ["0", "3", "one"], ("2", 1), 0,
-        "Enter a number from 1 to 2, or press Enter for 1."),
+        lambda: ui_utils.ask_choice(["keep", "change"], default=0), ["-1", "3", "one"], ("2", 1), 0,
+        "Valid answers: 1-2, Enter = 1, 0/q/b = back."),
     "a_numbered_choice_without_a_default": (
         lambda: ui_utils.ask_choice(["split", "abort"], words=("s", "a")), ["", "3"], ("A", 1), NO_ENTER,
-        "Enter a number from 1 to 2."),
+        "Valid answers: 1-2, 0/q/b = back."),
     "a_number_or_name_from_a_list": (
         lambda: ui_utils.ask_option("Atmosphere [0, none]: ", ["0", "1", "paranal"], default="0"),
         ["2", "lasilla"], ("Paranal", "paranal"), "0", "Valid answers: 0, 1, paranal; Enter for 0."),
@@ -2048,9 +2056,28 @@ QUESTIONS = {
         ("3500,8000", (3500.0, 8000.0)), None,
         "Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut."),
     "a_number_from_a_list_already_printed": (
-        lambda: ui_utils.menu_choice(["a", "b"], "Select: > "), ["", "3", "-1", "b"], ("2", "b"), NO_ENTER,
-        "Enter a number from 1 to 2, or 0 to go back."),
+        lambda: ui_utils.menu_choice(["a", "b"]), ["", "3", "-1", "a"], ("2", "b"), NO_ENTER,
+        "Valid answers: 1-2, 0/q/b = back."),
+    "a_number_or_name_from_a_list_already_printed": (
+        lambda: ui_utils.menu_choice(["a", "b"], default=1, also="a name", read=lambda raw: {"bee": "b"}[raw]),
+        ["3", "a"], ("bee", "b"), "b", "Valid answers: 1-2, a name, Enter = 2, 0/q/b = back."),
 }
+
+
+@menu_row
+def every_numbered_list_is_left_with_0_q_or_b_and_says_so_in_one_form(t):
+    # The one rule (Niall, 15 Dec 2026): 0 went back in some lists, q or b in others, Enter in one, nothing in several.
+    for back in ("0", "q", "b", "Q", "B", "quit", "exit", "back"):
+        for ask in (lambda: ui_utils.menu_choice(["a", "b"]), lambda: ui_utils.menu_choice(["a", "b"], default=0),
+                    lambda: ui_utils.menu_choice(["a", "b"], read=lambda raw: _raise(AssertionError(raw))),
+                    lambda: ui_utils.ask_choice(["keep", "change"], default=0, words=("k", "c"))):
+            prompts = answer(t.mp, back)
+            assert ask() is None and len(prompts) == 1, back
+    assert ui_utils.list_keys(5) == "1-5, 0/q/b = back" and ui_utils.list_keys(1) == "1, 0/q/b = back"
+    assert ui_utils.list_keys(5, 0, "a name") == "1-5, a name, Enter = 1, 0/q/b = back"
+    assert ui_utils.list_keys(14, leave="0/q = quit") == "1-14, 0/q = quit"
+    prompts = answer(t.mp, "1")
+    assert ui_utils.menu_choice(["a", "b"], default=1) == "a" and prompts == ["[1-2, Enter = 2, 0/q/b = back] > "]
 
 
 def _question(t, ask, bad, good, enter, line):
@@ -2082,7 +2109,8 @@ def a_question_in_a_menu_task_ends_with_the_input_and_the_menu_quits(t):
 
     t.mp.setattr("builtins.input", typed)
     assert cli._run_menu() == 1
-    assert asked == ["> ", "Rebuild? [y/N] ", "Rebuild? [y/N] ", "> "], "end of input does not loop: the menu quits"
+    assert asked == ["[1-14, 0/q = quit] > ", "Rebuild? [y/N] ", "Rebuild? [y/N] ", "[1-14, 0/q = quit] > "], \
+        "end of input does not loop: the menu quits"
     assert "sed-tools: error: no more input\n" in t.capsys.readouterr().err
 
 
@@ -2126,7 +2154,8 @@ def filter_set_information_asks_about_the_detector_type_of_an_installed_set(t):
                 "  3) Convert the curve values to energy-counting, and relabel\n")
     assert question in out, "the detector question is asked under Filter set information"
     assert out.index("Published curves contain") < out.index(question), "after the set's information is shown"
-    assert out.count("  Enter a number from 1 to 3, or press Enter for 1.\n") == 1 and prompts[3:5] == ["> ", "> "]
+    assert out.count("  Valid answers: 1-3, Enter = 1, 0/q/b = back.\n") == 1
+    assert prompts[3:5] == ["[1-3, Enter = 1, 0/q/b = back] > "] * 2
     assert edits == [(installed, "energy")]
 
 
@@ -2143,8 +2172,13 @@ def building_from_parts_asks_each_question_again_after_an_answer_that_is_not_val
     assert built == [(["filter"], {"site": "paranal", "airmass": 1.2, "pwv": None})]
     assert [prompts.count(prompt) for prompt in dict.fromkeys(prompts)] == [2, 3, 3, 3, 2]
     out = t.capsys.readouterr().out
-    assert out.count("  Enter a number from 1 to 2, roles such as published,optics, or press Enter for 1.\n") == 2
-    assert out.count("  Valid answers: 0, 1, paranal; Enter for 0.\n") == 2
+    assert out.count("  Valid answers: 1-2, roles such as published,optics, Enter = 1, 0/q/b = back.\n") == 2
+    assert out.count("  Valid answers: 1-2, a site's name, Enter = 1, 0/q/b = back.\n") == 2
+    # 0, q or b leaves the recipe list or the atmosphere list, and nothing is built
+    for typed in [("y", back) for back in "0qb"] + [("y", "1", back) for back in "0qb"]:
+        answer(t.mp, *typed)
+        cli.filters._offer_composition(t.tmp / "Fac" / "Cam")
+    assert len(built) == 1, "nothing more was built"
 
 
 @row
@@ -2161,9 +2195,13 @@ def filter_combine_wizard_numbers_the_duplicate_band_choices_and_asks_again(t):
             "  1) rename: keep both, the later curve under a new name  [Enter]\n"
             "  2) overwrite: the later curve replaces the earlier one\n"
             "  3) error: stop, and combine nothing\n"
-            "  Enter a number from 1 to 3, or press Enter for 1.\n") in out
+            "  Valid answers: 1-3, Enter = 1, 0/q/b = back.\n") in out
     assert "  Conflicts : overwrite\n" in out and prompts.count("Proceed? [Y/n] ") == 2
     assert [p.name for p in (t.tmp / "Combined" / "Both").glob("*.dat")] == ["G.dat"]
+    for back in "0qb":  # leaving the question combines nothing
+        answer(t.mp, "", "1,2", "Left", "", "", back)
+        cli.run_filter_combine_flow(base_dir=str(t.tmp))
+        assert t.capsys.readouterr().out.endswith("Cancelled.\n") and not (t.tmp / "Combined" / "Left").exists()
 
 
 @menu_row
@@ -2176,14 +2214,22 @@ def the_download_question_asks_again_after_an_answer_that_is_not_y_or_n(t):
 
 @row
 def rebuild_selection_asks_again_after_numbers_it_cannot_use(t):
-    prompts = answer(t.mp, "x", "9", "0", "2,1")
-    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"] and prompts == ["> "] * 4
-    assert t.capsys.readouterr().out.count(
-        "  Enter numbers from 1 to 2, like 1,3-6, or all; press Enter to select none.\n") == 3
+    prompts = answer(t.mp, "x", "9", "", "0,1", "2,1")  # Enter marks no default here, so it asks again
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"]
+    assert prompts == ["[1-2, several like 1,3-6, all, 0/q/b = back] > "] * 5
+    assert t.capsys.readouterr().out.count("  Valid answers: 1-2, several like 1,3-6, all, 0/q/b = back.\n") == 4
     answer(t.mp, "ALL")
     assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["A", "B"]
-    answer(t.mp, "")
-    assert cli.grids._ask_rebuild_selection(["A", "B"]) == []
+    answer(t.mp, "2")
+    assert cli.grids._ask_rebuild_selection(["A", "B"]) == ["B"]
+    (t.tmp / "A").mkdir()
+    (t.tmp / "A" / "a.txt").write_text("1 1\n")
+    for back in "0qb":  # Enter used to be the only way out
+        answer(t.mp, back)
+        assert cli.grids._ask_rebuild_selection(["A", "B"]) is None
+        answer(t.mp, back)
+        cli.run_rebuild_flow(base_dir=str(t.tmp))
+        assert t.capsys.readouterr().out.endswith("Nothing selected.\n")
 
 
 def _narrow(t, scenario):

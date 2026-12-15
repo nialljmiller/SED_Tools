@@ -382,9 +382,13 @@ def a_split_over_the_threshold_asks_first_at_a_terminal(t):
     answer(t.mp, "a")
     _build(model)
     assert "Aborted. No flux cube built." in t.capsys.readouterr().out and not list(model.glob("Grid_*"))
+    for back in "0qb":  # leaving the question builds nothing either
+        answer(t.mp, back)
+        _build(model)
+        assert "Aborted. No flux cube built." in t.capsys.readouterr().out and not list(model.glob("Grid_*"))
     prompts = answer(t.mp, "s")
     _build(model)
-    assert prompts == ["  Choice: "]
+    assert prompts == ["[1-2, 0/q/b = back] > "]
     assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
 
 
@@ -1485,9 +1489,10 @@ def densify_fills_the_wavelengths_an_ml_model_does_not_reach_with_its_scaled_bla
         assert np.array_equal(dense.flux[i_t], FluxCube.from_file(str(t.tmp / "src.bin")).flux[i_src])
 
 
-#: name: the cube chosen from a menu of two. "0" and negative numbers used to pick cubes from the end of the list.
+#: name: the cube chosen from a menu of two. "0" and negative numbers used to pick cubes from the end of the list;
+#: 0, q and b go back, as from every numbered list.
 DENSIFIER_CHOICES = {f"densifier_menu_rejects_out_of_range_choice_{name}": reply
-                     for name, reply in (("0", "0"), ("minus_1", "-1"), ("3", "3"), ("x", "x"))}
+                     for name, reply in (("0", "0"), ("q", "q"), ("b", "b"), ("minus_1", "-1"), ("3", "3"), ("x", "x"))}
 
 
 def _densifier_rejects(t, reply):
@@ -1495,12 +1500,12 @@ def _densifier_rejects(t, reply):
 
     for name in ("a", "b"):
         _small_cube(t.tmp / name / "flux_cube.bin")
-    prompts = answer(t.mp, reply, "0")  # 0 goes back; any other answer that is no listed number asks again
+    prompts = answer(t.mp, reply, "0")  # 0, q or b goes back; any other answer that is no listed number asks again
     t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: pytest.fail("must not run"))
     assert run_interactive_workflow(str(t.tmp)) is None
-    asked_again = "  Enter a number from 1 to 2, or 0 to go back.\n" in t.capsys.readouterr().out
-    assert prompts == ["\nSelect cube (0 to go back): > "] * (1 if reply == "0" else 2)
-    assert asked_again == (reply != "0"), "an answer that is no listed cube asks again, and 0 goes back"
+    asked_again = "  Valid answers: 1-2, 0/q/b = back.\n" in t.capsys.readouterr().out
+    assert prompts == ["[1-2, 0/q/b = back] > "] * (1 if reply in "0qb" else 2)
+    assert asked_again == (reply not in "0qb"), "an answer that is no listed cube asks again, and 0, q or b goes back"
 
 
 #: name: (a generator is saved in the models folder, the answers to "Fill the new Teff planes with:", the model
@@ -1508,7 +1513,7 @@ def _densifier_rejects(t, reply):
 DENSIFIER_FILLS = {
     "densifier_enter_fills_the_new_planes_with_blackbodies": (True, [""], None),
     "densifier_passes_a_listed_generator_on_as_its_folder": (True, ["2"], "gen"),
-    "densifier_asks_again_after_a_number_that_is_not_listed": (True, ["3", "0", "x", "2"], "gen"),
+    "densifier_asks_again_after_a_number_that_is_not_listed": (True, ["3", "-1", "x", "2"], "gen"),
     "densifier_with_no_generator_saved_asks_nothing_and_says_blackbodies": (False, [], None),
 }
 
@@ -1528,12 +1533,44 @@ def _densifier_fills(t, saved, replies, model):
     assert run_interactive_workflow(str(t.tmp)) is None
     out = t.capsys.readouterr().out
     assert [c["ml_model"] for c in calls] == [model and str(models / model)], "the generator chosen, as its folder"
-    assert prompts[2:-1] == ["> "] * len(replies) and "ML model path" not in "".join(prompts)
+    assert prompts[2:-1] == ["[1-2, Enter = 1, 0/q/b = back] > "] * len(replies)
+    assert "ML model path" not in "".join(prompts)
     listed = "\nFill the new Teff planes with:\n  1) Blackbodies only  [Enter]\n  2) gen  (Teff 3500-8000 K)\n"
     nothing_saved = f"No trained ML generators in {models}: the new Teff planes are filled with blackbodies.\n"
     assert (listed in out, nothing_saved in out) == (saved, not saved), "the list, or the line that there is none"
-    assert out.count("  Enter a number from 1 to 2, or press Enter for 1.\n") == len(replies[:-1]), \
+    assert out.count("  Valid answers: 1-2, Enter = 1, 0/q/b = back.\n") == len(replies[:-1]), \
         "an answer that is no listed number asks again"
+    for back in "0qb" if saved else "":  # leaving the list densifies nothing
+        answer(t.mp, "1", "", back)
+        assert run_interactive_workflow(str(t.tmp)) is None and len(calls) == 1, back
+
+
+@row
+def densifier_lists_the_cube_of_each_variant_folder_of_a_split_grid(t):
+    # It listed only <grid>/flux_cube.bin, so a split grid, whose 3-axis cubes are one folder further down, had
+    # nothing to densify from the menu, though docs/grids.md says to densify a variant's cube (Niall, 15 Dec 2026).
+    from sed_tools.cube.densify import run_interactive_workflow
+
+    _small_cube(t.tmp / "Plain" / "flux_cube.bin")
+    split = t.tmp / "Split"
+    for variant in ("Split_alpha_0p00", "Split_alpha_0p40"):
+        _small_cube(split / variant / "flux_cube.bin")
+    _small_cube(split / "not_in_the_index" / "flux_cube.bin")
+    (split / "variants_index.csv").write_text(  # as a rebuild writes it; the last variant's cube is not there
+        "#variant_name,alpha,n_spectra,path\n" + "".join(
+            f"{name},{alpha},1,{name}\n" for name, alpha in (("Split_alpha_0p00", 0.0), ("Split_alpha_0p40", 0.4),
+                                                             ("Split_alpha_0p80", 0.8))))
+    for all_axes in ("flux_cube_nd.bin", "flux_cube.bin"):  # the all-axes cube, and under its earlier name
+        (split / all_axes).write_bytes(struct.pack("<i", -1) + bytes(64))
+    calls = []
+    t.mp.setattr("sed_tools.cube.densify.densify_grid", lambda **kw: calls.append(kw))
+    prompts = answer(t.mp, "3", "", "")
+    assert run_interactive_workflow(str(t.tmp)) is None
+    listed = re.findall(r"^\s+(\d+)\) (\S+)$", t.capsys.readouterr().out, flags=re.M)
+    assert listed == [("1", "Plain"), ("2", "Split/Split_alpha_0p00"), ("3", "Split/Split_alpha_0p40")]
+    assert prompts[0] == "[1-3, 0/q/b = back] > "
+    assert [(c["src"], c["dst"]) for c in calls] == [(
+        str(split / "Split_alpha_0p40" / "flux_cube.bin"), str(t.tmp / "Split_alpha_0p40_dense" / "flux_cube.bin"))]
 
 
 @row
@@ -1598,9 +1635,13 @@ def mesa_prepare_asks_again_on_an_invalid_grid_choice(t):
     base = _variant_grid(t)
     prompts = answer(t.mp, "9", "", "Grid", "1")  # no listed number, Enter, then the grid by name; variant 1
     mesa_export.run_interactive(base_dir=str(base), output=str(base / "out"))
-    assert prompts == ["\nSelect spectral grid number (or type name): "] * 3 + ["\nSelect variant number: "]
-    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 1, or a grid's name.\n") == 2
+    assert prompts == ["[1, a grid's name, 0/q/b = back] > "] * 3 + ["[1-2, 0/q/b = back] > "]
+    assert t.capsys.readouterr().out.count("  Valid answers: 1, a grid's name, 0/q/b = back.\n") == 2
     assert sorted(p.name for p in (base / "out").iterdir()) == ["a.txt", "flux_cube.bin", "lookup_table.csv"]
+    for back in "0qb":  # the list could be left only with Ctrl-C or Ctrl-D
+        answer(t.mp, back)
+        assert mesa_export.run_interactive(base_dir=str(base), output=str(base / "none")) is None
+    assert not (base / "none").exists()
 
 
 @row
@@ -1620,11 +1661,15 @@ def mesa_prepare_asks_again_on_an_invalid_variant_choice(t):
     exported = []
     t.mp.setattr(mesa_export, "export_variant", lambda chosen, output_dir: exported.append(
         ((base / "out").exists(), chosen.flux_cube_path.parent.name)))
-    prompts = answer(t.mp, "3", "0", "x", "", "2")
+    prompts = answer(t.mp, "3", "-1", "x", "", "2")
     mesa_export.run_interactive(base_dir=str(base), model="Grid", output=str(base / "out"))
-    assert prompts == ["\nSelect variant number: "] * 5
-    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 4
+    assert prompts == ["[1-2, 0/q/b = back] > "] * 5
+    assert t.capsys.readouterr().out.count("  Valid answers: 1-2, 0/q/b = back.\n") == 4
     assert exported == [(False, "alpha_0.4")]  # nothing was written before the valid answer
+    for back in "0qb":  # the list could be left only with Ctrl-C or Ctrl-D
+        answer(t.mp, back)
+        assert mesa_export.run_interactive(base_dir=str(base), model="Grid", output=str(base / "out")) is None
+    assert len(exported) == 1, "leaving the variant list exports nothing"
 
 
 @row
@@ -1659,12 +1704,12 @@ def combine_menu_asks_again_on_a_selection_it_cannot_use(t):
     grids = [(name, str(t.tmp / name)) for name in ("A", "B", "C")]
     # Empty input and a bad token used to combine every grid; out-of-range numbers were dropped silently. A
     # repeated grid is refused too. Each is asked again, as every menu question is (Niall, 10 Dec 2026).
-    refused = ("", "two", "1,", "0", "4", "1,9", "2,2")
+    refused = ("", "two", "1,", "0,1", "4", "1,9", "2,2")
     prompts = answer(t.mp, *refused, "3,1")
     assert select_models_interactive(grids) == [grids[2], grids[0]]  # in the order typed
     out = t.capsys.readouterr().out
-    assert prompts == ["> "] * 8 and "Using all" not in out
-    assert out.count("  Enter distinct numbers from 1 to 3, comma-separated, or all; q or b to go back.\n") == 7
+    assert prompts == ["[1-3, several like 1,3, all, 0/q/b = back] > "] * 8 and "Using all" not in out
+    assert out.count("  Valid answers: 1-3, several like 1,3, all, 0/q/b = back.\n") == 7
 
 
 @row
@@ -1677,7 +1722,7 @@ def combine_menu_all_still_selects_every_grid(t):
 
 
 #: name: the reply that goes back from the combine menu; only Ctrl-C used to leave it.
-GOES_BACK = {"combine_grid_selection_goes_back_q": "q", "combine_grid_selection_goes_back_b": "b"}
+GOES_BACK = {f"combine_grid_selection_goes_back_{reply}": reply for reply in "qb0"}
 
 
 def _goes_back(t, reply):
@@ -1685,7 +1730,7 @@ def _goes_back(t, reply):
 
     grids = [(name, str(t.tmp / name)) for name in ("A", "B")]
     answer(t.mp, reply)
-    assert select_models_interactive(grids) == []
+    assert select_models_interactive(grids) is None
 
 
 @row
@@ -1779,7 +1824,7 @@ def densifier_cube_list_fits_80_columns(t):
     answer(t.mp, "", "0")  # Enter picks nothing: asked again; 0 goes back
     run_interactive_workflow(base_dir=str(t.tmp))
     out = t.capsys.readouterr().out
-    assert f"   1) {name}/flux_cube.bin\n      Teff 5750–6250 K  max gap 250 K  (3 pts)\n" in out
+    assert f"   1) {name}\n      Teff 5750–6250 K  max gap 250 K  (3 pts)\n" in out
     assert wide_lines(out, str(t.tmp)) == []  # was 92 wide with a short name
 
 
@@ -1800,7 +1845,7 @@ def mesa_prepare_invalid_choice_fits_80_columns(t):
     message = _mesa_exits(t, t.tmp, "", "1")  # asked again after Enter; the grid then has no flux cube to export
     assert "has no flux_cube.bin" in message
     out = t.capsys.readouterr().out
-    assert "  Enter a number from 1 to 1, or a grid's name.\n" in out
+    assert "  Valid answers: 1, a grid's name, 0/q/b = back.\n" in out
     assert wide_lines(out, str(t.tmp)) == []  # the line for an invalid choice was 107 wide
 
 
@@ -2513,11 +2558,15 @@ def several_flux_cubes_are_offered_by_number(t):
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
     assert "Discovered flux cube files:" in t.capsys.readouterr().out
     # not listed, or a path with no cube (which says so): it asks again
-    prompts = answer(t.mp, "3", "0", str(t.tmp / "nowhere"), "2")
+    prompts = answer(t.mp, "3", "", str(t.tmp / "nowhere"), "2")  # Enter marks no default: it stopped the tool
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == other.resolve()
-    assert prompts == ["Select a flux cube by number or enter a path (or 'q' to quit): "] * 4
+    assert prompts == ["[1-2, a path, 0/q/b = quit] > "] * 4
     out = t.capsys.readouterr().out
-    assert out.count("  Enter a number from 1 to 2, a path, or q to quit.\n") == 3
+    assert out.count("  Valid answers: 1-2, a path, 0/q/b = quit.\n") == 3
+    for back in "0qb":  # the tool has no list before this one: it stops
+        answer(t.mp, back)
+        with pytest.raises(SystemExit, match="No flux cube selected; aborting."):
+            tool.prompt_for_flux_cube_path([t.tmp / "grids"])
     assert f"Flux cube path '{t.tmp / 'nowhere'}' does not exist\n" in out
     answer(t.mp, str(grid))  # or a path: a folder holding one cube
     assert tool.prompt_for_flux_cube_path([t.tmp / "grids"]) == grid / "flux_cube.bin"
@@ -2550,16 +2599,23 @@ def with_no_flux_cube_found_a_path_is_asked_for_until_it_holds_a_cube(t):
 def several_filter_systems_are_offered_by_number(t):
     t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: True))
     entries = [("Gaia/G.dat", t.tmp / "G.dat"), ("Johnson/B.dat", t.tmp / "B.dat"), ("Johnson/V.dat", t.tmp / "V.dat")]
-    answer(t.mp, "2")
+    answer(t.mp, "3")
     assert tool.prompt_for_filter_system(entries, None) == ("Johnson", entries[1:])
-    assert "  1) Gaia (1 filters)\n  2) Johnson (2 filters)\n  0) All systems" in t.capsys.readouterr().out
-    answer(t.mp, "")
-    assert tool.prompt_for_filter_system(entries, None) == (None, entries)
+    # "All systems" was an extra entry numbered 0; it is item 1, and Enter still gives it
+    assert ("  1) All systems  [Enter]\n  2) Gaia (1 filters)\n  3) Johnson (2 filters)\n"
+            in t.capsys.readouterr().out)
+    for reply in ("", "1", "ALL", "a", "*"):
+        answer(t.mp, reply)
+        assert tool.prompt_for_filter_system(entries, None) == (None, entries), reply
     t.capsys.readouterr()
-    prompts = answer(t.mp, "3", "x", "1")  # not listed: it asks again
+    prompts = answer(t.mp, "4", "x", "2")  # not listed: it asks again
     assert tool.prompt_for_filter_system(entries, None) == ("Gaia", entries[:1])
-    assert prompts == ["Select a filter system by number (or '0' for all) [0]: "] * 3
-    assert t.capsys.readouterr().out.count("  Enter a number from 0 to 2, or press Enter for 0.\n") == 2
+    assert prompts == ["[1-3, all, Enter = 1, 0/q/b = quit] > "] * 3
+    assert t.capsys.readouterr().out.count("  Valid answers: 1-3, all, Enter = 1, 0/q/b = quit.\n") == 2
+    for back in "0qb":  # 0 was "All systems"; it leaves the list, as everywhere, and the tool stops
+        answer(t.mp, back)
+        with pytest.raises(SystemExit, match="No filter system selected; aborting."):
+            tool.prompt_for_filter_system(entries, None)
 
 
 @row
@@ -2572,8 +2628,9 @@ def the_split_question_numbers_its_choices_and_asks_again(t):
     _build(model)
     out = t.capsys.readouterr().out
     assert ("  1) Split all 2 combinations into subgrid directories\n  2) Abort — no flux cube built\n"
-            "  Enter a number from 1 to 2.\n") in out
-    assert prompts == ["  Choice: "] * 3 and "Aborted. No flux cube built." in out and not list(model.glob("Grid_*"))
+            "  Valid answers: 1-2, 0/q/b = back.\n") in out
+    assert prompts == ["[1-2, 0/q/b = back] > "] * 3
+    assert "Aborted. No flux cube built." in out and not list(model.glob("Grid_*"))
     answer(t.mp, "1")
     _build(model)
     assert all((model / f"Grid_alpha_{a}" / "flux_cube.bin").is_file() for a in ("0p00", "0p40"))
@@ -2606,7 +2663,12 @@ def the_flux_cube_tool_asks_again_and_numbers_the_magnitude_systems(t):
     assert tool.prompt_for_photometric_system(None) == "AB"
     assert t.capsys.readouterr().out == "Compute magnitudes in which system?\n  1) AB  [Enter]\n  2) Vega\n"
     prompts = answer(t.mp, "3", "2")  # any other answer raised KeyError
-    assert tool.prompt_for_photometric_system(None) == "Vega" and prompts == ["> "] * 2
+    assert tool.prompt_for_photometric_system(None) == "Vega"
+    assert prompts == ["[1-2, Enter = 1, 0/q/b = quit] > "] * 2
+    for back in "0qb":
+        answer(t.mp, back)
+        with pytest.raises(SystemExit, match="No photometric system selected; aborting."):
+            tool.prompt_for_photometric_system(None)
     answer(t.mp, "vega")
     assert tool.prompt_for_photometric_system(None) == "Vega"
     t.mp.setattr("sys.stdin", types.SimpleNamespace(isatty=lambda: False))
@@ -2644,8 +2706,12 @@ def vega_spectra_near_the_cube_are_found_and_offered_by_number(t):
     assert "Discovered potential Vega spectra:" in t.capsys.readouterr().out
     prompts = answer(t.mp, "x", "3", "", "1")  # not listed: it asks again
     assert tool.resolve_vega_spectrum_path(None, cube) == first.resolve()
-    assert prompts == ["Select Vega spectrum by number: "] * 4
-    assert t.capsys.readouterr().out.count("  Enter a number from 1 to 2.\n") == 3
+    assert prompts == ["[1-2, 0/q/b = quit] > "] * 4
+    assert t.capsys.readouterr().out.count("  Valid answers: 1-2, 0/q/b = quit.\n") == 3
+    for back in "0qb":  # the list had no way out
+        answer(t.mp, back)
+        with pytest.raises(SystemExit, match="No Vega spectrum selected; aborting."):
+            tool.resolve_vega_spectrum_path(None, cube)
 
 
 #: name: (what is typed, the radius in metres). A bare number is in R☉, as the prompt says (it was taken as metres).

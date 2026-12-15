@@ -310,7 +310,7 @@ def _confirm_large_split(model_dir: str, n_groups: int, threshold: int) -> bool:
     print("\nOptions:")
     try:
         return ask_choice([f"Split all {n_groups} combinations into subgrid directories",
-                           "Abort — no flux cube built"], words=("s", "a"), prompt="  Choice: ") == 0
+                           "Abort — no flux cube built"], words=("s", "a")) == 0  # leaving the list aborts too
     except EOFError as exc:
         raise type(exc)(
             f"it asked a question with no terminal attached to answer it: {model_dir}: {n_groups} extra-axis "

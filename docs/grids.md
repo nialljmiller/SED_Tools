@@ -322,7 +322,9 @@ generated spectrum.
 The source cube is read through a memory map, and the new one is built one
 block of wavelengths at a time, sized to half the available RAM. Cubes larger
 than memory therefore work. The all-axes cube cannot be densified, so densify
-a variant's cube instead.
+a variant's cube instead. The menu's Grid Densifier lists every cube it can
+densify: each grid's, and for a split grid the cube of each variant folder, as
+`<grid>/<variant>`.
 
 ## Importing your own spectra
 

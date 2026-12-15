@@ -221,6 +221,7 @@ def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Op
 
     from ..ml.generator import SEDGenerator, teff_range
     from ..ui_utils import ask_choice, ask_number as _ask_number, menu_choice, refused_without
+    from .variants import _variant_paths
 
     if base_dir is None:
         from .model import STELLAR_DIR_DEFAULT
@@ -229,9 +230,14 @@ def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Op
 
     banner("GRID DENSIFIER")
 
-    # a split grid's variants are one folder further down; skipped: an all-axes cube an earlier version named
-    # flux_cube.bin
-    cubes = sorted(c for c in glob.glob(os.path.join(base_dir, "*", "flux_cube.bin")) if not is_all_axes(c))
+    # each grid's cube and, for a grid split into variants, the cube of each variant folder variants_index.csv lists;
+    # skipped: an all-axes cube an earlier version named flux_cube.bin (the all-axes flux_cube_nd.bin is never listed)
+    cubes = []
+    for grid in sorted(glob.glob(os.path.join(base_dir, "*", ""))):
+        index = os.path.join(grid, "variants_index.csv")
+        variants = _variant_paths(index) if os.path.isfile(index) else []
+        cubes += [cube for cube in (os.path.join(grid, folder, "flux_cube.bin") for folder in ["", *variants])
+                  if os.path.isfile(cube) and not is_all_axes(cube)]
     if not cubes:
         print(f"No flux_cube.bin files found under {base_dir}")
         return
@@ -242,10 +248,11 @@ def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Op
         gaps = np.diff(teff)
         gap_str = f"max gap {gaps.max():.0f} K" if len(gaps) > 0 else "single point"
         # the cube's numbers on their own line, so a long grid name never pushes them off the terminal
-        print(f"  {i:2d}) {os.path.relpath(c, base_dir)}")
+        print(f"  {i:2d}) {os.path.relpath(os.path.dirname(c), base_dir)}")
         print(f"      Teff {teff[0]:.0f}–{teff[-1]:.0f} K  {gap_str}  ({len(teff)} pts)")
 
-    src = menu_choice(cubes, "\nSelect cube (0 to go back): > ")
+    print("\nSelect cube:")
+    src = menu_choice(cubes)
     if src is None:
         return
 
@@ -256,6 +263,8 @@ def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Op
         print("\nFill the new Teff planes with:")
         chosen = ask_choice(["Blackbodies only"] + [f"{g['name']}  (Teff {teff_range(g)})" for g in generators],
                             default=0)
+        if chosen is None:
+            return
         if chosen:
             if refused_without("torch"):
                 return 1
@@ -264,7 +273,7 @@ def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Op
         print(f"No trained ML generators in {models_dir}: the new Teff planes are filled with blackbodies.")
 
     src_dir     = os.path.dirname(src)
-    default_dst = os.path.join(os.path.dirname(src_dir), os.path.basename(src_dir) + "_dense", "flux_cube.bin")
+    default_dst = os.path.join(base_dir, os.path.basename(src_dir) + "_dense", "flux_cube.bin")  # a grid of its own
     dst = input(f"Output path [{default_dst}]: ").strip() or default_dst
 
     densify_grid(src=src, dst=dst, teff_spacing=spacing, ml_model=ml_model)

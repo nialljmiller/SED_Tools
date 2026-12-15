@@ -684,10 +684,63 @@ Changed behaviour
   (``ValueError``), a metallicity that is no number in the MAST download
   (``ValueError``) and the question before a grid is split into many
   variants (anything but ``s`` was abort; it is now a numbered choice with no
-  default). ``0`` goes back from a numbered list of the ML menus and the
-  densifier. When the input ends, a question is not repeated: the menu quits,
+  default). How a numbered list is left is one rule, described next. When
+  the input ends, a question is not repeated: the menu quits,
   and a subcommand without a terminal exits with status 2 as before. The
   Python API and the command options are unchanged.
+- **Every numbered list is answered and left the same way** (Niall, 15 Dec
+  2026). Items are numbered from 1. ``0``, ``q`` or ``b`` goes back from every
+  list, to the list or menu before it; at the main menu ``0`` and ``q`` quit
+  as before. Enter takes a default only where the list marks one ``[Enter]``;
+  elsewhere it asks again, and a picker shows its list again. The prompt of
+  every list says what it takes in one form, such as ``[1-5, Enter = 1,
+  0/q/b = back] >``, and a picker's line of commands ends ``0/q/b = back``.
+  Before, ``0`` went back in the ML menus and the densifier only, ``q`` or
+  ``b`` in the pickers and "Combine grids" and Enter in "Rebuild"; the other
+  lists could be left only with Ctrl-C. These lists change with it:
+
+  - "none" in the atmosphere list of "Build a filter curve from its parts"
+    and "All systems" in the flux cube tool were an extra entry ``0``. Each
+    is item 1, marked ``[Enter]``, so Enter gives what it gave. The sites and
+    the filter systems are numbered from 2, and ``0`` leaves the list.
+  - In a picker with no list before it (facilities, local filter sets) ``b``
+    was a search for names containing "b". It goes back. Searches are typed as
+    ``/text``, ``!text`` or ``//regex`` as before, and any other word typed on
+    its own still searches. ``q`` in the list of instruments goes back to the
+    facilities, as ``b`` does; it returned to the menu.
+  - "Rebuild" took Enter as "nothing selected". Enter asks again, and ``0``,
+    ``q`` or ``b`` leaves.
+  - The flux cube tool's list of cubes stopped the tool on Enter. Enter asks
+    again, and ``0``, ``q`` or ``b`` stops the tool, there and at its lists of
+    filter systems, magnitude systems and Vega spectra, which had no way out.
+    Its prompts say ``0/q/b = quit``, as the tool has no menu to go back to.
+    With no cube to list, the question is a path, and a blank answer or ``q``
+    stops as before.
+  - These could be left only with Ctrl-C, and now go back: the lists of grids
+    and variants of "Prepare a spectral grid for MESA" (nothing is exported),
+    the duplicate-band question of "Combine filter sets" (nothing is
+    combined), the detector-type question (the curves stay as they are), the
+    recipe and atmosphere lists (nothing is built), the flux unit of a grid
+    that declares none (the grid is left uncleaned, as by the list's last
+    item) and the question before a grid is split into many variants (no cube
+    is built, as by "Abort").
+  - The ML menus no longer print a line "0) Back": the prompt says it.
+
+  The command options are unchanged. Three helpers of
+  ``sed_tools.ui_utils``, which the menus share, change. ``prompt_choice``
+  loses ``allow_back``: it returned -1 for ``b``, and every picker now goes
+  back with None. ``ask_choice`` loses ``prompt`` and returns None when the
+  list is left. ``menu_choice`` takes ``default``, ``read``, ``also`` and
+  ``leave`` in place of ``prompt``. ``list_keys`` gives the prompt's text
+  and ``BACK`` the answers that leave a list.
+- **The menu's Grid Densifier lists the variant folders of a split grid**
+  (Niall, 15 Dec 2026). It listed only ``<grid>/flux_cube.bin``, so a grid
+  split into variants (Kurucz2003all) offered nothing to densify. The list now
+  holds each grid's 3-axis cube and, for a split grid, the cube of each
+  variant folder ``variants_index.csv`` lists, shown as ``<grid>/<variant>``;
+  a grid's own cube is shown as ``<grid>``. All-axes cubes are still left out.
+  The output path offered is ``<name>_dense/flux_cube.bin`` in the grids
+  folder, as before; for a variant ``<name>`` is the variant folder's name.
 - **The Grid Densifier of the menu lists the trained ML generators** (Niall,
   14 Dec 2026). It asked for a model path to type, blank for blackbodies. It
   now asks "Fill the new Teff planes with:" and numbers the choices:
@@ -718,9 +771,10 @@ Changed behaviour
   made or downloaded), ``SpectralGrid.filter`` (returned an empty grid),
   ``find_grids`` and ``find_model`` (swapped), and the MAST grabber's cuts
   (swapped).
-- A blank answer to the flux cube tool's flux-cube question stops like
-  ``q``. A path typed there that holds no cube is asked for again, but is no
-  longer added to the places searched.
+- A path typed at the flux cube tool's flux-cube question that holds no cube
+  is asked for again, but is no longer added to the places searched. When the
+  tool finds no cube to list, a blank answer to that question stops like
+  ``q``.
 - **``filters-build-components all`` runs every builder with its own
   defaults.** SkyCalc's own default sites are now ``paranal`` and ``lasilla``,
   the two that ``all`` gave it by name, so ``all`` builds what it built

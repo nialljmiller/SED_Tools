@@ -79,23 +79,54 @@ def numbered(raw: str, items: Sequence):
     return items[int(raw) - 1]
 
 
+#: What leaves a numbered list, typed in any case: back to the list or menu before it. The main menu, which has
+#: nothing before it, quits on 0 and q.
+BACK = ("0", "q", "b", "quit", "exit", "back")
+_BACK_KEYS = "0/q/b = back"
+
+
+def list_keys(count: int, default: Optional[int] = None, also: str = "", leave: str = _BACK_KEYS) -> str:
+    """What a numbered list of ``count`` items takes, in the one short form every list shows at its prompt, like
+    ``1-5, Enter = 1, 0/q/b = back``: the numbers, ``also`` (what else the list reads, such as a name), Enter where
+    ``default`` (an index) is marked "[Enter]" in the list, and what leaves it."""
+    parts = (f"1-{count}" if count > 1 else "1", also, f"Enter = {default + 1}" if default is not None else "", leave)
+    return ", ".join(part for part in parts if part)
+
+
+def menu_choice(items: Sequence, default: Optional[int] = None, read=None, also: str = "", leave: str = _BACK_KEYS):
+    """The one way a numbered list, already printed, is answered: the one of ``items`` whose number, counted from
+    1, is typed.
+
+    0, q or b (BACK) goes back: None. Enter gives the item at ``default`` (an index), which the list marks
+    "[Enter]"; with no default Enter asks again, as any other answer does. ``read(raw)`` reads what a list takes
+    instead of one number (a name, several numbers), which ``also`` names in the prompt (list_keys); ``leave``
+    says there where 0, q or b leads, for a list with nothing before it.
+    """
+    keys = list_keys(len(items), default, also, leave)
+
+    def answer(raw):
+        if raw.lower() in BACK:
+            return None
+        if not raw and default is not None:
+            return items[default]
+        return read(raw) if read and raw else numbered(raw, items)
+
+    return ask(f"[{keys}] > ", answer, f"Valid answers: {keys}.")
+
+
 def ask_choice(choices: Sequence[str], default: Optional[int] = None, words: Sequence[str] = (),
-               prompt: str = "> ") -> int:
+               leave: str = _BACK_KEYS) -> Optional[int]:
     """Print ``choices`` numbered from 1, "[Enter]" beside the ``default`` one (an index), and return the index of
-    the one whose number is typed. Enter takes the default when there is one; ``words``, one per choice, are
-    accepted too, in any case."""
+    the one whose number is typed, as menu_choice reads it: None for 0, q or b (back). ``words``, one per choice,
+    are accepted too, in any case."""
     for number, choice in enumerate(choices, 1):
         print(textwrap.fill(f"  {number}) {choice}" + ("  [Enter]" if number - 1 == default else ""), terminal_width(),
                             subsequent_indent="     ", break_on_hyphens=False, break_long_words=False))
     by_word = {word.lower(): index for index, word in enumerate(words)}
-
-    def read(raw):
-        if not raw and default is not None:
-            return default
-        return by_word[raw.lower()] if raw.lower() in by_word else numbered(raw, range(len(choices)))
-
-    return ask(prompt, read, f"Enter a number from 1 to {len(choices)}"
-               + (f", or press Enter for {default + 1}." if default is not None else "."))
+    indexes = range(len(choices))
+    return menu_choice(indexes, default,
+                       lambda raw: by_word[raw.lower()] if raw.lower() in by_word else numbered(raw, indexes),
+                       leave=leave)
 
 
 def ask_option(prompt: str, options: Sequence[str], default: Optional[str] = None) -> str:
@@ -150,13 +181,6 @@ def section(title: str) -> None:
     print("\n" + "-" * 60)
     print(title)
     print("-" * 60)
-
-
-def menu_choice(items: Sequence, prompt: str = "> "):
-    """The item a number, counted from 1, picks from a list already printed; None for 0 (back). Any other answer
-    asks again."""
-    return ask(prompt, lambda raw: None if raw == "0" else numbered(raw, items),
-               f"Enter a number from 1 to {len(items)}, or 0 to go back.")
 
 
 _ANSI = {"bold": "\x1b[1m", "dim": "\x1b[2m", "red": "\x1b[31m", "green": "\x1b[32m", "yellow": "\x1b[33m",
@@ -270,7 +294,6 @@ def ask_numbers(prompt: str) -> List[float]:
 def prompt_choice(
     options: Sequence,
     label: str,
-    allow_back: bool = False,
     page_size: int = 100,
     max_label: int = -1,
     min_cols: int = 1,
@@ -281,7 +304,7 @@ def prompt_choice(
     """Plain-ASCII picker with stable IDs, paging, grid columns, and simple filters.
 
     Returns the chosen index, or with multi=True (input like "1, 3-5") a list of
-    indices; None for quit, -1 for back (if allowed).
+    indices; None for 0, q or b (BACK: back, as in every numbered list). Enter shows the list again.
     """
     if not options:
         print(f"No {label} options available.")
@@ -304,8 +327,8 @@ def prompt_choice(
         kept = _apply_filter(labels, filt)
         if not kept:
             print(f"{RED}No matches for filter.{RESET}")
-            inp = input(f"{DIM}Press Enter to clear filter or 'q' to quit: {RESET}").strip()
-            if inp.lower() == "q": return None
+            inp = input(f"{DIM}Press Enter to clear the filter [{_BACK_KEYS}]: {RESET}").strip()
+            if inp.lower() in BACK: return None
             filt = None
             page = 1
             continue
@@ -320,14 +343,13 @@ def prompt_choice(
             ftxt = (f' {DIM}filter="!{filt[1]}"{RESET}' if filt and filt[0] == "neg" else
                    f' {DIM}filter="//{filt[1]}"{RESET}' if filt else "")
             print(f"{DIM}Page {page}/{pages}{ftxt}{RESET}")
-        print(_controls(end < len(kept), multi, allow_back, use_color))
+        print(_controls(end < len(kept), multi, use_color))
 
         inp = input("> ").strip()
         if not inp: continue
         low = inp.lower()
 
-        if low in ("q", "quit", "exit"): return None
-        if allow_back and low in ("b", "back"): return -1
+        if low in BACK: return None
         if low == "n": page += 1; continue
         if low == "p": page -= 1; continue
         if low.startswith("g "):
@@ -427,9 +449,9 @@ def _rows_on_screen() -> int:
     return max(10, shutil.get_terminal_size(fallback=(80, 24)).lines - 8)
 
 
-def _controls(more_pages: bool, multi: bool, allow_back: bool, use_color: bool) -> str:
+def _controls(more_pages: bool, multi: bool, use_color: bool) -> str:
     """The line listing the commands the picker accepts."""
     DIM, RESET = _ansi(use_color, "dim", "reset")
     controls = DIM + ("n, p, g <page>, " if more_pages else "") + "/text, !text, //regex, "
     controls += "list (1,3) or range (1-5), " if multi else "id <N> (or just N), "
-    return controls + "clear" + (", b" if allow_back else "") + ", q" + RESET
+    return controls + "clear, " + _BACK_KEYS + RESET

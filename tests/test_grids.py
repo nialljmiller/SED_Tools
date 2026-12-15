@@ -541,7 +541,9 @@ def cli_rebuild_asks_once_per_grid_and_cleans_with_the_answer(t):
         _grid(t.tmp / name)
     prompts = _terminal(t, "flam", "fnu_jy")
     cli.run_rebuild_flow(base_dir=str(t.tmp), models=["A", "B"], rebuild_h5=False, rebuild_flux_cube=False)
-    assert [p.split(" (")[0] for p in prompts] == ["Flux unit of A", "Flux unit of B"]
+    assert prompts == ["[1-8, 0/q/b = back] > "] * 2
+    out = t.capsys.readouterr().out
+    assert out.index("Flux unit of A is not declared.") < out.index("Flux unit of B is not declared.")
     wl, flux = read_text_spectrum(str(t.tmp / "A" / "s0.txt"))
     np.testing.assert_allclose(flux, planck_flam(wl, 3500.0), rtol=1e-8)
     assert "# original_flux_unit = fnu" in (t.tmp / "B" / "s0.txt").read_text()
@@ -930,7 +932,7 @@ def flux_unit_is_used_for_spectra_that_declare_none(t):
 TYPED = {
     "cli_offers_the_best_guess_and_takes_a_typed_unit": (["flam"], "flam"),
     "cli_takes_a_flux_unit_by_its_number": (["1"], "flam"),
-    "cli_asks_for_the_flux_unit_again_after_enter_or_an_answer_not_listed": (["", "jansky", "99", "0", "2"], "fnu"),
+    "cli_asks_for_the_flux_unit_again_after_enter_or_an_answer_not_listed": (["", "jansky", "99", "-1", "2"], "fnu"),
 }
 
 
@@ -938,11 +940,16 @@ def _typed(t, answers, unit):
     grid = _grid(t.tmp / "Cool")
     prompts = _terminal(t, *answers)
     assert cli.grids._ask_flux_unit("Cool", sorted(str(p) for p in grid.glob("*.txt"))) == unit
-    assert prompts == ["Flux unit of Cool (its number in the list above): "] * len(answers)
-    out = t.capsys.readouterr().out
     count = len(FLUX_UNITS) + 1  # the units, then "leave it uncleaned"
+    assert prompts == [f"[1-{count}, 0/q/b = back] > "] * len(answers)
+    out = t.capsys.readouterr().out
+    assert "\nFlux unit of Cool is not declared.\n" in out
     assert f"  {count}) leave it uncleaned\n" in out and "[Enter]" not in out, "no unit is taken by Enter"
-    assert out.count(f"  Enter a number from 1 to {count}.\n") == len(answers) - 1, "a bad answer asks again"
+    assert out.count(f"  Valid answers: 1-{count}, 0/q/b = back.\n") == len(answers) - 1, "a bad answer asks again"
+    for back in ("0", "q", "b", str(count), "n"):  # leaving the list leaves the grid uncleaned, as its last item does
+        _terminal(t, back)
+        with pytest.raises(ValueError, match="No flux unit chosen for Cool; it was not cleaned"):
+            cli.grids._ask_flux_unit("Cool", sorted(str(p) for p in grid.glob("*.txt")))
     assert "flam        erg/s/cm²/Å (F_λ)" in out and "fnu_jy      Jansky (F_ν)" in out
     assert ("Best guess: fnu_jy, Jansky (F_ν); guessed from the size of the flux values, "
             "assuming flux received at Earth.") in " ".join(out.split())

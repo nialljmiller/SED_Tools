@@ -29,7 +29,7 @@ from ..grids.pipeline import local_grids
 from ..mesa_inlist import _line, _print_mesa_inlist, mesa_inlist_lines
 from ..photometry import photometric_system
 from ..terminal_plots import terminal_color_enabled
-from ..ui_utils import _ansi, ordered_range, refused_without, report_error, run_command
+from ..ui_utils import _ansi, list_keys, ordered_range, refused_without, report_error, run_command
 from .filters import (
     _UNSTATED, _availability_errors, _catalogue_entry, _print_filter_set, run_filter_combine_flow,
     run_filter_compose_flow, run_filter_info_flow, run_filters_flow,
@@ -89,7 +89,7 @@ def menu() -> str:
     print("\n" + DIM + "-" * 50 + RESET)
     print(f"  {RED}0/q){RESET} Quit")
     print(BOLD + "=" * 50 + RESET)
-    return mapping.get(input("> ").strip(), "")
+    return mapping.get(input(f"[{list_keys(number, leave='0/q = quit')}] > ").strip(), "")
 
 # ------------ Command-line parser ------------
 

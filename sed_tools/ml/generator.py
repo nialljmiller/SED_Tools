@@ -586,7 +586,8 @@ def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[s
             print(f"  {i}) {g['name']} (Teff: {teff_range(g)})")
         else:
             print(f"  {i}) {g['name']}")
-    return _menu_choice(generators, "\nSelect generator: > ")
+    print("\nSelect generator:")
+    return _menu_choice(generators)
 
 
 def default_model_path(models_dir: str, library: str) -> str:
@@ -608,7 +609,8 @@ def _train_menu(base_dir: str, models_dir: str) -> None:
         print(f"\nNo libraries with flux_cube.bin found in {base_dir}")
         return
     print_libraries(libraries, "Available libraries:")
-    selected = _menu_choice(libraries, "\nSelect library: > ")
+    print("\nSelect library:")
+    selected = _menu_choice(libraries)
     if selected is None:
         return
     print(f"\nTraining on: {selected['name']}")

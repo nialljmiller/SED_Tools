@@ -49,11 +49,27 @@ Ctrl-C in a workflow returns to it.
 
 Every question in the menu and its workflows is answered the same way:
 
-- choices are numbered, and the number is typed;
-- Enter takes the default, which the question shows in brackets or marks
-  `[Enter]`;
+- choices are numbered from 1, and the number is typed;
+- `0`, `q` or `b` goes back from every numbered list, to the list or menu
+  before it. At the main menu, which has nothing before it, `0` or `q` quits;
+- Enter takes the default, which a list marks `[Enter]` and any other
+  question shows in brackets. A list that marks no default asks again after
+  Enter, and a picker shows its list again;
+- the prompt of a numbered list says what it takes, in one form:
+  `[1-5, Enter = 1, 0/q/b = back] >`. A list that also takes something else
+  names it there, such as a grid's name, a path or several numbers
+  (`1,3-6`, `all`);
+- the pickers (the paged lists of names) also take the commands printed
+  under them: `/text`, `!text` and `//regex` search, `n`, `p` and `g <page>`
+  turn pages, and `clear` ends a search. A word typed on its own searches
+  too, except those commands and `0`, `q` and `b` (also `quit`, `exit` and
+  `back`);
 - an answer that is not valid prints one line listing the valid answers, and
   the same question is asked again. Nothing answered before it is lost.
+
+The flux cube tool (`python -m sed_tools.cube.tool`) follows the same rule. It
+has no menu to go back to, so `0`, `q` or `b` at one of its lists quits it,
+and its prompts say `0/q/b = quit`.
 
 When the input ends (Ctrl-D, or a closed stdin) the question is not repeated:
 the workflow stops and the menu quits.
