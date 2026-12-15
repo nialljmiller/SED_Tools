@@ -19,6 +19,10 @@ class BuilderRef:
     heavy: bool = False  # large download; not run automatically on clients
     publishes: bool = False  # can rebuild the published curves from the original sources
     components: bool = True  # supplies separately published components
+    #: ``energy`` or ``photon`` where the builder's own notes record which the instrument's team states its
+    #: published curves are, and SVO's curves are those published curves; curves of the set installed from SVO
+    #: are labelled with it (:func:`team_detector_type`).
+    detector_type: Optional[str] = None
 
 
 #: Instruments rebuilt from their teams' original files (``component_sources``
@@ -70,7 +74,8 @@ BUILDERS_FOR: Dict[Tuple[str, str], BuilderRef] = {
     ("CFHT", "Megaprime"): BuilderRef("cfht", (("instrument", "Megaprime"),)),
     ("CFHT", "MegaCam"): BuilderRef("cfht", (("instrument", "MegaCam"),)),
     ("ERIS", "NIX"): BuilderRef("eris"),
-    ("2MASS", "2MASS"): BuilderRef("twomass"),
+    # The published curves are Cohen et al. (2003) responses, already multiplied by wavelength (twomass.NOTES).
+    ("2MASS", "2MASS"): BuilderRef("twomass", detector_type="energy"),
     ("Subaru", "HSC"): BuilderRef("hsc"),
     ("CTIO", "DECam"): BuilderRef("decam"),
     ("Paranal", "VISTA"): BuilderRef("vista"),
@@ -152,6 +157,13 @@ def builder_for(facility: str, instrument: str) -> Optional[BuilderRef]:
     """The builder of an instrument, matched as :func:`registered_name` does."""
     names = registered_name(facility, instrument)
     return None if names is None else BUILDERS_FOR[names]
+
+
+def team_detector_type(facility: str, instrument: str) -> Optional[str]:
+    """The detector type the instrument's team states for its published curves (``energy`` or ``photon``), where
+    its registered builder records one; None for an instrument without a builder or whose builder records none."""
+    ref = builder_for(facility, instrument)
+    return ref.detector_type if ref else None
 
 
 def status_for(facility: str, instrument: str) -> Optional[Tuple[str, str]]:

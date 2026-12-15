@@ -30,6 +30,7 @@ from sed_tools._constants import SIGMA, planck_flam
 from sed_tools.api import SED, SpectralGrid, Spectrum, _bundle_shortfall, _flux_cube_shortfall
 from sed_tools.cube import combine, mesa_export
 from sed_tools.cube.build import spectra_not_in_cube
+from sed_tools.cube.collision import discover_extra_axes
 from sed_tools.cube.model import _read_flux_cube_header
 from sed_tools.filters import njm as filters_njm
 from sed_tools.grids import mast, msg, njm, pipeline, svo
@@ -211,6 +212,65 @@ def clean_model_dir_counts_renormed_spectra_as_converted_and_warns(t):
 
 
 @row
+def a_spectrum_holding_intensity_is_multiplied_by_pi_once_and_its_header_says_so(t):
+    """SVO's blackbodies hold the Planck intensity B_lambda, and the surface flux every other grid gives is
+    pi*B_lambda: a grid fetched from SVO was pi times fainter than NJM's copy of it (15 Dec 2026). The cleaning
+    finds such a spectrum by its values near the blackbody's peak, each 1/pi of pi*B_lambda(Teff), and multiplies
+    it by pi, whatever its units and whether or not it is cut to a wavelength range. (Its first spectrum was the
+    row pi_less_blackbody_is_within_the_thresholds, which expected it unchanged.)"""
+    wl, grid = np.geomspace(100.0, 1e6, 3000), t.tmp / "grid"
+    cut = np.linspace(3000.0, 9000.0, 500)  # holds 57 % of a 5000 K blackbody's flux, and its peak
+    tail = np.linspace(20000.0, 50000.0, 300)  # beyond the peak
+    _write(grid / "b5000.txt", _header(5000.0), wl, planck_flam(wl, 5000.0) / np.pi)
+    _write(grid / "b5000_cut.txt", _header(5000.0), cut, planck_flam(cut, 5000.0) / np.pi)
+    _write(grid / "b5000_tail.txt", _header(5000.0), tail, planck_flam(tail, 5000.0) / np.pi)
+    _write(grid / "b30000.txt", _header(30000.0, units="# wavelength_unit = um\n# flux_unit = W/m2/um\n"),
+           wl * 1e-4, planck_flam(wl, 30000.0) / np.pi * 10.0, row="{:.10f} {:.8e}\n")
+    _write(grid / "flux.txt", _header(5000.0), wl, planck_flam(wl, 5000.0))  # a surface flux
+    _write(grid / "no_teff.txt", "# wavelength_unit = Angstrom\n# flux_unit = erg/cm2/s/A\n", wl,
+           planck_flam(wl, 5000.0) / np.pi)
+    _write(grid / "relative.txt", _header(5000.0, units="# wavelength_unit = Angstrom\n# flux_unit = normalized\n"),
+           wl, planck_flam(wl, 5000.0) / np.pi)
+    held = {"b30000.txt": (wl, 30000.0), "b5000.txt": (wl, 5000.0), "b5000_cut.txt": (cut, 5000.0),
+            "b5000_tail.txt": (tail, 5000.0)}
+    with t.caplog.at_level(logging.WARNING, logger="sed_tools.grids.clean"):
+        summary = clean_model_dir(str(grid), try_h5_recovery=False, sample_fraction=1.0)
+    assert summary["converted"] == [*held, "flux.txt", "no_teff.txt", "relative.txt"]
+    assert summary["times_pi"] == list(held) and "renormed" not in summary
+    warning = [r.getMessage() for r in t.caplog.records if "multiplied by pi" in r.getMessage()]
+    assert len(warning) == 1 and "4 spectra held a blackbody's intensity where surface flux is expected" in warning[0]
+    for name, (wavelengths, teff) in held.items():
+        wl_after, flux_after = read_text_spectrum(str(grid / name))
+        np.testing.assert_allclose(wl_after, wavelengths, rtol=1e-6)
+        np.testing.assert_allclose(flux_after, planck_flam(wavelengths, teff), rtol=2e-8)  # pi*B_lambda
+        lines = [line for line in (grid / name).read_text().splitlines() if line.startswith("# flux_times_pi = ")]
+        assert lines == ["# flux_times_pi = the file held a blackbody's intensity where surface flux is expected: "
+                         "near the peak every value was 1/pi of pi*B_lambda at its Teff"]
+    for name in ("flux.txt", "no_teff.txt", "relative.txt"):  # as written: a surface flux, no Teff, a relative unit
+        expected = planck_flam(wl, 5000.0) / (1.0 if name == "flux.txt" else np.pi)
+        np.testing.assert_allclose(read_text_spectrum(str(grid / name))[1], expected, rtol=2e-8)
+        assert "flux_times_pi" not in (grid / name).read_text()
+    # the line is bookkeeping: a column of the lookup table that is never an extra axis of the grid
+    lookup = pd.read_csv(grid / "lookup_table.csv")
+    assert list(lookup["flux_times_pi"].notna()) == [True] * 4 + [False] * 3
+    assert discover_extra_axes({"flux_times_pi": list(lookup["flux_times_pi"])}, [(5000.0, 4.0, 0.0)] * 7) == []
+    # a second cleaning changes nothing, on the folder or on one file
+    before = _contents(grid)
+    again = clean_model_dir(str(grid), try_h5_recovery=False, sample_fraction=1.0)
+    assert len(again["skipped_already"]) == 7 and "times_pi" not in again and _contents(grid) == before
+    # one spectrum cleaned on its own says so in its detail, with its usual status
+    _write(t.tmp / "one.txt", _header(5000.0), wl, planck_flam(wl, 5000.0) / np.pi)
+    status, detail = clean_spectrum_file(str(t.tmp / "one.txt"))
+    assert status == "converted" and detail.endswith(", flux multiplied by pi (it held intensity, not surface flux)")
+    assert clean_spectrum_file(str(t.tmp / "one.txt")) == ("skipped_already", "already standardized")
+    # where the blackbody is zero at every wavelength (1e-5 K at 5-10 cm) there is no peak to compare, and nothing
+    # is multiplied
+    _write(t.tmp / "cold.txt", _header(1e-5), np.linspace(5e8, 1e9, 5), np.zeros(5))
+    assert clean_spectrum_file(str(t.tmp / "cold.txt"))[0] == "converted"
+    assert "flux_times_pi" not in (t.tmp / "cold.txt").read_text()
+
+
+@row
 def coverage_gives_the_normality_test_or_says_why_it_was_skipped(t):
     """It said "scipy required" whenever the test was skipped, with scipy installed."""
     from sed_tools.grids.coverage import coverage_summary, print_coverage
@@ -338,16 +398,30 @@ LEFT_ALONE = {
     # 0.1, multiplied them by 10-50.
     "cool_giant_far_below_the_blackbody_in_the_optical_is_left_alone": (
         3000.0, np.linspace(3000.0, 7000.0, 4000), 0.03),
-    # B_lambda instead of pi*B_lambda (MESA's bbody grid) is 1/pi of sigma*T^4: not rescaled.
-    "pi_less_blackbody_is_within_the_thresholds": (5000.0, np.geomspace(100.0, 1e6, 3000), 1 / np.pi),
+    # Not clearly 1/pi of the blackbody (more than 1 % from it): left alone. B_lambda itself is multiplied by pi
+    # (the row a_spectrum_holding_intensity_is_multiplied_by_pi_once_and_its_header_says_so).
+    "a_blackbody_a_little_above_one_over_pi_is_left_alone": (5000.0, np.geomspace(100.0, 1e6, 3000), 1.02 / np.pi),
+    "a_blackbody_a_little_below_one_over_pi_is_left_alone": (5000.0, np.geomspace(100.0, 1e6, 3000), 0.98 / np.pi),
+    # A star's spectrum can integrate to 1/pi of the blackbody's over a narrow window (Granada HRES, 3000-7000 A,
+    # runs from 0.19 of it at 3000 K to 1.09 at 6500 K), but it follows no blackbody point by point: here the
+    # integral is exactly 1/pi and the values near the peak run from 0.8 to 1.3 of B_lambda.
+    "a_spectrum_that_integrates_to_one_over_pi_but_is_no_blackbody_is_left_alone": (
+        5000.0, np.linspace(3000.0, 9000.0, 500), lambda wl: _tilted(wl, 5000.0)),
     # 3000-9000 A holds about 3 % of a 50000 K blackbody's flux: too little to judge the scale.
     "spectrum_covering_little_of_sigma_t4_is_not_checked": (50000.0, np.linspace(3000.0, 9000.0, 500), 100.0),
 }
 
 
+def _tilted(wl, teff):
+    """B_lambda(Teff) times a slope in wavelength, scaled to integrate to exactly what B_lambda does."""
+    intensity = planck_flam(wl, teff) / np.pi
+    tilted = intensity * (wl / 5800.0) ** 0.7
+    return tilted * np.trapezoid(intensity, wl) / np.trapezoid(tilted, wl)
+
+
 def _left_alone(t, teff, wl, scale):
     path = t.tmp / "spectrum.txt"
-    _write(path, _header(teff), wl, scale * planck_flam(wl, teff))
+    _write(path, _header(teff), wl, scale(wl) if callable(scale) else scale * planck_flam(wl, teff))
     _, written_before = read_text_spectrum(str(path))
     status, _ = clean_spectrum_file(str(path))
     assert status == "converted"

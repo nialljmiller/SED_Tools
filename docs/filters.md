@@ -260,6 +260,22 @@ strongest evidence to the weakest, are:
 
 Types set by SED_Tools' own tools (`user` overrides, `composed` products and
 `component` files) are outside this order and are never replaced.
+
+A set installed from SVO takes the detector type its instrument's team
+states, as `original`, where the instrument's entry in
+[`catalog.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/component_sources/catalog.py)
+records one; SVO's own label is then not used. An entry records a type
+only where SVO's curves are the team's published curves. `2MASS/2MASS` is
+the one such entry: its builder supplies only the separate components, so
+without NJM its published curves come from SVO, whose curves are the team's
+(the same numbers) but whose record says photon-counting; they are installed
+as energy-counting. An instrument whose builder makes the published curves
+itself gets them from the team's files before SVO, and SVO's curves for it
+are often other curves (SVO's `Generic/Bessell` curves are not the
+photon-counting responses of Bessell and Murphy 2012 that the builder
+installs, and SVO labels them energy-counting), so they keep SVO's label
+(`svo`), as does an instrument with no entry.
+
 `load_filter_curve` reads the type (`FilterCurve.detector_type`), and every
 band average uses it. A curve with no detector type stated is taken as
 photon-counting, as MESA takes it: a file that states no `DetectorType`, and

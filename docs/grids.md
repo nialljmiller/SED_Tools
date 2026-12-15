@@ -37,6 +37,18 @@ those that do not, SED_Tools asks in a terminal. Otherwise it stops unless
 `--flux-unit` gives the unit (`flam`, `fnu`, `fnu_jy`, `flam_si`,
 `flam_si_nm`, `flam_si_um` or `normalized`).
 
+The spectra SED_Tools writes hold the surface flux, which for a blackbody is
+πB_λ. SVO's `bbody` grid holds the Planck intensity B_λ instead, π times
+less. The conversion of step 2 finds such a spectrum and multiplies it by π:
+near the peak of the blackbody of its Teff, every one of its values is 1/π
+of πB_λ(Teff), to 1 %. It adds a `flux_times_pi` line to the file's header,
+and one warning counts the spectra changed. This holds for every source, for
+`rebuild` and for an import, in any unit and for a spectrum cut in
+wavelength; `bbody` is therefore the same numbers from SVO as from NJM. A
+spectrum with no Teff or in a relative unit (`normalized`) is left alone, and
+so is any other spectrum: a star's own spectrum follows no blackbody that
+closely.
+
 Before 0.5.0, `sed-tools grids` and `--grids` were called `spectra` and
 `--models`. The old names still work.
 
@@ -133,7 +145,9 @@ wavelength column in each file and does not need them.
 BOSZ files hold the Eddington flux H_λ in erg/s/cm²/Å, which is the surface
 flux divided by 4π, and declare no flux unit, so a BOSZ grid cleaned with
 `--flux-unit flam` keeps the shape of its spectra but its flux is 4π (12.57
-times) too low; no accepted unit corrects this.
+times) too low; no accepted unit corrects this, and the multiplication by π
+described under [Downloading](#downloading) does not apply to it (a BOSZ
+spectrum is no blackbody).
 
 ## Split grids and the all-axes cube
 

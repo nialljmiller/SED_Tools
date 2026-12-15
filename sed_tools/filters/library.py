@@ -20,7 +20,7 @@ from requests import RequestException
 
 from ..component_sources import get_builder
 from ..component_sources.catalog import (
-    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, registered_name,
+    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, registered_name, team_detector_type,
 )
 from .compose import atmosphere_file, build_product, find_atmosphere, resolve_atmosphere
 from .manifest import (
@@ -451,9 +451,11 @@ class FilterLibrary:
                 failed.setdefault("svo", []).append(f"no metadata for {row.filter_id}")
                 headers[row.band] = {}
             else:
+                team = team_detector_type(row.facility, row.instrument)  # as the installed curve is labelled
                 headers[row.band] = dict(svo_components_header(record.components, row.filter_id),
-                                         DetectorType=record.detector_type or "",
-                                         DetectorTypeSource="svo" if record.detector_type else "assumed")
+                                         DetectorType=team or record.detector_type or "",
+                                         DetectorTypeSource="original" if team else
+                                         "svo" if record.detector_type else "assumed")
         if not headers:
             return None
         info = _availability(InstrumentManifest.from_headers(facility, instrument, headers).describe(), "svo", failed)

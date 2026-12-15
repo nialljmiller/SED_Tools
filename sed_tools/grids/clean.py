@@ -40,6 +40,16 @@ logger = logging.getLogger(__name__)
 _RENORM_MAX_RATIO = 3.0
 _RENORM_MIN_COVERAGE = 0.05
 
+# A spectrum that holds the Planck intensity B_lambda(Teff), as SVO's blackbodies do, where the surface flux
+# pi*B_lambda is expected, is multiplied by pi (_holds_intensity): near the blackbody's peak every value is 1/pi of
+# pi*B_lambda(Teff), to 1 %. Measured on spectra of the eight grids NJM serves, from NJM and from SVO, on BOSZ from
+# MAST and on the golden inputs (15 Dec 2026): SVO's blackbodies are within 0.001 % of 1/pi at every such wavelength;
+# of every other spectrum at most 1.5 % of those values are within 1 % of it, and they spread by a factor of 1.4 or
+# more.
+_INTENSITY_TOLERANCE = 0.01
+# The header key of the line a spectrum multiplied by pi gets (bookkeeping: cube.collision never reads it as an axis).
+TIMES_PI_KEY = "flux_times_pi"
+
 STANDARD_HEADER_TEMPLATE = """\
 # source = {source}
 # teff = {teff}
@@ -113,10 +123,12 @@ def clean_spectrum_file(
                 'converted', 'recovered', or 'converted_renormed' /
                 'recovered_renormed' when the flux scale was also corrected
                 (see _bolometric_renorm_ratio); detail then gives the factor.
+                detail also says when the flux was multiplied by pi (see
+                _holds_intensity).
 
     Raises RuntimeError if rewriting the file fails; the file is then unchanged.
     """
-    status, detail, renorm_ratio = _clean_spectrum(filepath, catalog_units, try_h5_recovery)
+    status, detail, renorm_ratio, _ = _clean_spectrum(filepath, catalog_units, try_h5_recovery)
     if renorm_ratio is not None:
         status += '_renormed'
     return status, detail
@@ -128,20 +140,20 @@ def _clean_spectrum(
     try_h5_recovery: bool,
     flux_unit: Optional[str] = None,
     units_read: Optional[List[Tuple[str, bool, str, bool]]] = None,
-) -> Tuple[str, str, Optional[float]]:
-    """clean_spectrum_file's work, plus the factor the flux was divided by (or None); flux_unit is for per-file units.
-    A converted spectrum adds to ``units_read`` the units it was converted from: (wavelength unit, whether its
-    header states it, flux unit, whether its header states it)."""
+) -> Tuple[str, str, Optional[float], bool]:
+    """clean_spectrum_file's work, plus the factor the flux was divided by (or None) and whether it was multiplied
+    by pi; flux_unit is for per-file units. A converted spectrum adds to ``units_read`` the units it was converted
+    from: (wavelength unit, whether its header states it, flux unit, whether its header states it)."""
     meta, header_text = _load_header(filepath)
     if meta.units_standardized:
-        return 'skipped_already', 'already standardized', None
+        return 'skipped_already', 'already standardized', None, False
     wl, flux = read_text_spectrum(filepath)  # finite pairs only
     if wl.size == 0:
-        return 'skipped_invalid', 'empty data', None
+        return 'skipped_invalid', 'empty data', None, False
     wl, flux = wl[wl > 0], flux[wl > 0]
     
     if wl.size < 2:
-        return 'skipped_invalid', 'no valid data points', None
+        return 'skipped_invalid', 'no valid data points', None, False
     
     # Sort by wavelength and drop repeated wavelengths, keeping the first
     order = np.argsort(wl)
@@ -154,7 +166,7 @@ def _clean_spectrum(
         if try_h5_recovery and meta.spec_group and 'msg' in meta.source.lower():
             wl = recover_wavelengths_from_hdf5(os.path.dirname(filepath), meta.spec_group, len(flux))
         if wl is None:
-            return 'skipped_index', 'index grid without HDF5 recovery', None
+            return 'skipped_index', 'index grid without HDF5 recovery', None, False
         status = 'recovered'
     else:
         status = 'converted'
@@ -175,11 +187,16 @@ def _clean_spectrum(
     wl_std, flux_std = convert_to_standard_units(wl, flux, unit_info)
     valid, msg = validate_converted_spectrum(wl_std, flux_std)
     if not valid:
-        return 'skipped_invalid', f'validation failed: {msg}', None
+        return 'skipped_invalid', f'validation failed: {msg}', None, False
 
     renorm_ratio = _bolometric_renorm_ratio(wl_std, flux_std, meta.teff)
     if renorm_ratio is not None:
         flux_std = flux_std / renorm_ratio
+    times_pi = unit_info.flux_type != 'normalized' and _holds_intensity(wl_std, flux_std, meta.teff)
+    if times_pi:
+        flux_std = flux_std * np.pi
+        meta.extra[TIMES_PI_KEY] = ("the file held a blackbody's intensity where surface flux is expected: near "
+                                    "the peak every value was 1/pi of pi*B_lambda at its Teff")
 
     try:
         write_standardized_spectrum(filepath, wl_std, flux_std, meta, unit_info)
@@ -194,7 +211,9 @@ def _clean_spectrum(
     detail = f"{wl_std[0]:.0f}-{wl_std[-1]:.0f}Å, {unit_info.wavelength_unit}→Å, conf={unit_info.confidence}"
     if renorm_ratio is not None:
         detail += f", flux divided by {renorm_ratio:.4g} (bolometric renormalisation)"
-    return status, detail, renorm_ratio
+    if times_pi:
+        detail += ", flux multiplied by pi (it held intensity, not surface flux)"
+    return status, detail, renorm_ratio, times_pi
 
 
 def _bolometric_renorm_ratio(wl: np.ndarray, flux: np.ndarray, teff: float) -> Optional[float]:
@@ -210,6 +229,24 @@ def _bolometric_renorm_ratio(wl: np.ndarray, flux: np.ndarray, teff: float) -> O
         return None
     ratio = float(np.trapezoid(np.maximum(flux, 0), wl)) / expected
     return ratio if ratio > _RENORM_MAX_RATIO else None
+
+
+def _holds_intensity(wl: np.ndarray, flux: np.ndarray, teff: float) -> bool:
+    """Whether a spectrum in erg/s/cm2/A holds a blackbody's intensity, B_lambda(Teff), where its surface flux,
+    pi*B_lambda(Teff), is expected, so that it needs multiplying by pi.
+
+    The spectrum is compared with pi*B_lambda(Teff) near the blackbody's peak: at the spectrum's wavelengths where
+    pi*B_lambda is above half its largest value there. Intensity is 1/pi of it at every one of them (to
+    _INTENSITY_TOLERANCE); a surface flux is not, and a star's own spectrum follows no blackbody that closely.
+    Only the spectrum's own wavelengths are used, so one cut to a wavelength range is judged the same. No for a
+    spectrum without a Teff.
+    """
+    if not (np.isfinite(teff) and teff > 0):
+        return False
+    blackbody = planck_flam(wl, teff)
+    near_peak = blackbody > 0.5 * blackbody.max()
+    return bool(near_peak.any() and np.all(np.abs(np.pi * flux[near_peak] / blackbody[near_peak] - 1.0)
+                                           <= _INTENSITY_TOLERANCE))
 
 
 def rebuild_lookup_table(model_dir: str) -> str:
@@ -274,6 +311,8 @@ def clean_model_dir(
         Summary dict with counts and file lists. When any spectrum's flux scale
         was corrected it also has 'renormed': {file name: factor its flux was
         divided by}; those files are listed under 'converted' or 'recovered' too.
+        When any spectrum held intensity and was multiplied by pi
+        (_holds_intensity) it also has 'times_pi': their file names.
 
     Raises:
         KeyError: before any file is changed, if flux_unit is not a FLUX_UNITS
@@ -330,6 +369,13 @@ def clean_model_dir(
             "'renormed' entry lists every file and factor.",
             model_dir, len(ratios), min(ratios), max(ratios),
         )
+    if 'times_pi' in summary:
+        logger.warning(
+            "%s: %d spectra held a blackbody's intensity where surface flux is expected (near the peak every "
+            "value was 1/pi of pi*B_lambda at its Teff), so each was multiplied by pi; its header says so (%s). "
+            "The summary's 'times_pi' entry lists them.",
+            model_dir, len(summary['times_pi']), TIMES_PI_KEY,
+        )
     if rebuild_lookup:
         lookup_path = rebuild_lookup_table(model_dir)
         if lookup_path:
@@ -367,27 +413,31 @@ def _units_read_line(units_read: List[Tuple[str, bool, str, bool]]) -> str:
 def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
                      try_h5_recovery: bool, summary: Dict,
                      flux_unit: Optional[str]) -> List[Tuple[str, str]]:
-    """Clean every file into its status list in *summary* (renormalised ones also in summary['renormed']).
+    """Clean every file into its status list in *summary* (renormalised ones also in summary['renormed'], those
+    multiplied by pi in summary['times_pi']).
 
     Returns (file name, reason) for every spectrum left unconverted. A file that
     cannot be read is recorded and the batch goes on; a failed rewrite raises.
     """
     failures = []
     renormed = {}
+    times_pi = []
     units_read = []
     t_start = time.time()
     total = len(txt_files)
     for done, filepath in enumerate(txt_files, 1):
         filename = os.path.basename(filepath)
         try:
-            status, detail, renorm_ratio = _clean_spectrum(filepath, catalog_units, try_h5_recovery,
-                                                           flux_unit, units_read)
+            status, detail, renorm_ratio, multiplied = _clean_spectrum(filepath, catalog_units, try_h5_recovery,
+                                                                       flux_unit, units_read)
         except (OSError, ValueError) as exc:
             # Raised before the file is rewritten (rewrite failures raise RuntimeError).
-            status, detail, renorm_ratio = 'error', f'{type(exc).__name__}: {exc}', None
+            status, detail, renorm_ratio, multiplied = 'error', f'{type(exc).__name__}: {exc}', None, False
         summary[status].append(filename)
         if renorm_ratio is not None:
             renormed[filename] = renorm_ratio
+        if multiplied:
+            times_pi.append(filename)
         if status in _UNCONVERTED:
             failures.append((filename, detail))
         elapsed = time.time() - t_start
@@ -402,6 +452,8 @@ def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
         print(_units_read_line(units_read))
     if renormed:
         summary['renormed'] = renormed
+    if times_pi:
+        summary['times_pi'] = times_pi
     return failures
 
 

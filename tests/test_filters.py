@@ -4106,6 +4106,43 @@ def an_svo_curve_without_a_detector_type_is_saved_as_assumed_photon(t):
     assert (header["DetectorType"], header["DetectorTypeSource"]) == (PHOTON, SOURCE_ASSUMED)
 
 
+@default_svo_row
+def a_set_installed_from_svo_takes_the_detector_type_its_team_states(t):
+    # 2MASS's published curves are the team's responses already multiplied by wavelength, so NJM labels them energy
+    # (original); SVO's record says photon, and with NJM offline the 2MASS magnitudes moved by up to 0.005 mag
+    # (15 Dec 2026). The rule is the registry's: any instrument whose builder records its team's type takes it,
+    # whatever SVO says or does not say; an instrument whose builder records none, or with no builder, keeps SVO's.
+    assert catalog.team_detector_type("2mass", "2-MASS") == ENERGY
+    assert catalog.team_detector_type("LSST", "LSST") is None and catalog.team_detector_type("Fac", "Cam") is None
+    t.mp.setitem(catalog.BUILDERS_FOR, ("Fac", "Stated"), catalog.BuilderRef("tabular", detector_type=PHOTON))
+    for detector, says in (("photon", "photon"), (None, "nothing")):
+        root = t.tmp / str(detector)
+        browser = svo_browser(root, {("2MASS", "2MASS"): ["J"], ("Fac", "Cam"): ["g"], ("Fac", "Stated"): ["r"]},
+                              detector=detector)
+        browser.download_filters([row for names in (("2MASS", "2MASS"), ("Fac", "Stated"), ("Fac", "Cam"))
+                                  for row in browser.list_filters(*names)])
+        out = t.capsys.readouterr().out
+        assert f"J.dat (energy-counting, as its team states; SVO's record says {says})" in out
+        assert f"r.dat (photon-counting, as its team states; SVO's record says {says})" in out
+        assert "g.dat (photon-counting)" in out
+        labels = {name: (header["DetectorType"], header["DetectorTypeSource"]) for name, header in (
+            (path.stem, read_filter_header(path)) for path in sorted(root.glob("*/*/*.dat")))}
+        assert labels == {"J": (ENERGY, "original"), "r": (PHOTON, "original"),
+                          "g": (PHOTON, SOURCE_SVO if detector else SOURCE_ASSUMED)}
+        manifest = InstrumentManifest.load(root / "2MASS" / "2MASS")
+        assert (manifest.detector_types, manifest.detector_type_sources) == ({"J": ENERGY}, {"J": "original"})
+    # what can be requested is described as it will be installed
+    bundled(t, {"2MASS": {"2MASS": {"bands": ["J"], "svo_instruments": ["2MASS/2MASS"],
+                                    "svo_bands": {"2MASS/2MASS": ["J"]}}}})
+    library = library_with(t.tmp / "none", NJM_DOWN, svo_browser(t.tmp / "none", {("2MASS", "2MASS"): ["J"],
+                                                                                 ("Fac", "Cam"): ["g"]}))
+    info = library.available("2MASS", "2MASS")
+    assert (info["availability_source"], info["detector_type"], info["detector_type_sources"]) == (
+        "svo", ENERGY, {"J": "original"})
+    info = library.available("Fac", "Cam")
+    assert (info["detector_type"], info["detector_type_sources"]) == (PHOTON, {"g": "svo"})
+
+
 # ======================================================================
 # Curves stay readable by released MESA colors, 25.12.1 and 26.4.1
 #

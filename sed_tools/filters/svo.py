@@ -15,11 +15,12 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import requests
 from bs4 import BeautifulSoup
 
+from ..component_sources.catalog import team_detector_type
 from .manifest import ComponentError, InstrumentManifest, archived_bands, curve_source, write_filter_index
 from .curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
-from .curve_metadata import (SOURCE_ASSUMED, SVO_ALTERNATIVES, UNSTATED_DETECTOR_TYPE, SVOMetadataClient,
-                             SVOUnreachableError, read_filter_header, svo_components_header, svo_detector,
-                             svo_fps_url, svo_get, write_filter_file)
+from .curve_metadata import (SOURCE_ASSUMED, SOURCE_ORIGINAL, SVO_ALTERNATIVES, UNSTATED_DETECTOR_TYPE,
+                             SVOMetadataClient, SVOUnreachableError, read_filter_header, svo_components_header,
+                             svo_detector, svo_fps_url, svo_get, write_filter_file)
 
 SVO_READ_TIMEOUT = 300  # give a connected SVO a generous time to respond
 #: Seconds SVO is left alone, by every browser in the process, after it did not answer.
@@ -257,13 +258,15 @@ class SVOFilterBrowser:
         record = self.metadata_client.get_filter(row.filter_id)
         if record is None or record.wavelength.size == 0:
             raise ValueError("SVO returned no transmission data")
-        detector_type, source = svo_detector(record, UNSTATED_DETECTOR_TYPE)
+        detector_type, source = installed_detector(row, record)
         if source == SOURCE_ASSUMED:
             print(f"    [warn] SVO gives no DetectorType for {row.filter_id}; assuming {detector_type}")
         write_filter_file(out_path, record.wavelength, record.transmission, detector_type=detector_type, source=source,
                           filter_id=row.filter_id, wavelength_unit=record.wavelength_unit,
                           extra=svo_components_header(record.components, row.filter_id))
-        print(f"    [saved] {out_path} ({detector_type}-counting)")
+        stated = (f", as its team states; SVO's record says {record.detector_type or 'nothing'}"
+                  if source == SOURCE_ORIGINAL else "")
+        print(f"    [saved] {out_path} ({detector_type}-counting{stated})")
 
     # -------------------- HTTP helpers --------------------
     def _fetch_index(self, params: Dict[str, str]) -> BeautifulSoup:
@@ -298,6 +301,17 @@ class SVOFilterBrowser:
             if titles and titles[0] == "filter id":
                 return table
         return None
+
+
+def installed_detector(row: FilterRow, record) -> Tuple[str, str]:
+    """``(DetectorType, DetectorTypeSource)`` of a curve installed from SVO's ``record`` as ``row``'s instrument.
+
+    The type the instrument's team states, as ``original``, where SED_Tools records one
+    (:func:`~sed_tools.component_sources.catalog.team_detector_type`): SVO's own label is then not used. Otherwise
+    SVO's type as ``svo``, or the type a curve stating none is read as, as ``assumed``.
+    """
+    team = team_detector_type(row.facility, row.instrument)
+    return (team, SOURCE_ORIGINAL) if team else svo_detector(record, UNSTATED_DETECTOR_TYPE)
 
 
 def _refuse_other_sources(directory: Path, sources: set, members: Iterable[str] = ()) -> None:

@@ -76,19 +76,23 @@ curves.
   others. `SED.fetch` with no `source` goes on to the next source that lists
   the grid. All eight grids NJM serves are also on SVO, from which the same
   cuts select the same spectra, and the grid's folder is built as NJM's
-  download leaves it (lookup table, HDF5 bundle and flux cubes). SVO's files
-  are the originals, and NJM's copies are not always the same numbers: NJM's
-  `bbody` is SVO's multiplied by π (the surface flux πB, where SVO gives B),
-  and a few NJM spectra have repaired points (in the Husfeld cut of the
-  notebooks, 10 of 84 spectra, where SVO's flux is negative). The 204
-  Kurucz2003all spectra of that cut are the same numbers from both.
+  download leaves it (lookup table, HDF5 bundle and flux cubes). SVO's
+  `bbody` holds the intensity B, where NJM's holds the surface flux πB; a
+  fetch from SVO multiplies it by π (see [Spectral grids](grids.md)), so
+  `bbody` is the same numbers from both. SVO's files are the originals, and
+  NJM's copies are not always the same numbers: a few NJM spectra have
+  repaired points (in the Husfeld cut of the notebooks, 10 of 84 spectra,
+  where SVO's flux is negative). The 204 Kurucz2003all spectra of that cut
+  are the same numbers from both.
 - `Filters.properties` gives an installed set's band properties without NJM.
   It reads the `properties.json` beside the curves or, for a set that did not
   come from NJM, computes the same quantities from the curves (its
   `definitions["source"]` then says so). `Fsun` is left empty, since only NJM
-  serves the solar spectrum. Curves from SVO are not always NJM's curves (NJM's
-  `2MASS/2MASS` is the team's energy-counting response and SVO's is
-  photon-counting), so their properties can differ.
+  serves the solar spectrum. A set installed from SVO takes the detector type
+  its team states where SED_Tools records one (`2MASS/2MASS` is
+  energy-counting from both sources, though SVO's record says
+  photon-counting; see [Filters](filters.md)). Elsewhere SVO's label is kept,
+  and it is not always NJM's, so the properties can differ.
 - The catalogue search, `info.json` (descriptions, licences, citations) and
   `SED.query(source="njm")` exist only on NJM. Without it and without a cached
   copy they raise `CatalogueError` (`RuntimeError` for the query).

@@ -357,6 +357,42 @@ Changed behaviour
   spectra were found another way, which gives no parameters. A list of a
   grid's spectra cached by an earlier version holds no parameters and is
   fetched again.
+- **A spectrum that holds a blackbody's intensity is multiplied by π**
+  (Niall, 15 Dec 2026). SVO's ``bbody`` grid holds the Planck intensity
+  B_λ, and the surface flux every other grid gives is πB_λ, so ``bbody``
+  fetched from SVO was π times (1.24 mag) fainter than NJM's copy of it. The
+  cleaning now finds such a spectrum once it is in erg/s/cm²/Å: near the peak
+  of the blackbody of its Teff, every one of its values is 1/π of πB_λ(Teff),
+  to 1 %. It multiplies the spectrum by π, adds a ``flux_times_pi`` line to
+  its header (a column of the lookup table, never an extra axis) and logs one
+  warning per grid; ``clean_model_dir`` lists the files in
+  ``summary['times_pi']``. One rule for every spectrum cleaned, from any
+  source, after a download, a ``rebuild`` or an import, in any unit and for a
+  spectrum cut in wavelength. A spectrum with no Teff or in a relative unit
+  is never changed, and a spectrum already standardised is not cleaned again.
+  Measured on spectra of the eight grids NJM serves, from NJM and from SVO,
+  on BOSZ from MAST and on the golden inputs: SVO's blackbodies are within
+  0.001 % of 1/π at every such wavelength, and of any other spectrum at most
+  1.5 % of those values are within 1 % of it. BOSZ's Eddington flux (4π too
+  low with ``--flux-unit flam``) is not changed. A ``bbody`` folder fetched from SVO by an earlier
+  version stays as it is until it is downloaded again.
+- **A filter set installed from SVO takes the detector type its team
+  states** (Niall, 15 Dec 2026), where the instrument's entry in
+  ``component_sources/catalog.py`` records one (``BuilderRef.detector_type``,
+  read by ``team_detector_type``): its curves are labelled with that type,
+  ``DetectorTypeSource=original``, and SVO's own label is not used. An entry
+  records a type only where SVO's curves are the team's published curves.
+  ``2MASS/2MASS`` is the one such entry: its builder makes only the separate
+  components, so with NJM offline its published curves come from SVO. They
+  are the team's responses already multiplied by wavelength, the same numbers
+  as NJM's, which NJM labels energy-counting; SVO's record says
+  photon-counting, so with NJM offline the 2MASS zero points were 0.3 to
+  0.5 % lower and solar magnitudes moved by up to 0.005 mag. They are now the
+  same from both sources. ``Filters.available`` describes the set as it will
+  be installed. An instrument whose entry records no type, or that has no
+  entry, keeps SVO's label. The entries of builders that make the published
+  curves themselves record none: SVO's curves for those instruments are
+  often not the team's.
 - **``SED.fetch`` from SVO or MSG leaves the grid as NJM and ``sed-tools
   grids`` leave it**: lookup table, HDF5 bundle, flux cube and, for a split
   grid, its variant folders and ``flux_cube_nd.bin``. Before, a whole grid
