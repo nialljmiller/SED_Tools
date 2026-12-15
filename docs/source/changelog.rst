@@ -798,8 +798,8 @@ Changed behaviour
   The cubes and spectra are byte for byte unchanged; the folder names are the
   MESA ``stellar_atm`` paths, which are printed as before.
 - The NJM outage warning says the run continues without NJM for 5 minutes
-  (each new run asks again). The completer menu heads its list ‘trained
-  completer models’.
+  (each new run asks again). The completer menu heads its list "trained
+  completer models".
 - ``MASTSpectraGrabber.get_model_metadata`` no longer asks anything; it plans
   every metallicity, and ``download_model_spectra`` narrows them.
 - ``sed-tools mesa_prepare`` and ``export_variant`` write into an existing
