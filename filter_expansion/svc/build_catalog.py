@@ -31,7 +31,7 @@ path ID (BOK/90prime.g carries BOK/BASS.g, the path ID of
 BOK/BASS/g).  The displaced header ID stays an alias of last resort.
 
 Nothing is computed from the curves here; every property comes from
-properties.json (sed_tools.filter_properties).  Missing values stay null.
+properties.json (sed_tools.filters.properties).  Missing values stay null.
 
 The instrument's info.json (schema 1, written by generate_index.py; see
 filter_info/README.md in the SED_Tools server checkout) supplies, at

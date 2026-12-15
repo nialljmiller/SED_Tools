@@ -77,7 +77,7 @@ astroquery default) to query SVO itself.
 ## Values
 
 Every property comes from the instrument's `properties.json`
-(`sed_tools.filter_properties`, computed from the NJM curve with the NJM Vega
+(`sed_tools.filters.properties`, computed from the NJM curve with the NJM Vega
 spectrum), except values the filter owner published (`info.json`
 `bands.<band>.specified`, listed in the NJM-extra PARAM `SpecifiedParams`).
 `WavelengthRef` is the pivot wavelength unless specified. Missing values are empty.

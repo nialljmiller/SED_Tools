@@ -428,7 +428,7 @@ def generate_index(data_dir: str = None, allow_model_removal: bool = False):
     vega, vega_source = find_vega()
     sun, sun_source = find_sun()
     reference = {
-        "module": f"sed_tools.filter_properties (SED_Tools {SED_TOOLS_VERSION})",
+        "module": f"sed_tools.filters.properties (SED_Tools {SED_TOOLS_VERSION})",
         "units": UNITS,
         "vega_spectrum": vega_source,
         "sun_spectrum": sun_source,
@@ -442,7 +442,7 @@ def generate_index(data_dir: str = None, allow_model_removal: bool = False):
                  "least 1 % of its peak), Fsun likewise with the sun_spectrum. AfAv is null where the pivot lies "
                  "outside the extinction law's valid range, or when dust_extinction is not installed "
                  "(extinction.dust_extinction_version is then null)."),
-        "colors": ("DisplayColor is an sRGB hex for plotting (sed_tools.filter_colors). ColorMethod "
+        "colors": ("DisplayColor is an sRGB hex for plotting (sed_tools.filters.display). ColorMethod "
                    "'true': CIE D65 daylight seen through the curve, for bands with VisibleFraction "
                    "(share of the throughput between 380 and 750 nm) of at least 0.5; 'false': "
                    "ordered false colour for ultraviolet and infrared bands."),

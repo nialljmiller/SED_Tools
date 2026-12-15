@@ -1,6 +1,6 @@
 # Solar reference spectrum
 
-The mirror's `Fsun` values (the Sun's band-averaged flux density at 1 AU, in each instrument's `properties.json`) use this spectrum. `sed_tools.filter_properties` defines `Fsun` as ∫ W S dλ / ∫ W dλ: S is this spectrum, W the curve's detector-aware weight (T for energy-counting curves, T·λ for photon-counting ones), and the integrals use the trapezoidal rule on the curve's own samples. `Fsun` is null when the spectrum does not cover the wavelengths where the curve transmits at least 1 % of its peak.
+The mirror's `Fsun` values (the Sun's band-averaged flux density at 1 AU, in each instrument's `properties.json`) use this spectrum. `sed_tools.filters.properties` defines `Fsun` as ∫ W S dλ / ∫ W dλ: S is this spectrum, W the curve's detector-aware weight (T for energy-counting curves, T·λ for photon-counting ones), and the integrals use the trapezoidal rule on the curve's own samples. `Fsun` is null when the spectrum does not cover the wavelengths where the curve transmits at least 1 % of its peak.
 
 | File | What it is |
 |---|---|
@@ -38,7 +38,7 @@ The [CALSPEC page](https://www.stsci.edu/hst/instrumentation/reference-data-for-
 Why splice, and why at 9600 Å:
 - **What is measured:** stis_002 is measured only below 9600 Å; its own HISTORY marks 9600–26950 Å as a model (`SUN_CASTELLI`). From 9600 Å the composite therefore uses CALSPEC's newer solar model, which runs to 300 µm.
 - **SVO uses the same composite:** the SVO Filter Profile Service computes its `Fsun` from the same two files. Its help text reads "Sun spectrum from calspec database: sun_reference_stis_002 composed with sun_mod_001 for larger wavelengths" (Internet Archive capture of 2026-01-18 of `http://svo2.cab.inta-csic.es/svo/theory/fps3/index.php?id=2MASS/2MASS.Ks&&mode=browse&gname=2MASS&gname2=2MASS`, archived on NJM's host under `source_evidence/svo-archive/ia-2026-10-26-b05-njm-browse/`).
-- **Where 9600 Å comes from:** SVO does not state the splice wavelength, so it is inferred from SVO's own values. The check ran `sed_tools.filter_properties` on SVO's own curves, with SVO's detector types, from the 4,598 archived SVO VOTables that carry an `Fsun` (Internet Archive captures under `source_evidence/svo-archive/*/raw/`, 2026-10-26):
+- **Where 9600 Å comes from:** SVO does not state the splice wavelength, so it is inferred from SVO's own values. The check ran `sed_tools.filters.properties` on SVO's own curves, with SVO's detector types, from the 4,598 archived SVO VOTables that carry an `Fsun` (Internet Archive captures under `source_evidence/svo-archive/*/raw/`, 2026-10-26):
   - **Pivots between 7000 and 12000 Å (906 curves):** switching at 9600 Å reproduces SVO's `Fsun` to within 0.02 % for all 906. Switching at 9500 Å matches 780, at 9700 Å 855, and stis_002 alone 621.
   - **All curves:** with `sun_flam.csv`, 4,333 of the 4,355 curves the composite covers match to within 0.02 %.
     - The other 22 differ by at most 0.31 %. The largest is CAHA 408_4 (a 2021 capture); the other 21 are within 0.17 %.
