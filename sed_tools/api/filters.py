@@ -6,6 +6,7 @@ sed_tools.api re-exports it.
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -180,8 +181,8 @@ class Filters:
         Each ``.dat`` file gets ``DetectorType=energy|photon`` on its column
         row (plus ``FilterID`` and ``DetectorTypeSource``), resolved from SVO by
         filter ID or by matching the curve against SVO's records. Files with no
-        ``DetectorType`` that cannot be identified are written as ``energy``
-        with source ``assumed``; files that already have one keep it. An
+        ``DetectorType`` that cannot be identified are written as ``photon``
+        with source ``assumed``, as they are read without the tag; files that already have one keep it. An
         existing type is replaced only by a resolution whose source has equal
         or higher precedence (``original`` > ``inferred`` > ``svo`` >
         ``svo-curve-match`` > ``assumed``); a weaker resolution is reported
@@ -439,8 +440,12 @@ class Filters:
         The copy saved beside installed curves is used first, since it describes
         those curves; otherwise NJM's current file, cached under
         ``<filter root>/../cache/njm/``.  ``refresh=True`` asks NJM again;
-        ``offline=True`` uses installed and cached copies only.  Raises
-        :class:`sed_tools.filters.njm_catalogue.CatalogueError` when neither has it.
+        ``offline=True`` uses installed and cached copies only.  When neither has
+        it, the properties of an installed set are computed from its curves as NJM
+        computes them (``definitions["source"]`` says so; ``Fsun`` is None without
+        NJM's solar spectrum).  Raises
+        :class:`sed_tools.filters.njm_catalogue.CatalogueError` for a set that is
+        not installed either.
         """
         return cls._catalogue(filter_root, offline=offline).properties(facility, instrument, refresh=refresh)
 
@@ -475,17 +480,20 @@ class Filters:
         filter_root: Optional[Union[str, Path]] = None,
         refresh: bool = False,
     ) -> Path:
-        """Download NJM's Vega spectrum and return the path of the copy written.
+        """Download the Vega spectrum NJM serves and return the absolute path of the copy written.
 
         NJM's ``vega/vega_flam.csv`` (wavelength in Å, f_λ in erg/s/cm²/Å) is the spectrum its Vega
         properties use, and the file MESA's colors module needs for Vega magnitudes (its ``vega_sed``
         inlist option). It is written under its own name in ``out_dir``: by default ``vega/`` beside the
         filter root, in the data directory. It comes through the catalogue's cache
         (``<filter root>/../cache/njm/``), as :meth:`properties` does; ``refresh=True`` asks NJM again.
-        Raises :class:`sed_tools.filters.njm_catalogue.CatalogueError` when neither NJM nor the cache has it.
+        When neither NJM nor the cache has it, the identical file is fetched from SED_Tools' repository on
+        GitHub (:data:`sed_tools.filters.njm_catalogue.SPECTRUM_COPIES`) and checked against its SHA-256.
+        Raises :class:`sed_tools.filters.njm_catalogue.CatalogueError` when that fails too.
         """
         source = cls._catalogue(filter_root).vega(refresh=refresh)
-        target = Path(out_dir or Path(filter_root or cls._filter_root).parent / "vega").expanduser() / source.name
+        folder = Path(out_dir or Path(filter_root or cls._filter_root).parent / "vega").expanduser()
+        target = Path(os.path.abspath(folder)) / source.name  # absolute, as MESA needs it in vega_sed
         target.parent.mkdir(parents=True, exist_ok=True)
         _write_atomic(target, source.read_bytes())
         return target

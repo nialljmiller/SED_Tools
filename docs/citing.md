@@ -10,8 +10,9 @@ Cite the archived software on Zenodo. The concept DOI,
 every version and always resolves to the latest release.
 
 Each release also has its own DOI, listed on the Zenodo record under
-‘Versions’. Cite that one to name the exact version you used (e.g. 0.6.0 is
-[10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)).
+‘Versions’ and, for the current version, in the
+[README](https://github.com/nialljmiller/SED_Tools#citation). Cite that one
+to name the exact version you used.
 Machine-readable metadata are in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff),
 which GitHub turns into a ‘Cite this repository’ entry.
@@ -41,13 +42,13 @@ sed-tools filters-info GAIA/GAIA        # licence and the number of references
 
 For the services and grids that SED_Tools reads, please cite
 
-- the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
+- the [Spanish Virtual Observatory (SVO) Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
   (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO
 - the [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) and
   each grid's own paper for SVO grids
-- Rich Townsend's [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
-  grids and the papers of the underlying models
-- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library (MAST) for BOSZ
-  grids
+- Rich Townsend's [Multidimensional Spectral Grids (MSG)](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
+  and the papers of the underlying models
+- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library of the Mikulski
+  Archive for Space Telescopes (MAST) for BOSZ grids
 - [dust_extinction](https://doi.org/10.21105/joss.07023) (Gordon 2024) and
   Fitzpatrick (1999) when you use `AfAv`

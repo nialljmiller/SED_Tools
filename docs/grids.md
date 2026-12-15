@@ -31,10 +31,24 @@ Each download:
    (see Rebuilding below).
 4. Prints the MESA `stellar_atm` line or lines.
 
-Spectra that declare their flux unit keep it. For those that do not, SED_Tools
-asks in a terminal. Otherwise it stops unless `--flux-unit` gives the unit
-(`flam`, `fnu`, `fnu_jy`, `flam_si`, `flam_si_nm`, `flam_si_um` or
-`normalized`).
+Spectra that declare their flux unit are converted from it (the forms a
+header may use are listed under
+[Importing your own spectra](#importing-your-own-spectra)). For those that do
+not, SED_Tools asks in a terminal. Otherwise it stops unless
+`--flux-unit` gives the unit (`flam`, `fnu`, `fnu_jy`, `flam_si`,
+`flam_si_nm`, `flam_si_um` or `normalized`).
+
+The spectra SED_Tools writes hold the surface flux, which for a blackbody is
+πB_λ. The `bbody` grid of the Spanish Virtual Observatory (SVO) holds the
+Planck intensity B_λ instead, π times less. The conversion of step 2
+multiplies such a spectrum by π. It recognises one by its values near the
+peak of the blackbody of its Teff, which are all 1/π of πB_λ(Teff), to 1 %.
+It adds a `flux_times_pi` line to the file's header, and one warning gives
+the number of spectra changed. This holds for every source, for `rebuild`
+and for an import, in any unit and for a spectrum cut in wavelength; `bbody`
+is therefore the same numbers from SVO as from NJM. A spectrum with no Teff
+or in a relative unit (`normalized`) is left alone, as is every spectrum that
+fails the test: a star's spectrum follows no blackbody that closely.
 
 Before 0.5.0, `sed-tools grids` and `--grids` were called `spectra` and
 `--models`. The old names still work.
@@ -50,8 +64,9 @@ SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, logg_max=
 SED.fetch("bbody", source="njm", teff_min=3000, teff_max=12000)
 ```
 
-Only the spectra within the bounds are downloaded. A bound of 0 is a bound,
-and a single bound leaves the other side open. The grid's folder
+Only the spectra within the bounds are downloaded. A bound of 0 is applied
+like any other, and an axis given only a lower or only an upper bound is open
+on the other side. The grid's folder
 (`~/.sed_tools/data/stellar_models/<grid>`) then holds those spectra with their
 lookup table, HDF5 bundle and flux cubes, so `SED.local` and MESA use that
 selection.
@@ -60,23 +75,25 @@ Each source cuts differently:
 
 - NJM cuts on the server, so NJM's cube and bundle of the whole grid are not
   downloaded.
-- MSG downloads its grid's single HDF5 file whole and extracts the spectra
-  within the bounds.
-- SVO cannot select spectra. `sed-tools grids` refuses a cut for an SVO grid.
-  `SED.fetch` downloads the whole grid with a warning and cuts only the
-  `sed.grid` it returns. With or without bounds, it cuts nothing on disk and
-  builds no flux cube.
+- From Multidimensional Spectral Grids (MSG), SED_Tools downloads the grid's
+  single HDF5 file whole and extracts the spectra within the bounds.
+- SVO lists every spectrum of a grid with its Teff, log g and [M/H]. SED_Tools
+  selects from that list and downloads only the spectra within the bounds. An
+  axis the list gives no value for is not cut.
 
 A whole grid from NJM comes with NJM's flux cube or, for a grid split into
-‘variants’, with each variant's folder and cube. For a grid that `SED.fetch`
-took from SVO, or a whole grid from MSG, build the cube with
-`sed-tools rebuild --grids NAME`.
+‘variants’, with each variant's folder and cube. From SVO or MSG the spectra
+arrive without a cube, and `SED.fetch` and `sed-tools grids` build the lookup
+table, HDF5 bundle and cube(s) from them. So the folder is the same whichever
+source supplied it, and a fetch that names no source gives a usable grid when
+NJM does not answer.
 
 Repeated fetches:
 
 - A folder that already holds every spectrum within the bounds, with a flux
   cube that holds every spectrum there, is used as it stands. Nothing is
-  downloaded or rewritten. SED_Tools judges this from the cube and the lookup
+  downloaded or rewritten (from SVO, only the lookup table is written again).
+  SED_Tools judges this from the cube and the lookup
   table, not from file times, so a grid copied without its times (`cp -R`,
   `scp`) still counts as complete.
 - A later fetch without bounds, or with wider ones, downloads the rest and
@@ -112,9 +129,9 @@ folder.
 | Source | `--source` | What it offers |
 |---|---|---|
 | [NJM mirror](https://data.nialljmiller.com/sed_tools/) | `njm` | Grids already standardised and built, cut on the server |
-| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids, downloaded whole (no cuts) |
+| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids, cut by the parameters SVO lists for each spectrum |
 | [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids) | `msg` | Rich Townsend's MSG grids, with one HDF5 file per grid from which the selection is extracted |
-| [MAST BOSZ](https://archive.stsci.edu/prepds/bosz/) | `mast` | The BOSZ library, including the BOSZ 2024 fixed-resolution and original-resolution grids |
+| Mikulski Archive for Space Telescopes (MAST), [BOSZ](https://archive.stsci.edu/prepds/bosz/) | `mast` | The BOSZ library, including the BOSZ 2024 fixed-resolution and original-resolution grids |
 
 `--source all` uses every source. Without `--source`, NJM is tried first and
 then the others. When NJM does not answer, only the other sources' grids are
@@ -127,6 +144,13 @@ folder, and never constructs a wavelength axis from row counts. If those files
 cannot be reached, the download fails. `BOSZ-2024-rorig` carries its
 wavelength column in each file and does not need them.
 
+BOSZ files hold the Eddington flux H_λ in erg/s/cm²/Å, which is the surface
+flux divided by 4π, and declare no flux unit, so a BOSZ grid cleaned with
+`--flux-unit flam` keeps the shape of its spectra but its flux is 4π (12.57
+times) too low; no accepted unit corrects this, and the multiplication by π
+described under [Downloading](#downloading) does not apply to it (a BOSZ
+spectrum is no blackbody).
+
 ## Split grids and the all-axes cube
 
 Some grids have more parameters than Teff, log g and [M/H]. Kurucz2003all
@@ -134,8 +158,9 @@ has two [alpha/M] values, Husfeld has seven helium abundances (`yhe`) and MSG
 grids may have [alpha/Fe]. A lookup column is such an ‘extra axis’ when it
 distinguishes spectra at one (Teff, log g, [M/H]) node. The columns SED_Tools
 writes to describe a file (units, source, the provenance of combined and
-ML-extended grids) never are. A column that varies only between nodes labels
-the spectra and splits nothing.
+ML-extended grids) are never extra axes. A column whose value changes only
+from one node to another, never within a node, labels the spectra and does
+not split the grid.
 
 SED_Tools splits a grid with extra axes into one folder per combination of
 their values, called a ‘variant’:
@@ -193,7 +218,8 @@ SED_Tools does not move or delete it. While it is there:
 
 - `SED.local` on the top folder refuses the grid, names its variants and says
   to remove or rename the file.
-- `sed-tools rebuild` and a new download leave it in place.
+- `sed-tools rebuild` and a new download leave it in place. `SED.fetch`
+  finishes the download and then raises the same error.
 - MESA reads it if `stellar_atm` names the top folder.
 
 To upgrade such a grid, rename (or remove) the old file, then rebuild:
@@ -254,11 +280,13 @@ combined = SED.combine(["bbody", "Husfeld"], output="hot_and_bb_py")
 ```
 
 The combined cube's wavelengths are the union of the grids' own, so it keeps
-each grid's whole coverage. Each spectrum keeps its own flux. Between its
-samples it follows the rule photometry uses, with log F linear in λ between
-positive samples and F linear next to a zero or negative one (see
-[Photometry](photometry.md)). Every cube stores a spectrum's zero and negative
-samples as they are, and a node that no spectrum fills stays at zero.
+each grid's whole coverage. Each spectrum keeps the flux in its file and is
+not scaled to match another grid. Between its samples it follows the rule
+photometry uses, with log F linear in λ between positive samples and F
+linear next to a zero or negative one (see [Photometry](photometry.md)).
+Every `flux_cube.bin` holds 0 where a spectrum's sample is negative and every
+other sample at its value in the file (the spectrum files keep their
+values), and a node that no spectrum fills stays at zero.
 
 - A grid that lacks an axis the others have (bbody has no log g) is used at
   every value of that axis.
@@ -287,14 +315,20 @@ sed-tools densify \
 ```
 
 New Teff nodes are filled with a Planck blackbody, scaled to the bolometric
-flux of the nearest real spectrum. A Teff beside a node that holds no spectrum
-stays empty there. With `--ml-model PATH`, a trained ML generator
-([ML](ml.md)) fills the points inside its training range instead.
+flux of the nearest real spectrum. Where the nearest Teff has no spectrum at
+some log g and [M/H], the new Teff has none there either. With
+`--ml-model PATH`, a trained ML generator
+([ML](ml.md)) fills the points inside its training range instead. The
+generator reaches from 100 to 100,000 Å: where the cube's wavelengths go
+beyond that, the added plane holds the blackbody of its Teff, scaled to the
+generated spectrum.
 
 The source cube is read through a memory map, and the new one is built one
 block of wavelengths at a time, sized to half the available RAM. Cubes larger
 than memory therefore work. The all-axes cube cannot be densified, so densify
-a variant's cube instead.
+a variant's cube instead. The menu's Grid Densifier lists every cube it can
+densify: each grid's, and for a split grid the cube of each variant folder, as
+`<grid>/<variant>`.
 
 ## Importing your own spectra
 
@@ -331,6 +365,35 @@ result = SED.import_grid("~/my_spectra", name="MyGridPy", dry_run=True)
 
 `--flux-unit` gives the flux unit of spectra that do not declare one, and
 `--dry-run` says whether they do.
+
+A flux unit stated in a header is converted exactly, here and after a
+download or a `rebuild`:
+
+- The units read are erg/s/cm² (or erg/s/m²) and W/m² (or W/cm²) per Å, nm,
+  µm or Hz, and Jy.
+- Each may have an SI prefix (`mJy`, `uJy`, `MJy`, `mW`) or a leading factor
+  written in scientific notation or as a power of ten (`1e-17 erg/s/cm2/A`,
+  `10^-16 erg/s/cm2/A`).
+- A unit may be written with `/` (`erg/s/cm2/A`) or with powers
+  (`erg cm-2 s-1 A-1`, `W m-2 um-1`).
+- A quantity name alone (`F_lambda`, `Fnu`) means erg/s/cm²/Å or
+  erg/s/cm²/Hz.
+
+Every spectrum's header is read. A folder may mix stated units: each spectrum
+is converted from the flux unit and the wavelength unit its own header
+states, and `--flux-unit` applies only to the spectra that state none.
+Nothing depends on a random draw, so a folder gives the same result on every
+run, and the error for an undeclared flux unit names the same best guess.
+
+A stated flux unit that cannot be converted stops the cleaning before any
+file is changed, and an import before any file is copied or moved, with an
+error that names the file and the text, whether `--flux-unit` is given or
+not. This holds
+for a unit per steradian, per arcsec² or per pixel, for photons, for counts
+and magnitudes where the header gives the flux its unit (`flux_unit =
+counts/s`, `flux (mag)`), for a factor written after the unit and for two
+different units in one header. Correct the
+header, or take the unit out of it and give `--flux-unit`.
 
 ## Coverage
 

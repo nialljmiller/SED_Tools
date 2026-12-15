@@ -60,7 +60,7 @@ def _cie():
 def _arrays(wavelength, transmission):
     lam = np.asarray(wavelength, dtype=float)
     t = np.clip(np.nan_to_num(np.asarray(transmission, dtype=float)), 0.0, None)
-    order = np.argsort(lam)
+    order = np.argsort(lam, kind="stable")  # a repeated wavelength (a vertical edge) keeps its order
     return lam[order], t[order]
 
 

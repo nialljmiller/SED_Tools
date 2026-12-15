@@ -17,6 +17,7 @@ import numpy as np
 from .._constants import H as PLANCK_H, C as SPEED_C, K as BOLTZMANN_K, SIGMA
 from ..cube.fileio import load as load_cube
 from ..grids.header_parser import parse_header
+from ..grids.lookup import write_lookup_frame
 from ..ui_utils import (ask_number as _ask_number, banner as _banner, menu_choice as _menu_choice, ordered_range,
                         section as _section)
 from .common import (DEFAULT_WL_MAX, DEFAULT_WL_MIN, Engine, Network, action_menu, confirmed, data_loaders, fit,
@@ -77,7 +78,7 @@ def planck_function(wavelength_angstrom: np.ndarray, temperature: float) -> np.n
     # Normalize to σT⁴. scipy is only in the [full] extra, so it is imported here, where it is
     # needed: listing or training models works without it.
     from scipy.integrate import simpson as simps
-    integrated = simps(flux, wavelength_angstrom)
+    integrated = simps(flux, x=wavelength_angstrom)  # by keyword: scipy 1.14 takes x in no other way
     if integrated > 0:
         flux = flux * (SIGMA * temperature**4 / integrated)
     return flux
@@ -593,17 +594,15 @@ class SEDCompleter(Engine):
         # The black body is the baseline wherever the prediction fades out
         bb_flux = planck_function(full_grid, teff)
         y_pred_flux = self._predict_grid_flux(wavelength, flux, teff, logg, meta)
-        known_start, known_end = self._known_start, self._known_end
-        # The network predicts the whole grid; only the parts outside the
-        # input window extend the SED (either part may be empty)
+        # The network predicts the whole grid, its input window included: each added wavelength takes the prediction
+        # at that wavelength, so an SED that does not fill the window is extended across the rest of it too
+        # (either part may be empty)
         wl_low = full_grid[need_low]
         flux_low = _blend_with_blackbody(
-            wl_low, np.log10(wl_min) - np.log10(wl_low), self.wavelength_grid[:known_start], y_pred_flux[:known_start],
-            bb_flux[need_low])
+            wl_low, np.log10(wl_min) - np.log10(wl_low), self.wavelength_grid, y_pred_flux, bb_flux[need_low])
         wl_high = full_grid[need_high]
         flux_high = _blend_with_blackbody(
-            wl_high, np.log10(wl_high) - np.log10(wl_max), self.wavelength_grid[known_end:], y_pred_flux[known_end:],
-            bb_flux[need_high])
+            wl_high, np.log10(wl_high) - np.log10(wl_max), self.wavelength_grid, y_pred_flux, bb_flux[need_high])
         require_finite(np.concatenate([flux_low, flux_high]), f"Teff={teff:g}, logg={logg:g}, [M/H]={meta:g}")
 
         wl_out = np.concatenate([wl_low, wavelength, wl_high])
@@ -831,7 +830,7 @@ class Completer:
         if new_rows:
             new_df = pd.DataFrame(new_rows)
             cols = ['file_name'] + [c for c in new_df.columns if c != 'file_name']
-            new_df[cols].to_csv(os.path.join(output_dir, "lookup_table.csv"), index=False)
+            write_lookup_frame(new_df[cols], os.path.join(output_dir, "lookup_table.csv"))
         if examples:
             if verbose:
                 print("\nGenerating inference examples plot...")
@@ -1034,13 +1033,13 @@ def _train_menu(base_dir: str, models_dir: str) -> None:
 
 
 def _ask_extension_range(model_grid: np.ndarray) -> Tuple[float, float]:
-    """Ask once for the wavelength range to extend to; Enter keeps the model's own range. A reversed range
-    raises ValueError (``ordered_range``)."""
+    """Ask for the wavelength range to extend to; Enter keeps the model's own range. A longest wavelength below
+    the shortest is asked for again."""
     default_lo, default_hi = float(model_grid[0]), float(model_grid[-1])
     print(f"\nWavelength range to extend to (the model covers {default_lo:g}-{default_hi:g} Å).")
     print("Every spectrum keeps all its own points; points are added only beyond its ends.")
     lo = _ask_number(f"  Shortest wavelength in Å [{default_lo:g}]: ", default_lo)
-    hi = _ask_number(f"  Longest wavelength in Å [{default_hi:g}]: ", default_hi)
+    hi = _ask_number(f"  Longest wavelength in Å [{default_hi:g}]: ", default_hi, at_least=lo)
     return ordered_range(lo, hi)
 
 

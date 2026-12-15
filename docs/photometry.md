@@ -43,7 +43,11 @@ NJM set. Without any of them it raises ValueError. `Filters.fetch_vega()`
 downloads NJM's Vega spectrum, the one MESA uses, and returns its path. The
 cube tool (`python -m sed_tools.cube.tool`) takes such a spectrum as
 `--vega-sed`, and without it searches for one only for a curve that states no
-zero point.
+zero point. A file in that format (first line `WAVELENGTH,FLUX`) is read in Å
+as the format defines. A spectrum file of another format that states no
+wavelength unit has it inferred from its values, with a warning. A line
+`# WavelengthUnit: Angstrom` (or nm, um, mm, m) at the top of the file states
+it.
 
 The magnitudes are those of the surface flux, as the grids store it. For a
 star of radius R at distance d, add `-5 * log10(R / d)` (R and d in the same
@@ -102,7 +106,8 @@ print(mags[["id", "G_AB", "V_Vega"]])
 - `stars` is a DataFrame, a list of dicts or a dict of columns, with a row per
   star giving `teff` (K), `logg` and `metallicity` ([M/H]). A grid split by an
   extra axis (alpha, ...) needs a column for each, named as `SED.local`'s
-  keywords are (`alpha` or `alpha_fe` finds `[alpha/Fe]`).
+  keywords are (`alpha_fe` finds `[alpha/Fe]`: case and punctuation are
+  ignored).
 - With both `radius` (R☉) and `distance` (pc), the magnitudes are apparent,
   with −5 log₁₀(R/d) added. Otherwise they are those of the surface flux.
 - Every other column (an ID, a survey's own columns) is kept unchanged. The
@@ -110,11 +115,14 @@ print(mags[["id", "G_AB", "V_Vega"]])
   system, named `<band>_<system>` such as `G_AB` and `V_Vega` (or
   `Johnson/J_AB` where two sets share a band name).
 - `grid` is a local grid's name, `<grid>/<variant>` or its folder. `filters`
-  takes what `photometry` takes (see "Naming the filters" above), read once
+  takes what `photometry` takes (see ‘Naming the filters’ above), read once
   for the whole table.
 - `vega_spectrum=` works as for `photometry`.
 - A star outside the grid is clamped to its edge. With `fill_gaps=False` it
-  raises ValueError instead.
+  raises ValueError instead. A star beside a point the grid has no spectrum
+  for is interpolated linearly over the filled corners of its cell, or gets
+  NaN where they carry less than half of the weight, whatever `fill_gaps`
+  is ([Pipelines](pipelines.md)).
 
 ## How a band is integrated
 
@@ -124,18 +132,18 @@ uses one rule, in `sed_tools.photometry.band_integral`:
 1. The integral is taken on the curve's own samples, the spectrum's
    wavelengths inside the band and extra points that split any step longer
    than λ/R, with R = `BAND_RESOLVING_POWER`.
-2. The spectrum is put onto those wavelengths by the one rule SED_Tools uses
-   between a spectrum's samples, in the cube builders too
+2. The spectrum is put onto those wavelengths by the rule SED_Tools uses
+   everywhere between a spectrum's samples, in the cube builders too
    (`sed_tools.photometry.resample_to_grid`). Log F is linear in λ between two
    positive samples, and F is linear between two where either is zero or
    negative. On coarsely sampled continua the log rule is the closer of the
    two (Johnson M on a Husfeld-like sampling is 0.02 mag off instead of 0.10).
 3. T and F are taken as linear between those wavelengths, and the integral of
-   their product (times λ for a photon-counting curve) is exact. That is exact
-   for T. For F it follows the log rule to about 1e-6 on a smooth continuum
-   and 1e-3 on a steep step longer than λ/R (a factor 5 over 100 Å). Where a
-   spectrum's own steps are shorter than λ/R, the wavelengths are its own
-   samples and nothing is approximated.
+   their product (times λ for a photon-counting curve) is exact. The linear
+   form is exact for T. For F it follows the log rule to about 1e-6 on a
+   smooth continuum and 1e-3 on a steep step longer than λ/R (a factor 5
+   over 100 Å). Where a spectrum's own steps are shorter than λ/R, the
+   wavelengths are its own samples and nothing is approximated.
 4. An energy-counting curve is weighted by T(λ) and a photon-counting one by
    T(λ)·λ. [Filters](filters.md) explains `DetectorType`.
 
@@ -146,8 +154,8 @@ coverage --filters` uses it ([Spectral grids](grids.md)).
 
 ## Filter properties and zero points
 
-`sed_tools.filters.properties` computes the values the SVO Filter Profile
-Service lists for a curve:
+`sed_tools.filters.properties` computes the values the Spanish Virtual
+Observatory (SVO) Filter Profile Service lists for a curve:
 
 - Mean, pivot, peak, central, minimum and maximum wavelengths.
 - FWHM and effective width.

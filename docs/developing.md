@@ -11,10 +11,11 @@ package layout (`api/`, `cli/`, `filters/`, `component_sources/`, `grids/`,
 ```bash
 git clone https://github.com/nialljmiller/SED_Tools.git
 cd SED_Tools
-pip install -e ".[full]" "pytest>=9"
+pip install -e ".[full,ml-tune]" "pytest>=9"
 ```
 
 The tests use pytest's built-in subtests, which need pytest 9 or newer.
+`ml-tune` adds optuna; without it two rows skip and 22 lines go unrun.
 
 ## Running the tests
 
@@ -31,8 +32,8 @@ The tests run offline. The files they need are in `tests/fixtures/`, and
 Most tests are table-driven. One test function runs many rows, and a new case
 is added as a new row in an existing table.
 
-GitHub Actions runs the suite on Python 3.10, 3.12 and 3.14 for every push to
-`main` and every pull request
+GitHub Actions runs the suite on Python 3.10 to 3.14 for every push to
+`main` and every pull request, and fails below 100 % line coverage
 ([`.github/workflows/tests.yml`](https://github.com/nialljmiller/SED_Tools/blob/main/.github/workflows/tests.yml)).
 
 ## Line coverage

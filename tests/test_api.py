@@ -89,11 +89,16 @@ def fetch_falls_back_to_the_next_source_with_a_warning(t):
              svo=fake_grabber(["Grid"], metadata=[{"fid": 1}], download_error=RuntimeError("SVO timed out")),
              msg=fake_grabber(["Grid"], metadata={"m": 1}, downloaded=1))
     t.mp.setattr("sed_tools.grids.clean.clean_model_dir", lambda *a, **k: dict(CLEAN))
+    built = []
+    t.mp.setattr("sed_tools.api._build_data_products", lambda *args: built.append(args))
     with _api_warnings(t):
         sed = SED.fetch("Grid", model_root=t.tmp)
     assert sed.grid.source == "msg"
     assert "njm: NJM mirror has no files for Grid, trying next" in t.caplog.text
     assert "svo: SVO timed out, trying next" in t.caplog.text
+    # The spectra came without a flux cube, so the grid's products are built, as sed-tools grids builds them:
+    # a whole grid from SVO or MSG was left without a cube ("Build one with sed-tools rebuild").
+    assert built == [("Grid", str(t.tmp / "Grid"), "msg", True)]
 
 
 @row
@@ -283,6 +288,26 @@ def import_dry_run_counts_spectra_lacking_a_parameter(t):
     _spectrum(metallicity=float("nan")).save(src / "no_meta.txt")
     report = SED.import_grid(src, name="Grid", model_root=t.tmp / "models", dry_run=True)
     assert report["n_missing"] == 1
+
+
+@row
+def import_counts_a_spectrum_as_readable_by_the_parameters_its_grid_has(t):
+    # A blackbody grid states Teff alone and imports whole, but import --json gave n_parseable 0: the count wanted
+    # Teff, log g and [M/H] of every spectrum (stratus run 3, 8 Dec 2026, D5).
+    src = t.tmp / "bb"
+    src.mkdir()
+    for teff in (4000.0, 5000.0, 6000.0):
+        _spectrum(teff=teff, logg=float("nan"), metallicity=float("nan")).save(src / f"bb_{teff:.0f}.txt")
+    assert run_cli(t.mp, "import", "--path", str(src), "--base", str(t.tmp / "models"), "--dry-run", "--json") == 0
+    captured = t.capsys.readouterr()
+    report = json.loads(captured.out)
+    assert (report["n_files"], report["n_parseable"], report["n_missing"]) == (3, 3, 0)
+    assert "[import] parseable Teff headers: 3/3\n" in captured.err and "missing one or more" not in captured.err
+    # log g stated by one spectrum is a parameter of the grid: those without it are counted, which the import refuses
+    _spectrum(teff=7000.0, metallicity=float("nan")).save(src / "bb_7000.txt")
+    report = SED.import_grid(src, model_root=t.tmp / "models", dry_run=True)
+    assert (report["n_parseable"], report["n_missing"]) == (1, 3)
+    assert "[import] parseable Teff+logg headers: 1/4\n" in t.capsys.readouterr().out
 
 
 @row

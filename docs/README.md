@@ -13,7 +13,7 @@ Python API. New users should start with the [Quick start](quickstart.md).
 | [Filters](filters.md) | Fetching, storage, detector types, components and atmospheres, composing, combining, `label_check` |
 | [Photometry and zero points](photometry.md) | AB and Vega magnitudes, band integration, filter properties, zero points, display colours |
 | [MESA](mesa.md) | Inlist lines, `mesa-path`, `mesa_prepare`, Vega, what not to copy |
-| [Machine learning](ml.md) | The SED completer and generator |
+| [Machine learning](ml.md) | The spectral energy distribution (SED) completer and generator |
 | [Command line](cli.md) | Every `sed-tools` command, the menu, exit codes, environment variables |
 | [Pipelines](pipelines.md) | A table of stars to a table of magnitudes: `photometry_table`, `sed-tools photometry`, `--json`, exit codes |
 | [AI assistants](ai-assistants.md) | The Claude skill, `AGENTS.md`, `CLAUDE.md` and `llms.txt` |

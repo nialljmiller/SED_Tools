@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Standardize a grid's spectra for MESA: wavelength in Å, flux as F_lambda in erg/cm²/s/Å, a standard header.
 
-A grid has one unit system, taken from a sample of its spectra; an undeclared flux unit is never guessed (pass
+A grid has one unit system, taken from a fixed sample of its spectra (no random draw), except that the flux unit
+and the wavelength unit a spectrum's own header states apply to that spectrum (every header is read); an undeclared flux unit is never guessed (pass
 flux_unit). Each file is tagged '# units_standardized = True'. units.py and hdf5_wavelengths.py hold the rest.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import glob
 import logging
 import os
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -21,8 +23,9 @@ from .lookup import write_lookup_csv
 
 from .hdf5_wavelengths import is_index_grid, recover_wavelengths_from_hdf5
 from .spectrum_io import read_text_spectrum, write_atomically
-from .units import (FLUX_UNITS, SpectrumMeta, UnitInfo, _load_header, _with_flux_unit, convert_to_standard_units,
-                    detect_catalog_units, detect_units_single_file, validate_converted_spectrum)
+from .units import (FLUX_UNITS, WAVELENGTH_FACTORS, SpectrumMeta, UnitInfo, _flux_unit_name, _load_header,
+                    _with_flux_unit, convert_to_standard_units, detect_catalog_units, detect_units_from_header,
+                    detect_units_single_file, own_flux_unit, validate_converted_spectrum)
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +39,16 @@ logger = logging.getLogger(__name__)
 # left alone: cool giants' optical flux really is 2-10 % of it.
 _RENORM_MAX_RATIO = 3.0
 _RENORM_MIN_COVERAGE = 0.05
+
+# A spectrum that holds the Planck intensity B_lambda(Teff), as SVO's blackbodies do, where the surface flux
+# pi*B_lambda is expected, is multiplied by pi (_holds_intensity): near the blackbody's peak every value is 1/pi of
+# pi*B_lambda(Teff), to 1 %. Measured on spectra of the eight grids NJM serves, from NJM and from SVO, on BOSZ from
+# MAST and on the golden inputs (15 Dec 2026): SVO's blackbodies are within 0.001 % of 1/pi at every such wavelength;
+# of every other spectrum at most 1.5 % of those values are within 1 % of it, and they spread by a factor of 1.4 or
+# more.
+_INTENSITY_TOLERANCE = 0.01
+# The header key of the line a spectrum multiplied by pi gets (bookkeeping: cube.collision never reads it as an axis).
+TIMES_PI_KEY = "flux_times_pi"
 
 STANDARD_HEADER_TEMPLATE = """\
 # source = {source}
@@ -110,10 +123,12 @@ def clean_spectrum_file(
                 'converted', 'recovered', or 'converted_renormed' /
                 'recovered_renormed' when the flux scale was also corrected
                 (see _bolometric_renorm_ratio); detail then gives the factor.
+                detail also says when the flux was multiplied by pi (see
+                _holds_intensity).
 
     Raises RuntimeError if rewriting the file fails; the file is then unchanged.
     """
-    status, detail, renorm_ratio = _clean_spectrum(filepath, catalog_units, try_h5_recovery)
+    status, detail, renorm_ratio, _ = _clean_spectrum(filepath, catalog_units, try_h5_recovery)
     if renorm_ratio is not None:
         status += '_renormed'
     return status, detail
@@ -124,18 +139,21 @@ def _clean_spectrum(
     catalog_units: Optional[UnitInfo],
     try_h5_recovery: bool,
     flux_unit: Optional[str] = None,
-) -> Tuple[str, str, Optional[float]]:
-    """clean_spectrum_file's work, plus the factor the flux was divided by (or None); flux_unit is for per-file units."""
-    meta, _ = _load_header(filepath)
+    units_read: Optional[List[Tuple[str, bool, str, bool]]] = None,
+) -> Tuple[str, str, Optional[float], bool]:
+    """clean_spectrum_file's work, plus the factor the flux was divided by (or None) and whether it was multiplied
+    by pi; flux_unit is for per-file units. A converted spectrum adds to ``units_read`` the units it was converted
+    from: (wavelength unit, whether its header states it, flux unit, whether its header states it)."""
+    meta, header_text = _load_header(filepath)
     if meta.units_standardized:
-        return 'skipped_already', 'already standardized', None
+        return 'skipped_already', 'already standardized', None, False
     wl, flux = read_text_spectrum(filepath)  # finite pairs only
     if wl.size == 0:
-        return 'skipped_invalid', 'empty data', None
+        return 'skipped_invalid', 'empty data', None, False
     wl, flux = wl[wl > 0], flux[wl > 0]
     
     if wl.size < 2:
-        return 'skipped_invalid', 'no valid data points', None
+        return 'skipped_invalid', 'no valid data points', None, False
     
     # Sort by wavelength and drop repeated wavelengths, keeping the first
     order = np.argsort(wl)
@@ -148,7 +166,7 @@ def _clean_spectrum(
         if try_h5_recovery and meta.spec_group and 'msg' in meta.source.lower():
             wl = recover_wavelengths_from_hdf5(os.path.dirname(filepath), meta.spec_group, len(flux))
         if wl is None:
-            return 'skipped_index', 'index grid without HDF5 recovery', None
+            return 'skipped_index', 'index grid without HDF5 recovery', None, False
         status = 'recovered'
     else:
         status = 'converted'
@@ -157,14 +175,28 @@ def _clean_spectrum(
     unit_info = catalog_units
     if unit_info is None:
         unit_info = _with_flux_unit("this spectrum", detect_units_single_file(filepath), flux_unit, report=False)
+    else:
+        # The units this file's own header states apply to this file; the grid's are for a file stating none.
+        own = own_flux_unit(filepath, header_text)
+        if own is not None:
+            unit_info = dataclasses.replace(unit_info, flux_type=own[0], flux_factor=own[1])
+        wavelength_unit = detect_units_from_header(header_text)['wavelength_unit']
+        if wavelength_unit:
+            unit_info = dataclasses.replace(unit_info, wavelength_unit=wavelength_unit,
+                                            wavelength_factor=WAVELENGTH_FACTORS[wavelength_unit])
     wl_std, flux_std = convert_to_standard_units(wl, flux, unit_info)
     valid, msg = validate_converted_spectrum(wl_std, flux_std)
     if not valid:
-        return 'skipped_invalid', f'validation failed: {msg}', None
+        return 'skipped_invalid', f'validation failed: {msg}', None, False
 
     renorm_ratio = _bolometric_renorm_ratio(wl_std, flux_std, meta.teff)
     if renorm_ratio is not None:
         flux_std = flux_std / renorm_ratio
+    times_pi = unit_info.flux_type != 'normalized' and _holds_intensity(wl_std, flux_std, meta.teff)
+    if times_pi:
+        flux_std = flux_std * np.pi
+        meta.extra[TIMES_PI_KEY] = ("the file held a blackbody's intensity where surface flux is expected: near "
+                                    "the peak every value was 1/pi of pi*B_lambda at its Teff")
 
     try:
         write_standardized_spectrum(filepath, wl_std, flux_std, meta, unit_info)
@@ -172,10 +204,16 @@ def _clean_spectrum(
         raise RuntimeError(f"Failed while rewriting {filepath}: {exc}. The file is unchanged; fix the cause, "
                            "then run the cleaning again.") from exc
     
+    if units_read is not None:
+        stated = detect_units_from_header(header_text)
+        units_read.append((unit_info.wavelength_unit, bool(stated['wavelength_unit']),
+                           _flux_unit_name(unit_info), stated['flux_unit'] is not None))
     detail = f"{wl_std[0]:.0f}-{wl_std[-1]:.0f}Å, {unit_info.wavelength_unit}→Å, conf={unit_info.confidence}"
     if renorm_ratio is not None:
         detail += f", flux divided by {renorm_ratio:.4g} (bolometric renormalisation)"
-    return status, detail, renorm_ratio
+    if times_pi:
+        detail += ", flux multiplied by pi (it held intensity, not surface flux)"
+    return status, detail, renorm_ratio, times_pi
 
 
 def _bolometric_renorm_ratio(wl: np.ndarray, flux: np.ndarray, teff: float) -> Optional[float]:
@@ -191,6 +229,24 @@ def _bolometric_renorm_ratio(wl: np.ndarray, flux: np.ndarray, teff: float) -> O
         return None
     ratio = float(np.trapezoid(np.maximum(flux, 0), wl)) / expected
     return ratio if ratio > _RENORM_MAX_RATIO else None
+
+
+def _holds_intensity(wl: np.ndarray, flux: np.ndarray, teff: float) -> bool:
+    """Whether a spectrum in erg/s/cm2/A holds a blackbody's intensity, B_lambda(Teff), where its surface flux,
+    pi*B_lambda(Teff), is expected, so that it needs multiplying by pi.
+
+    The spectrum is compared with pi*B_lambda(Teff) near the blackbody's peak: at the spectrum's wavelengths where
+    pi*B_lambda is above half its largest value there. Intensity is 1/pi of it at every one of them (to
+    _INTENSITY_TOLERANCE); a surface flux is not, and a star's own spectrum follows no blackbody that closely.
+    Only the spectrum's own wavelengths are used, so one cut to a wavelength range is judged the same. No for a
+    spectrum without a Teff.
+    """
+    if not (np.isfinite(teff) and teff > 0):
+        return False
+    blackbody = planck_flam(wl, teff)
+    near_peak = blackbody > 0.5 * blackbody.max()
+    return bool(near_peak.any() and np.all(np.abs(np.pi * flux[near_peak] / blackbody[near_peak] - 1.0)
+                                           <= _INTENSITY_TOLERANCE))
 
 
 def rebuild_lookup_table(model_dir: str) -> str:
@@ -234,7 +290,11 @@ def clean_model_dir(
     """
     Clean all spectra in a model directory.
     
-    KEY: Detects units from a random sample first (default 10%), then applies uniformly.
+    KEY: Detects units from a sample first (default 10%, evenly spaced through the
+    sorted file names, so the same files on every run), then applies uniformly,
+    except a unit a file's own header states: every file's header is read, and a file
+    whose header states a flux unit or a wavelength unit is converted from that unit.
+    Nothing depends on a random draw.
     
     Args:
         model_dir: Directory containing ``*.txt`` spectrum files
@@ -244,20 +304,23 @@ def clean_model_dir(
         flux_unit: The spectra's flux unit, a name in FLUX_UNITS ('flam', 'fnu',
             'fnu_jy', 'flam_si', 'flam_si_nm', 'flam_si_um', 'normalized'),
             used only for spectra whose headers do not declare theirs, and
-            required when the sampled ones declare none. A declared unit is
+            required when any header declares none. A declared unit is
             never replaced; a warning says when flux_unit is not used.
     
     Returns:
         Summary dict with counts and file lists. When any spectrum's flux scale
         was corrected it also has 'renormed': {file name: factor its flux was
         divided by}; those files are listed under 'converted' or 'recovered' too.
+        When any spectrum held intensity and was multiplied by pi
+        (_holds_intensity) it also has 'times_pi': their file names.
 
     Raises:
         KeyError: before any file is changed, if flux_unit is not a FLUX_UNITS
             name (its conversion is looked up first).
         ValueError: before any file is changed, if flux_unit is None while the
-            sampled headers do not all declare the flux unit; the message gives
-            the best guess.
+            headers do not all declare the flux unit (the message gives the
+            best guess), or if any header states a flux unit that cannot be
+            converted, whether flux_unit is given or not.
         RuntimeError: if any spectrum is left unconverted (invalid, unrecoverable
             index grid, unreadable, or without a declared flux unit when no
             grid-wide units were found). Raised after every file has been tried
@@ -306,6 +369,13 @@ def clean_model_dir(
             "'renormed' entry lists every file and factor.",
             model_dir, len(ratios), min(ratios), max(ratios),
         )
+    if 'times_pi' in summary:
+        logger.warning(
+            "%s: %d spectra held a blackbody's intensity where surface flux is expected (near the peak every "
+            "value was 1/pi of pi*B_lambda at its Teff), so each was multiplied by pi; its header says so (%s). "
+            "The summary's 'times_pi' entry lists them.",
+            model_dir, len(summary['times_pi']), TIMES_PI_KEY,
+        )
     if rebuild_lookup:
         lookup_path = rebuild_lookup_table(model_dir)
         if lookup_path:
@@ -322,38 +392,52 @@ _UNCONVERTED = ('skipped_invalid', 'skipped_index', 'error')
 
 
 def _print_detected_units(catalog_units: Optional[UnitInfo], stats: Dict) -> None:
-    """The grid's units, or that the sample was already standardized; undetermined units are reported after cleaning."""
-    if catalog_units:
-        print(f"[clean] Spectral grid units (from {stats['sample_size']} samples): "
-              f"λ={catalog_units.wavelength_unit} ({stats['wavelength_agreement']}), "
-              f"flux={catalog_units.flux_type} ({stats['flux_agreement']})")
-    elif stats['status'] == 'already_standardized':
+    """That the sample was already standardized. The units read are reported after cleaning, from every file
+    converted (_units_read_line), and undetermined units after that."""
+    if catalog_units is None and stats['status'] == 'already_standardized':
         print(f"[clean] Spectral grid already standardized (all {stats['sample_size']} samples)")
+
+
+def _units_read_line(units_read: List[Tuple[str, bool, str, bool]]) -> str:
+    """One line saying what the converted spectra were converted from: how many per wavelength unit and per flux
+    unit, in name order, and how many headers state none (their unit is the folder's, or the one given)."""
+    def counts(values):
+        return ", ".join(f"{name} {n}" for name, n in sorted(Counter(values).items()))
+    no_wavelength = sum(not stated for _, stated, _, _ in units_read)
+    no_flux = sum(not stated for _, _, _, stated in units_read)
+    return (f"[clean] Units of the {len(units_read)} spectra converted, read file by file: "
+            f"wavelength {counts(unit for unit, _, _, _ in units_read)} ({no_wavelength} headers state none); "
+            f"flux {counts(unit for _, _, unit, _ in units_read)} ({no_flux} headers state none)")
 
 
 def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
                      try_h5_recovery: bool, summary: Dict,
                      flux_unit: Optional[str]) -> List[Tuple[str, str]]:
-    """Clean every file into its status list in *summary* (renormalised ones also in summary['renormed']).
+    """Clean every file into its status list in *summary* (renormalised ones also in summary['renormed'], those
+    multiplied by pi in summary['times_pi']).
 
     Returns (file name, reason) for every spectrum left unconverted. A file that
     cannot be read is recorded and the batch goes on; a failed rewrite raises.
     """
     failures = []
     renormed = {}
+    times_pi = []
+    units_read = []
     t_start = time.time()
     total = len(txt_files)
     for done, filepath in enumerate(txt_files, 1):
         filename = os.path.basename(filepath)
         try:
-            status, detail, renorm_ratio = _clean_spectrum(filepath, catalog_units, try_h5_recovery,
-                                                           flux_unit)
+            status, detail, renorm_ratio, multiplied = _clean_spectrum(filepath, catalog_units, try_h5_recovery,
+                                                                       flux_unit, units_read)
         except (OSError, ValueError) as exc:
             # Raised before the file is rewritten (rewrite failures raise RuntimeError).
-            status, detail, renorm_ratio = 'error', f'{type(exc).__name__}: {exc}', None
+            status, detail, renorm_ratio, multiplied = 'error', f'{type(exc).__name__}: {exc}', None, False
         summary[status].append(filename)
         if renorm_ratio is not None:
             renormed[filename] = renorm_ratio
+        if multiplied:
+            times_pi.append(filename)
         if status in _UNCONVERTED:
             failures.append((filename, detail))
         elapsed = time.time() - t_start
@@ -364,8 +448,12 @@ def _clean_all_files(txt_files: List[str], catalog_units: Optional[UnitInfo],
             end="", flush=True,
         )
     print()
+    if units_read:
+        print(_units_read_line(units_read))
     if renormed:
         summary['renormed'] = renormed
+    if times_pi:
+        summary['times_pi'] = times_pi
     return failures
 
 

@@ -1,12 +1,12 @@
 # SED_Tools
 
-> SED_Tools is a Python package (`pip install sed-tools`) and command (`sed-tools`) for synthetic photometry from stellar model spectra and filter curves, for preparing the data that MESA's `colors` module reads and for pipelines. It gives stellar spectra, filter curves and synthetic photometry from one library, with consistent units, detector conventions and provenance.
+> SED_Tools is a Python package (`pip install -U "sed-tools>=0.7"`; the calls below need 0.7.0 or newer) and command (`sed-tools`) for synthetic photometry from stellar model spectra and filter curves, for preparing the data that MESA's `colors` module reads and for pipelines. It gives stellar spectra, filter curves and synthetic photometry from one library, with consistent units, detector conventions and provenance.
 
 Use SED_Tools, instead of writing that code again, when a task needs:
 
 - synthetic AB, ST and Vega magnitudes of model stars;
 - filter transmission curves and their zero points;
-- stellar model spectra (SEDs) interpolated in Teff, log g and [M/H];
+- stellar model spectra (spectral energy distributions, SEDs) interpolated in Teff, log g and [M/H];
 - the files MESA's `colors` module reads;
 - a table of stars turned into a table of magnitudes, in a script or pipeline.
 
@@ -29,11 +29,11 @@ Conventions that hold everywhere in SED_Tools:
 
 ## Reference
 
-- [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): `SED`, `SpectralGrid`, `Spectrum`, `Filters`, and the table of commands and calls
+- [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): `SED`, `SpectralGrid`, `Spectrum`, `Filters` and the table of commands and calls
 - [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md): every `sed-tools` command, the menu, exit codes, environment variables
 - [Install](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md): extras, installing from source, the data directory
 - [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md): what the mirror serves, its catalogue and cache, working without it
-- [Machine learning](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md): the SED completer and generator
+- [Machine learning](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ml.md): the spectral energy distribution (SED) completer and generator
 - [Citing](https://github.com/nialljmiller/SED_Tools/blob/main/docs/citing.md): SED_Tools, the data providers, `Filters.cite`
 - [Claude skill](https://github.com/nialljmiller/SED_Tools/blob/main/skills/sed-tools/SKILL.md): when to reach for SED_Tools, and the call for each task
 - [Changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst): the changes in each release

@@ -16,7 +16,9 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 
-from .curve_metadata import ENERGY, detector_type_before_conversion, normalize_detector_type, read_filter_header
+from .curve_metadata import ENERGY  # noqa: F401  (kept: older code star-imports this module)
+from .curve_metadata import (UNSTATED_DETECTOR_TYPE, detector_type_before_conversion, normalize_detector_type,
+                             read_filter_header)
 from .sites import instrument_sites, is_ground_based, own_site, platform
 
 logger = logging.getLogger(__name__)
@@ -248,7 +250,7 @@ def set_problems(directory: PathLike, claims: Optional[Mapping[str, Iterable[str
     try:
         data = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
         archived = archived_bands(directory)
-    except (OSError, ValueError, AttributeError) as exc:
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
         return [f"{manifest} cannot be read ({exc})"]
     found = []
     index = directory / directory.name
@@ -334,7 +336,7 @@ class InstrumentManifest:
     published: Dict[str, str] = field(default_factory=dict)
     published_bands: Dict[str, str] = field(default_factory=dict)  # band -> recipe of its published curve
     components: Dict[str, Dict[str, str]] = field(default_factory=dict)
-    detector_type: str = ENERGY
+    detector_type: str = UNSTATED_DETECTOR_TYPE  # the one type its bands state, else what a band stating none is
     detector_types: Dict[str, str] = field(default_factory=dict)
     detector_type_sources: Dict[str, str] = field(default_factory=dict)
     ground_based: Optional[bool] = None
@@ -485,7 +487,7 @@ class InstrumentManifest:
             published=published,
             published_bands=published_bands,
             components={FILTER: filter_components} if filter_components else {},
-            detector_type=detector_types.pop() if len(detector_types) == 1 else ENERGY,
+            detector_type=detector_types.pop() if len(detector_types) == 1 else UNSTATED_DETECTOR_TYPE,
             detector_types=band_detectors,
             detector_type_sources=band_detector_sources,
         )
@@ -615,6 +617,11 @@ class InstrumentManifest:
         if instrument_dir is not None:
             info = self.local(instrument_dir).describe()
             info["missing_files"] = self.missing_files(instrument_dir)
+            # What each installed curve is labelled now. A conversion changes it and not the detector's type
+            # above (detector_types), which later products are built from.
+            info["curve_detector_types"] = {
+                band: normalize_detector_type(read_filter_header(Path(instrument_dir) / f"{band}.dat")
+                                              .get("DetectorType")) for band in info["bands"]}
             # The set's bands, as FilterLibrary.published_complete counts them: never an archived copy.
             info["expected_bands"] = [band for band in self.bands if band not in self.archived_bands]
             return info

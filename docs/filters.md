@@ -28,7 +28,7 @@ A set is taken from the first of these sources that has it complete:
 3. the instrument team's original files, through the original-source builders
    for the instruments registered in
    [`sed_tools/component_sources/catalog.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/component_sources/catalog.py)
-4. the SVO Filter Profile Service
+4. the Spanish Virtual Observatory (SVO) Filter Profile Service
 
 What happens without NJM is described in [NJM mirror](njm.md).
 
@@ -158,7 +158,8 @@ filters/<Facility>/<Instrument>/
   <band>.dat            published curves: what MESA reads
   <Instrument>          MESA index file: the curve files MESA loads, one per line
   manifest.json         what the instrument provides, with provenance
-  properties.json       band properties computed by NJM (NJM downloads only)
+  properties.json       band properties computed by NJM (NJM downloads only; without it
+                        Filters.properties computes them from the curves)
   info.json             descriptions, references, acknowledgements, licence (NJM downloads only)
   components/<role>/    separate factors: filter/, optics/, qe/, or a composite such as filter+optics+qe/
   products/<recipe>/    composed sets; each is a MESA instrument folder with its own <recipe> index file
@@ -232,7 +233,8 @@ Bessell's Johnson–Cousins curves) or for a photon-counting one (CCDs, e.g.
 Gaia DR3, JWST). Synthetic photometry weights the integrand by `T(λ)` in the
 first case and by `T(λ)·λ` in the second
 ([Bessell & Murphy 2012](https://ui.adsabs.harvard.edu/abs/2012PASP..124..140B/abstract),
-eq. A9). Using the wrong one shifts Gaia G by about 0.035 mag.
+eq. A9). Using the wrong one shifts Gaia G by about 0.1 mag for a Sun-like
+star.
 
 The detector and the curve are different things. The 2MASS detectors count
 photons, but the published 2MASS curves include a λ factor and so are
@@ -249,15 +251,39 @@ strongest evidence to the weakest, are:
 3. `svo`: taken from the SVO record for `FilterID`.
 4. `svo-curve-match`: the file was identified by matching its curve point by
    point against SVO.
-5. `assumed`: unverified. `filters-detector` writes `energy` with this source
-   when a file has no `DetectorType` and cannot be identified. The
+5. `assumed`: unverified. `filters-detector` writes `photon` with this source
+   when a file has no `DetectorType` and cannot be identified, and an SVO
+   download does the same when SVO's record gives no type; without the tag,
+   such a file is read as `photon` anyway (0.6.0 wrote `energy`). The
    original-source builders write the convention set for the instrument
    (`photon` by default).
 
 Types set by SED_Tools' own tools (`user` overrides, `composed` products and
 `component` files) are outside this order and are never replaced.
+
+A set installed from SVO takes the detector type its instrument's team
+states, as `original`, where the instrument's entry in
+[`catalog.py`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/component_sources/catalog.py)
+records one; SVO's own label is then not used. An entry records a type
+only where SVO's curves are the team's published curves. `2MASS/2MASS` is
+the only such entry: its builder supplies only the separate components, so
+without NJM its published curves come from SVO, whose curves are the team's
+(the same numbers) but whose record says photon-counting; they are installed
+as energy-counting. An instrument whose builder makes the published curves
+itself gets them from the team's files before SVO. SVO's curves for such an
+instrument are often other curves (SVO's `Generic/Bessell` curves are not the
+photon-counting responses of Bessell and Murphy 2012 that the builder
+installs, and SVO labels them energy-counting), so when they are installed
+from SVO they keep SVO's label (`svo`), as do the curves of an instrument
+with no entry.
+
 `load_filter_curve` reads the type (`FilterCurve.detector_type`), and every
-band average uses it. An untagged file is treated as energy-counting.
+band average uses it. A curve with no detector type stated is taken as
+photon-counting, as MESA takes it: a file that states no `DetectorType`, and
+a curve given to Python without one (`FilterCurve(...)`,
+`pivot_wavelength`, `band_share`, `band_average_flux_lambda_from_arrays` and
+`filter_properties` have `detector_type="photon"` as their default). Up to
+0.6.0 it was energy-counting.
 
 ### Tagging existing files
 
@@ -328,7 +354,12 @@ MESA divides an energy-counting curve by λ and restores its peak, so the
 converted curve gives the same MESA photometry. The header records
 `DetectorTypeConversion` (`lambda` or `1/lambda`, and none after converting
 back). The detector itself and the manifest are unchanged, and composition
-starts from the unconverted numbers.
+starts from the unconverted numbers. ‘Filter set information’ and
+`filters-info` then show what the installed curves are, with the detector's
+type beside it: `Detector : photon-counting (the curves were converted from
+energy-counting)`, or `energy-counting; r converted to photon-counting` when
+only some bands were converted. In Python, `Filters.available()` gives the
+curves' own labels as `curve_detector_types`.
 
 Both update the `info.json` and `properties.json` beside the curves for the
 edited bands. A conversion changes only their detector fields. A correction
@@ -336,9 +367,11 @@ recomputes every property as NJM does, with NJM's Vega and Sun spectra
 (cached after the first fetch). If NJM cannot be reached and they are not
 cached, the Vega- and Sun-based values are left unknown and the reason is
 printed. Both take
-`filter_root=`, as the other `Filters` methods do. The interactive menu
-reports the detector type of each downloaded set and each new product, and
-asks whether to correct or convert it (default no).
+`filter_root=`, as the other `Filters` methods do. In the interactive menu,
+‘Filter set information’ asks about an installed set's detector type after
+showing its information: keep it (Enter), change the label or convert the
+curve values.
+It is not asked after a download or a build.
 
 A loaded `SED` reads the curves from disk at each `photometry` call, and so
 uses the edited curves at once.
@@ -351,10 +384,11 @@ include the atmosphere, and Johnson is the filter alone.
 
 Every file records what its curve contains
 (`Components=filter+qe+instrument`). The factors are `filter`, `optics`, `qe`
-and `atmosphere`, or a source's unresolved `instrument` contribution. QE is
-the detector's wavelength-dependent efficiency, whereas the detector type is
-how the response is weighted in integration. Tracking both prevents a factor
-being counted twice, or the wrong weighting being applied.
+and `atmosphere`, or a source's unresolved `instrument` contribution.
+Quantum efficiency (QE) is the detector's wavelength-dependent efficiency,
+whereas the detector type is how the response is weighted in integration.
+Tracking both prevents a factor being counted twice, or the wrong weighting
+being applied.
 
 Where an instrument's team publishes the factors separately, SED_Tools stores
 them in `components/` and composes the instrument's throughput with and
@@ -449,8 +483,9 @@ with an assumed airmass.
 
 A site may set its own `outside_range` and `coverage_tolerance`. Most team
 sites use `error` with a tolerance of 0.1 %. Composition is then refused when
-more than 0.1 % of a band's throughput lies beyond the atmosphere's table, and
-the edge values are held only over fainter leak wings.
+more than 0.1 % of a band's throughput lies beyond the atmosphere's table.
+Where less lies beyond it, such as a filter's faint leak wing, the
+atmosphere's value at the edge of its table is used there.
 
 Installed atmosphere grids are used first, then NJM. During an NJM outage,
 team sites are rebuilt from their original files. SkyCalc sites generate the
@@ -480,7 +515,7 @@ between grid points.
 |---|---|
 | HST ACS (WFC/HRC/SBC), WFC3 (UVIS1/2, IR), WFPC2, NICMOS 1–3 | STScI synphot component tables (graph-table walk per obsmode); ACS/SBC's time-dependent sensitivity is pinned to the release (2021-04-25) its published curves were computed with |
 | JWST NIRCam, NIRISS, MIRI imaging | STScI Pandeia reference data 2026.7 (in-flight; a 21.6 MB download without the PSF library) |
-| Euclid NISP Y, J, H | ESA NISP-PHOTO-PASSBANDS V1.0: filter, telescope × NISP optics, and QE, which multiply to ESA's T_TOTAL, the published Y/J/H (SVO's earlier copies are kept on NJM as `Y_svo`, `J_svo`, `H_svo`) |
+| Euclid NISP Y, J, H | ESA NISP-PHOTO-PASSBANDS V1.0: filter, telescope × NISP optics and QE, which multiply to ESA's T_TOTAL, the published Y/J/H (SVO's earlier copies are kept on NJM as `Y_svo`, `J_svo`, `H_svo`) |
 | Roman WFI | Detector QE only: the mean of the 18 flight detectors (Roman technical information repository) |
 | Rubin/LSST | `lsst/throughputs` release 1.5 for `LSST/LSST` (SVO's curves) and release 1.9 for `LSST/LSSTv19` (+ Rubin's standard atmosphere `lsst_std`) |
 | CFHT MegaPrime/MegaCam | CFHT filter-database scans of each band's own filter (2002, 2007 and 2014–2015 sets kept apart), primary mirror × corrector, simulated E2V QE |
@@ -503,7 +538,7 @@ between grid points.
 | Argus/DR280 | Chroma filters (variants `production`, `addem`), DR280 optics, IMX455 QE |
 | SVO instrument groups with filter-only sibling curves (UKIRT/WFCAM, OmegaCAM, Suprime-Cam, ...) | SVO's own filter-only sibling curves (`g_filter`, `g_fil`) |
 | Pan-STARRS1 | not yet built: PS1's Table 3 has the open (no filter) cross-section and the atmosphere |
-| Gaia, WISE, Spitzer, GALEX, TESS, Kepler, Hipparcos/Tycho | none: only totals are published (`filters-info` says so) |
+| Gaia, WISE, Spitzer, GALEX, TESS, Kepler, Hipparcos/Tycho | none: only totals are published (`filters-info` gives the source review as `total-only`) |
 
 The NJM mirror runs these builders ahead of time. A component request reuses
 installed files first, then tries NJM, then runs the instrument's

@@ -18,6 +18,10 @@ The MESA colors inlist path for this is:
   (one line per variant: MESA reads one, so use one of these 2; variants_index.csv lists them)
 ```
 
+For a grid of four or more variants (Husfeld has seven), these commands print
+the first two and the last. `sed-tools mesa-path PATH` prints every line, and
+`mesa_inlist_lines(PATH)` and `variants_index.csv` give them all too.
+
 Each line can be pasted as it is. Its path is absolute, in single quotes and
 without a trailing slash, and an apostrophe in it is doubled, as a Fortran
 namelist string requires. The paths are absolute because MESA reads a path
@@ -49,8 +53,11 @@ A `stellar_atm` path can be at most 239 characters long. MESA declares
 `stellar_atm` with 256 characters, but appends `/lookup_table.csv`
 (17 characters) to it in a variable that also holds 256
 (`lookup_file`, `colors/public/colors_lib.f90`). A longer path is cut short
-and the lookup table is not found. The default data directory gives paths of
-about 100 characters.
+and the lookup table is not found. An `instrument` path can be at most 255
+characters minus the longest curve file name (249 for 2MASS, whose longest
+is `Ks.dat`): MESA joins the path, `/` and the file name in a 256-character
+variable (`filter_filepath`, in the same file). The default data directory
+gives paths of about 100 characters.
 
 ## Printing the lines again
 
@@ -69,9 +76,12 @@ print(mesa_inlist_lines(Path.home() / ".sed_tools/data/stellar_models/Husfeld"))
 ```
 
 `mesa-path` works for a grid, a split grid (one line per variant), a variant
-folder, a filter set and a composed product. It prints relative and `~` paths
-as absolute ones. A folder that is neither a grid (no `lookup_table.csv`) nor
-a filter set (no index file named after it) is refused with exit 1.
+folder, a filter set, a composed product and a Vega spectrum (`vega_sed`). It
+prints relative and `~` paths as absolute ones. A Vega spectrum is known by
+its content, a file whose first line is `WAVELENGTH,FLUX` as in MESA's
+`vega_flam.csv`, not by its name. A path that is neither a grid (no
+`lookup_table.csv`) nor a filter set (no index file named after it) nor a
+Vega spectrum is refused with exit 1.
 
 ## The Vega spectrum
 
@@ -87,8 +97,11 @@ print(Filters.fetch_vega())
 
 Both download NJM's `vega_flam.csv`, the same file as MESA's own
 `data/colors_data/stellar_models/vega_flam.csv`, to `~/.sed_tools/data/vega/`.
+When NJM does not answer, the same file comes from SED_Tools' repository on
+GitHub.
 The command (with `--out DIR` for another folder) prints the `vega_sed` line,
-and the Python call returns the file's path.
+and the Python call returns the file's path. `sed-tools mesa-path` on the file
+prints the line again.
 
 ## Grids split into variants
 
@@ -112,7 +125,7 @@ every variant, so the result is not that of any one variant.
 ## Keeping a copy for MESA
 
 MESA reads the printed paths wherever they are. To keep one variant as a
-folder of its own (e.g. inside MESA's tree or on another machine), export it
+self-contained folder (e.g. inside MESA's tree or on another machine), export it
 with `mesa_prepare`:
 
 ```bash
@@ -129,8 +142,12 @@ for the new folder.
 - It writes into an existing output folder without asking. Files of the same
   name are replaced and the folder's other files stay.
 - Without options, it asks for the grid, the variant and the output folder.
-- A grid that is not split is already MESA-ready. `mesa_prepare` says so and
-  prints the grid's own line.
+- It stops, before writing anything, on a variant cube that is shorter than
+  its header says (a cube cut short) or is not a 3-axis cube. The error
+  names the file. `flux_cube.bin` is written under a temporary name and
+  renamed when complete, so the output folder never holds a partial cube.
+- A grid that is not split is already MESA-ready. `mesa_prepare` prints that
+  it is and exports nothing, then prints the grid's `stellar_atm` line.
 
 Do not copy or link a whole split grid into
 `$MESA_DIR/data/colors_data/stellar_models/`. MESA ships its own

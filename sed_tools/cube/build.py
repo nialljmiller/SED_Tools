@@ -19,7 +19,7 @@ from ..grids.lookup import (
     find_file_column, find_logg_column, find_metallicity_column, find_teff_column,
 )
 from .collision import copy_global_config_to_model, discover_extra_axes, load_config
-from .fileio import flux_offset, read_dims, write_header
+from .fileio import flux_offset, read_dims, write_flux, write_header
 from .variants import (_build_filtered_cube, _build_mean_cube, _group_by_extra_axes, _parameter_arrays, _print_summary,
                        _end_split, _split_into_subgrids, _warn_averaged_rows)
 from ..grids.spectrum_io import read_text_spectrum
@@ -153,7 +153,7 @@ def _write_cube(output_file: str, teff_grid, logg_grid, meta_grid, wavelengths, 
         for ci in range(n_chunks):
             w0, w1 = ci * w_chunk, min((ci + 1) * w_chunk, nw)
             part = np.ascontiguousarray(flux_cube[:, :, :, w0:w1].transpose(3, 2, 1, 0), dtype=np.float64)
-            part.tofile(f)
+            write_flux(f, part)
             del part
             if n_chunks > 1:
                 elapsed = time.time() - t0

@@ -36,8 +36,8 @@ The code in `sed_tools/` is grouped by the data it handles:
 - `component_sources/`: builders that make instruments' curves and components from their teams' own files.
 - `grids/`: spectral grids: the NJM, SVO, MSG and MAST download sources, cleaning and unit conversion, lookup tables and coverage.
 - `cube/`: flux cubes: building, checking and reading `flux_cube.bin`, and combining, densifying and exporting grids for MESA.
-- `ml/`: the ML SED completer and generator.
-- Top-level modules: settings (`config.py`), photometry on curves and spectra (`photometry.py`), the NJM mirror (`njm_mirror.py`), and prompts and terminal plots (`ui_utils.py`, `terminal_plots.py`).
+- `ml/`: the machine-learning completer and generator of spectral energy distributions (SEDs).
+- Top-level modules: settings (`config.py`), photometry on curves and spectra (`photometry.py`), the NJM mirror (`njm_mirror.py`) and the prompts and terminal plots (`ui_utils.py`, `terminal_plots.py`).
 
 ## What to Contribute
 
@@ -52,7 +52,7 @@ Areas where contributions are most useful:
 
 - Do not open PRs that add unrelated changes bundled together
 - Do not submit changes that have not been tested against real data
-- Do not modify the unit standardization logic in `sed_tools/grids/clean.py` and `sed_tools/grids/units.py` without opening an issue and discussing it first — they are the single authority for unit conversion across the entire pipeline
+- Do not modify the unit standardisation logic in `sed_tools/grids/clean.py` and `sed_tools/grids/units.py` without opening an issue and discussing it first — they are the single authority for unit conversion across the entire pipeline
 
 ## Contact
 

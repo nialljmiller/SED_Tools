@@ -7,7 +7,7 @@ blocks for your own pipelines:
 from sed_tools.api import SED, Filters
 ```
 
-Every name in `sed_tools.__all__` has a docstring (`help(SED.fetch)`), and the
+`SED`, `Filters` and their methods have docstrings (`help(SED.fetch)`), and the
 [Sphinx sources](https://github.com/nialljmiller/SED_Tools/tree/main/docs/source)
 build a reference from them.
 
@@ -41,9 +41,10 @@ sed = SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, log
 
 `fetch(catalog, source=None, teff_min=None, ..., metallicity_max=None,
 workers=5, clean=True, model_root=None, flux_unit=None)` downloads the grid,
-converts and builds it, prints the MESA lines and returns a `SED`. A grid
-taken from SVO is downloaded whole and not built, so run
-`sed-tools rebuild --grids NAME` before `SED.local`.
+converts and builds it, prints the MESA lines and returns a `SED`. The
+grid's folder is left the same whichever source supplied it, so `SED.local`
+works after a fetch from the Spanish Virtual Observatory (SVO) or
+Multidimensional Spectral Grids (MSG) as after one from NJM.
 
 [Spectral grids](grids.md) gives the rules for partial downloads. After
 fetching a split grid, load a variant or the all-axes cube with `SED.local`.
@@ -70,7 +71,12 @@ spectrum = nd(5777, 4.44, 0.0, alpha=0.2)
 grid's flux cube. With `fill_gaps=True` a value outside the grid is clamped to
 its edge, and with `False` it raises ValueError. Interpolation is cubic Hermite
 in every numeric axis, and a text axis (such as a variant label) is matched
-exactly.
+exactly. Neither setting changes what happens at a point inside the ranges
+that the grid has no spectrum for: a spectrum whose interpolation would use
+such a point is the linear interpolation over the filled corners of its
+cell, and is NaN at every wavelength where those corners carry less than
+half of the cell's linear weight, as on the empty point itself
+([Pipelines](pipelines.md)).
 
 The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
 `metallicity` and `photometry(*filters, system="AB", vega_spectrum=None)`
@@ -173,9 +179,9 @@ All methods are class methods. Every method except `query` and
 | `tag_detector_types(path=None, *, force=False, dry_run=False)` | Tag `DetectorType` in place |
 | `correct_detector_type(path, detector_type, *, bands=None)` | Relabel curves |
 | `convert_detector_type(path, detector_type, *, bands=None)` | Relabel and convert curves |
-| `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set |
+| `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set. Without NJM's file, `properties` computes the same quantities from the installed curves |
 | `search(...)`, `cite(...)`, `citations(...)`, `plot(...)` | Search the catalogue, cite and plot |
-| `fetch_vega()` | Download NJM's Vega spectrum and return its path |
+| `fetch_vega()` | Download the Vega spectrum NJM serves (from NJM, else its identical copy on GitHub) and return its path |
 
 [Filters](filters.md) and [Photometry and zero points](photometry.md) show
 them in use.
@@ -250,7 +256,7 @@ combined = SED.combine(["Husfeld_hot", "bbody_warm"], output="bb_husfeld_hot")
 | `sed-tools grids` (the list) | `SED.query()` |
 | `sed-tools grids --grids X` | `SED.fetch("X")` |
 | `sed-tools grids --grids X --flux-unit flam` | `SED.fetch("X", flux_unit="flam")` |
-| `sed-tools rebuild --grids X` | `sed_tools.precompute_flux_cube(folder, folder + "/flux_cube.bin")` builds the cubes, and `grid.write(path)` writes a copy with its own |
+| `sed-tools rebuild --grids X` | `sed_tools.precompute_flux_cube(folder, folder + "/flux_cube.bin")` builds the cubes, and `grid.write(path)` writes a copy with its own cubes |
 | `sed-tools combine --grids A B --output C` | `SED.combine(["A", "B"], output="C")` |
 | `sed-tools densify --flux-cube F --output O` | `sed_tools.cube.densify.densify_grid(F, O)` |
 | `sed-tools import --path P --name N` | `SED.import_grid("P", name="N")` |
