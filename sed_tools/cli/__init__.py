@@ -178,8 +178,8 @@ def _add_grid_download_parser(sub) -> None:
     sp.add_argument("--workers", type=int, default=5, help="Parallel workers")
     sp.add_argument("--no-cube", action="store_true", help="Skip flux cube build")
     _add_flux_unit_option(sp)
-    cut = ("; NJM, MSG and MAST cut downloads, SVO refuses cuts. Without any cut option an NJM "
-           "download asks for cuts in a terminal and takes the full grid otherwise")
+    cut = ("; every source keeps only the spectra within the cuts (MSG downloads its grid file whole first). "
+           "Without any cut option an NJM download asks for cuts in a terminal and takes the full grid otherwise")
     sp.add_argument("--teff", nargs=2, type=float, metavar=("LOW", "HIGH"),
                     help="Download only spectra with Teff in this range (K)" + cut)
     sp.add_argument("--logg", nargs=2, type=float, metavar=("LOW", "HIGH"),

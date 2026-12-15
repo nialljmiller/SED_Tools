@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import colorsys
 import csv
+import hashlib
 import json
 import logging
 import math
@@ -53,7 +54,8 @@ from sed_tools.filters.library import FilterLibrary
 from sed_tools.filters.manifest import check_sets, set_problems
 from sed_tools.filters.names import instrument_catalogue, load_instrument_catalogue
 from sed_tools.filters.njm import NJMFilterGrabber, SetDownload, drop_unlisted_bands
-from sed_tools.filters.njm_catalogue import CatalogueError, FilterCatalogue, cache_root, format_citations
+from sed_tools.filters.njm_catalogue import (SPECTRUM_COPIES, CatalogueError, FilterCatalogue, cache_root,
+                                             format_citations)
 from sed_tools.filters.properties import (AB_JY, curve_properties, extinction_law, extinction_ratio, filter_properties,
                                           load_vega, properties_record)
 from sed_tools.filters.svo import Facility, FilterRow, Instrument, SVOFilterBrowser
@@ -792,8 +794,82 @@ def vega_is_downloaded_from_njm_where_mesa_can_read_it(t):
     assert len(njm.fetched("vega/vega_flam.csv")) == 1  # the second copy came from the catalogue's cache
     njm.fail = True  # NJM down, nothing cached: the error named index.json, not the Vega file
     down = t.tmp / "down" / "filters"
-    with pytest.raises(CatalogueError, match="^vega/vega_flam.csv is not cached and NJM is unreachable$"):
-        FilterCatalogue(down, mirror=grabber_for(down, njm)).vega()
+    with pytest.raises(CatalogueError, match="^vega/vega_flam.csv is not cached and working offline$"):
+        FilterCatalogue(down, mirror=grabber_for(down, njm), offline=True).vega()
+    # Without NJM and its cache the Vega spectrum could not be had at all. SED_Tools' repository on GitHub holds
+    # the same file byte for byte (a golden input), so it is fetched from there and checked against its SHA-256.
+    url, sha256 = SPECTRUM_COPIES["vega/vega_flam.csv"]
+    vega = (REFERENCE / "vega_flam.csv").read_bytes()
+    assert url.startswith("https://raw.githubusercontent.com/nialljmiller/SED_Tools/v0.6.0/tests/golden/")
+    assert hashlib.sha256(vega).hexdigest() == sha256
+    replies, asked = [requests.ConnectionError("no route"), Resp(b"", 404), Resp(vega[:-1]), Resp(vega)], []
+
+    def get(url, timeout=None):
+        asked.append(url)
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    t.mp.setattr(requests, "get", get)
+    not_cached = "^vega/vega_flam.csv is not cached and NJM is unreachable; "
+    for why in ("its copy at https://raw.*vega_flam.csv could not be fetched either: no route$",
+                "its copy at https://raw.*vega_flam.csv could not be fetched either: 404$",
+                "https://raw.*vega_flam.csv does not hold the same file \\(its SHA-256 differs\\)$"):
+        with pytest.raises(CatalogueError, match=not_cached + why):
+            FilterCatalogue(down, mirror=grabber_for(down, njm)).vega()
+    assert not (cache_root(down) / "vega").exists()  # nothing unchecked is cached
+    t.mp.setattr(Filters, "_catalogues", {
+        (str(down.resolve()), False): FilterCatalogue(down, mirror=grabber_for(down, njm))})
+    with t.caplog.at_level(logging.WARNING):
+        path = Filters.fetch_vega(filter_root=down)
+    assert path == t.tmp / "down" / "vega" / "vega_flam.csv" and path.read_bytes() == vega
+    assert f"NJM is unreachable; fetched the identical file from {url}" in t.caplog.text
+    assert Filters.fetch_vega(filter_root=down).read_bytes() == vega and asked == [url] * 4  # then from the cache
+    # A spectrum with no copy elsewhere (the Sun's) still needs NJM.
+    with pytest.raises(CatalogueError, match="^sun/sun_flam.csv is not cached and NJM is unreachable$"):
+        FilterCatalogue(down, mirror=grabber_for(down, njm)).spectrum("sun/sun_flam.csv")
+
+
+@row
+def properties_of_a_set_that_has_none_are_computed_from_its_curves_without_njm(t):
+    # A set from SVO or an original-source builder has no properties.json, and NJM's could not be asked for:
+    # Filters.properties raised CatalogueError, so the zero points and AB-Vega offsets of an installed set needed
+    # NJM. They are computed from the installed curves, as NJM computes its file.
+    def unreachable(self, method, url, **kwargs):
+        raise requests.ConnectionError("no route")
+
+    t.mp.setattr(requests.Session, "request", unreachable)  # NJM, and GitHub
+    t.mp.setattr("time.sleep", lambda seconds: None)  # the client's retries
+    t.mp.setattr(Filters, "_catalogues", {})
+    root = spectra_cached(t)
+    inst = sdss(root)
+    (inst / "properties.json").unlink()
+    write_filter_file(inst / "extra.dat", WL, G, detector_type=PHOTON, source="svo", wavelength_unit="Angstrom")
+    props = Filters.properties("SLOAN", "SDSS")
+    vega, sun = (fp.load_vega(REFERENCE / name) for name in ("vega_flam.csv", "sun_flam.csv"))
+    colours = instrument_colors([inst / "g.dat", inst / "r.dat"])
+    assert props["bands"] == {band: {**properties_record(inst / f"{band}.dat", vega, sun), **colours[band]}
+                              for band in ("g", "r")}  # the bands of the MESA index file: not extra.dat
+    assert props["bands"]["g"]["ABminusVega"] is not None and props["bands"]["g"]["Fsun"] is not None
+    assert props["definitions"] == {"units": fp.UNITS, "source": f"computed by SED_Tools from the curves in {inst}"}
+    assert Filters._catalogue().origin("SLOAN", "SDSS", "properties")["source"] == "computed"
+    assert not (inst / "properties.json").exists()  # nothing is saved beside the curves
+    # Without the reference spectra too, the quantities that need them are None; without an index file every
+    # curve in the folder is a band.
+    elsewhere = t.tmp / "elsewhere" / "filters"  # a root whose catalogue cache holds no spectra
+    shutil.copytree(inst, elsewhere / "SLOAN" / "SDSS")
+    (elsewhere / "SLOAN" / "SDSS" / "SDSS").unlink()
+    bare = Filters.properties("SLOAN", "SDSS", filter_root=elsewhere)["bands"]
+    assert sorted(bare) == ["extra", "g", "r"]
+    assert bare["g"]["ZeroPointVega_flam"] is None and bare["g"]["Fsun"] is None
+    assert bare["g"]["WavelengthPivot"] == props["bands"]["g"]["WavelengthPivot"]
+    # An instrument that is not installed has no curves to compute from, and an unreadable copy is still reported.
+    with pytest.raises(CatalogueError, match="index.json is not cached and NJM is unreachable"):
+        Filters.properties("Fac", "Cam")
+    (inst / "properties.json").write_text("{not json")
+    with pytest.raises(CatalogueError, match="properties.json is unreadable"):
+        Filters.properties("SLOAN", "SDSS")
 
 
 # ======================================================================
@@ -1121,7 +1197,11 @@ def correct_without_njm_leaves_the_vega_and_sun_values_unknown(t):
     assert props == {**properties_record(inst / "g.dat"), "DisplayColor": "#000"}
     assert props["DetectorType"] == ENERGY and props["ZeroPointVega_flam"] is None and props["Fsun"] is None
     out = t.capsys.readouterr().out
-    assert "vega/vega_flam.csv is not cached and NJM is unreachable: the Vega-based properties" in out
+    # (the Vega spectrum's copy on GitHub is asked for next, and is as unreachable here)
+    assert ("vega/vega_flam.csv is not cached and NJM is unreachable; its copy at https://raw.githubusercontent.com/"
+            "nialljmiller/SED_Tools/v0.6.0/tests/golden/inputs/reference/vega_flam.csv could not be fetched either: "
+            "NJM is down: the Vega-based properties") in out
+    assert "sun/sun_flam.csv is not cached and NJM is unreachable: the Sun-based properties" in out
 
 
 @row

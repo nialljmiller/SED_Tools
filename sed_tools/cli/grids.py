@@ -265,7 +265,7 @@ def run_spectra_flow(
 
     ``flux_unit`` is used for grids whose spectra do not declare their flux
     unit (see run_rebuild_flow).  The ``*_range`` cuts, each ``(min, max)``,
-    are passed to every source (SVO refuses them); without any, an NJM
+    are passed to every source; without any, an NJM
     download asks for cuts in a terminal and takes the full grid otherwise.
     A grid that cannot be completed is reported and the rest are processed;
     then RuntimeError lists every grid that was not completed.

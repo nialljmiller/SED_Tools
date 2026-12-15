@@ -158,7 +158,8 @@ filters/<Facility>/<Instrument>/
   <band>.dat            published curves: what MESA reads
   <Instrument>          MESA index file: the curve files MESA loads, one per line
   manifest.json         what the instrument provides, with provenance
-  properties.json       band properties computed by NJM (NJM downloads only)
+  properties.json       band properties computed by NJM (NJM downloads only; without it
+                        Filters.properties computes them from the curves)
   info.json             descriptions, references, acknowledgements, licence (NJM downloads only)
   components/<role>/    separate factors: filter/, optics/, qe/, or a composite such as filter+optics+qe/
   products/<recipe>/    composed sets; each is a MESA instrument folder with its own <recipe> index file

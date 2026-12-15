@@ -97,6 +97,8 @@ print(Filters.fetch_vega())
 
 Both download NJM's `vega_flam.csv`, the same file as MESA's own
 `data/colors_data/stellar_models/vega_flam.csv`, to `~/.sed_tools/data/vega/`.
+When NJM does not answer, the same file comes from SED_Tools' repository on
+GitHub.
 The command (with `--out DIR` for another folder) prints the `vega_sed` line,
 and the Python call returns the file's path. `sed-tools mesa-path` on the file
 prints the line again.

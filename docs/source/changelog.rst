@@ -344,6 +344,39 @@ Added
 Changed behaviour
 ~~~~~~~~~~~~~~~~~
 
+- **Downloads from SVO can be cut.** ``SED.fetch(..., teff_min= …
+  metallicity_max=)`` and ``sed-tools grids --teff --logg --meta
+  --wavelength`` select from SVO the spectra NJM's cut selects: SVO's list of
+  a grid (its SSAP service) gives each spectrum's Teff, log g and [M/H], and
+  only the spectra within the cuts are requested (a spectrum with no value on
+  a cut axis is kept, as from NJM). Before, ``SED.fetch`` downloaded the whole
+  grid from SVO with a warning and ``sed-tools grids --source svo`` refused
+  the cut options. ``Kurucz2003all`` cut to Teff 4000–8000 K, log g 4–5 and
+  [M/H] −0.5 to 0 is 204 requests in place of 8,092. A cut is refused, before
+  anything is downloaded, only when SVO's list cannot be read and the
+  spectra were found another way, which gives no parameters. A list of a
+  grid's spectra cached by an earlier version holds no parameters and is
+  fetched again.
+- **``SED.fetch`` from SVO or MSG leaves the grid as NJM and ``sed-tools
+  grids`` leave it**: lookup table, HDF5 bundle, flux cube and, for a split
+  grid, its variant folders and ``flux_cube_nd.bin``. Before, a whole grid
+  fetched from either had no flux cube until ``sed-tools rebuild``, so
+  ``SED.local()`` and MESA could not use it as fetched.
+- **The Vega spectrum can be had without NJM.** When NJM does not answer and
+  no copy is cached, ``Filters.fetch_vega()``, ``sed-tools vega`` and every
+  Vega zero point computed from the spectrum fetch the identical file (same
+  364,632 bytes) from SED_Tools' own repository on GitHub at the ``v0.6.0``
+  tag, where it is a test input, check it against its SHA-256 and cache it
+  where NJM's copy goes; a warning names the address. ``offline=True`` still
+  asks nothing. The solar spectrum has no such copy.
+- **``Filters.properties`` works without NJM for an installed set.** A set
+  from NJM has ``properties.json`` beside its curves, as before. For a set
+  that has none (installed from SVO or an original source) the same
+  quantities are computed from the installed curves with the Vega spectrum
+  and, when NJM or its cache gives it, the solar spectrum, and ``definitions["source"]`` says so;
+  nothing is saved. Before, it raised ``CatalogueError`` whenever NJM could
+  not be asked. An instrument that is not installed still needs NJM.
+
 - **A filter curve with no detector type stated is taken as
   photon-counting**, where it was energy-counting (Nill, 9 Dec 2026): a file
   that states no ``DetectorType``, and a curve given to Python without one
@@ -1059,9 +1092,9 @@ Fixed
 - ``Filters.search`` returns only the bands of each served set, so
   ``Filters.plot(Filters.search(...))`` no longer stops on a superseded copy
   NJM keeps beside a set (``JWST/NIRCam F200W_old``).
-- The ``SED.fetch`` docstring says that from SVO nothing on disk is cut and no
-  flux cube is built (``sed-tools rebuild --grids NAME`` builds one), as the
-  README does.
+- The ``SED.fetch`` docstring described what a fetch from SVO left on disk
+  (nothing cut, no flux cube); it now describes the behaviour under "Changed
+  behaviour" above (SVO cuts, and the grid's products are built).
 - ``photometry()`` keeps apart bands of different sets that share a name:
   ``photometry("Johnson", "2MASS")`` gives ``Johnson/J`` and ``2MASS/J``,
   where 2MASS J silently replaced Johnson J before.
@@ -1415,6 +1448,22 @@ Packaging and scripts
 Documentation
 ~~~~~~~~~~~~~
 
+- **The eight notebooks run with NJM offline** (Niall, 15 Dec 2026). Every
+  download asks NJM first and names no source, so the same cells take their
+  spectra from SVO, their filter sets from SVO or the original sources and
+  the Vega spectrum from its copy on GitHub when NJM does not answer. The
+  cells that show what only NJM has (its list of grids, the filter catalogue
+  search, descriptions, terms and citations) print one line saying NJM is
+  needed and the notebook goes on. The grids are cut so that such a run asks
+  SVO for 319 spectra, about 12 MB: ``bbody`` at Teff 5000–6500 K (31),
+  ``Husfeld`` up to 60000 K at log g 5–5.5 (84) and ``Kurucz2003all`` at Teff
+  4000–8000 K, log g 4–5 and [M/H] −0.5 to 0 (204, both alpha variants), where
+  they were 588, 448 and 850 from NJM, about 150 MB. Notebook 07 trains on
+  102 spectra, the completer for at most 800 epochs with another seed;
+  notebook 08 gives ``Filters.fetch_vega()`` to its Vega magnitudes, which a
+  set installed from SVO needs. ``docs/njm.md``, ``docs/grids.md``,
+  ``docs/filters.md``, ``docs/python-api.md`` and ``docs/mesa.md`` describe
+  the fallbacks above.
 - ``docs/ml.md`` states the completer's measured accuracy for an input that
   fills its window (J, H and Ks off by a median of 0.36 mag with the default
   100 epochs, up to 2.3 mag for single stars), and its example trains for 200

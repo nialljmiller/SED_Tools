@@ -1231,29 +1231,31 @@ def sed_local_then_uses_the_selection(t):
 
 
 @row
-def svo_cannot_select_so_the_whole_grid_is_downloaded_then_cut(t):
-    class SVO:
-        def __init__(self, base_dir=None, max_workers=None):
-            self.base_dir = Path(base_dir)
-
-        def get_model_metadata(self, name):
-            return [{"fid": n} for n in (1, 2, 3)]
-
-        def download_model_spectra(self, name, spectra_info, **ranges):
-            if any(r is not None for r in ranges.values()):
-                raise ValueError("SVO downloads cannot be cut")  # as the real grabber
-            for n, teff in zip((1, 2, 3), (5000, 6000, 7000)):
-                _write(self.base_dir / name / f"{name}_fid{n}.txt",
-                       _header(teff, units="# units_standardized = True\n"), (1000, 2000), ("1.0", "2.0"), "{} {}\n")
-            return 3
-
-    t.mp.setattr("sed_tools.grids.svo.SVOSpectraGrabber", SVO)
+def svo_selects_from_its_list_and_the_fetched_grid_is_built(t):
+    # SVO "could not select": SED.fetch downloaded the whole grid with a warning, cut only the grid it returned
+    # and built no flux cube, with or without bounds. SVO's SSAP list gives each spectrum's parameters, so the
+    # selection alone is downloaded, and the folder is left as an NJM fetch leaves it.
+    spectra = {1: 5000, 2: 6000, 3: 7000}
+    ssap = '<FIELD ID="teff" name="teff"/><FIELD ID="Access.Reference" name="Access.Reference"/>' + "".join(
+        f"<TR>\n<TD>{teff}</TD><TD><![CDATA[https://svo/ssap.php?model=Grid&fid={fid}]]></TD></TR>\n"
+        for fid, teff in spectra.items())
+    session = Routes({SSAP_QUERY: ssap, **{svo_spectrum_url(fid): _header(teff) + "".join(
+        f"{wl} 1.0e-10\n" for wl in range(1000, 1100)) for fid, teff in spectra.items()}})
+    t.mp.setattr(requests, "Session", lambda: session)
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.api"):
-        sed = SED.fetch("Grid", source="svo", model_root=t.tmp, teff_min=5500, teff_max=6500)
-    assert [r.getMessage() for r in t.caplog.records] == [
-        "[fetch] svo cannot select spectra by Teff, logg or metallicity, so the whole of Grid is downloaded, then cut"]
-    assert [s.teff for s in sed.grid] == [6000.0]
-    assert len(list((t.tmp / "Grid").glob("*.txt"))) == 3 and not (t.tmp / "Grid" / "flux_cube.bin").exists()
+        sed = SED.fetch("Grid", source="svo", model_root=t.tmp / "cut", teff_min=5500, teff_max=6500)
+    assert not warnings_from(t.caplog, "api")
+    assert [url for method, url in session.calls if "fid=" in url] == [svo_spectrum_url(2)]
+    assert [s.teff for s in sed.grid] == [6000.0] and sed(6000, 4.0, 0.0).flux.size == 100
+    folder = t.tmp / "cut" / "Grid"
+    assert sorted(p.name for p in folder.iterdir()) == [
+        "Grid.h5", "Grid_fid2.txt", "flux_cube.bin", "lookup_table.csv"]
+    assert list(_read_flux_cube_header(folder / "flux_cube.bin")["teff"]) == [6000.0]
+    # Without bounds the whole grid comes, and it is built too.
+    whole = SED.fetch("Grid", source="svo", model_root=t.tmp / "whole")
+    assert [s.teff for s in whole.grid] == [5000.0, 6000.0, 7000.0]
+    assert list(_read_flux_cube_header(t.tmp / "whole" / "Grid" / "flux_cube.bin")["teff"]) == [5000.0, 6000.0, 7000.0]
+    assert SED.local("Grid", model_root=t.tmp / "whole")(6500, 4.0, 0.0).flux.size == 100
 
 
 @row
@@ -1714,7 +1716,7 @@ def svo_probe_finds_the_spectra_neither_list_gives(t):
     assert "SSAP down" in message and "HTTP 404" in message and "probing FIDs directly" in message
     heads = {url for method, url in session.calls if method == "HEAD"}
     assert {svo_spectrum_url(fid) for fid in (1, 4, 6, 10000)} <= heads  # the probes, and around the hit
-    assert json.loads((t.tmp / FID_CACHE).read_text()) == [5]
+    assert json.loads((t.tmp / FID_CACHE).read_text()) == [{"fid": 5}]
 
 
 @row
@@ -1755,7 +1757,7 @@ def svo_metadata_is_cached_and_a_corrupt_cache_is_warned_about(t):
     grabber, session = _grabber(t, "svo", {SSAP_QUERY: "<TD>ssap.php?fid=2</TD><TD>ssap.php?fid=1</TD>"})
     cache = t.tmp / FID_CACHE
     assert grabber.get_model_metadata("Grid") == [{"fid": 1}, {"fid": 2}]
-    assert json.loads(cache.read_text()) == [1, 2]
+    assert json.loads(cache.read_text()) == [{"fid": 1}, {"fid": 2}]
     session.calls.clear()
     assert grabber.get_model_metadata("Grid") == [{"fid": 1}, {"fid": 2}]
     assert session.calls == []
@@ -1763,14 +1765,62 @@ def svo_metadata_is_cached_and_a_corrupt_cache_is_warned_about(t):
     with t.caplog.at_level(logging.WARNING):
         assert grabber.get_model_metadata("Grid") == [{"fid": 1}, {"fid": 2}]
     assert any("unreadable FID cache" in m for m in warnings_from(t.caplog, "grids.svo"))
+    # A list of bare FIDs, as 0.6 cached it, holds no parameters to cut by: the spectra are discovered again,
+    # without a warning, and cached with what the list gives.
+    cache.write_text("[2, 1]")
+    session.calls.clear()
+    t.caplog.clear()
+    with t.caplog.at_level(logging.WARNING):
+        assert grabber.get_model_metadata("Grid") == [{"fid": 1}, {"fid": 2}]
+    assert session.calls == [("GET", SSAP_QUERY)] and not warnings_from(t.caplog, "grids.svo")
+    assert json.loads(cache.read_text()) == [{"fid": 1}, {"fid": 2}]
 
 
 @row
-def svo_download_refuses_ranges_it_cannot_apply(t):
+def svo_lists_each_spectrum_with_its_parameters_and_downloads_those_within_the_cuts(t):
+    # The SSAP list gives every spectrum's parameters beside its FID; only the FIDs were kept, so SVO downloads
+    # could not be cut. A spectrum is kept on an axis the list gives it no value for, as NJM keeps it.
+    rows = ((1, "5000", "4.5", "-0.5"), (2, "6000", "4.5", "0"), (3, "7000", "", "0"), (4, "6000", "3.0", "0"))
+    ssap = ("".join(f'<FIELD ID="{name}" name="{name}" datatype="double">\n<DESCRIPTION>d</DESCRIPTION></FIELD>'
+                    for name in ("teff", "logg", "meta", "Access.Reference"))
+            + "".join(f"<TR>\n<TD>{teff}</TD><TD>{logg}</TD><TD>{meta}</TD>"
+                      f"<TD><![CDATA[https://svo/ssap.php?model=Grid&fid={fid}]]></TD></TR>\n"
+                      for fid, teff, logg, meta in rows)
+            + "<TR><TD><![CDATA[https://svo/ssap.php?model=Grid&fid=5]]></TD></TR>")  # a row without its cells
+    grabber, session = _grabber(t, "svo", {SSAP_QUERY: ssap, **{svo_spectrum_url(fid): SVO_SPECTRUM
+                                                                 for fid in range(1, 6)}})
+    listed = grabber.get_model_metadata("Grid")
+    assert listed == [{"fid": 1, "teff": 5000.0, "logg": 4.5, "meta": -0.5}, {"fid": 2, "teff": 6000.0, "logg": 4.5,
+                      "meta": 0.0}, {"fid": 3, "teff": 7000.0, "meta": 0.0}, {"fid": 4, "teff": 6000.0, "logg": 3.0,
+                      "meta": 0.0}, {"fid": 5}]
+    assert json.loads((t.tmp / FID_CACHE).read_text()) == listed
+    assert svo.SVOSpectraGrabber(base_dir=str(t.tmp)).get_model_metadata("Grid") == listed  # from the cache
+    session.calls.clear()
+    t.capsys.readouterr()
+    assert grabber.download_model_spectra("Grid", listed, teff_range=(5500, 7500), logg_range=(4.0, 5.0),
+                                          meta_range=(-0.1, 0.1), wl_range=(1000, 1089)) == 3
+    assert sorted(url for _, url in session.calls) == [svo_spectrum_url(fid) for fid in (2, 3, 5)]
+    out = t.capsys.readouterr().out
+    assert "[svo] Axis cut: 3 kept, 2 removed" in out
+    assert "[svo] Wavelength cut 1000.0 – 1089.0 Å: 3 spectra trimmed" in out
+    model_dir = t.tmp / "Grid"
+    assert sorted(p.name for p in model_dir.glob("*.txt")) == ["Grid_fid2.txt", "Grid_fid3.txt", "Grid_fid5.txt"]
+    assert (model_dir / "Grid_fid2.txt").read_text() == SVO_SPECTRUM.split("1090 ")[0]
+    assert len((model_dir / "lookup_table.csv").read_text().splitlines()) == 4
+    # A single bound cuts one side; a list with no value on the cut axis keeps every spectrum.
+    assert grabber.download_model_spectra("Grid", listed, teff_range=(6500, float("inf"))) == 2
+    assert grabber.download_model_spectra("Grid", [{"fid": 1, "teff": 5000.0}], logg_range=(0.0, 1.0)) == 1
+
+
+@row
+def svo_download_refuses_a_cut_when_its_list_has_no_parameters(t):
+    # The index page and the probe find FIDs only: without the SSAP list's parameters a cut would download the
+    # whole grid, so it is refused before anything is downloaded. (Every cut used to be refused.)
     grabber, session = _grabber(t, "svo")
-    with pytest.raises(ValueError, match="cannot be cut"):
-        grabber.download_model_spectra("Grid", [{"fid": 1}], teff_range=(4000, 5000))
-    assert session.calls == []
+    with pytest.raises(RuntimeError, match="SSAP list of Grid could not be read.*nothing was downloaded"):
+        grabber.download_model_spectra("Grid", [{"fid": 1}, {"fid": 2}], teff_range=(4000, 5000))
+    assert session.calls == [] and not (t.tmp / "Grid").exists()
+    assert grabber.download_model_spectra("Grid", [], teff_range=(4000, 5000)) == 0  # nothing listed: nothing to cut
 
 
 @row

@@ -41,9 +41,9 @@ sed = SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, log
 
 `fetch(catalog, source=None, teff_min=None, ..., metallicity_max=None,
 workers=5, clean=True, model_root=None, flux_unit=None)` downloads the grid,
-converts and builds it, prints the MESA lines and returns a `SED`. A grid
-taken from SVO is downloaded whole and not built, so run
-`sed-tools rebuild --grids NAME` before `SED.local`.
+converts and builds it, prints the MESA lines and returns a `SED`. The
+grid's folder is left the same whichever source supplied it, so `SED.local`
+works after a fetch from SVO or MSG as after one from NJM.
 
 [Spectral grids](grids.md) gives the rules for partial downloads. After
 fetching a split grid, load a variant or the all-axes cube with `SED.local`.
@@ -178,9 +178,9 @@ All methods are class methods. Every method except `query` and
 | `tag_detector_types(path=None, *, force=False, dry_run=False)` | Tag `DetectorType` in place |
 | `correct_detector_type(path, detector_type, *, bands=None)` | Relabel curves |
 | `convert_detector_type(path, detector_type, *, bands=None)` | Relabel and convert curves |
-| `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set |
+| `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set. Without NJM's file, `properties` computes the same quantities from the installed curves |
 | `search(...)`, `cite(...)`, `citations(...)`, `plot(...)` | Search the catalogue, cite and plot |
-| `fetch_vega()` | Download NJM's Vega spectrum and return its path |
+| `fetch_vega()` | Download the Vega spectrum NJM serves (from NJM, else its identical copy on GitHub) and return its path |
 
 [Filters](filters.md) and [Photometry and zero points](photometry.md) show
 them in use.

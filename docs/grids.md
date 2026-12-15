@@ -63,21 +63,23 @@ Each source cuts differently:
   downloaded.
 - MSG downloads its grid's single HDF5 file whole and extracts the spectra
   within the bounds.
-- SVO cannot select spectra. `sed-tools grids` refuses a cut for an SVO grid.
-  `SED.fetch` downloads the whole grid with a warning and cuts only the
-  `sed.grid` it returns. With or without bounds, it cuts nothing on disk and
-  builds no flux cube.
+- SVO lists every spectrum of a grid with its Teff, log g and [M/H]. SED_Tools
+  selects from that list and downloads only the spectra within the bounds. An
+  axis the list gives no value for is not cut.
 
 A whole grid from NJM comes with NJM's flux cube or, for a grid split into
-‘variants’, with each variant's folder and cube. For a grid that `SED.fetch`
-took from SVO, or a whole grid from MSG, build the cube with
-`sed-tools rebuild --grids NAME`.
+‘variants’, with each variant's folder and cube. From SVO or MSG the spectra
+arrive without a cube, and `SED.fetch` and `sed-tools grids` build the lookup
+table, HDF5 bundle and cube(s) from them. So the folder is the same whichever
+source supplied it, and a fetch that names no source gives a usable grid when
+NJM does not answer.
 
 Repeated fetches:
 
 - A folder that already holds every spectrum within the bounds, with a flux
   cube that holds every spectrum there, is used as it stands. Nothing is
-  downloaded or rewritten. SED_Tools judges this from the cube and the lookup
+  downloaded or rewritten (from SVO, only the lookup table is written again).
+  SED_Tools judges this from the cube and the lookup
   table, not from file times, so a grid copied without its times (`cp -R`,
   `scp`) still counts as complete.
 - A later fetch without bounds, or with wider ones, downloads the rest and
@@ -113,7 +115,7 @@ folder.
 | Source | `--source` | What it offers |
 |---|---|---|
 | [NJM mirror](https://data.nialljmiller.com/sed_tools/) | `njm` | Grids already standardised and built, cut on the server |
-| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids, downloaded whole (no cuts) |
+| [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) | `svo` | Many model grids, cut by the parameters SVO lists for each spectrum |
 | [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids) | `msg` | Rich Townsend's MSG grids, with one HDF5 file per grid from which the selection is extracted |
 | [MAST BOSZ](https://archive.stsci.edu/prepds/bosz/) | `mast` | The BOSZ library, including the BOSZ 2024 fixed-resolution and original-resolution grids |
 

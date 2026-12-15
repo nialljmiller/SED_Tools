@@ -89,11 +89,16 @@ def fetch_falls_back_to_the_next_source_with_a_warning(t):
              svo=fake_grabber(["Grid"], metadata=[{"fid": 1}], download_error=RuntimeError("SVO timed out")),
              msg=fake_grabber(["Grid"], metadata={"m": 1}, downloaded=1))
     t.mp.setattr("sed_tools.grids.clean.clean_model_dir", lambda *a, **k: dict(CLEAN))
+    built = []
+    t.mp.setattr("sed_tools.api._build_data_products", lambda *args: built.append(args))
     with _api_warnings(t):
         sed = SED.fetch("Grid", model_root=t.tmp)
     assert sed.grid.source == "msg"
     assert "njm: NJM mirror has no files for Grid, trying next" in t.caplog.text
     assert "svo: SVO timed out, trying next" in t.caplog.text
+    # The spectra came without a flux cube, so the grid's products are built, as sed-tools grids builds them:
+    # a whole grid from SVO or MSG was left without a cube ("Build one with sed-tools rebuild").
+    assert built == [("Grid", str(t.tmp / "Grid"), "msg", True)]
 
 
 @row

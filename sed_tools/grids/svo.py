@@ -15,7 +15,8 @@ from urllib3.util.retry import Retry
 
 from ._http import DISCOVERY_TIMEOUT, discovery_failure, mount_discovery, retrying_session
 from .header_parser import parse_header
-from .lookup import write_lookup_csv
+from .lookup import find_logg_column, find_metallicity_column, find_teff_column, write_lookup_csv
+from .njm import _float_or_nan, _outside, _trim_spectrum_file
 from .spectrum_io import write_atomically
 
 logger = logging.getLogger(__name__)
@@ -26,11 +27,12 @@ class SVOSpectraGrabber:
     Robust SVO discovery & downloader.
 
     Discovery strategy (in order):
-      1) SSAP VOTable stream  → regex over raw bytes → FIDs
+      1) SSAP VOTable stream  → regex over raw bytes → FIDs, each with its Teff, logg and [M/H]
       2) Model index page scrape for 'fid='
       3) Bounded sparse HEAD probe + local expansion
 
     Download:
+      - Only the spectra within the Teff, logg and [M/H] ranges asked for, by the SSAP list's parameters
       - ASCII spectra to <base>/<model>/
       - Validates content is actual spectral data (not an HTML error page)
       - Retries transient failures (connection errors, 429 and 5xx) with exponential backoff
@@ -88,12 +90,13 @@ class SVOSpectraGrabber:
     # -------------------- spectra discovery --------------------
 
     def get_model_metadata(self, model_name):
-        """Return [{'fid': n}, ...] for every spectrum of the grid on SVO.
+        """Return [{'fid': n, 'teff': ..., 'logg': ..., 'meta': ...}, ...] for every spectrum of the grid on SVO.
 
-        Discovery tries the SSAP query, then the model index page, then a
-        bounded probe, warning at each fallback. Raises RuntimeError if none
+        The parameters are those SVO's SSAP list gives the spectrum (a grid without one has no such key);
+        download_model_spectra cuts by them. Discovery tries the SSAP query, then the model index page, then a
+        bounded probe, warning at each fallback; the fallbacks find FIDs only. Raises RuntimeError if none
         finds a spectrum, if the SSAP response reaches its size cap, or if a
-        probe request fails. Only a complete FID list is cached.
+        probe request fails. Only a complete list is cached.
         """
         print(f"  Fetching metadata for {model_name}...")
 
@@ -101,15 +104,15 @@ class SVOSpectraGrabber:
         cached = self._read_fid_cache(cache_path)
         if cached:
             print(f"    (cache) {len(cached)} spectra")
-            return [{"fid": fid} for fid in cached]
+            return cached
 
-        fids = self._discover_fids(model_name)
-        out = [{"fid": int(fid)} for fid in sorted(fids)]
+        found = self._discover_fids(model_name)
+        out = [{"fid": fid, **found[fid]} for fid in sorted(found)]
         print(f"    Found {len(out)} spectra for {model_name}")
 
         try:
             with open(cache_path, "w") as f:
-                json.dump([int(d["fid"]) for d in out], f)
+                json.dump(out, f)
         except OSError as e:
             logger.warning("SVO: could not cache the FID list at %s (%s); it will be discovered again next time",
                            cache_path, e)
@@ -117,22 +120,31 @@ class SVOSpectraGrabber:
         return out
 
     def _read_fid_cache(self, cache_path):
-        """FIDs saved by an earlier discovery, or None (warned about if the cache is unreadable)."""
+        """The list saved by an earlier discovery, or None (warned about if the cache is unreadable). A list of
+        bare FIDs, as 0.6 cached, is None too: the spectra are discovered again, with their parameters."""
         if not os.path.exists(cache_path):
             return None
         try:
             with open(cache_path, "r") as f:
-                return sorted(set(int(fid) for fid in json.load(f)))
-        except (OSError, ValueError, TypeError) as e:
+                cached = json.load(f)
+            if not all(isinstance(spec, dict) for spec in cached):
+                return None
+            return sorted(({**spec, "fid": int(spec["fid"])} for spec in cached), key=lambda spec: spec["fid"])
+        except (OSError, ValueError, TypeError, KeyError) as e:
             logger.warning("SVO: ignoring unreadable FID cache %s (%s); discovering the spectra again", cache_path, e)
             return None
 
     def _discover_fids(self, model_name):
-        """FIDs from the SSAP query, else the index page, else a bounded probe; one warning per fallback."""
+        """{FID: its parameters} from the SSAP query, else FIDs without parameters from the index page, else from
+        a bounded probe; one warning per fallback."""
         fids, ssap_problem = self._discover_ssap_stream(model_name)
         if fids:
             return fids
+        fids = self._discover_fallback(model_name, ssap_problem)
+        return {fid: {} for fid in fids}
 
+    def _discover_fallback(self, model_name, ssap_problem):
+        """FIDs from the index page, else a bounded probe, when the SSAP query lists none."""
         fids, index_problem = self._discover_index_page(model_name)
         if fids:
             logger.warning("SVO: SSAP query for %s found no spectra (%s); using the model index page",
@@ -150,7 +162,8 @@ class SVOSpectraGrabber:
     # ---- A) SSAP stream ----
 
     def _discover_ssap_stream(self, model_name):
-        """FIDs from the SSAP VOTable, as (fids, problem): problem says why fids is empty.
+        """{FID: {'teff': ..., 'logg': ..., 'meta': ...}} from the SSAP VOTable, as (fids, problem): problem says
+        why fids is empty.
 
         SVO's VOTable has unclosed CDATA sections that break astropy and any XML parser, so a regex reads the raw bytes.
         """
@@ -158,12 +171,12 @@ class SVOSpectraGrabber:
         try:
             with self.session.get(self.spectra_base_url, params=params, timeout=self.ssap_timeout, stream=True) as r:
                 if r.status_code != 200:
-                    return set(), f"HTTP {r.status_code}"
+                    return {}, f"HTTP {r.status_code}"
                 raw = self._read_capped(r, model_name)
         except requests.RequestException as e:
-            return set(), str(e)
+            return {}, str(e)
 
-        fids = set(int(x) for x in re.findall(r"[?&]fid=(\d+)", raw.decode("utf-8", "ignore")))
+        fids = _ssap_spectra(raw.decode("utf-8", "ignore"))
         return fids, (None if fids else "the response lists none")
 
     def _read_capped(self, r, model_name):
@@ -259,14 +272,21 @@ class SVOSpectraGrabber:
                                meta_range=None, wl_range=None):
         """Download the spectra listed by get_model_metadata and write lookup_table.csv.
 
-        Returns the number of spectra on disk. SVO serves whole grids, so a
-        Teff, logg, [M/H] or wavelength range raises ValueError. If any
-        spectrum fails, the rest are still downloaded, lookup_table.csv is
-        not written, and RuntimeError lists each failure.
+        Returns the number of spectra on disk. With a Teff, logg or [M/H] range, each ``(min, max)``, only the
+        spectra whose SSAP parameters lie within it are downloaded, as from NJM: a spectrum is kept on an axis
+        SVO's list gives it no value for. RuntimeError, before anything is downloaded, when the list has no
+        parameters at all (it came from a discovery fallback). ``wl_range`` trims the downloaded spectra to
+        those wavelengths, in Å as SVO serves them. If any spectrum fails, the rest are still downloaded,
+        lookup_table.csv is not written, and RuntimeError lists each failure.
         """
-        if any(rng is not None for rng in (teff_range, logg_range, meta_range, wl_range)):
-            raise ValueError(f"SVO downloads of {model_name} cannot be cut by Teff, logg, [M/H] or "
-                             "wavelength; leave the ranges unset and filter the downloaded grid")
+        ranges = (("teff", teff_range), ("logg", logg_range), ("meta", meta_range))
+        if spectra_info and any(rng for _, rng in ranges):
+            if not any(len(spec) > 1 for spec in spectra_info):
+                raise RuntimeError(f"SVO's SSAP list of {model_name} could not be read, so its spectra cannot be "
+                                   "selected by Teff, logg or [M/H] before they are downloaded; nothing was downloaded")
+            kept = [spec for spec in spectra_info if not any(_outside(spec, key, rng) for key, rng in ranges)]
+            print(f"  [svo] Axis cut: {len(kept)} kept, {len(spectra_info) - len(kept)} removed")
+            spectra_info = kept
 
         out_dir = os.path.join(self.base_dir, model_name)
         os.makedirs(out_dir, exist_ok=True)
@@ -319,6 +339,9 @@ class SVOSpectraGrabber:
                 f"lookup_table.csv was not written; the others are in {out_dir}. Rerun to retry:\n  "
                 + "\n  ".join(sorted(failures)))
 
+        if wl_range:
+            trimmed = sum(_trim_spectrum_file(os.path.join(out_dir, row["file_name"]), wl_range) for row in rows)
+            print(f"  [svo] Wavelength cut {wl_range[0]:.1f} – {wl_range[1]:.1f} Å: {trimmed} spectra trimmed")
         self._write_lookup(out_dir, rows)
         print(f"  Successfully downloaded {len(rows)}/{total} spectra")
         return len(rows)
@@ -353,6 +376,25 @@ class SVOSpectraGrabber:
 
 
 # -------------------- module-level helpers --------------------
+
+def _ssap_spectra(text: str) -> dict:
+    """{FID: {'teff': ..., 'logg': ..., 'meta': ...}} for every spectrum an SSAP VOTable links.
+
+    Each parameter is the row's cell under the table's field of that name (lookup.find_*_column), left out
+    where the table has no such field or the cell is not a number.
+    """
+    fields = re.findall(r'<FIELD\s[^>]*?\bname="([^"]*)"', text)
+    columns = {"teff": find_teff_column(fields), "logg": find_logg_column(fields),
+               "meta": find_metallicity_column(fields)}
+    spectra = {int(fid): {} for fid in re.findall(r"[?&]fid=(\d+)", text)}
+    for row in re.findall(r"<TR>(.*?)</TR>", text, re.S):
+        fid = re.search(r"[?&]fid=(\d+)", row)
+        cells = re.findall(r"<TD>(.*?)</TD>", row, re.S)
+        if fid and len(cells) == len(fields):
+            values = {key: _float_or_nan(cells[fields.index(name)]) for key, name in columns.items() if name}
+            spectra[int(fid.group(1))] = {key: value for key, value in values.items() if value == value}
+    return spectra
+
 
 def _lookup_row(fpath: str, fname: str) -> dict:
     """The spectrum's header parameters plus its file name, for lookup_table.csv."""

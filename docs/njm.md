@@ -73,13 +73,33 @@ curves.
   set ‘Incomplete’, and `Filters.available()` gives the installed `bands` and
   all `expected_bands`. Fetching the set again once NJM is back completes it.
 - `sed-tools grids` states that NJM's grids are not offered and lists the
-  others. It builds a grid from SVO, which is downloaded whole, but after
-  `SED.fetch` you must run `sed-tools rebuild --grids NAME`.
+  others. `SED.fetch` with no `source` goes on to the next source that lists
+  the grid. All eight grids NJM serves are also on SVO, from which the same
+  cuts select the same spectra, and the grid's folder is built as NJM's
+  download leaves it (lookup table, HDF5 bundle and flux cubes). SVO's files
+  are the originals, and NJM's copies are not always the same numbers: NJM's
+  `bbody` is SVO's multiplied by π (the surface flux πB, where SVO gives B),
+  and a few NJM spectra have repaired points (in the Husfeld cut of the
+  notebooks, 10 of 84 spectra, where SVO's flux is negative). The 204
+  Kurucz2003all spectra of that cut are the same numbers from both.
+- `Filters.properties` gives an installed set's band properties without NJM.
+  It reads the `properties.json` beside the curves or, for a set that did not
+  come from NJM, computes the same quantities from the curves (its
+  `definitions["source"]` then says so). `Fsun` is left empty, since only NJM
+  serves the solar spectrum. Curves from SVO are not always NJM's curves (NJM's
+  `2MASS/2MASS` is the team's energy-counting response and SVO's is
+  photon-counting), so their properties can differ.
+- The catalogue search, `info.json` (descriptions, licences, citations) and
+  `SED.query(source="njm")` exist only on NJM. Without it and without a cached
+  copy they raise `CatalogueError` (`RuntimeError` for the query).
 - `filters-info` says there is no catalogue description and uses the cached
   catalogue.
 - Team atmosphere sites are rebuilt from their original files, and SkyCalc
   sites generate the requested point.
-- `sed-tools vega` and `Filters.fetch_vega()` need NJM or a cached copy.
+- `sed-tools vega` and `Filters.fetch_vega()` take the Vega spectrum from
+  the cache or, failing that, from SED_Tools' repository on GitHub
+  (`tests/golden/inputs/reference/vega_flam.csv` at the tag `v0.6.0`), which
+  holds the same file byte for byte. Its SHA-256 is checked before it is used.
 
 If downloads from any source fail or time out, see [Install](install.md).
 

@@ -49,10 +49,6 @@ Number = Union[int, float, np.floating]
 # Remote spectral grid sources, in the order SED.fetch tries them.
 _SPECTRA_SOURCES = ("njm", "svo", "msg", "mast")
 
-# The sources SED.fetch can ask for only the spectra within its Teff, log g and [M/H] cuts. (MSG
-# downloads its grid's one HDF5 file whole and extracts the spectra within them; SVO serves whole grids.)
-_CUTTING_SOURCES = ("njm", "msg")
-
 # How SED.query describes the grids each remote source lists.
 _LISTED_AS = {"svo": {"url": "http://svo2.cab.inta-csic.es/theory/newov2/"}, "msg": {"description": "MSG HDF5 format"},
               "mast": {"description": "BOSZ spectral grids"}, "njm": {"description": "NJM mirror"}}
@@ -490,16 +486,18 @@ class SED:
         Notes
         -----
         With any bound (a bound of 0 is a bound; a single bound leaves the
-        other side open), only the spectra within the bounds are downloaded
-        from NJM or MSG, as ``sed-tools grids --teff ... --logg ... --meta ...``
-        does, and the lookup table, HDF5 bundle and flux cube in
-        ``model_root/catalog`` are built from them, so ``SED.local`` and MESA
-        use that selection. NJM's flux cube and HDF5 bundle of the whole grid
-        are not downloaded. MSG downloads its grid's HDF5 file whole and
-        extracts the selection. SVO cannot select: the whole grid is
-        downloaded, with a warning, and only the returned ``sed.grid`` is cut;
-        nothing on disk is cut and no flux cube is built, from SVO with or
-        without bounds. Build one with ``sed-tools rebuild --grids NAME``.
+        other side open), only the spectra within the bounds are downloaded,
+        as ``sed-tools grids --teff ... --logg ... --meta ...`` does, and the
+        lookup table, HDF5 bundle and flux cube in ``model_root/catalog`` are
+        built from them, so ``SED.local`` and MESA use that selection. NJM's
+        flux cube and HDF5 bundle of the whole grid are not downloaded. SVO's
+        spectra are selected by the parameters its list gives each one. MSG
+        downloads its grid's HDF5 file whole and extracts the selection.
+
+        Whatever the source, the folder is left as ``sed-tools grids`` leaves
+        it: a grid that arrives without a flux cube (from SVO or MSG) has its
+        lookup table, HDF5 bundle and flux cube built, or its variant folders
+        and ``flux_cube_nd.bin`` when it is split.
 
         A folder that already holds every selected spectrum, with a flux cube
         holding every spectrum there, is cut as it stands: nothing is
@@ -545,24 +543,23 @@ class SED:
         created = not model_dir.exists()
         before = _directory_state(model_dir)
         used_source = cls._download_from_first_source(catalog, sources_to_try, failures, model_dir, workers, cuts)
-        selected = bool(cuts) and used_source in _CUTTING_SOURCES
         cube = _flux_cube_file(model_dir)
 
-        if (selected and cube is not None and _directory_state(model_dir) == before
+        if (cuts and cube is not None and _directory_state(model_dir) == before
                 and _flux_cube_shortfall(model_dir) is None):
             # Cleaning would rewrite the lookup table of a complete installed grid, so it is cut as it stands.
             print(f"[fetch] {model_dir} already holds every spectrum of {catalog} within the bounds, with "
                   "its flux cube; nothing was downloaded or rewritten")
-        elif created and selected and not (model_dir.is_dir() and any(model_dir.iterdir())):
+        elif created and cuts and not (model_dir.is_dir() and any(model_dir.iterdir())):
             if model_dir.is_dir():
                 model_dir.rmdir()  # no spectrum was within the bounds: remove the empty folder this call made
         else:
             if clean:
                 cls._clean_fetched(model_dir, flux_unit)  # leaves the flux cube files alone
             shortfall = _flux_cube_shortfall(model_dir)  # None without a cube
-            if ((selected and cube is None) or shortfall) and any(model_dir.glob("*.txt")):
-                # As in sed-tools grids: a selection gets products of its own, and a cube lacking
-                # spectra beside it is rebuilt from all of them.
+            if (cube is None or shortfall) and any(model_dir.glob("*.txt")):
+                # As in sed-tools grids: spectra that came without a cube get their products, and a
+                # cube lacking spectra beside it is rebuilt from all of them.
                 if shortfall:
                     print(f"[fetch] {cube.name} {shortfall}:\n        rebuilding the lookup table, HDF5 "
                           "bundle and flux cube from all of them")
@@ -623,17 +620,11 @@ class SED:
     @classmethod
     def _download_from(cls, src: str, catalog: str, model_dir: Path, workers: int,
                        cuts: Optional[Dict[str, Tuple[float, float]]] = None) -> Optional[str]:
-        """Download ``catalog`` from one source: None on success (no spectrum within ``cuts`` is one), else the error.
-
-        Only the ``_CUTTING_SOURCES`` take ``cuts``; any other source downloads the whole grid, with a warning.
-        """
+        """Download ``catalog`` from one source, only the spectra within ``cuts``: None on success (no spectrum
+        within them is one), else the error."""
         try:
             grabber = cls._get_grabber(src, str(model_dir.parent), workers)
             metadata = grabber.get_model_metadata(catalog)  # raises when the source has no such grid
-            if cuts and src not in _CUTTING_SOURCES:
-                logger.warning("[fetch] %s cannot select spectra by Teff, logg or metallicity, so the whole of %s "
-                               "is downloaded, then cut", src, catalog)
-                cuts = None
             print(f"[fetch] Downloading {catalog} from {src}...")
             before = _directory_state(model_dir)
             n_downloaded = grabber.download_model_spectra(catalog, metadata, **(cuts or {}))
