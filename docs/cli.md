@@ -42,7 +42,7 @@ sed-tools grids --help
 
 Option 3 gives the `sed-tools filters-info` output for an instrument picked
 from the lists. For an installed set it then asks about the detector type its
-curves are labelled with: keep it (Enter), change the label, or convert the
+curves are labelled with: keep it (Enter), change the label or convert the
 curve values ([Filters](filters.md)). Option 4 asks the composition questions
 that follow a download. The menu comes back when a workflow ends or fails, and
 Ctrl-C in a workflow returns to it.
@@ -61,7 +61,7 @@ Every question in the menu and its workflows is answered the same way:
   (`1,3-6`, `all`);
 - the pickers (the paged lists of names) also take the commands printed
   under them: `/text`, `!text` and `//regex` search, `n`, `p` and `g <page>`
-  turn pages, and `clear` ends a search. A word typed on its own searches
+  turn pages and `clear` ends a search. A word typed on its own searches
   too, except those commands and `0`, `q` and `b` (also `quit`, `exit` and
   `back`);
 - an answer that is not valid prints one line listing the valid answers, and

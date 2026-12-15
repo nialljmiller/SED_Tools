@@ -332,7 +332,7 @@ Added
   give the rules for changing it; ``docs/llms.txt`` indexes the documentation
   in the llms.txt format.
 - The interactive menu shows the version beside the logo.
-- **"Filter set information" asks about an installed set's detector type**,
+- **‘Filter set information’ asks about an installed set's detector type**,
   after showing its information: ``1) Keep it as it is  [Enter]``, ``2) The
   label is wrong: change the label to <type>-counting, keep the curve
   values`` or ``3) Convert the curve values to <type>-counting, and relabel``.
@@ -382,7 +382,7 @@ Changed behaviour
   read by ``team_detector_type``): its curves are labelled with that type,
   ``DetectorTypeSource=original``, and SVO's own label is not used. An entry
   records a type only where SVO's curves are the team's published curves.
-  ``2MASS/2MASS`` is the one such entry: its builder makes only the separate
+  ``2MASS/2MASS`` is the only such entry: its builder makes only the separate
   components, so with NJM offline its published curves come from SVO. They
   are the team's responses already multiplied by wavelength, the same numbers
   as NJM's, which NJM labels energy-counting; SVO's record says
@@ -465,14 +465,14 @@ Changed behaviour
   arguments only to word a user's mistake. A misused name or value now fails
   where Python or the library fails (``KeyError``, ``ValueError``,
   ``TypeError``, ``FileNotFoundError``). This covers the Python API and the
-  command options, not the interactive questions (see "Every interactive
-  question" below). An option that applies only with another now
+  command options, not the interactive questions (see ‘Every interactive
+  question’ below). An option that applies only with another now
   has no effect without it, with no message: ``--pwv`` and
   ``--atmosphere-site`` without ``--airmass`` (``filters``,
   ``filters-compose``), ``filters-detector --bands`` without ``--correct`` or
   ``--convert``, and ``ml_generator --trials`` and ``--epochs`` without
   ``--auto`` (``--trials 0`` or ``--epochs 0`` means the default, and the
-  command says so: see "A given value replaced by a default" below). Further
+  command says so: see ‘A given value replaced by a default’ below). Further
   results of dropping those checks: ``SED().model()`` returns ``None`` until a
   grid is loaded, where it raised ``RuntimeError``; the interactive menu
   quits when its input ends, and with standard input closed it stops with
@@ -671,7 +671,7 @@ Changed behaviour
   tool (``python -m sed_tools.cube.tool``). One line lists the valid answers
   and the same question follows; nothing answered before it is lost. Enter
   takes the default a question shows. Choices are numbered. Three were words
-  to type: the duplicate-band rule of "Combine filter sets" (rename, overwrite
+  to type: the duplicate-band rule of ‘Combine filter sets’ (rename, overwrite
   or error), the flux unit of a
   grid that declares none (a list of the units, with no default, so the guess
   is never taken by Enter) and the magnitude system of the flux cube tool. A
@@ -696,11 +696,11 @@ Changed behaviour
   every list says what it takes in one form, such as ``[1-5, Enter = 1,
   0/q/b = back] >``, and a picker's line of commands ends ``0/q/b = back``.
   Before, ``0`` went back in the ML menus and the densifier only, ``q`` or
-  ``b`` in the pickers and "Combine grids" and Enter in "Rebuild"; the other
+  ``b`` in the pickers and ‘Combine grids’ and Enter in ‘Rebuild’; the other
   lists could be left only with Ctrl-C. These lists change with it:
 
-  - "none" in the atmosphere list of "Build a filter curve from its parts"
-    and "All systems" in the flux cube tool were an extra entry ``0``. Each
+  - ‘none’ in the atmosphere list of ‘Build a filter curve from its parts’
+    and ‘All systems’ in the flux cube tool were an extra entry ``0``. Each
     is item 1, marked ``[Enter]``, so Enter gives what it gave. The sites and
     the filter systems are numbered from 2, and ``0`` leaves the list.
   - In a picker with no list before it (facilities, local filter sets) ``b``
@@ -708,7 +708,7 @@ Changed behaviour
     ``/text``, ``!text`` or ``//regex`` as before, and any other word typed on
     its own still searches. ``q`` in the list of instruments goes back to the
     facilities, as ``b`` does; it returned to the menu.
-  - "Rebuild" took Enter as "nothing selected". Enter asks again, and ``0``,
+  - ‘Rebuild’ took Enter as "nothing selected". Enter asks again, and ``0``,
     ``q`` or ``b`` leaves.
   - The flux cube tool's list of cubes stopped the tool on Enter. Enter asks
     again, and ``0``, ``q`` or ``b`` stops the tool, there and at its lists of
@@ -717,13 +717,13 @@ Changed behaviour
     With no cube to list, the question is a path, and a blank answer or ``q``
     stops as before.
   - These could be left only with Ctrl-C, and now go back: the lists of grids
-    and variants of "Prepare a spectral grid for MESA" (nothing is exported),
-    the duplicate-band question of "Combine filter sets" (nothing is
+    and variants of ‘Prepare a spectral grid for MESA’ (nothing is exported),
+    the duplicate-band question of ‘Combine filter sets’ (nothing is
     combined), the detector-type question (the curves stay as they are), the
     recipe and atmosphere lists (nothing is built), the flux unit of a grid
     that declares none (the grid is left uncleaned, as by the list's last
     item) and the question before a grid is split into many variants (no cube
-    is built, as by "Abort").
+    is built, as by ‘Abort’).
   - The ML menus no longer print a line "0) Back": the prompt says it.
 
   The command options are unchanged. Three helpers of
@@ -753,7 +753,7 @@ Changed behaviour
 - **The detector-type question is not asked after a download or a build.**
   0.6.0 asked "Do you wish to edit/correct this?" after every downloaded set
   and every product built from parts. It is asked only under the menu's
-  "Filter set information" (Added). ``sed-tools filters-detector`` is
+  ‘Filter set information’ (Added). ``sed-tools filters-detector`` is
   unchanged.
 - **A reversed range raises ``ValueError``, in one place.**
   ``ui_utils.ordered_range`` is the one rule for a range given as a CLI flag
@@ -798,8 +798,8 @@ Changed behaviour
   The cubes and spectra are byte for byte unchanged; the folder names are the
   MESA ``stellar_atm`` paths, which are printed as before.
 - The NJM outage warning says the run continues without NJM for 5 minutes
-  (each new run asks again). The completer menu heads its list "trained
-  completer models".
+  (each new run asks again). The completer menu heads its list ‘trained
+  completer models’.
 - ``MASTSpectraGrabber.get_model_metadata`` no longer asks anything; it plans
   every metallicity, and ``download_model_spectra`` narrows them.
 - ``sed-tools mesa_prepare`` and ``export_variant`` write into an existing
@@ -916,7 +916,7 @@ Changed behaviour
   ``filters-build-components`` does the same for ``--raw``, ``--instrument``
   and ``--archive`` given empty (``using defaults: no --raw``).
 - ``sed-tools ml_generator --auto`` **no longer needs** ``--output``. Without
-  it the generator is saved where the menu's "Train new generator" saves by
+  it the generator is saved where the menu's ‘Train new generator’ saves by
   default, ``sed_generator_<library folder>`` in the models folder
   (``--models-dir``, else ``<--base>/models``), and the command prints
   ``Generator saved to: <folder>``. ``--output`` is used as given. 0.6.0
@@ -958,9 +958,9 @@ Fixed
   was 10 m. A distance takes pc, kpc, Mpc, ly, AU, km, m or cm and a radius
   Rsun, Rjup, Rearth, km, m or cm, in any case. A number alone is in pc or
   Rsun as before. Any other unit asks again and lists the units.
-- **"Filter set information" shows the type the installed curves have after a
+- **‘Filter set information’ shows the type the installed curves have after a
   conversion.** After ``filters-detector --convert``,
-  ``Filters.convert_detector_type`` or the menu's "Convert the curve values",
+  ``Filters.convert_detector_type`` or the menu's ‘Convert the curve values’,
   the ``Detector`` line still read the type before the conversion, beside a
   band table that gave the new one: the line showed the
   detector's own type, which a conversion leaves alone so that later products
@@ -1049,7 +1049,7 @@ Fixed
 - A curve written from an SVO record labels only what the record states. An
   SVO filter-only curve (``<band>_filter``, ``<band>_fil``) whose components
   string names more than the filter, such as ``LSST/LSST.g_filter`` listed as
-  "Filter + Instrument + Atmosphere", gets no ``Components`` label. Before,
+  ‘Filter + Instrument + Atmosphere’, gets no ``Components`` label. Before,
   it got the total band's label. The LSST and SVO-published builders record a
   ``DetectorType`` that SVO does not give as ``assumed``. Before, they
   recorded it as ``svo``.
@@ -1183,8 +1183,8 @@ Fixed
   ``Filters.plot(Filters.search(...))`` no longer stops on a superseded copy
   NJM keeps beside a set (``JWST/NIRCam F200W_old``).
 - The ``SED.fetch`` docstring described what a fetch from SVO left on disk
-  (nothing cut, no flux cube); it now describes the behaviour under "Changed
-  behaviour" above (SVO cuts, and the grid's products are built).
+  (nothing cut, no flux cube); it now describes the behaviour under ‘Changed
+  behaviour’ above (SVO cuts, and the grid's products are built).
 - ``photometry()`` keeps apart bands of different sets that share a name:
   ``photometry("Johnson", "2MASS")`` gives ``Johnson/J`` and ``2MASS/J``,
   where 2MASS J silently replaced Johnson J before.
@@ -1566,7 +1566,7 @@ Documentation
   ``mesa``, ``ml``, ``cli``, ``python-api``, ``njm``, ``developing`` and
   ``citing``, with ``docs/README.md`` as their index. They are plain Markdown
   that a later Sphinx build with ``myst-parser`` can include unchanged. PyPI
-  shows the short README and a "Documentation" link to ``docs/``
+  shows the short README and a ‘Documentation’ link to ``docs/``
   (``[project.urls]``).
 - Corrected examples: paths use the default data directory
   (``~/.sed_tools/data/...``) instead of a relative ``data/...`` that did not
@@ -1597,9 +1597,9 @@ Documentation
 - ``scripts/run_notebooks.py`` runs every notebook against the checkout in a
   scratch HOME and exits 1 if any cell fails: a manual check before a release
   (needs ``nbclient`` and ``ipykernel``, which are not dependencies).
-- Two pages: ``pipelines`` ("Synthetic photometry in pipelines":
+- Two pages: ``pipelines`` (‘Synthetic photometry in pipelines’:
   ``photometry_table``, ``sed-tools photometry``, ``--json`` and exit codes)
-  and ``ai-assistants`` ("Using SED_Tools with AI assistants": the skill
+  and ``ai-assistants`` (‘Using SED_Tools with AI assistants’: the skill
   and the files above), with the notebook
   ``08_pipeline_photometry`` (a table of stars to magnitudes, checked against
   the spectrum-by-spectrum route, NJM's offsets and the command line).
