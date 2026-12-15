@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import requests
 
-from ..ui_utils import ordered_range
+from ..ui_utils import ask, ordered_range
 from .lookup import write_lookup_csv
 from .spectrum_io import write_atomically
 
@@ -99,9 +99,7 @@ def _metal_tag(token: str) -> str:
     val = float(token)
     return f"m{'+' if val >= 0 else '-'}{abs(val):.2f}"
 
-def _filter_metals_by_range(metals: List[str], meta_range: Optional[Tuple[float, float]]) -> List[str]:
-    if meta_range is None:
-        return metals
+def _filter_metals_by_range(metals: List[str], meta_range: Tuple[float, float]) -> List[str]:
     return [met for met in metals if (val := _metal_tag_to_float(met)) is not None and _in_range(val, meta_range)]
 
 def _filter_urls_by_params(urls: List[str], teff_range: Optional[Tuple[float, float]] = None,
@@ -323,8 +321,8 @@ def _ask_metals(metals: List[str]) -> List[str]:
     if not sys.stdin.isatty():
         return metals
     print("  Limit metallicities? e.g., '-1.00,+0.00' or leave blank for ALL")
-    raw = input("> ").strip()
-    return [_metal_tag(tok.strip()) for tok in raw.split(",") if tok.strip()] or metals
+    return ask("> ", lambda raw: [_metal_tag(tok.strip()) for tok in raw.split(",") if tok.strip()] or metals,
+               "Enter metallicities as numbers separated by commas, like -1.00,+0.00, or leave it blank for all.")
 
 # ----------------- main class -----------------
 class MASTSpectraGrabber:

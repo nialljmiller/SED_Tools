@@ -6,8 +6,10 @@
     python scripts/run_notebooks.py --write-outputs      # also store the outputs in the notebooks
 
 Needs nbclient, nbformat and ipykernel (``pip install nbclient ipykernel``) and the package's ``full`` extra; none is
-a dependency of SED_Tools. The notebooks download about 150 MB (bbody, Husfeld, part of Kurucz2003all, two filter
-sets and Vega) into the scratch HOME's data directory; nothing outside it is written. Each notebook runs with the
+a dependency of SED_Tools. The notebooks download about 12 MB (319 spectra cut from bbody, Husfeld and
+Kurucz2003all, three filter sets and Vega) into the scratch HOME's data directory, which holds about 80 MB when they
+end; nothing outside it is written. They ask NJM first and run without it (the spectra then come from SVO, one
+request per spectrum: do not repeat such runs needlessly). Each notebook runs with the
 scratch HOME as its home, ``sed_tools`` imported from this checkout, and ``sed-tools`` from this interpreter's
 folder. A shell command (`!...`) that exits non-zero fails its cell. Every cell runs, also after an error; the run prints each failing cell and exits 1 if any failed.
 """

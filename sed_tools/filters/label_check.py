@@ -116,22 +116,35 @@ def _component_problems(folder: Path, headers) -> Iterator[Problem]:
     path = folder / MANIFEST_NAME
     if not path.is_file():
         return
-    registered = json.loads(path.read_text(encoding="utf-8")).get("components") or {}
     components: Dict[Path, str] = {}
-    for key, entries in registered.items():
-        roles = parse_components(key)
-        for rel in (entries or {}).values():
-            file = folder / rel
-            if len(roles) == 1 and file.parent != folder and file.is_file():
-                components[file] = roles[0]
+    try:
+        registered = json.loads(path.read_text(encoding="utf-8")).get("components") or {}
+        entries = [(key, folder / rel) for key, files in registered.items() for rel in (files or {}).values()]
+    except (OSError, ValueError, AttributeError, TypeError) as exc:  # not JSON, or not a manifest's layout
+        yield path, f"cannot be read ({exc})"
+        return
+    for key, file in entries:
+        try:
+            roles = parse_components(key)
+        except ComponentError as exc:
+            yield path, f"component key {key!r}: {exc}"
+            continue
+        if len(roles) == 1 and file.parent != folder and file.is_file():
+            components[file] = roles[0]
+    loaded = {}
+    for file in components:
+        try:
+            loaded[file] = read_curve(file)
+        except ValueError as exc:  # ComponentError included
+            yield file, _said_of(file, exc)
+    components = {file: role for file, role in components.items() if file in loaded}
     if not components:
         return
-    loaded = {file: read_curve(file) for file in components}
     for band, header in headers.items():
         try:
             curve = read_curve(folder / f"{band}.dat")
         except ComponentError as exc:
-            yield folder / f"{band}.dat", str(exc)
+            yield folder / f"{band}.dat", _said_of(folder / f"{band}.dat", exc)
             continue
         for file, role in components.items():
             if _roles(header) != (role,) and _same_curve(curve, loaded[file]):
@@ -240,6 +253,11 @@ def _regressions(folder: Path, headers, old_folder: Path) -> Iterator[Problem]:
 def _outranks(source: Optional[str], old: str) -> bool:
     order = DETECTOR_SOURCE_PRECEDENCE
     return source in order and old in order and order.index(source) < order.index(old)
+
+
+def _said_of(path: Path, exc: Exception) -> str:
+    """The error's message without the file name it starts with: a problem line names its file once."""
+    return str(exc).removeprefix(f"{path}: ")
 
 
 def main(argv=None) -> int:

@@ -1,32 +1,40 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sed-tools"
-version = "0.6.0"
-description = "Programmatic access to SED Tools stellar spectral grids and photometry helpers."
+version = "0.7.0"
+description = "Stellar spectra, filter curves and synthetic photometry from one library: consistent units, detector conventions and provenance, ready for pipelines and MESA"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Niall Miller" }]
 requires-python = ">=3.10"
-keywords = ["astronomy", "spectra", "photometry", "sed"]
+keywords = [
+    "astronomy", "astrophysics", "synthetic photometry", "photometry",
+    "stellar spectra", "spectra", "stellar atmospheres", "model atmospheres",
+    "spectral energy distribution", "sed", "filter curves", "passbands",
+    "zero points", "AB magnitudes", "Vega magnitudes", "MESA", "pipelines",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
     "numpy>=2.0",
-    "pandas>=1.5",
+    "pandas>=2.2.2",
     "tqdm>=4.66",
     "requests>=2.31",
     "beautifulsoup4>=4.12",
-    "h5py>=3.10",
+    "h5py>=3.11",
     "astropy>=6.1",
-    "matplotlib>=3.7",
+    "matplotlib>=3.8.4",
     "tomli>=2.0; python_version < '3.11'",
 ]
 
@@ -46,6 +54,10 @@ ml-tune = ["optuna>=3"]
 [project.urls]
 "Homepage" = "https://github.com/nialljmiller/SED_Tools"
 "Documentation" = "https://github.com/nialljmiller/SED_Tools/tree/main/docs"
+"Changelog" = "https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst"
+"Issues" = "https://github.com/nialljmiller/SED_Tools/issues"
+"Data mirror" = "https://data.nialljmiller.com/sed_tools/"
+"Citation" = "https://doi.org/10.5281/zenodo.18321943"
 
 [tool.setuptools.packages.find]
 include = ["sed_tools*"]
@@ -58,3 +70,9 @@ sed_tools = ["sed_tools.defaults", "cie/*.csv", "instrument_catalogue.json"]
 
 [project.scripts]
 sed-tools = "sed_tools.cli:main"
+
+# For `coverage run -m pytest tests/` (docs/developing.md). coverage is a tool you install yourself, not a dependency.
+[tool.coverage.run]
+source = ["sed_tools"]
+parallel = true
+patch = ["subprocess"]  # the rows that run sed-tools or python -m in a subprocess

@@ -1,29 +1,32 @@
 # Citing
 
+If you use SED_Tools in your work, please cite both SED_Tools and the teams
+whose filter curves and spectra you used.
+
 ## SED_Tools
 
-Please cite the archived software through Zenodo. The concept DOI covers all
-versions and resolves to the latest release:
-
-- all versions: [10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943)
+Cite the archived software on Zenodo. The concept DOI,
+[10.5281/zenodo.18321943](https://doi.org/10.5281/zenodo.18321943), covers
+every version and always resolves to the latest release.
 
 Each release also has its own DOI, listed on the Zenodo record under
-"Versions"; cite that one to name the exact version you used (0.6.0:
-[10.5281/zenodo.24117340](https://doi.org/10.5281/zenodo.24117340)).
-Machine-readable metadata is in
+‘Versions’ and, for the current version, in the
+[README](https://github.com/nialljmiller/SED_Tools#citation). Cite that one
+to name the exact version you used.
+Machine-readable metadata are in
 [`CITATION.cff`](https://github.com/nialljmiller/SED_Tools/blob/main/CITATION.cff),
-which GitHub turns into a "Cite this repository" entry.
+which GitHub turns into a ‘Cite this repository’ entry.
 
-SED_Tools is the data-preparation pipeline for MESA's `colors` module; see
+SED_Tools is the data-preparation pipeline for MESA's `colors` module (see
 [colors/README.rst](https://github.com/MESAHub/mesa/blob/main/colors/README.rst)
-in the MESA repository.
+in the MESA repository).
 
 ## The data
 
-Filter curves and spectral grids belong to the teams that published them.
-Please cite them as well, and give the acknowledgements they ask for. For
-filters, NJM's catalogue holds the references, the acknowledgement texts and
-the licence of each instrument:
+The filter curves and spectral grids belong to the teams that published them.
+Cite them with the acknowledgements each team asks for. For filters, NJM's
+catalogue holds each instrument's references, acknowledgement texts and
+licence:
 
 ```python
 from sed_tools.api import Filters
@@ -37,15 +40,15 @@ refs = Filters.citations("Generic/Johnson")                     # the same as a 
 sed-tools filters-info GAIA/GAIA        # licence and the number of references
 ```
 
-For the services and grids SED_Tools reads, cite:
+For the services and grids that SED_Tools reads, please cite
 
-- the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
-  (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO;
+- the [Spanish Virtual Observatory (SVO) Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/)
+  (Rodrigo et al. 2012, 2020; Rodrigo & Solano 2024) for filters from SVO
 - the [SVO Theory Server](https://svo2.cab.inta-csic.es/theory/newov2/) and
-  each grid's own paper for SVO grids;
-- Rich Townsend's [MSG](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
-  grids and the papers of the underlying models;
-- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library (MAST) for BOSZ
-  grids;
+  each grid's own paper for SVO grids
+- Rich Townsend's [Multidimensional Spectral Grids (MSG)](https://madstar.richtownsend.dev/static.php?ref=msg-grids)
+  and the papers of the underlying models
+- the [BOSZ](https://archive.stsci.edu/prepds/bosz/) library of the Mikulski
+  Archive for Space Telescopes (MAST) for BOSZ grids
 - [dust_extinction](https://doi.org/10.21105/joss.07023) (Gordon 2024) and
-  Fitzpatrick (1999) when you use `AfAv`.
+  Fitzpatrick (1999) when you use `AfAv`

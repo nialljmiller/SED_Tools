@@ -1,36 +1,51 @@
 # Machine learning
 
-SED_Tools has two neural-network tools, both of which need the `full` extra
-(torch and scikit-learn; see [Install](install.md)):
+SED_Tools has two small neural networks for spectra. A model is trained once
+on a grid and then loaded by name whenever it is needed.
 
-- the **completer** extends spectra with limited wavelength coverage (for
-  example optical only) into the ultraviolet and infrared;
-- the **generator** makes a whole spectrum from Teff, log g and [M/H] alone.
+- The ‘completer’ extends spectra with limited wavelength coverage (e.g.
+  the far ultraviolet to 1.3 µm) to shorter and longer wavelengths.
+- The ‘generator’ makes a whole spectrum from Teff, log g and [M/H] alone.
 
-Trained models are saved under `~/.sed_tools/data/stellar_models/models/`.
-Both tools train on a grid with a 3-axis `flux_cube.bin`: for a split grid,
-one variant folder.
+Both need the `full` extra, which adds torch and scikit-learn (see
+[Install](install.md)). They train on a grid with a 3-axis `flux_cube.bin`,
+which for a split grid means one variant folder. Trained models are saved
+under `~/.sed_tools/data/stellar_models/models/`.
 
 ![Completer predictions against the true spectra](prediction_examples.png)
 
 ## The completer
 
-How it works:
+The completer is trained on a grid with complete wavelength coverage. Each
+training example is a random window cut from one of the grid's spectra, and
+the network learns to predict the whole spectrum (as normalised log flux) from
+that window. The loss counts only valid points outside the window, so grids
+with different wavelength sampling can be used. When a spectrum is extended,
+the prediction fades into a blackbody at the star's Teff over about half a
+decade in wavelength beyond the end of the data.
 
-1. it trains on a grid with complete wavelength coverage;
-2. a blackbody at each spectrum's Teff is the baseline;
-3. the network learns the corrections to that blackbody;
-4. masked training handles grids with different wavelength sampling;
-5. beyond the input spectrum's range, the prediction is blended into the
-   blackbody toward the ends of the requested range.
+When it extends a spectrum, the network reads the input only between 796 and
+12,563 Å, and it was trained on spectra that fill that whole window. An input
+that leaves part of the window empty (an optical spectrum from 3,000 to
+10,000 Å, or one that stops at 1 µm) gives unreliable results: the added flux
+can be wrong by orders of magnitude.
 
-For a try-out, download an optical-only part of Kurucz2003all into another
-folder, train the completer on the full-range variant, and extend the optical
-one:
+Even for an input that fills the window, the added flux is an estimate.
+Trained on Kurucz2003all and tested on stars left out of training, the J, H
+and Ks magnitudes of extended spectra were off by a median of 0.36 mag with
+the default 100 epochs, 0.61 mag with 50 and 0.32 mag with 200. The worst
+single star was off by 2.3, 3.4 and 1.8 mag. A larger training grid (2,845
+spectra) brought the median to 0.14 mag and the worst star to 0.51 mag.
+Compare extended spectra with a known spectrum of the same kind before
+relying on them.
+
+To try it, download the part of Kurucz2003all from 700 Å to 1.3 µm, which
+covers the whole window, into another folder. Then train the completer on
+the full-range variant and extend the short one:
 
 ```bash
 sed-tools grids --source njm --grids Kurucz2003all --teff 5000 6000 --logg 4 5 \
-  --wavelength 3000 10000 --base ~/optical_grids
+  --wavelength 700 13000 --base ~/short_grids
 ```
 
 ```python
@@ -39,11 +54,11 @@ from sed_tools.api import SED
 
 completer = SED.ml_completer()
 completer.train(grid="Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s",
-                epochs=50, save_name="kurucz_completer")
+                epochs=200, save_name="kurucz_completer")
 
-optical = Path.home() / "optical_grids/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"
-extended = completer.extend(str(optical), wavelength_range=(1000, 50000),
-                            output=str(Path.home() / "optical_grids/Kurucz_extended"))
+short = Path.home() / "short_grids/Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s"
+extended = completer.extend(str(short), wavelength_range=(500, 50000),
+                            output=str(Path.home() / "short_grids/Kurucz_extended"))
 print(len(extended), extended[0].wavelength.min(), extended[0].wavelength.max())
 
 completer = SED.ml_completer().load("kurucz_completer")     # a saved model, later
@@ -57,18 +72,30 @@ writes the extended spectra and a lookup table to `output` (default
 already cover the range are copied unchanged. The input grid's lookup table
 needs Teff, log g and [M/H] columns.
 
-`sed-tools ml_completer` (menu entry 8) offers the same in a terminal:
-training, listing the trained models, and extending a grid.
+`sed-tools ml_completer` (menu entry 8) does the same in a terminal. It
+trains, lists the trained models and extends a grid.
+
+Both ML menus (`ml_completer`, and `ml_generator` without `--auto`) keep
+their models where the Python API does: in `models` in the grid folder, which
+is `~/.sed_tools/data/stellar_models/models/` unless `--base` names another
+grid folder. `--models-dir DIR` names another folder. SED_Tools 0.6.0 and
+earlier kept the menus' models in `./models`, in the folder the command was
+run in. Those models are not moved: when `./models` holds trained models, a
+menu prints a line pointing them out, and `--models-dir models` uses them.
+The menus ask questions that no option answers, so without a terminal they
+stop with exit status 2.
+The message then names the Python calls on this page (`SED.ml_completer()`
+with `train`, `load` and `extend`; `SED.ml_generator()` with `train`, `load`,
+`generate` and `generate_with_outputs`; `MLGenerator.list_models()`) and the
+interactive menu (`sed-tools` with no command). Those calls and
+`ml_generator --auto` run unattended.
 
 ## The generator
 
-How it works:
-
-1. it trains on a flux cube, mapping (Teff, log g, [M/H]) to the whole spectrum;
-2. the network learns the spectral shape from those three parameters;
-3. log scaling and normalisation handle the flux's dynamic range;
-4. `generate_with_outputs` also writes diagnostic plots of the parameter-space
-   coverage.
+The generator is trained on a flux cube and learns the whole spectrum from
+Teff, log g and [M/H] alone. Log scaling and normalisation handle the flux's
+dynamic range. `generate_with_outputs` also writes diagnostic plots of the
+parameter-space coverage.
 
 ```python
 from sed_tools.api import SED, MLGenerator
@@ -87,22 +114,24 @@ print([m["name"] for m in MLGenerator.list_models()])
 ```
 
 `train(grid, epochs=200, batch_size=64, save_name=None, max_samples=10000)`
-saves the model as `models/<save_name>` (default
-`sed_generator_<grid>`). Training leaves out spectra whose flux is
-negative or non-finite anywhere, and says how many; a zero is kept as a real
-value and left out of the fit, as log flux cannot hold it; `parameter_ranges()`
-then gives the range actually trained on, which can be narrower than the
-grid's (for this Kurucz cut it is the whole 4000–8000 K). `generate` warns about parameters outside the training ranges
-(`check_bounds=False` turns the warning off).
+saves the model as `models/<save_name>` (default `sed_generator_<grid>`).
+Training leaves out any spectrum whose flux is negative or non-finite
+anywhere and reports how many were left out. A zero is kept as a real value
+but left out of the fit, because log flux cannot hold it.
+
+`parameter_ranges()` gives the range actually trained on. Since spectra can
+be left out, this can be narrower than the grid's. For this Kurucz cut it is
+the whole 4000–8000 K. `generate` warns about parameters outside the
+training ranges, and `check_bounds=False` turns the warning off.
 
 ![Generator diagnostic: parameter coverage](sed_T6969_g4.20_m+0.02_params.png)
 
 ![Generator diagnostic: spectrum](sed_T6969_g4.20_m+0.02_spectrum.png)
 
 From the command line, `sed-tools ml_generator` (menu entry 9) trains,
-generates and lists models in a terminal. `--auto` runs a hyperparameter
-search with optuna and then trains the best model; it needs the `ml-tune`
-extra as well as `full`:
+generates and lists models. `--auto` runs a hyperparameter search with optuna
+and then trains the best model. It needs the `ml-tune` extra as well as
+`full`:
 
 ```bash
 sed-tools ml_generator --auto \
@@ -110,16 +139,21 @@ sed-tools ml_generator --auto \
   --output ~/.sed_tools/data/stellar_models/models/auto --trials 5 --epochs 20
 ```
 
-`--trials` (default 20) is the number of search trials and `--epochs`
-(default 100) the longest final training.
+`--trials` (default 20) sets the number of search trials and `--epochs`
+(default 100) the longest final training. Given as 0, each takes its default
+and the command prints `using defaults: 20 trials, 100 epochs`. Without
+`--output` the generator is saved where the menu saves one, in
+`sed_generator_<library folder>` under the models folder
+(`~/.sed_tools/data/stellar_models/models/`, or `--models-dir`). The command
+prints the folder it saved to.
 
-A trained generator also fills Teff gaps in a flux cube: `sed-tools densify
---ml-model ~/.sed_tools/data/stellar_models/models/sed_generator_Kurucz2003all`
+A trained generator can also fill Teff gaps in a flux cube, with `sed-tools
+densify --ml-model ~/.sed_tools/data/stellar_models/models/sed_generator_Kurucz2003all`
 (see [Spectral grids](grids.md)).
 
 ## Saving generated spectra
 
-`generate` returns two arrays; write them with numpy:
+`generate` returns two arrays, which can be written with numpy:
 
 ```python
 from pathlib import Path

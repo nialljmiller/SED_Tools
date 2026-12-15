@@ -15,9 +15,8 @@ import numpy as np
 
 from ..config import get_data_dir
 from ..filters.manifest import is_auxiliary_path
-from ..photometry import (AB_ZERO_FLUX, FILTER_EXTENSIONS, FilterCurve, Spectrum, _warn_outside_sed,
-                          band_average_flux_lambda, band_average_flux_nu, load_filter_curve, load_spectrum,
-                          save_spectrum, vega_zero_point)
+from ..photometry import (FILTER_EXTENSIONS, FilterCurve, Spectrum, _warn_outside_sed, band_magnitude,
+                          load_filter_curve, load_spectrum, photometric_system, save_spectrum, vega_zero_point)
 from ..ui_utils import ordered_range
 from .collision import _normalise_key
 from .fileio import ALL_AXES_NAME, read_header
@@ -112,11 +111,12 @@ class EvaluatedSED:
             filter repository), a path to a transmission file, or a pre-loaded
             :class:`FilterCurve`. ``(name, path)`` tuples are also accepted.
         system:
-            Photometric system to use. "AB" (default) computes magnitudes using
-            the AB zero-point. "Vega" uses the Vega spectrum given as
+            Photometric system to use, ignoring case (photometry.band_magnitude):
+            "AB" (default) against 3631 Jy, "ST" against 3.631e-9 erg/s/cm²/Å, or
+            "Vega". "Vega" uses the Vega spectrum given as
             ``vega_spectrum``; without one, the zero point the curve states (its
             header, or ``ZeroPointVega_flam`` in the ``properties.json`` beside
-            it; see photometry.vega_zero_point). In both, a band flux of zero
+            it; see photometry.vega_zero_point). In each, a band flux of zero
             gives an infinite magnitude and a negative one NaN. A Vega zero
             point of zero gives ``-inf``, and a negative one NaN.
         vega_spectrum:
@@ -126,32 +126,33 @@ class EvaluatedSED:
         """
 
         resolved = self._model._resolve_filters(filters)
-        results: Dict[str, PhotometryResult] = {}
-
-        system = system.upper()
-        if system not in {"AB", "VEGA"}:
-            raise ValueError("Photometric system must be either 'AB' or 'Vega'")
-
+        system = photometric_system(system)
         vega_curve: Optional[Spectrum] = vega_spectrum
         if vega_spectrum is not None and not isinstance(vega_spectrum, Spectrum):
             vega_curve = load_spectrum(os.fspath(vega_spectrum))
 
         _warn_outside_sed(self.wavelength, resolved.values())
+        results: Dict[str, PhotometryResult] = {}
         for name, curve in resolved.items():
-            # A zero or negative band flux or Vega zero point gives inf, -inf or NaN, as computed; no error.
-            if system == "AB":
-                flux_density = band_average_flux_nu(self.wavelength, self.flux, curve)
-                with np.errstate(divide="ignore", invalid="ignore"):
-                    magnitude = float(-2.5 * np.log10(flux_density / AB_ZERO_FLUX))
-            else:
-                flux_density = band_average_flux_lambda(self.wavelength, self.flux, curve)
-                vega_zero = vega_zero_point(curve, vega_curve)
-                with np.errstate(divide="ignore", invalid="ignore"):
-                    magnitude = float(-2.5 * np.log10(np.divide(flux_density, vega_zero)))
-            results[name] = PhotometryResult(magnitude=magnitude, flux_density=float(flux_density),
-                                             system="AB" if system == "AB" else "Vega", filter_name=name)
-
+            vega_zero = vega_zero_point(curve, vega_curve) if system == "Vega" else None
+            flux_density, magnitude = band_magnitude(self.wavelength, self.flux, curve, system, vega_zero)
+            results[name] = PhotometryResult(magnitude=magnitude, flux_density=flux_density, system=system,
+                                             filter_name=name)
         return results
+
+
+def distinct_filter_names(named: Sequence[Tuple[str, Optional[Path]]]) -> List[str]:
+    """The name each ``(name, file)`` is reported by, photometry's and the flux cube tool's: a name that files in
+    different folders share (J of Generic/Johnson and of 2MASS/2MASS) is given its folder, "Johnson/J" and "2MASS/J",
+    so no result replaces another (a curve with no file keeps its name). ValueError if two would still share one."""
+    names = [name for name, _ in named]
+    keys: List[str] = []
+    for name, path in named:
+        key = f"{path.parent.name}/{name}" if path is not None and names.count(name) > 1 else name
+        if key in keys:
+            raise ValueError(f"Two filters would both be reported as {key!r}; name one with a (name, path) pair")
+        keys.append(key)
+    return keys
 
 
 class SEDModel:
@@ -213,6 +214,11 @@ class SEDModel:
             wavelength, flux = cube.interpolate_spectrum([teff_val, logg_val, meta_val, *positions])
         return EvaluatedSED(wavelength=wavelength, flux=flux, metadata=metadata, _model=self)
 
+    def _extra_axes_text(self) -> str:
+        """The extra axes with their values, for a message: ``alpha (0 to 0.4); atm (ap, MS)``."""
+        return "; ".join(f"{name} ({', '.join(values)})" if isinstance(values, list)
+                         else f"{name} ({values[0]:g} to {values[-1]:g})" for name, values in self.extra_axes.items())
+
     def _extra_positions(self, given: Mapping[str, Union[Number, str]], metadata: Dict) -> List[float]:
         """Each extra axis's value from ``given`` (keywords matched by collision._normalise_key): a number, clamped
         as Teff is, or a label's index; each is added to ``metadata`` under the axis's name. ValueError naming the
@@ -221,10 +227,9 @@ class SEDModel:
         unknown = set(by_key) - {_normalise_key(name) for name in self.extra_axes}
         missing = [name for name in self.extra_axes if _normalise_key(name) not in by_key]
         if unknown or missing:
-            axes = "; ".join(f"{name} ({', '.join(values)})" if isinstance(values, list)
-                             else f"{name} ({values[0]:g} to {values[-1]:g})" for name, values in self.extra_axes.items())
             not_axes = f". Not axes: {', '.join(sorted(by_key[k] for k in unknown))}" if unknown else ""
-            raise ValueError(f"{self.name} needs a value for each of its extra axes, by keyword: {axes}{not_axes}")
+            raise ValueError(f"{self.name} needs a value for each of its extra axes, by keyword: "
+                             f"{self._extra_axes_text()}{not_axes}")
         positions = []
         for name, values in self.extra_axes.items():
             value = given[by_key[_normalise_key(name)]]
@@ -246,10 +251,8 @@ class SEDModel:
     # --- Filter handling ---
 
     def _resolve_filters(self, filters: Sequence[FilterSpec]) -> Dict[str, FilterCurve]:
-        """Each curve by its name. Curves of different files that share a name (J of Generic/Johnson and of
-        2MASS/2MASS) are named with their folder, "Johnson/J" and "2MASS/J", so no result replaces another; a file
-        asked for twice is one curve. Curves are read at each call, so one edited on disk
-        (Filters.correct_detector_type) is the one used. ValueError if two curves would still share a name."""
+        """Each curve by its name, as distinct_filter_names gives it; a file asked for twice is one curve. Curves
+        are read at each call, so one edited on disk (Filters.correct_detector_type) is the one used."""
         found: Dict[Tuple, Tuple[str, FilterCurve, Optional[Path]]] = {}
         for item in _normalize_filter_sequence(filters):
             if isinstance(item, FilterCurve):
@@ -259,14 +262,8 @@ class SEDModel:
             for path in [self._locate_filter_path(spec)] if custom else self._locate_filter_paths(spec):
                 curve = load_filter_curve(str(path), name=custom)
                 found[curve.name, Path(path).resolve()] = (curve.name, curve, Path(path))
-        names = [name for name, _, _ in found.values()]
-        resolved: Dict[str, FilterCurve] = {}
-        for name, curve, path in found.values():
-            key = f"{path.parent.name}/{name}" if path is not None and names.count(name) > 1 else name
-            if key in resolved:
-                raise ValueError(f"Two filters would both be reported as {key!r}; name one with a (name, path) pair")
-            resolved[key] = curve
-        return resolved
+        keys = distinct_filter_names([(name, path) for name, _, path in found.values()])
+        return dict(zip(keys, (curve for _, curve, _ in found.values())))
 
     def _locate_filter_paths(self, spec: Union[str, os.PathLike[str]]) -> List[Path]:
         path = Path(spec)

@@ -190,16 +190,21 @@ def _import_sources(src: Path) -> Tuple[List[Path], Path]:
     return files, src_dir
 
 
+_AXIS_LABELS = {"teff": "Teff", "logg": "logg", "metallicity": "[M/H]"}
+
+
 def _report_import_headers(files: List[Path], src_dir: Path) -> List[str]:
-    """Print how many files carry Teff, logg and [M/H]; return the names of those that do not."""
-    missing: List[str] = []
-    for f in files:
-        h = parse_header(str(f))
-        if any(math.isnan(h[k]) for k in ("teff", "logg", "metallicity")):
-            missing.append(f.name)
+    """Print how many files carry the parameters the grid has; return the names of those that do not.
+
+    The grid has Teff, and log g and [M/H] where any of its spectra states them: one that no spectrum states gets
+    no column in the lookup table (regenerate_lookup_table), as for a blackbody grid, so its absence is not counted."""
+    headers = [(f.name, parse_header(str(f))) for f in files]
+    axes = [k for k in _AXIS_LABELS if k == "teff" or not all(math.isnan(h[k]) for _, h in headers)]
+    missing = [name for name, h in headers if any(math.isnan(h[k]) for k in axes)]
 
     print(f"[import] {len(files)} .txt files in {src_dir}")
-    print(f"[import] parseable Teff+logg+[M/H] headers: {len(files) - len(missing)}/{len(files)}")
+    print(f"[import] parseable {'+'.join(_AXIS_LABELS[k] for k in axes)} headers: "
+          f"{len(files) - len(missing)}/{len(files)}")
     if missing:
         print(f"[import] missing one or more parameters: {len(missing)}")
         for b in missing[:10]:

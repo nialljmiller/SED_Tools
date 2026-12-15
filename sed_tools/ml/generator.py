@@ -568,6 +568,12 @@ def run_interactive_workflow(base_dir: str, models_dir: str = "models") -> Optio
     ])
 
 
+def teff_range(generator: Dict[str, Any]) -> str:
+    """The Teff range a generator of ``SEDGenerator.list_models`` was trained on, like '3500-8000 K'."""
+    low, high = generator.get('parameter_ranges', {}).get('teff', [0, 0])
+    return f"{low:.0f}-{high:.0f} K"
+
+
 def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[str, Any]]:
     """List the generators in models_dir and read the user's choice."""
     generators = SEDGenerator.list_models(models_dir)
@@ -577,11 +583,18 @@ def _choose_generator(models_dir: str, show_teff_range: bool) -> Optional[Dict[s
     print("\nAvailable generators:")
     for i, g in enumerate(generators, 1):
         if show_teff_range:
-            teff_r = g.get('parameter_ranges', {}).get('teff', [0, 0])
-            print(f"  {i}) {g['name']} (Teff: {teff_r[0]:.0f}-{teff_r[1]:.0f} K)")
+            print(f"  {i}) {g['name']} (Teff: {teff_range(g)})")
         else:
             print(f"  {i}) {g['name']}")
-    return _menu_choice(generators, "\nSelect generator: > ")
+    print("\nSelect generator:")
+    return _menu_choice(generators)
+
+
+def default_model_path(models_dir: str, library: str) -> str:
+    """Where a generator trained on ``library`` is saved when no folder is named: ``sed_generator_<the library's
+    folder name>`` in ``models_dir`` (a variant's folder name names its grid). The menu's "Train new generator"
+    and ``sed-tools ml_generator --auto`` both use it."""
+    return os.path.join(models_dir, f"sed_generator_{os.path.basename(os.path.normpath(os.fspath(library)))}")
 
 
 def _ask_output_dir(default: str) -> str:
@@ -596,14 +609,15 @@ def _train_menu(base_dir: str, models_dir: str) -> None:
         print(f"\nNo libraries with flux_cube.bin found in {base_dir}")
         return
     print_libraries(libraries, "Available libraries:")
-    selected = _menu_choice(libraries, "\nSelect library: > ")
+    print("\nSelect library:")
+    selected = _menu_choice(libraries)
     if selected is None:
         return
     print(f"\nTraining on: {selected['name']}")
 
     epochs = _ask_number("  Epochs [200]: ", 200, whole=True)
     batch_size = _ask_number("  Batch size [64]: ", 64, whole=True)
-    default_name = f"sed_generator_{selected['name']}"
+    default_name = os.path.basename(default_model_path(models_dir, selected['name']))
     model_name = input(f"  Model name [{default_name}]: ").strip() or default_name
     output_path = os.path.join(models_dir, model_name)
     print(f"\nModel will be saved to: {output_path}/")

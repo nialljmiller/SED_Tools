@@ -1,6 +1,7 @@
 """Densify a flux cube's Teff grid: SEDGenerator SEDs at evenly spaced Teffs between the grid's own, so MESA's
 Hermite interpolation has intervals short enough that the photometry jumps disappear. Without an ML model, and
-outside the source Teff range, a blackbody (π·B_λ) scaled to the nearest real SED's bolometric flux is used.
+outside the source Teff range, a blackbody (π·B_λ) scaled to the nearest real SED's bolometric flux is used; at the
+wavelengths of the cube that an ML model does not reach, the same blackbody scaled to the model's own SED.
 The dense cube is written a block of wavelengths at a time (contiguous in the file), sized to half the RAM.
 """
 
@@ -18,7 +19,7 @@ import numpy as np
 from .._constants import available_memory_bytes as _available_ram_bytes
 from .._constants import planck_flam as _blackbody
 from .build import resample_to_grid
-from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_header
+from .fileio import flux_offset, is_all_axes, read_axes, read_dims, write_flux, write_header
 from ..ui_utils import banner
 
 
@@ -72,10 +73,17 @@ def _source_rows(teff_orig, teff_dense):
 
 
 def _ml_sed(generator, teff, logg, meta, wavelengths, dst):
-    """SEDGenerator output at one node, resampled onto the cube's wavelengths."""
+    """SEDGenerator output at one node, resampled onto the cube's wavelengths. Where they reach beyond the
+    generator's own, the blackbody of this Teff, scaled to the generated SED's flux over the generator's range: the
+    rule of a node without a model, with the node's own SED as the real one. (resample_to_grid gives zero there.)"""
     try:
         wl_ml, fl_ml = generator.generate(teff=teff, logg=logg, meta=meta, check_bounds=False)
-        return resample_to_grid(wl_ml, fl_ml, wavelengths)
+        sed = resample_to_grid(wl_ml, fl_ml, wavelengths)
+        beyond = (wavelengths < wl_ml[0]) | (wavelengths > wl_ml[-1])
+        if beyond.any():
+            scale = np.trapezoid(fl_ml, wl_ml) / np.trapezoid(_blackbody(wl_ml, teff), wl_ml)
+            sed[beyond] = scale * _blackbody(wavelengths[beyond], teff)
+        return sed
     except Exception as exc:
         raise RuntimeError(
             f"ML generation failed for Teff={teff:.0f} logg={logg:.2f} meta={meta:.2f}: {exc}. "
@@ -124,7 +132,7 @@ def _write_dense_flux(f, flux_orig, source_rows, teff_dense, teff_orig, logg_gri
         for idx_d, t_new, i_near, use_ml in synthetic:
             block[..., idx_d] = _synthetic_seds(t_new, i_near, use_ml, wavelengths[w0:w1],
                                                 logg_grid, meta_grid, bb_scale, generator, dst)
-        block.tofile(f)
+        write_flux(f, block)
 
         elapsed = time.time() - t_start
         eta = (n_blocks - count) * elapsed / count
@@ -166,7 +174,7 @@ def densify_grid(
     print(f"done  ({nt_orig} × {nl} × {nm} × {nw})")
     gaps = np.diff(teff_orig)
     print(f"  Teff range : {teff_orig[0]:.0f} – {teff_orig[-1]:.0f} K")
-    print(f"  Largest gap: {gaps.max():.0f} K  (mean {gaps.mean():.0f} K)")
+    print(f"  Largest gap: {gaps.max():.0f} K  (mean {gaps.mean():.0f} K)" if gaps.size else "  One Teff: no gap")
 
     flux_orig = np.memmap(src, dtype=np.float64, mode="r", offset=flux_offset(nt_orig, nl, nm, nw),
                           shape=(nw, nm, nl, nt_orig))
@@ -205,21 +213,31 @@ def densify_grid(
     print(f"{'='*60}\n")
 
 
-def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
-    """Choose a cube, spacing, ML model and output, then densify; 1 when a model is given without torch."""
+def run_interactive_workflow(base_dir: str = None, models_dir: str = None) -> Optional[int]:
+    """Choose a cube, spacing, what fills the new Teff planes (blackbodies, or one of the trained ML generators in
+    ``models_dir``, ``<base_dir>/models`` when not given) and output, then densify; 1 when a generator is chosen
+    without torch."""
     import glob
 
-    from ..ui_utils import ask_number as _ask_number, refused_without
+    from ..ml.generator import SEDGenerator, teff_range
+    from ..ui_utils import ask_choice, ask_number as _ask_number, menu_choice, refused_without
+    from .variants import _variant_paths
 
     if base_dir is None:
         from .model import STELLAR_DIR_DEFAULT
         base_dir = str(STELLAR_DIR_DEFAULT)
+    models_dir = models_dir or os.path.join(base_dir, "models")
 
     banner("GRID DENSIFIER")
 
-    # a split grid's variants are one folder further down; skipped: an all-axes cube an earlier version named
-    # flux_cube.bin
-    cubes = sorted(c for c in glob.glob(os.path.join(base_dir, "*", "flux_cube.bin")) if not is_all_axes(c))
+    # each grid's cube and, for a grid split into variants, the cube of each variant folder variants_index.csv lists;
+    # skipped: an all-axes cube an earlier version named flux_cube.bin (the all-axes flux_cube_nd.bin is never listed)
+    cubes = []
+    for grid in sorted(glob.glob(os.path.join(base_dir, "*", ""))):
+        index = os.path.join(grid, "variants_index.csv")
+        variants = _variant_paths(index) if os.path.isfile(index) else []
+        cubes += [cube for cube in (os.path.join(grid, folder, "flux_cube.bin") for folder in ["", *variants])
+                  if os.path.isfile(cube) and not is_all_axes(cube)]
     if not cubes:
         print(f"No flux_cube.bin files found under {base_dir}")
         return
@@ -230,22 +248,32 @@ def run_interactive_workflow(base_dir: str = None) -> Optional[int]:
         gaps = np.diff(teff)
         gap_str = f"max gap {gaps.max():.0f} K" if len(gaps) > 0 else "single point"
         # the cube's numbers on their own line, so a long grid name never pushes them off the terminal
-        print(f"  {i:2d}) {os.path.relpath(c, base_dir)}")
+        print(f"  {i:2d}) {os.path.relpath(os.path.dirname(c), base_dir)}")
         print(f"      Teff {teff[0]:.0f}–{teff[-1]:.0f} K  {gap_str}  ({len(teff)} pts)")
 
-    sel = input("\nSelect cube: > ").strip()
-    if not sel.isdecimal() or not 1 <= int(sel) <= len(cubes):
-        print("Invalid selection.")
+    print("\nSelect cube:")
+    src = menu_choice(cubes)
+    if src is None:
         return
-    src = cubes[int(sel) - 1]
 
     spacing  = _ask_number("Target Teff spacing in K [1000]: ", 1000.0)
-    ml_model = input("ML model path (leave blank for blackbody only): ").strip() or None
-    if ml_model is not None and refused_without("torch"):
-        return 1
+    generators = SEDGenerator.list_models(models_dir)  # reads each folder's config.json: no torch
+    ml_model = None
+    if generators:
+        print("\nFill the new Teff planes with:")
+        chosen = ask_choice(["Blackbodies only"] + [f"{g['name']}  (Teff {teff_range(g)})" for g in generators],
+                            default=0)
+        if chosen is None:
+            return
+        if chosen:
+            if refused_without("torch"):
+                return 1
+            ml_model = generators[chosen - 1]["path"]
+    else:
+        print(f"No trained ML generators in {models_dir}: the new Teff planes are filled with blackbodies.")
 
     src_dir     = os.path.dirname(src)
-    default_dst = os.path.join(os.path.dirname(src_dir), os.path.basename(src_dir) + "_dense", "flux_cube.bin")
+    default_dst = os.path.join(base_dir, os.path.basename(src_dir) + "_dense", "flux_cube.bin")  # a grid of its own
     dst = input(f"Output path [{default_dst}]: ").strip() or default_dst
 
     densify_grid(src=src, dst=dst, teff_spacing=spacing, ml_model=ml_model)

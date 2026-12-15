@@ -20,7 +20,7 @@ from requests import RequestException
 
 from ..component_sources import get_builder
 from ..component_sources.catalog import (
-    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, registered_name,
+    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, registered_name, team_detector_type,
 )
 from .compose import atmosphere_file, build_product, find_atmosphere, resolve_atmosphere
 from .manifest import (
@@ -42,6 +42,7 @@ ATMOSPHERE_CHECK_AGE = 24 * 3600
 #: Why NJM gave nothing while it is down (the NJM client announces each outage once per process).
 NJM_UNAVAILABLE = "the mirror is unavailable"
 _NJM_HAS_NO_COMPONENTS = "the mirror does not have them"
+_NJM_NOT_SERVED = "it does not serve this instrument"
 _COMPONENTS_ONLY = "its builder makes only the separate components, not the published curves"
 
 
@@ -170,8 +171,9 @@ class FilterLibrary:
         under another spelling is completed in that folder.  A product of
         NJM's that SVO holds under other names is taken from those SVO
         instruments, under NJM's names.  Each source that cannot give a
-        complete set is reported with a warning naming the next one tried;
-        when none can, ComponentError carries every source's reason.  When SVO
+        complete set is reported with a warning naming the next one tried
+        (NJM is not, for an instrument its catalogue does not list); when
+        none can, ComponentError carries every source's reason.  When SVO
         holds only some of the bands of NJM's product, those are installed
         and returned, with one warning naming the bands missing; the manifest
         still declares every band, so the next fetch asks NJM again
@@ -200,8 +202,11 @@ class FilterLibrary:
             next_source = None if njm_filled else self._svo_next()
             if next_source and beside:
                 next_source += f" (the original source is not used: {beside})"
-        # An NJM outage is announced once per process by the NJM client, not again for each instrument.
-        if next_source and (beside or not (njm_directory is None and _njm_outage(reason))):
+        # An NJM outage is announced once per process by the NJM client, not again for each instrument; an
+        # instrument NJM's catalogue does not list was never NJM's, so trying the next source is no news.
+        expected = njm_directory is None and (_njm_outage(reason) or (
+            reason == _NJM_NOT_SERVED and self._never_njms(facility, instrument)))
+        if next_source and (beside or not expected):
             logger.warning("NJM cannot provide %s/%s (%s); trying %s", facility, instrument, reason, next_source)
         if builder is not None:
             reason = self._published_from_builder(builder, built)
@@ -272,7 +277,7 @@ class FilterLibrary:
                     _describe_completed_set(directory)
                 filled = reason is None or result.downloaded + result.verified > 0  # NJM's curves are there now
                 return (directory if filled else None), reason
-        return None, "it does not serve this instrument"
+        return None, _NJM_NOT_SERVED
 
     def _njm_shortfall(self, facility, instrument, directory, result):
         """Why an NJM download left the set incomplete, or None when it is complete."""
@@ -446,9 +451,11 @@ class FilterLibrary:
                 failed.setdefault("svo", []).append(f"no metadata for {row.filter_id}")
                 headers[row.band] = {}
             else:
+                team = team_detector_type(row.facility, row.instrument)  # as the installed curve is labelled
                 headers[row.band] = dict(svo_components_header(record.components, row.filter_id),
-                                         DetectorType=record.detector_type or "",
-                                         DetectorTypeSource="svo" if record.detector_type else "assumed")
+                                         DetectorType=team or record.detector_type or "",
+                                         DetectorTypeSource="original" if team else
+                                         "svo" if record.detector_type else "assumed")
         if not headers:
             return None
         info = _availability(InstrumentManifest.from_headers(facility, instrument, headers).describe(), "svo", failed)
@@ -465,7 +472,8 @@ class FilterLibrary:
         manifest = InstrumentManifest.from_headers(facility, instrument, {band: {} for band in bands})
         info = _availability(manifest.describe(), source, failed)
         # No curve has been seen, so the detector convention is unknown; the empty headers would read as
-        # energy, which the curves NJM, a builder or SVO then write need not be (GAIA/DR2's are photon).
+        # photon (what a curve that states no type is taken as), which the curves NJM, a builder or SVO then
+        # write need not be (Argus's are energy).
         info["detector_type"] = None
         info["detector_type_sources"] = {band: "unknown" for band in bands}
         notes = ["its original-source builder makes the curves when it is fetched"] if source == "original" else []
@@ -670,6 +678,9 @@ class FilterLibrary:
                 detector_type=None, allow_heavy=False, allow_partial=False, variants=None):
         directory = self.directory(instrument)
         if not list(directory.glob("*.dat")):
+            if len(Path(instrument).parts) < 2:  # one name: its parent folder would be read as the facility
+                raise ComponentError(f"{instrument} is not a filter set: give its facility and instrument, as "
+                                     "Facility/Instrument, or the folder of an installed set")
             directory = self.published(directory.parent.name, directory.name)
         roles = parse_components(components)
         self.prepare_components(directory, components=roles, bands=bands, allow_heavy=allow_heavy)
@@ -692,6 +703,10 @@ class FilterLibrary:
         fac = match_name(facility, self._bundled)
         inst = match_name(instrument, self._bundled[fac]["instruments"]) if fac else None
         return (fac, inst) if inst else None
+
+    def _never_njms(self, facility, instrument):
+        """Whether NJM's catalogue does not list the instrument, so that NJM not serving it is no news to report."""
+        return self._njm_spelling(facility, instrument) is None
 
     def _bundled_record(self, facility, instrument):
         """The bundled catalogue's record of an instrument (names matched as :meth:`_njm_spelling` does), or None."""

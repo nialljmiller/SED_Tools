@@ -20,7 +20,7 @@ from ..grids.pipeline import (_build_combined_grid, _build_data_products, _build
                               download_from_first_source, local_grids, rebuildable_grids, spectra_grabber)
 from ..grids.spectrum_io import _bundle_path
 from ..mesa_inlist import _print_mesa_inlist
-from ..ui_utils import ask_range, parse_multi_selection, prompt_choice, wrap
+from ..ui_utils import ask_choice, ask_range, ask_yes, menu_choice, parse_multi_selection, prompt_choice, wrap
 
 logger = logging.getLogger("sed_tools.cli")
 
@@ -108,33 +108,34 @@ def run_rebuild_flow(
     print("\nRebuild complete.")
 
 
-def _ask_rebuild_selection(cand: List[str]) -> List[str]:
-    """The grids to rebuild: 'all', or numbers and ranges like 1,3-6."""
+def _ask_rebuild_selection(cand: List[str]) -> Optional[List[str]]:
+    """The grids to rebuild: 'all', or numbers and ranges like 1,3-6; None when the list is left (0, q or b)."""
     print("\nLocal spectral grids available for rebuild:")
     print("-" * 64)
     for i, m in enumerate(cand, 1):
         print(f"{i:3d}. {m}")
-    print("\nSelect indices (comma / ranges like 3-6) or 'all':")
-    raw = input("> ").strip().lower()
-    return cand if raw == "all" else [cand[i] for i in parse_multi_selection(raw, len(cand))]
+    print()
+    pick = lambda raw: cand if raw.lower() == "all" else [cand[i] for i in parse_multi_selection(raw, len(cand))]
+    return menu_choice(cand, read=pick, also="several like 1,3-6, all")
 
 
 def _ask_flux_unit(grid: str, txt_files: List[str], flux_unit: Optional[str] = None) -> Optional[str]:
-    """``flux_unit`` if given, else the unit typed in a terminal for undeclared spectra ('n' raises ValueError;
-    cleaning fails on anything else that is not a unit), else None, leaving cleaning to stop with its best guess."""
+    """``flux_unit`` if given, else the unit chosen by its number in a terminal for undeclared spectra (the last
+    number, leaving the grid uncleaned, raises ValueError, and so does leaving the list with 0, q or b), else None,
+    leaving cleaning to stop with its best guess."""
     if flux_unit is not None or not sys.stdin.isatty():
         return flux_unit
     guess = undeclared_flux_unit(txt_files)
     if guess is None:
         return None
-    print(f"\nFlux unit of {grid} is not declared. Accepted flux units:")
-    for name, (_, _, description) in FLUX_UNITS.items():
-        print(f"  {name:11s} {description}")
+    print(f"\nFlux unit of {grid} is not declared.")
     print(wrap(f"Best guess: {guess}, {FLUX_UNITS[guess][2]}; {FLUX_GUESS_WHY}.", indent="  ", hanging="    "))
-    answer = input(f"Flux unit of {grid} (type its name, e.g. {guess}), or n to leave it uncleaned: ").strip()
-    if answer.lower() in ("n", "no"):
+    units = list(FLUX_UNITS)
+    pick = ask_choice([f"{name:11s} {FLUX_UNITS[name][2]}" for name in units] + ["leave it uncleaned"],
+                      words=units + ["n"])
+    if pick in (None, len(units)):
         raise ValueError(f"No flux unit chosen for {grid}; it was not cleaned")
-    return answer
+    return units[pick]
 
 
 def _txt_files(model_dir: str) -> List[str]:
@@ -264,7 +265,7 @@ def run_spectra_flow(
 
     ``flux_unit`` is used for grids whose spectra do not declare their flux
     unit (see run_rebuild_flow).  The ``*_range`` cuts, each ``(min, max)``,
-    are passed to every source (SVO refuses them); without any, an NJM
+    are passed to every source; without any, an NJM
     download asks for cuts in a terminal and takes the full grid otherwise.
     A grid that cannot be completed is reported and the rest are processed;
     then RuntimeError lists every grid that was not completed.
@@ -283,8 +284,8 @@ def run_spectra_flow(
     if models is not None:
         chosen, failures = _requested_spectral_grids(models, all_models)
     else:
-        idxs = prompt_choice(all_models, label="Spectral grids", allow_back=True, multi=True)
-        if idxs is None or idxs == -1:
+        idxs = prompt_choice(all_models, label="Spectral grids", multi=True)
+        if idxs is None:
             return
         chosen, failures = [(all_models[i].sources, all_models[i].name) for i in idxs], []
 
@@ -424,17 +425,19 @@ def _download_and_build_grid(name: str, sources: List[str], grabs: Dict, base_di
 
 def run_ml_generator_flow(
     base_dir: str = STELLAR_DIR_DEFAULT,
-    models_dir: str = "models"
+    models_dir: Optional[str] = None
 ) -> Optional[int]:
-    """Run ML SED Generator interactive workflow; 1 when the chosen action's packages are missing."""
+    """Run ML SED Generator interactive workflow; 1 when the chosen action's packages are missing. Without
+    ``models_dir`` the models are kept in ``<base_dir>/models``, as the command and SED.ml_generator() keep them."""
     from ..ml.generator import run_interactive_workflow
-    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir)
+    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir or os.path.join(base_dir, "models"))
 
 
-def run_grid_densifier_flow(base_dir: str = STELLAR_DIR_DEFAULT) -> Optional[int]:
-    """Run Grid Densifier interactive workflow; 1 when an ML model is given and torch is missing."""
+def run_grid_densifier_flow(base_dir: str = STELLAR_DIR_DEFAULT, models_dir: Optional[str] = None) -> Optional[int]:
+    """Run Grid Densifier interactive workflow; 1 when an ML generator is chosen and torch is missing. It lists the
+    generators in ``models_dir``, ``<base_dir>/models`` when not given."""
     from ..cube.densify import run_interactive_workflow
-    return run_interactive_workflow(base_dir=base_dir)
+    return run_interactive_workflow(base_dir=base_dir, models_dir=models_dir)
 
 
 def run_mesa_prepare_flow(
@@ -482,6 +485,10 @@ def run_combine_flow(
         raise FileNotFoundError(f"No spectral grids found in {base_dir}")
 
     if models is not None:
+        unknown = [name for name in models if name not in dict(model_dirs)]
+        if unknown:
+            raise ValueError(f"No spectral grid named {', '.join(unknown)} in {base_dir} "
+                             f"(the grids there: {', '.join(sorted(dict(model_dirs)))})")
         selected_models = [(name, dict(model_dirs)[name]) for name in models]
     elif interactive:
         selected_models = select_models_interactive(model_dirs)
@@ -530,12 +537,13 @@ def _grids_to_combine_by_default(model_dirs: List[Tuple[str, str]], output_name:
 
 def run_ml_completer_flow(
     base_dir: str = str(STELLAR_DIR_DEFAULT),
-    models_dir: str = "models"
+    models_dir: Optional[str] = None
 ) -> Optional[int]:
     """Run the ML SED Completer interactive workflow; 1, saying what to install, when the chosen action's
-    packages are missing."""
+    packages are missing. Without ``models_dir`` the models are kept in ``<base_dir>/models``, as the command and
+    SED.ml_completer() keep them."""
     from ..ml.completer import run_interactive_workflow
-    return run_interactive_workflow(base_dir, models_dir)
+    return run_interactive_workflow(base_dir, models_dir or os.path.join(base_dir, "models"))
 
 
 def run_coverage_flow(base_dir: str = str(STELLAR_DIR_DEFAULT)) -> None:
@@ -544,8 +552,8 @@ def run_coverage_flow(base_dir: str = str(STELLAR_DIR_DEFAULT)) -> None:
     if not cands:
         print(f"No local grids found under {base_dir}")
         return
-    idx = prompt_choice(cands, label="Local grids", allow_back=True)
-    if idx is None or idx == -1:
+    idx = prompt_choice(cands, label="Local grids")
+    if idx is None:
         return
     SED.coverage(cands[idx], model_root=base_dir, plot=True)
 
@@ -557,6 +565,6 @@ def run_import_flow(base_dir: str = str(STELLAR_DIR_DEFAULT)) -> None:
         print("No path given.")
         return
     name = input("Spectral grid name [blank = source folder name]: ").strip() or None
-    mv = input("Move files instead of copying? [y/N] ").strip().lower().startswith("y")
+    mv = ask_yes("Move files instead of copying? [y/N] ")
     flux_unit = _ask_import_flux_unit(path, name)
     _print_mesa_inlist(SED.import_grid(path, name=name, model_root=base_dir, move=mv, flux_unit=flux_unit)["dest"])

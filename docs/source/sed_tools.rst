@@ -22,6 +22,14 @@ sed\_tools.api.filters module
    :show-inheritance:
    :undoc-members:
 
+sed\_tools.api.table module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: sed_tools.api.table
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Command line
 ------------
 

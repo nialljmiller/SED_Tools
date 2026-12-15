@@ -34,7 +34,7 @@ _MESA_PARAM_AXES: Set[str] = {*_FILE_CANDIDATES, *_TEFF_CANDIDATES, *_LOGG_CANDI
 _BOOKKEEPING_AXES: Set[str] = {
     # the spectra cleaner (grids/clean.py)
     "source", "spec_group", "units_standardized", "wavelength_unit", "flux_unit", "original_wavelength_unit",
-    "original_flux_unit", "conversion_confidence",
+    "original_flux_unit", "conversion_confidence", "flux_times_pi",
     # the MSG and MAST grabbers (grids/msg.py, grids/mast.py)
     "negative_flux_fraction", "columns", "url", "wave_grid", "res",
     # combine (cube/combine.py save_combined_data) and Completer.extend_catalog

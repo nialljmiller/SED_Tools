@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from .manifest import InstrumentManifest, archived_bands, index_names
 from .curve_metadata import SOURCE_ASSUMED, SVOMetadataClient, migrate_filter_file, read_filter_header, tag_filter_file
 from ..njm_mirror import (BASE_URL, NJM_CONNECT_TIMEOUT, NJM_PAUSE, USER_AGENT, _STATE, _body, _status, _write_atomic,
-                         cache_root, pause, paused, plain_reason, skip_ssl_verification)
+                         cache_root, inside, pause, paused, plain_reason, skip_ssl_verification)
 
 logger = logging.getLogger(__name__)
 
@@ -294,17 +294,28 @@ class NJMFilterGrabber:
                                + "\n  ".join(failed))
         return result.downloaded
 
+    def _set_dir(self, facility: str, instrument: str) -> Path:
+        """The folder NJM's set ``facility``/``instrument`` is downloaded into; ValueError for a facility or
+        instrument that is not a folder's name there (njm_mirror.inside): they are names from NJM's index."""
+        listing = f"NJM's list of filter sets ({self.base_url}/index.json)"
+        return inside(inside(self.base_dir, facility, listing), instrument, listing)
+
     def _download_set(self, facility: str, instrument: str, filters: Optional[List[str]] = None, *,
                       output_dir: Optional[Path] = None) -> SetDownload:
         """Download an instrument's curves and what comes with them, into ``output_dir`` if given; report every failure.
 
-        RuntimeError when NJM's index file of the set cannot be saved beside the curves.
+        RuntimeError when NJM's index file of the set cannot be saved beside the curves; ValueError, before
+        anything is fetched or saved, for a listed curve that would not be saved in ``output_dir`` itself, or
+        a facility or instrument that is not a folder's name (njm_mirror.inside).
         """
+        output_dir = Path(output_dir) if output_dir is not None else self._set_dir(facility, instrument)
+        listing = f"the list of curves asked for of {facility}/{instrument}"
         if filters is None:
-            filters = self.discover_filters(facility, instrument)
+            filters, listing = self.discover_filters(facility, instrument), f"NJM's list of the curves of {facility}/{instrument}"
         if not filters:
             return SetDownload(listed=[])
-        output_dir = Path(output_dir) if output_dir is not None else Path(self.base_dir) / facility / instrument
+        for name in filters:
+            inside(output_dir, curve_file(name), listing)
         output_dir.mkdir(parents=True, exist_ok=True)
 
         print(f"[njm] Downloading filters: {facility}/{instrument}")
@@ -458,7 +469,7 @@ class NJMFilterGrabber:
         cannot be fetched or read is skipped with a warning (catalogue lookups
         then use NJM's current copy).  Returns the names saved.
         """
-        return self._save_catalogue_files(facility, instrument, Path(self.base_dir) / facility / instrument)
+        return self._save_catalogue_files(facility, instrument, self._set_dir(facility, instrument))
 
     def _save_catalogue_files(self, facility: str, instrument: str, output_dir: Path) -> List[str]:
         """:meth:`download_catalogue_files` into ``output_dir`` (see :meth:`_download_set`)."""
@@ -519,7 +530,7 @@ class NJMFilterGrabber:
         no components for this instrument).  Every file that can be downloaded
         is saved; then RuntimeError lists those that could not be.
         """
-        return self._save_components(facility, instrument, Path(self.base_dir) / facility / instrument)
+        return self._save_components(facility, instrument, self._set_dir(facility, instrument))
 
     def _save_components(self, facility: str, instrument: str, output_dir: Path) -> int:
         """:meth:`download_components` into ``output_dir`` (see :meth:`_download_set`)."""
@@ -574,7 +585,9 @@ class NJMFilterGrabber:
         """
         if not self._available:
             return False
-        site_dir = Path(atmosphere_root) / site
+        site_dir = inside(atmosphere_root, site, f"NJM's list of atmosphere sites ({self.base_url}/atmospheres/)")
+        if filename:
+            inside(site_dir, filename, f"NJM's atmosphere manifest of {site}", nested=True)
         base = f"{self.base_url}/atmospheres/{site}"
         try:
             response = self._get(f"{base}/manifest.json", timeout=15)

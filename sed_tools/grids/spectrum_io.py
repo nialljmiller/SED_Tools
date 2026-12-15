@@ -5,6 +5,7 @@ rewritten spectrum is written."""
 from __future__ import annotations
 
 import os
+import secrets
 from pathlib import Path
 from typing import Callable, Union
 
@@ -17,10 +18,11 @@ PathLike = Union[str, Path]
 
 
 def write_atomically(path: PathLike, write: Callable[[str], None]) -> None:
-    """Write ``path`` whole or not at all: ``write(part)`` writes the new content to ``part`` (``path`` + '.part'),
-    which then replaces ``path``. If ``write`` raises, or the process stops first, ``path`` is as it was and the part
-    is gone (removed, or left under its own name), so a file at ``path`` is always complete."""
-    part = f"{path}.part"
+    """Write ``path`` whole or not at all: ``write(part)`` writes the new content to ``part``, a file beside ``path``
+    (``path`` + '.<random>.part', this call's own, so two processes writing ``path`` never share one), which then
+    replaces ``path``. If ``write`` raises, or the process stops first, ``path`` is as it was and the part is gone
+    (removed, or left under its own name), so a file at ``path`` is always complete."""
+    part = f"{path}.{secrets.token_hex(8)}.part"
     try:
         write(part)
         os.replace(part, path)

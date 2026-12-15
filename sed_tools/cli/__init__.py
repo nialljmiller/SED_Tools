@@ -4,28 +4,32 @@ The menu flows are in cli/grids.py (spectral grids, ML and tools) and cli/filter
 """
 
 import argparse
+import contextlib
+import inspect
+import io
 import json
 import logging
 import os
 import sys
-import traceback
 from collections import Counter
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import pandas as pd
 from requests import RequestException
 
-from ..api import SED, Filters
+from ..api import SED, Filters, photometry_table
 from ..api.filters import _listing_failures
 from ..component_sources import AUTOMATIC_BUILDERS, BUILDERS, get_builder
-from ..config import set_data_dir, show_config
+from ..config import config_info, set_data_dir, show_config
 from ..cube.model import FILTER_DIR_DEFAULT, STELLAR_DIR_DEFAULT
 from ..filters.manifest import ComponentError
-from ..filters.njm_catalogue import CatalogueError
 from ..grids.units import FLUX_UNITS
 from ..grids.pipeline import local_grids
-from ..mesa_inlist import _print_mesa_inlist, mesa_inlist_lines
+from ..mesa_inlist import _line, _print_mesa_inlist, mesa_inlist_lines
+from ..photometry import photometric_system
 from ..terminal_plots import terminal_color_enabled
-from ..ui_utils import _ansi, missing_package_error, ordered_range, refused_without
+from ..ui_utils import _ansi, list_keys, ordered_range, refused_without, report_error, run_command
 from .filters import (
     _UNSTATED, _availability_errors, _catalogue_entry, _print_filter_set, run_filter_combine_flow,
     run_filter_compose_flow, run_filter_info_flow, run_filters_flow,
@@ -37,10 +41,6 @@ from .grids import (
 )
 
 logger = logging.getLogger(__name__)
-
-#: The errors a workflow raises for a request it cannot meet. main() and the
-#: menu print their message; anything else is a bug and keeps its traceback.
-EXPECTED_ERRORS = (RuntimeError, ValueError, OSError, ComponentError, CatalogueError, RequestException, EOFError)
 
 
 def run_config_flow() -> None:
@@ -89,7 +89,7 @@ def menu() -> str:
     print("\n" + DIM + "-" * 50 + RESET)
     print(f"  {RED}0/q){RESET} Quit")
     print(BOLD + "=" * 50 + RESET)
-    return mapping.get(input("> ").strip(), "")
+    return mapping.get(input(f"[{list_keys(number, leave='0/q = quit')}] > ").strip(), "")
 
 # ------------ Command-line parser ------------
 
@@ -104,6 +104,7 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_filter_component_parsers(sub)
     _add_grid_build_parsers(sub)
     _add_grid_tool_parsers(sub)
+    _add_photometry_parser(sub)
     for command_parser in sub.choices.values():
         command_parser.set_defaults(command_parser=command_parser)
     return parser
@@ -111,6 +112,16 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _add_base_option(parser, default, help: str) -> None:
     parser.add_argument("--base", default=str(default), help=help)
+
+
+def _add_models_dir_option(parser) -> None:
+    """--models-dir: without it the folder is <--base>/models (see _models_dir)."""
+    parser.add_argument("--models-dir", default=None, help="Directory for trained ML models")
+
+
+def _add_json_option(parser, what: str = "the result") -> None:
+    parser.add_argument("--json", action="store_true",
+                        help=f"Print {what} as JSON on stdout (NaN and infinities as null), and progress on stderr")
 
 
 def _add_flux_unit_option(parser) -> None:
@@ -124,6 +135,17 @@ def _airmass_arg(text):
     return _UNSTATED if text.strip().lower() == _UNSTATED else float(text)
 
 
+def _value(read, expected: str):
+    """An argparse ``type``: ``read(text)``, and for a value it refuses (ValueError) the usage error "'<text>' is
+    not <expected>". Left to argparse, the error names the function: "invalid _airmass_arg value"."""
+    def value(text):
+        try:
+            return read(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"{text!r} is not {expected}") from None
+    return value
+
+
 def _add_filter_product_options(parser, *, components=None):
     """Keep filter fetch and composition options identical."""
     _add_base_option(parser, FILTER_DIR_DEFAULT, "Base filter directory")
@@ -133,7 +155,7 @@ def _add_filter_product_options(parser, *, components=None):
     parser.add_argument("--detector-type", choices=["energy", "photon"],
                         help="Label the product with this type without converting its curves, in a separate "
                              "+detector_<type> folder; to convert, use filters-detector --convert on the product")
-    parser.add_argument("--airmass", type=_airmass_arg,
+    parser.add_argument("--airmass", type=_value(_airmass_arg, "a number or 'unstated'"),
                         help="Add the instrument's own-site atmosphere at this airmass ('unstated' for a "
                              "team atmosphere whose source gives none)")
     parser.add_argument("--pwv", type=float, help="Atmospheric precipitable water vapour (mm)")
@@ -141,6 +163,7 @@ def _add_filter_product_options(parser, *, components=None):
                         help="One of the instrument's own atmosphere sites (default: its default site)")
     parser.add_argument("--allow-heavy", action="store_true", help="Permit large original-source downloads")
     parser.add_argument("--allow-partial", action="store_true", help="Use zero outside component wavelength coverage")
+    _add_json_option(parser, "the product's folder")
 
 
 def _add_grid_download_parser(sub) -> None:
@@ -155,8 +178,8 @@ def _add_grid_download_parser(sub) -> None:
     sp.add_argument("--workers", type=int, default=5, help="Parallel workers")
     sp.add_argument("--no-cube", action="store_true", help="Skip flux cube build")
     _add_flux_unit_option(sp)
-    cut = ("; NJM, MSG and MAST cut downloads, SVO refuses cuts. Without any cut option an NJM "
-           "download asks for cuts in a terminal and takes the full grid otherwise")
+    cut = ("; every source keeps only the spectra within the cuts (MSG downloads its grid file whole first). "
+           "Without any cut option an NJM download asks for cuts in a terminal and takes the full grid otherwise")
     sp.add_argument("--teff", nargs=2, type=float, metavar=("LOW", "HIGH"),
                     help="Download only spectra with Teff in this range (K)" + cut)
     sp.add_argument("--logg", nargs=2, type=float, metavar=("LOW", "HIGH"),
@@ -181,6 +204,7 @@ def _add_filter_download_parsers(sub) -> None:
                      help="Output instrument folder name; an absolute output path ignores it")
     fcp.add_argument("--on-conflict", choices=["rename", "overwrite", "error"], default="rename",
                      help="How duplicate filter filenames are handled")
+    _add_json_option(fcp, "the combined set's folder")
 
     fdp = sub.add_parser("filters-detector",
                          help="Tag filter files as photon- or energy-counting (DetectorType header), "
@@ -200,6 +224,7 @@ def _add_filter_download_parsers(sub) -> None:
                       help="Convert the curves at PATH to this type, in place: T_E = T_P*lambda or "
                            "T_P = T_E/lambda, rescaled to the same peak")
     fdp.add_argument("--bands", nargs="+", help="With --correct or --convert: only these bands of the set")
+    _add_json_option(fdp, "a row per file")
 
 
 def _add_filter_catalogue_parsers(sub) -> None:
@@ -209,11 +234,12 @@ def _add_filter_catalogue_parsers(sub) -> None:
     _add_base_option(fip, FILTER_DIR_DEFAULT, "Base filter directory")
 
     fip.add_argument("--offline", action="store_true", help="Inspect local data without contacting sources")
-    fip.add_argument("--json", action="store_true", help="Emit availability as JSON")
+    _add_json_option(fip, "the availability and NJM's catalogue entry")
 
     vp = sub.add_parser("vega", help="Download NJM's Vega spectrum, which MESA colors needs for Vega magnitudes")
     vp.add_argument("--out", default=None, metavar="DIR",
                     help="Folder to write vega_flam.csv to (default: vega/ in the data directory)")
+    _add_json_option(vp, "the spectrum's path")
 
 
 def _add_filter_component_parsers(sub) -> None:
@@ -225,7 +251,7 @@ def _add_filter_component_parsers(sub) -> None:
     _add_base_option(finv, FILTER_DIR_DEFAULT, "Base filter directory")
     finv.add_argument("--facility", help="Limit discovery to this facility")
     finv.add_argument("--offline", action="store_true", help="List local and registered instruments only")
-    finv.add_argument("--json", action="store_true", help="Emit inventory and source errors as JSON")
+    _add_json_option(finv, "the inventory and the source errors")
 
     fbp = sub.add_parser("filters-build-components",
                          help="(Mirror curation) populate components/atmospheres from a published source")
@@ -262,14 +288,15 @@ def _add_grid_build_parsers(sub) -> None:
 
     mp = sub.add_parser("ml_completer", help="Train/use ML SED completer")
     _add_base_option(mp, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
-    mp.add_argument("--models-dir", default="models", help="Directory for trained ML models")
+    _add_models_dir_option(mp)
 
     gp = sub.add_parser("ml_generator", help="Train/use ML SED generator")
     _add_base_option(gp, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
-    gp.add_argument("--models-dir", default="models", help="Directory for trained ML models")
+    _add_models_dir_option(gp)
     gp.add_argument("--auto", action="store_true", help="Run optimized auto-training with hyperparameter search")
     gp.add_argument("--library", help="Library path for auto-training")
-    gp.add_argument("--output", help="Output directory for auto-training")
+    gp.add_argument("--output", help="Output directory for auto-training (default: "
+                                         "sed_generator_<library folder name> in the models directory)")
     gp.add_argument("--trials", type=int, default=None,
                     help="With --auto: number of hyperparameter search trials (default 20)")
     gp.add_argument("--epochs", type=int, default=None,
@@ -293,14 +320,17 @@ def _add_grid_tool_parsers(sub) -> None:
                          "Kurucz2003all_alpha_0p40_lh_1p25_vtur_2_km_s); prompted if omitted")
     pp.add_argument("--output", default=None, help="Output directory for the exported variant; prompted if omitted")
 
-    mpp = sub.add_parser("mesa-path", help="Print the MESA colors inlist line(s) for a local spectral grid or "
-                                           "filter set")
+    mpp = sub.add_parser("mesa-path", help="Print the MESA colors inlist line(s) for a local spectral grid, "
+                                           "filter set or Vega spectrum")
     mpp.add_argument("path", help="The grid's folder (e.g. ~/.sed_tools/data/stellar_models/Kurucz2003all) or the "
-                                  "filter set's (e.g. ~/.sed_tools/data/filters/Generic/Johnson)")
+                                  "filter set's (e.g. ~/.sed_tools/data/filters/Generic/Johnson), or the Vega "
+                                  "spectrum file (e.g. ~/.sed_tools/data/vega/vega_flam.csv)")
+    _add_json_option(mpp, "the line(s)")
 
     cfg_p = sub.add_parser("config", help="Show or set the data directory")
     cfg_p.add_argument("--set", metavar="PATH", default=None, help="Set data directory to PATH")
     cfg_p.add_argument("--move", action="store_true", help="With --set: move existing data to the new path")
+    _add_json_option(cfg_p, "the directories")
 
     covp = sub.add_parser("coverage", help="Report parameter-space coverage of a local grid")
     _add_base_option(covp, STELLAR_DIR_DEFAULT, "Base spectral grid dir")
@@ -311,6 +341,7 @@ def _add_grid_tool_parsers(sub) -> None:
     covp.add_argument("--filters", nargs="+", default=None, metavar="FILTERS",
                       help="Filter curves or instrument folders (e.g. JWST/MIRI) to check the grid's wavelengths "
                            "against; exits 1 if the grid does not sample one of the bands")
+    _add_json_option(covp, "each grid's summary")
 
     imp = sub.add_parser("import", help="Ingest a local grid of .txt spectra into the pipeline")
     imp.add_argument("--path", required=True, help="Directory of .txt spectra (or a single .txt file)")
@@ -322,11 +353,41 @@ def _add_grid_tool_parsers(sub) -> None:
     imp.add_argument("--dry-run", action="store_true",
                      help="Report parseable headers and whether the flux unit is declared, without importing")
     _add_flux_unit_option(imp)
+    _add_json_option(imp, "the summary")
+
+
+def _add_photometry_parser(sub) -> None:
+    php = sub.add_parser("photometry", help="Synthetic magnitudes for a table of stars (sed_tools.photometry_table)")
+    php.add_argument("stars", help="CSV file, one row per star: teff, logg, metallicity, a column per extra axis of a "
+                                   "split grid, optionally radius (Rsun) and distance (pc); other columns are kept")
+    php.add_argument("--grid", required=True, help="Local spectral grid: its name (or <grid>/<variant>) or folder")
+    php.add_argument("--filters", nargs="+", required=True,
+                     help="Filter sets (e.g. GAIA, Generic/Johnson), band names or curve files")
+    php.add_argument("--system", nargs="+", default=["AB"], choices=("AB", "ST", "Vega"),
+                     type=_value(photometric_system, "a photometric system: choose from AB, ST, Vega"),
+                     help="Photometric system(s), case ignored; a column per band and system, <band>_<system> "
+                          "(default: AB)")
+    php.add_argument("--vega-sed", default=None,
+                     help="Vega spectrum for Vega magnitudes; it wins over the zero points the curves state")
+    _add_base_option(php, STELLAR_DIR_DEFAULT, "Base spectral grid directory")
+    php.add_argument("--filter-base", default=str(FILTER_DIR_DEFAULT), help="Base filter directory")
+    php.add_argument("--no-fill-gaps", action="store_true",
+                     help="Stop with an error for a star outside the grid, instead of taking the grid's edge")
+    _add_json_option(php, "a record per star")
 
 
 # ------------ Command handlers ------------
 # Each takes the parsed arguments and its subcommand's parser (for .error)
 # and returns the process exit status: 0 done, 1 failed, 2 usage error.
+# With --json, main() sends what a handler prints to stderr; _print_json writes the result to stdout.
+
+def _print_json(args, result) -> None:
+    """With --json, ``result`` as JSON on the real stdout: NaN and infinities as null, numpy values as numbers,
+    anything else (a path) as text."""
+    if args.json:
+        text = json.dumps(result, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+        print(json.dumps(json.loads(text, parse_constant=lambda _: None), indent=2), file=args.stdout)
+
 
 def _range(values) -> Optional[Tuple[float, float]]:
     """A ``--NAME LOW HIGH`` cut as ``(low, high)``, or None when not given; reversed, ValueError."""
@@ -334,6 +395,9 @@ def _range(values) -> Optional[Tuple[float, float]]:
 
 
 def _cmd_grids(args, parser):
+    if args.models is None and isinstance(sys.stdin, _NoTerminal):  # before the sources are asked and listed
+        raise NoAnswer("it asked a question with no terminal attached to answer it: which spectral grids to "
+                       "download. Name them with --grids NAME ... (or --grids all), or run it in a terminal")
     run_spectra_flow(source=args.source, base_dir=args.base, models=args.models, workers=args.workers,
                      build_flux_cube=not args.no_cube, flux_unit=args.flux_unit,
                      teff_range=_range(args.teff), logg_range=_range(args.logg), meta_range=_range(args.meta),
@@ -360,13 +424,15 @@ def _cmd_filters(args, parser):
                    allow_heavy=args.allow_heavy, allow_partial=args.allow_partial)
     try:
         if args.cmd == "filters-compose":
-            Filters.compose(args.target, **options)
+            path = Filters.compose(args.target, **options)
         else:
             facility, instrument = args.target.strip("/").split("/")
-            print(Filters.fetch(facility, instrument, **options))
+            path = Filters.fetch(facility, instrument, **options)
+            print(path)
     except (ComponentError, RequestException, OSError, RuntimeError) as exc:
         print(f"[filters] {exc}")
         return 1
+    _print_json(args, {"path": path})
     return 0
 
 
@@ -377,6 +443,7 @@ def _cmd_filters_combine(args, parser):
                               instrument=args.instrument, on_conflict=args.on_conflict)
     print(f"[filters] Combined filter set written to {out}")
     _print_mesa_inlist(out)
+    _print_json(args, {"path": out})
     return 0
 
 
@@ -387,6 +454,7 @@ def _cmd_filters_detector(args, parser):
         edit = Filters.convert_detector_type if args.convert else Filters.correct_detector_type
         rows = edit(args.path, args.convert or args.correct, bands=args.bands)
         print(f"\n[filters] {len(rows)} files, {sum(r['changed'] for r in rows)} changed")
+        _print_json(args, rows)
         return 0
     # Each file is printed as it is tagged, so on failure main() has only the error left to say.
     rows = Filters.tag_detector_types(args.path, facility=args.facility, force=args.force, dry_run=args.dry_run)
@@ -404,6 +472,7 @@ def _cmd_filters_detector(args, parser):
               f"their DetectorTypeSource and was not written ({differ} of them resolve to the other type)")
         for r in kept:
             print(f"  {r['path']}: {r['note']}")
+    _print_json(args, rows)
     return 0
 
 
@@ -412,7 +481,7 @@ def _cmd_filters_info(args, parser):
     info = Filters.available(facility, instrument, filter_root=args.base, include_remote=not args.offline)
     catalogue = _catalogue_entry(facility, instrument, args.base, offline=args.offline)
     if args.json:
-        print(json.dumps(dict(info, catalogue=catalogue), indent=2))
+        _print_json(args, dict(info, catalogue=catalogue))
     else:
         _print_filter_set(f"{facility}/{instrument}", info, catalogue)
     # NJM's catalogue (description, licence, band properties) is an extra: without it the
@@ -422,7 +491,8 @@ def _cmd_filters_info(args, parser):
 
 def _cmd_vega(args, parser):
     path = Filters.fetch_vega(args.out)
-    print(f"[vega] Wrote {path}\n  MESA colors inlist: vega_sed = '{path}'")
+    print(f"[vega] Wrote {path}\n  MESA colors inlist: {_line('vega_sed', path)}")
+    _print_json(args, {"path": path})
     return 0
 
 
@@ -430,7 +500,7 @@ def _cmd_filters_inventory(args, parser):
     result = Filters.inventory(filter_root=args.base, include_remote=not args.offline, facility=args.facility)
     failures = _listing_failures(result["errors"])  # NJM down leaves the listing complete; it is warned once
     if args.json:
-        print(json.dumps(result, indent=2))
+        _print_json(args, result)
     else:
         for row in result["instruments"]:
             status = row["component_availability"]["status"]
@@ -441,11 +511,21 @@ def _cmd_filters_inventory(args, parser):
 
 
 def _cmd_filters_build_components(args, parser):
-    options = (("raw", args.raw), ("instrument", args.instrument), ("sites", args.sites),
-               ("airmasses", args.airmass), ("pwvs", args.pwv), ("archive_dir", args.archive))
-    kwargs = {key: value for key, value in options if value}
+    options = (("raw", "--raw", args.raw), ("instrument", "--instrument", args.instrument),
+               ("sites", "--sites", args.sites), ("airmasses", "--airmass", args.airmass),
+               ("pwvs", "--pwv", args.pwv), ("archive_dir", "--archive", args.archive))
+    kwargs = {key: value for key, _, value in options if value}
     if args.source != "all":
-        print(f"[filters] Built {get_builder(args.source)(args.base, **kwargs)}")
+        builder = get_builder(args.source)
+        parameters = inspect.signature(builder).parameters
+        needed = [option for key, option, _ in options
+                  if key not in kwargs and key in parameters and parameters[key].default is inspect.Parameter.empty]
+        if needed:  # the source says what it needs, as --instrument's help promises
+            parser.error(f"{args.source} needs {' and '.join(needed)}")
+        _or_defaults({key: value for key, _, value in options if key in parameters},
+                     {key: f"no {option}" if parameters[key].default is None else f"{option} {parameters[key].default}"
+                      for key, option, _ in options if key in parameters})
+        print(f"[filters] Built {builder(args.base, **kwargs)}")
         return 0
     if kwargs:
         parser.error("'all' runs every builder with its own defaults; give --raw, --instrument, --sites, "
@@ -463,6 +543,16 @@ def _build_all_component_sources(base: str) -> int:
         except (ValueError, RequestException, OSError, RuntimeError) as exc:
             failed.append(f"{name}: {exc}")
     return _failure_status("filters", failed)
+
+
+def _or_defaults(given: Dict[str, object], defaults: Dict[str, str]) -> Dict[str, object]:
+    """The options of ``given`` (keyword: value) that pass on a value: not those left out (None), and not those
+    given as 0 or empty, which take their default. A given value is never replaced without a word: one line on
+    stderr names each default taken, ``using defaults: 20 trials, 100 epochs`` (Niall, 10 Dec 2026)."""
+    replaced = [defaults[key] for key, value in given.items() if value is not None and not value]
+    if replaced:
+        print("using defaults: " + ", ".join(replaced), file=sys.stderr)
+    return {key: value for key, value in given.items() if value}
 
 
 def _failure_status(tag: str, failed: List[str]) -> int:
@@ -484,18 +574,63 @@ def _cmd_combine(args, parser):
     return 0
 
 
+def _models_dir(base, given=None) -> str:
+    """The folder the ML menus keep trained models in: ``given`` (--models-dir) as it is, else ``<base>/models``,
+    where SED.ml_completer() and SED.ml_generator() keep them. Up to 0.6.0 the default was ./models, so models
+    left there are pointed out, unless ./models is that folder (the command was started in the grid folder)."""
+    if given is not None:
+        return given
+    in_use = os.path.join(base, "models")
+    if Path("models").resolve() != Path(in_use).resolve() and any(Path("models").glob("*/config.json")):
+        print(f"{Path('models').resolve()} also holds trained models (SED_Tools 0.6.0 and earlier kept them in the "
+              "folder it was run in): use them with --models-dir models")
+    return in_use
+
+
+#: What does each ML menu's tasks without a terminal: the Python interface, as docs/ml.md names it.
+_ML_FROM_PYTHON = {
+    "ml_completer": ("from sed_tools.api import SED",
+                     "SED.ml_completer().train(...) trains a model, .load(...) opens a saved one and .extend(...) "
+                     "extends a grid's spectra", "ML SED Completer"),
+    "ml_generator": ("from sed_tools.api import SED, MLGenerator",
+                     "SED.ml_generator().train(...) trains a model, .load(...) opens a saved one, .generate(...) and "
+                     ".generate_with_outputs(...) make a spectrum and MLGenerator.list_models() lists the saved "
+                     "models", "ML SED Generator"),
+}
+
+
+def _ml_menu(command: str, flow, args) -> int:
+    """An ML menu. Its questions have no options, so without a terminal the stop (NoAnswer, exit 2) names the two
+    ways that do its tasks: the Python interface and the sed-tools menu (Nill, 9 Dec 2026)."""
+    try:
+        return flow(base_dir=args.base, models_dir=_models_dir(args.base, args.models_dir)) or 0
+    except NoAnswer:
+        imports, python, entry = _ML_FROM_PYTHON[command]
+        raise NoAnswer("it asks questions that no option answers, and no terminal is attached to answer them. "
+                       f"Use the Python interface ({imports}): {python}. Or run sed-tools with no command, "
+                       f"which opens the interactive menu, and choose {entry}") from None
+
+
 def _cmd_ml_completer(args, parser):
-    return run_ml_completer_flow(base_dir=args.base, models_dir=args.models_dir) or 0
+    return _ml_menu("ml_completer", run_ml_completer_flow, args)
 
 
 def _cmd_ml_generator(args, parser):
     if not args.auto:
-        return run_ml_generator_flow(base_dir=args.base, models_dir=args.models_dir) or 0
+        return _ml_menu("ml_generator", run_ml_generator_flow, args)
     if refused_without("torch", "sklearn", "optuna"):
         return 1
+    from ..ml.generator import default_model_path
     from ..ml.tuning import AutoTrainer
-    limits = {key: value for key, value in (("n_trials", args.trials), ("epochs", args.epochs)) if value}
-    AutoTrainer().train_best(library_path=args.library, output_path=args.output, **limits)
+    default = inspect.signature(AutoTrainer.train_best).parameters
+    limits = _or_defaults({"n_trials": args.trials, "epochs": args.epochs},
+                          {"n_trials": f"{default['n_trials'].default} trials",
+                           "epochs": f"{default['epochs'].default} epochs"})
+    output = args.output
+    if output is None:  # as the menu's "Train new generator" names it, in the folder the menus keep models in
+        output = default_model_path(_models_dir(args.base, args.models_dir), args.library)
+    AutoTrainer().train_best(library_path=args.library, output_path=output, **limits)
+    print(f"Generator saved to: {Path(output).resolve()}")
     return 0
 
 
@@ -514,8 +649,9 @@ def _cmd_mesa_prepare(args, parser):
 
 
 def _cmd_mesa_path(args, parser):
-    mesa_inlist_lines(args.path)  # a folder MESA cannot read: ValueError, so exit status 1 and the reason
-    _print_mesa_inlist(args.path)
+    lines = mesa_inlist_lines(args.path)  # a folder MESA cannot read: ValueError, so exit status 1 and the reason
+    _print_mesa_inlist(args.path, every=True)
+    _print_json(args, {"path": args.path, "inlist_lines": lines})
     return 0
 
 
@@ -524,6 +660,7 @@ def _cmd_config(args, parser):
         set_data_dir(args.set, move=args.move or None)
     else:
         show_config()
+    _print_json(args, config_info())
     return 0
 
 
@@ -532,7 +669,7 @@ def _cmd_coverage(args, parser):
     if not names:
         print(f"No local grids found under {args.base}")
         return 1
-    failed = []
+    failed, summaries = [], []
     for nm in names:
         try:
             summary = SED.coverage(nm, model_root=args.base, plot=not args.no_plot,
@@ -540,9 +677,11 @@ def _cmd_coverage(args, parser):
         except (ValueError, OSError, RuntimeError) as exc:
             failed.append(f"{nm}: {exc}")
             continue
+        summaries.append({key: value for key, value in summary.items() if not key.startswith("_")})
         if summary.get("bands_not_sampled"):
             failed.append(f"{nm}: does not sample {len(summary['bands_not_sampled'])} band(s): "
                           + ", ".join(summary["bands_not_sampled"]))
+    _print_json(args, {"grids": summaries, "errors": failed})
     return _failure_status("coverage", failed)
 
 
@@ -555,6 +694,18 @@ def _cmd_import(args, parser):
         _report_import_flux_unit(args.path, args.name, args.flux_unit)
     elif not args.no_cube:
         _print_mesa_inlist(result["dest"])
+    _print_json(args, result)
+    return 0
+
+
+def _cmd_photometry(args, parser):
+    table = photometry_table(pd.read_csv(args.stars), args.grid, args.filters, args.system, model_root=args.base,
+                             filter_root=args.filter_base, vega_spectrum=args.vega_sed,
+                             fill_gaps=not args.no_fill_gaps)
+    if args.json:
+        _print_json(args, table.to_dict("records"))
+    else:
+        table.to_csv(sys.stdout, index=False)
     return 0
 
 
@@ -579,12 +730,15 @@ _COMMANDS = {
     "config": _cmd_config,
     "coverage": _cmd_coverage,
     "import": _cmd_import,
+    "photometry": _cmd_photometry,
 }
 
 
 # ------------ Interactive mode ------------
 
 def _print_banner() -> None:
+    """The three-line logo in red, green and blue, with the package version beside its bottom line."""
+    from .. import __version__
     use_color = terminal_color_enabled("auto")
     BOLD, RESET = _ansi(use_color, "bold", "reset")
     banner = ("▄▖▄▖▄   ▄▖    ▜   ",
@@ -592,8 +746,9 @@ def _print_banner() -> None:
               "▄▌▙▖▙▘▄▖▐ ▙▌▙▌▐▖▄▌")
     print()
     print("\n" + BOLD + "=" * 50 + RESET)
-    for line, color in zip(banner, _ansi(use_color, "red", "green", "blue")):
-        print(f"{BOLD}{color}{line}{RESET}")
+    beside = ("", "", f"  {BOLD}v{__version__}{RESET}")  # bold, no colour; plain text when colour is off
+    for line, color, right in zip(banner, _ansi(use_color, "red", "green", "blue"), beside):
+        print(f"{BOLD}{color}{line}{RESET}{right}")
 
 
 def _run_menu() -> int:
@@ -607,9 +762,9 @@ def _run_menu() -> int:
         "filter_compose": run_filter_compose_flow,
         "rebuild": run_rebuild_flow,
         "combine": run_combine_flow,
-        "ml_completer": run_ml_completer_flow,
-        "ml_generator": run_ml_generator_flow,
-        "grid_densifier": run_grid_densifier_flow,
+        "ml_completer": lambda: run_ml_completer_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
+        "ml_generator": lambda: run_ml_generator_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
+        "grid_densifier": lambda: run_grid_densifier_flow(models_dir=_models_dir(STELLAR_DIR_DEFAULT)),
         "mesa_prepare": run_mesa_prepare_flow,
         "config": run_config_flow,
         "coverage": run_coverage_flow,
@@ -632,18 +787,10 @@ def _run_menu() -> int:
 
 
 def _run_menu_flow(flow) -> bool:
-    """Run one menu workflow; say why if it fails, and return whether it succeeded."""
+    """Run one menu workflow; say why if it fails (report_error: one line, whatever the error), and return whether
+    it succeeded. Only the workflow ends: the menu goes on."""
     try:
         status = flow()
-    except EXPECTED_ERRORS as exc:
-        _print_error(exc)
-        return False
-    except ImportError as exc:  # an optional package a step needs (scipy, torch, ...): say what to install
-        missing = missing_package_error(exc)
-        if missing is None:
-            raise
-        print(missing, file=sys.stderr)
-        return False
     except KeyboardInterrupt:
         print("\nInterrupted; back to the menu.")
         return True
@@ -652,34 +799,52 @@ def _run_menu_flow(flow) -> bool:
             return True
         print(exc.code if isinstance(exc.code, str) else f"Stopped with status {exc.code}.", file=sys.stderr)
         return False
+    except Exception as exc:
+        report_error(exc)
+        return False
     return status in (None, 0)
-
-
-def _print_error(exc: BaseException) -> None:
-    """``sed-tools: error: <message>`` on stderr; with SED_TOOLS_DEBUG=1 the traceback first."""
-    if os.environ.get("SED_TOOLS_DEBUG") == "1":
-        traceback.print_exception(type(exc), exc, exc.__traceback__)
-    print(f"sed-tools: error: {str(exc) or type(exc).__name__}", file=sys.stderr)
 
 
 # ------------ Main CLI ------------
 
+class NoAnswer(EOFError):
+    """A subcommand asked a question with no terminal attached to answer it."""
+
+
+class _NoTerminal(io.StringIO):
+    """A subcommand's stdin without a terminal: input() raises NoAnswer at once instead of waiting."""
+
+    def readline(self, *args):
+        raise NoAnswer("it asked a question with no terminal attached to answer it; give the answer as an option "
+                       "(see --help), or run it in a terminal")
+
+
+@contextlib.contextmanager
+def _unattended(args):
+    """Run a subcommand as a pipeline runs it: without a terminal, a question fails at once (NoAnswer, exit 2);
+    with --json, what it prints goes to stderr and ``args.stdout`` is the real stdout, for the result."""
+    stdin, args.stdout = sys.stdin, sys.stdout
+    if stdin is None or not stdin.isatty():  # closed (a shell's <&-) or not a terminal
+        sys.stdin = _NoTerminal()
+    try:
+        with contextlib.redirect_stdout(sys.stderr if getattr(args, "json", False) else sys.stdout):
+            yield
+    finally:
+        sys.stdin = stdin
+
+
 def main():
     parser = _build_parser()
     args = parser.parse_args()
-    try:
-        if args.cmd is None:
-            return _run_menu()
-        return _COMMANDS[args.cmd](args, args.command_parser)
-    except EXPECTED_ERRORS as exc:
-        _print_error(exc)
-        return 1
-    except ImportError as exc:  # an optional package a step needs (scipy, torch, ...): say what to install
-        missing = missing_package_error(exc)
-        if missing is None:
-            raise
-        print(missing, file=sys.stderr)
-        return 1
-    except KeyboardInterrupt:
-        print("\nsed-tools: interrupted", file=sys.stderr)
-        return 130
+
+    def command():
+        try:
+            if args.cmd is None:
+                return _run_menu()
+            with _unattended(args):
+                return _COMMANDS[args.cmd](args, args.command_parser)
+        except NoAnswer as exc:
+            print(f"sed-tools {args.cmd}: error: {exc}", file=sys.stderr)
+            return 2
+
+    return run_command(command)

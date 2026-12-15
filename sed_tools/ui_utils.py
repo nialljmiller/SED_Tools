@@ -2,10 +2,12 @@
 
 from typing import Sequence, Optional, List, Union, Tuple
 import importlib.util
+import os
 import re
 import shutil
 import sys
 import textwrap
+import traceback
 
 from .terminal_plots import terminal_color_enabled, terminal_width
 
@@ -55,30 +57,104 @@ def parse_multi_selection(spec: str, total: int) -> list[int]:
     return sorted(chosen)
 
 
-def ask_option(prompt: str, options: Sequence[str], default: Optional[str] = None) -> str:
-    """The one of ``options`` typed (any case); a blank answer gives ``default`` if there is one.
+def ask(prompt: str, read, valid: str):
+    """The one way the menus ask a question: ``read(answer)`` of the line typed at ``prompt``, stripped.
 
-    Any other answer raises KeyError.
+    An answer ``read`` refuses (ValueError or LookupError) is not valid: ``valid``, one line listing the valid
+    answers, is printed and the same question is asked again. End of input (EOFError) is not caught, so a closed
+    stdin ends the question at once.
     """
-    raw = input(prompt).strip()
-    if not raw and default is not None:
-        return default
-    return {o.lower(): o for o in options}[raw.lower()]
+    while True:
+        raw = input(prompt).strip()
+        try:
+            return read(raw)
+        except (ValueError, LookupError):
+            print(f"  {valid}")
 
 
-def ask_yes(prompt: str) -> bool:
-    """A [y/N] question: only an answer starting with 'y' is yes."""
-    return input(prompt).strip().lower().startswith("y")
+def numbered(raw: str, items: Sequence):
+    """The one of ``items`` whose number, counted from 1, is ``raw``; ValueError for any other answer."""
+    if not raw.isdecimal() or not 1 <= int(raw) <= len(items):
+        raise ValueError(raw)
+    return items[int(raw) - 1]
+
+
+#: What leaves a numbered list, typed in any case: back to the list or menu before it. The main menu, which has
+#: nothing before it, quits on 0 and q.
+BACK = ("0", "q", "b", "quit", "exit", "back")
+_BACK_KEYS = "0/q/b = back"
+
+
+def list_keys(count: int, default: Optional[int] = None, also: str = "", leave: str = _BACK_KEYS) -> str:
+    """What a numbered list of ``count`` items takes, in the one short form every list shows at its prompt, like
+    ``1-5, Enter = 1, 0/q/b = back``: the numbers, ``also`` (what else the list reads, such as a name), Enter where
+    ``default`` (an index) is marked "[Enter]" in the list, and what leaves it."""
+    parts = (f"1-{count}" if count > 1 else "1", also, f"Enter = {default + 1}" if default is not None else "", leave)
+    return ", ".join(part for part in parts if part)
+
+
+def menu_choice(items: Sequence, default: Optional[int] = None, read=None, also: str = "", leave: str = _BACK_KEYS):
+    """The one way a numbered list, already printed, is answered: the one of ``items`` whose number, counted from
+    1, is typed.
+
+    0, q or b (BACK) goes back: None. Enter gives the item at ``default`` (an index), which the list marks
+    "[Enter]"; with no default Enter asks again, as any other answer does. ``read(raw)`` reads what a list takes
+    instead of one number (a name, several numbers), which ``also`` names in the prompt (list_keys); ``leave``
+    says there where 0, q or b leads, for a list with nothing before it.
+    """
+    keys = list_keys(len(items), default, also, leave)
+
+    def answer(raw):
+        if raw.lower() in BACK:
+            return None
+        if not raw and default is not None:
+            return items[default]
+        return read(raw) if read and raw else numbered(raw, items)
+
+    return ask(f"[{keys}] > ", answer, f"Valid answers: {keys}.")
+
+
+def ask_choice(choices: Sequence[str], default: Optional[int] = None, words: Sequence[str] = (),
+               leave: str = _BACK_KEYS) -> Optional[int]:
+    """Print ``choices`` numbered from 1, "[Enter]" beside the ``default`` one (an index), and return the index of
+    the one whose number is typed, as menu_choice reads it: None for 0, q or b (back). ``words``, one per choice,
+    are accepted too, in any case."""
+    for number, choice in enumerate(choices, 1):
+        print(textwrap.fill(f"  {number}) {choice}" + ("  [Enter]" if number - 1 == default else ""), terminal_width(),
+                            subsequent_indent="     ", break_on_hyphens=False, break_long_words=False))
+    by_word = {word.lower(): index for index, word in enumerate(words)}
+    indexes = range(len(choices))
+    return menu_choice(indexes, default,
+                       lambda raw: by_word[raw.lower()] if raw.lower() in by_word else numbered(raw, indexes),
+                       leave=leave)
+
+
+def ask_option(prompt: str, options: Sequence[str], default: Optional[str] = None) -> str:
+    """The one of ``options`` typed (any case); a blank answer gives ``default`` if there is one. Any other
+    answer asks again."""
+    by_name = {o.lower(): o for o in options}
+    return ask(prompt, lambda raw: default if not raw and default is not None else by_name[raw.lower()],
+               "Valid answers: " + ", ".join(options) + (f"; Enter for {default}." if default is not None else "."))
+
+
+def ask_yes(prompt: str, default: bool = False) -> bool:
+    """A [y/N] question, or [Y/n] when ``default`` is true: y or yes, n or no, and Enter for the default. Any
+    other answer asks again."""
+    answers = {"y": True, "yes": True, "n": False, "no": False, "": default}
+    return ask(prompt, lambda raw: answers[raw.lower()],
+               f"Answer y or n, or press Enter for {'yes' if default else 'no'}.")
 
 
 def ask_range(prompt: str) -> Optional[Tuple[float, float]]:
     """The range typed, like '3500,8000'; None for a blank answer (no cut). Anything else, a reversed range
-    among it, raises ValueError."""
-    raw = input(prompt).strip()
-    parsed = parse_numeric_range(raw)
-    if raw and parsed is None:
-        raise ValueError(f"Could not parse a range from {raw!r}")
-    return parsed
+    among it, asks again."""
+    def read(raw):
+        parsed = parse_numeric_range(raw)
+        if raw and parsed is None:
+            raise ValueError(raw)
+        return parsed
+
+    return ask(prompt, read, "Enter two numbers, the lower first, like 3500,8000, or leave it blank for no cut.")
 
 
 def wrap(text: str, width: Optional[int] = None, indent: str = "", hanging: str = "") -> str:
@@ -105,19 +181,6 @@ def section(title: str) -> None:
     print("\n" + "-" * 60)
     print(title)
     print("-" * 60)
-
-
-def menu_choice(items: Sequence, prompt: str = "> "):
-    """The item a 1-based number picks; prints "Invalid selection" and gives None for anything else."""
-    selection = input(prompt).strip()
-    try:
-        idx = int(selection) - 1
-    except ValueError:
-        idx = -1
-    if not 0 <= idx < len(items):
-        print("Invalid selection")
-        return None
-    return items[idx]
 
 
 _ANSI = {"bold": "\x1b[1m", "dim": "\x1b[2m", "red": "\x1b[31m", "green": "\x1b[32m", "yellow": "\x1b[33m",
@@ -153,6 +216,40 @@ def missing_package_error(exc: ImportError) -> Optional[str]:
     return missing_packages([root]) if root in OPTIONAL_EXTRAS else None
 
 
+def report_error(exc: Exception) -> None:
+    """The one rule for an error a command or a menu task raises: ``sed-tools: error: <message>`` on stderr, one
+    line and no traceback, whatever its type; with SED_TOOLS_DEBUG=1 the traceback comes first.
+
+    A missing optional package gets its own line, which names what to install. An error raised without a message
+    is named by its kind in plain words: its class name as words, and "no more input" for the end of input
+    (input() gives that no message at a terminal, and "EOF when reading a line" otherwise).
+    """
+    missing = missing_package_error(exc) if isinstance(exc, ImportError) else None
+    if missing:
+        print(missing, file=sys.stderr)
+        return
+    if os.environ.get("SED_TOOLS_DEBUG") == "1":
+        traceback.print_exception(type(exc), exc, exc.__traceback__)
+    message = str(exc)
+    if isinstance(exc, EOFError) and message in ("", "EOF when reading a line"):
+        message = "no more input"
+    kind = re.sub("(?<=[a-z])(?=[A-Z])", " ", type(exc).__name__).lower()
+    print(f"sed-tools: error: {message or kind}", file=sys.stderr)
+
+
+def run_command(command) -> int:
+    """The exit status of ``command()``, a command-line program's body: its own, 1 after an error
+    (:func:`report_error`) and 130 after Ctrl-C."""
+    try:
+        return command()
+    except KeyboardInterrupt:
+        print("\nsed-tools: interrupted", file=sys.stderr)
+        return 130
+    except Exception as exc:
+        report_error(exc)
+        return 1
+
+
 def refused_without(*modules: str) -> bool:
     """True, after printing :func:`missing_packages` on stderr, when any of ``modules`` is not installed.
 
@@ -164,29 +261,39 @@ def refused_without(*modules: str) -> bool:
     return message is not None
 
 
-def ask_number(prompt: str, default=NO_DEFAULT, *, whole: bool = False, words: Sequence[str] = ()):
+def ask_number(prompt: str, default=NO_DEFAULT, *, whole: bool = False, words: Sequence[str] = (),
+               at_least: Optional[float] = None):
     """The number typed (an int if ``whole``), or the one of ``words`` typed.
 
-    A blank answer gives ``default`` when there is one (None included); anything else raises ValueError, as
-    int() or float() does.
+    A blank answer gives ``default`` when there is one (None included). Anything else, and a number below
+    ``at_least`` when that is given, asks again.
     """
-    raw = input(prompt).strip()
-    if not raw and default is not NO_DEFAULT:
-        return default
-    if raw.lower() in words:
-        return raw.lower()
-    return int(raw) if whole else float(raw)
+    def read(raw):
+        if not raw and default is not NO_DEFAULT:
+            value = default
+        elif raw.lower() in words:
+            return raw.lower()
+        else:
+            value = int(raw) if whole else float(raw)
+        if at_least is not None and value < at_least:
+            raise ValueError(raw)
+        return value
+
+    valid = "Enter a whole number" if whole else "Enter a number"
+    valid += f" of {at_least:g} or more" if at_least is not None else ""
+    valid += "".join(f", or {word}" for word in words)
+    return ask(prompt, read, valid + (", or press Enter for the default." if default is not NO_DEFAULT else "."))
 
 
 def ask_numbers(prompt: str) -> List[float]:
-    """The comma-separated numbers typed; anything else raises ValueError, as float() does."""
-    return [float(token) for token in input(prompt).split(',')]
+    """The comma-separated numbers typed; anything else asks again."""
+    return ask(prompt, lambda raw: [float(token) for token in raw.split(",")],
+               "Enter numbers separated by commas, like 5000,5500,6000.")
 
 
 def prompt_choice(
     options: Sequence,
     label: str,
-    allow_back: bool = False,
     page_size: int = 100,
     max_label: int = -1,
     min_cols: int = 1,
@@ -197,7 +304,7 @@ def prompt_choice(
     """Plain-ASCII picker with stable IDs, paging, grid columns, and simple filters.
 
     Returns the chosen index, or with multi=True (input like "1, 3-5") a list of
-    indices; None for quit, -1 for back (if allowed).
+    indices; None for 0, q or b (BACK: back, as in every numbered list). Enter shows the list again.
     """
     if not options:
         print(f"No {label} options available.")
@@ -220,8 +327,8 @@ def prompt_choice(
         kept = _apply_filter(labels, filt)
         if not kept:
             print(f"{RED}No matches for filter.{RESET}")
-            inp = input(f"{DIM}Press Enter to clear filter or 'q' to quit: {RESET}").strip()
-            if inp.lower() == "q": return None
+            inp = input(f"{DIM}Press Enter to clear the filter [{_BACK_KEYS}]: {RESET}").strip()
+            if inp.lower() in BACK: return None
             filt = None
             page = 1
             continue
@@ -236,14 +343,13 @@ def prompt_choice(
             ftxt = (f' {DIM}filter="!{filt[1]}"{RESET}' if filt and filt[0] == "neg" else
                    f' {DIM}filter="//{filt[1]}"{RESET}' if filt else "")
             print(f"{DIM}Page {page}/{pages}{ftxt}{RESET}")
-        print(_controls(end < len(kept), multi, allow_back, use_color))
+        print(_controls(end < len(kept), multi, use_color))
 
         inp = input("> ").strip()
         if not inp: continue
         low = inp.lower()
 
-        if low in ("q", "quit", "exit"): return None
-        if allow_back and low in ("b", "back"): return -1
+        if low in BACK: return None
         if low == "n": page += 1; continue
         if low == "p": page -= 1; continue
         if low.startswith("g "):
@@ -260,6 +366,7 @@ def prompt_choice(
             if len(parts) == 2 and parts[1].isdigit():
                 k = int(parts[1])
                 if 1 <= k <= N: return [k - 1] if multi else k - 1
+            print(f"{RED}Enter a number from 1 to {N}.{RESET}")
             continue
 
         if multi and re.fullmatch(r"[\d\s,-]+", inp):
@@ -275,6 +382,7 @@ def prompt_choice(
         if not multi and inp.isdigit():
             k = int(inp)
             if 1 <= k <= N: return k - 1
+            print(f"{RED}Enter a number from 1 to {N}.{RESET}")
             continue
 
         # Default to substring filter
@@ -341,9 +449,9 @@ def _rows_on_screen() -> int:
     return max(10, shutil.get_terminal_size(fallback=(80, 24)).lines - 8)
 
 
-def _controls(more_pages: bool, multi: bool, allow_back: bool, use_color: bool) -> str:
+def _controls(more_pages: bool, multi: bool, use_color: bool) -> str:
     """The line listing the commands the picker accepts."""
     DIM, RESET = _ansi(use_color, "dim", "reset")
     controls = DIM + ("n, p, g <page>, " if more_pages else "") + "/text, !text, //regex, "
     controls += "list (1,3) or range (1-5), " if multi else "id <N> (or just N), "
-    return controls + "clear" + (", b" if allow_back else "") + ", q" + RESET
+    return controls + "clear, " + _BACK_KEYS + RESET

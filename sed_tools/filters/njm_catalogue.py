@@ -1,11 +1,12 @@
 """NJM's descriptive files about the curves it serves (index.json, properties.json, info.json): search and citations.
 
 Cached under ``<filter root>/../cache/njm/``, revalidated by ETag when ``index.json`` (rechecked daily) changes,
-and used as cached without NJM.  No curve is downloaded here: :mod:`.library` chooses sources, :mod:`.njm` fetches.
+and used as cached without NJM.  No curve is downloaded here: :mod:`.library` chooses sources, :mod:`sed_tools.filters.njm` fetches.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import sys
@@ -19,12 +20,13 @@ from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optio
 from urllib.parse import quote
 
 import pandas as pd
+import requests
 from requests import RequestException
 
 from ..component_sources.catalog import name_key
 from ..njm_mirror import _body, _status, _write_atomic, cache_root
 from .curve_metadata import normalize_detector_type, read_filter_header
-from .manifest import index_names
+from .manifest import index_listing, index_names
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +34,11 @@ INDEX_MAX_AGE = 24 * 3600  # seconds between checks of index.json
 MAX_CONCURRENT = 6  # NJM blocks bursts from one address
 PROPERTIES, INFO = "properties", "info"
 VEGA_URL = "vega/vega_flam.csv"
+#: Where else a reference spectrum NJM serves is held, byte for byte: {NJM's path: (URL, SHA-256)}. It is fetched
+#: from there when neither NJM nor the cache has it. (The Vega spectrum is in SED_Tools' repository, a golden input.)
+SPECTRUM_COPIES = {VEGA_URL: (
+    "https://raw.githubusercontent.com/nialljmiller/SED_Tools/v0.6.0/tests/golden/inputs/reference/vega_flam.csv",
+    "f5d77623188ab923d63cbb67a76b6a575e04ffff5881c7eea7891a9502148478")}
 KEY_COLUMNS = ["facility", "instrument", "band"]
 # Leading property columns of a search result; the rest follow in the served order.
 LEADING_COLUMNS = ["WavelengthPivot", "WavelengthMin", "WavelengthMax", "FWHM", "WidthEff",
@@ -374,8 +381,43 @@ class FilterCatalogue:
         return FilterLibrary(self.filter_root)
 
     def properties(self, facility: str, instrument: str, **kwargs) -> dict:
-        """The instrument's ``properties.json``: ``{"bands": {band: {...}}, "definitions": {...}}``."""
-        return self.instrument_file(facility, instrument, PROPERTIES, **kwargs)
+        """The instrument's ``properties.json``: ``{"bands": {band: {...}}, "definitions": {...}}``.
+
+        For an installed set with no ``properties.json`` beside it, when NJM's cannot be had either, the
+        properties are computed from the installed curves (:meth:`_computed_properties`).
+        """
+        try:
+            return self.instrument_file(facility, instrument, PROPERTIES, **kwargs)
+        except CatalogueError:
+            directory = self._library.installed_directory(facility, instrument)
+            if directory is None or (directory / f"{PROPERTIES}.json").is_file():
+                raise  # no curves to compute from, or a copy beside them to repair
+            self._came_from((facility, instrument, PROPERTIES), "computed", None)
+            return self._computed_properties(directory)
+
+    def _computed_properties(self, directory: Path) -> dict:
+        """What NJM's ``properties.json`` holds for the set installed in ``directory``, computed from its curves.
+
+        Each band of the MESA index file gets :func:`.properties.properties_record` and its plotting colours, as
+        NJM computes them, with the Vega and Sun spectra NJM uses (:meth:`spectrum`); the quantities of a
+        spectrum that cannot be had are None. Nothing is saved.
+        """
+        from .detector_edit import SPECTRA
+        from .display import instrument_colors
+        from .properties import UNITS, load_vega, properties_record
+
+        spectra = []
+        for rel in SPECTRA.values():
+            try:
+                spectra.append(load_vega(self.spectrum(rel)))
+            except CatalogueError:
+                spectra.append(None)
+        names = index_listing(directory) or sorted(path.name for path in directory.glob("*.dat"))
+        curves = [directory / name for name in names]
+        colors = instrument_colors(curves)
+        bands = {curve.stem: {**properties_record(curve, *spectra), **colors[curve.stem]} for curve in curves}
+        return {"bands": bands, "definitions": {
+            "units": dict(UNITS), "source": f"computed by SED_Tools from the curves in {directory}"}}
 
     def info(self, facility: str, instrument: str, **kwargs) -> dict:
         """The instrument's ``info.json`` (schema in NJM's ``filter_info/README.md``)."""
@@ -418,8 +460,35 @@ class FilterCatalogue:
         return self.spectrum((definitions.get("vega_spectrum") or {}).get("url") or VEGA_URL, refresh=refresh)
 
     def spectrum(self, rel: str, *, refresh: bool = False) -> Path:
-        """Path to the cached copy of a reference spectrum NJM serves at ``rel`` (e.g. ``sun/sun_flam.csv``)."""
-        return self._fetched(rel, max_age=30 * 24 * 3600, refresh=refresh)
+        """Path to the cached copy of a reference spectrum NJM serves at ``rel`` (e.g. ``sun/sun_flam.csv``).
+
+        When neither NJM nor the cache has it, a spectrum held elsewhere (:data:`SPECTRUM_COPIES`) is fetched
+        from there into the cache, unless ``offline``.
+        """
+        try:
+            return self._fetched(rel, max_age=30 * 24 * 3600, refresh=refresh)
+        except CatalogueError as unavailable:
+            if self.offline or rel not in SPECTRUM_COPIES:
+                raise
+            return self._copied_from_elsewhere(rel, unavailable)
+
+    def _copied_from_elsewhere(self, rel: str, unavailable: CatalogueError) -> Path:
+        """The cached ``rel``, fetched from its entry in :data:`SPECTRUM_COPIES` and checked against its SHA-256;
+        CatalogueError, with NJM's own (``unavailable``), when that copy cannot be had or is another file."""
+        url, sha256 = SPECTRUM_COPIES[rel]
+        try:
+            response = requests.get(url, timeout=60)
+            response.raise_for_status()
+        except RequestException as exc:
+            raise CatalogueError(f"{unavailable}; its copy at {url} could not be fetched either: {exc}") from exc
+        if hashlib.sha256(response.content).hexdigest() != sha256:
+            raise CatalogueError(f"{unavailable}; {url} does not hold the same file (its SHA-256 differs)")
+        path = self._cache_path(rel)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _write_atomic(path, response.content)
+        path.with_name(path.name + ".http.json").write_text(json.dumps({"url": url, "checked": time.time()}) + "\n")
+        logger.warning("%s; fetched the identical file from %s", unavailable, url)
+        return path
 
     # ---- Search
     def _named_bands(self, text: Optional[str], needles: Mapping[str, Optional[str]],

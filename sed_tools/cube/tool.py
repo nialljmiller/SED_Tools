@@ -24,31 +24,44 @@ from ..photometry import (
     bolometric_magnitude, load_filter_curve, load_spectrum,
 )
 
+from ..ui_utils import ask, ask_choice, ask_yes, menu_choice, numbered, run_command
+
 logger = logging.getLogger(__name__)
 
-def _ask(prompt: str) -> str:
-    """input(prompt), or the blank answer (each question's default) without a terminal: the tool runs unattended."""
-    return input(prompt) if sys.stdin.isatty() else ""
+def _unattended() -> bool:
+    """Without a terminal the tool runs unattended: a question that has a default is not asked and takes it."""
+    return not sys.stdin.isatty()
 
 
 def prompt_scale_choice() -> bool:
-    resp = _ask("\nScale flux for distance (apparent magnitudes)? [y/N]: ").strip().lower()
-    return resp in ("y", "yes")
+    return not _unattended() and ask_yes("\nScale flux for distance (apparent magnitudes)? [y/N]: ")
 
-def _prompt_length(prompt: str, default_unit: str, unit_names: Tuple[str, ...], factor: float) -> float:
-    """A number and optional unit typed at *prompt*; multiplied by *factor* when the unit is one of *unit_names*."""
-    parts = input(prompt).strip().split()
-    value = float(parts[0])
-    unit = (parts[1] if len(parts) > 1 else default_unit).lower()
-    return value * factor if unit in unit_names else value
+#: Metres in each unit a distance and a radius may be typed in, under the unit's usual spelling (any case is
+#: taken); the first of each is the unit of a bare number. IAU values: the astronomical unit and the Julian light
+#: year, and the nominal equatorial radii of Jupiter and Earth.
+DISTANCE_UNITS = {"pc": PC_TO_M, "kpc": 1e3 * PC_TO_M, "Mpc": 1e6 * PC_TO_M, "ly": 9.4607304725808e15,
+                  "AU": 1.495978707e11, "km": 1e3, "m": 1.0, "cm": 1e-2}
+RADIUS_UNITS = {"Rsun": RSUN_TO_M, "Rjup": 7.1492e7, "Rearth": 6.3781e6, "km": 1e3, "m": 1.0, "cm": 1e-2}
+
+
+def _prompt_length(what: str, units: Dict[str, float], **also: float) -> float:
+    """The *what* typed, a number with one of *units* after it (the first when none is typed), in metres; *also*
+    are further spellings. A unit that is not listed is not read as metres: the question is asked again."""
+    names = list(units)
+    metres = {**{name.lower(): factor for name, factor in units.items()}, **also}
+
+    def read(raw):
+        value, unit = (raw.split() + [names[0]])[:2]
+        return float(value) * metres[unit.lower()]
+
+    return ask(f"Enter {what} (units: {', '.join(names)}; default {names[0]}): ", read,
+               f"Enter a number, then {', '.join(names[:-1])} or {names[-1]} (no unit: {names[0]}).")
 
 def prompt_distance_m() -> float:
-    return _prompt_length("Enter distance (append unit 'pc' or 'm', e.g. '10 pc' or '3.1e17 m'): ",
-                          "pc", ("pc",), PC_TO_M)
+    return _prompt_length("distance", DISTANCE_UNITS)
 
 def prompt_radius_m() -> float:
-    return _prompt_length("Enter stellar radius (append unit 'Rsun' or 'm', e.g. '1 Rsun' or '7e8 m'): ",
-                          "Rsun", ("rsun", "r☉", "r_sun"), RSUN_TO_M)
+    return _prompt_length("stellar radius", RADIUS_UNITS, **{"r☉": RSUN_TO_M, "r_sun": RSUN_TO_M})
 
 
 def plot_sed(
@@ -128,7 +141,7 @@ def prompt_for_parameter(name: str, units: str, grid: np.ndarray, provided: floa
     if provided is not None:
         return provided
     lower, upper = float(np.min(grid)), float(np.max(grid))
-    return float(input(f"Enter target {name} in {units} (range: {lower:g}–{upper:g} {units}): "))
+    return ask(f"Enter target {name} in {units} (range: {lower:g}–{upper:g} {units}): ", float, "Enter a number.")
 
 
 def infer_filter_directories(flux_cube_path: str) -> List[Path]:
@@ -187,26 +200,15 @@ def collect_filter_files(
     search_roots = _unique_resolved(search_roots)
 
     filter_entries: List[Tuple[str, Path]] = []
-    existing_names: set[str] = set()
-    name_counts: Dict[str, int] = {}
-
     for file_path in unique_files:
-        # Name each filter by its path below the first search root holding it.
+        # Name each filter by its path below the first search root holding it; a name two roots share is told
+        # apart when photometry is printed (model.distinct_filter_names).
         name = file_path.stem
         for root in search_roots:
             if file_path.is_relative_to(root):
                 name = file_path.relative_to(root).with_suffix("").as_posix()
                 break
-
-        base_name = name
-        counter = name_counts.get(base_name, 0)
-        while name in existing_names:
-            counter += 1
-            name = f"{base_name}_{counter}"
-        name_counts[base_name] = counter
-
         filter_entries.append((name, file_path))
-        existing_names.add(name)
 
     return filter_entries, search_roots
 
@@ -234,23 +236,39 @@ def prompt_for_filter_system(
         return next(iter(systems), None), filter_entries
 
     print("\nDiscovered filter systems:")
-    ordered = sorted((system, len(entries)) for system, entries in systems.items())
-    for idx, (system, count) in enumerate(ordered, start=1):
-        print(f"  {idx}) {system} ({count} filters)")
-    print("  0) All systems")
+    print("  1) All systems  [Enter]")
+    ordered = [None, *sorted(systems)]  # None is all of them
+    for idx, system in enumerate(ordered[1:], start=2):
+        print(f"  {idx}) {system} ({len(systems[system])} filters)")
 
-    response = _ask("Select a filter system by number (or '0' for all): ").strip()
-    if response.lower() in {"", "0", "all", "a", "*"}:
+    if _unattended():
         return None, filter_entries
-    system = {str(idx): name for idx, (name, _) in enumerate(ordered, start=1)}[response]  # else KeyError
-    return system, systems[system]
+    picked = menu_choice(range(len(ordered)), default=0, also="all", leave=_QUIT,
+                         read=lambda raw: 0 if raw.lower() in {"all", "a", "*"} else numbered(raw, range(len(ordered))))
+    picked = _or_stop(picked, "filter system")
+    return (None, filter_entries) if picked == 0 else (ordered[picked], systems[ordered[picked]])
+
+
+#: What 0, q or b does at the tool's numbered lists, as their prompts say: the tool has no list before it to go back
+#: to, so it stops.
+_QUIT = "0/q/b = quit"
+
+
+def _or_stop(answer, what: str):
+    """``answer`` to one of the tool's numbered lists; SystemExit when the list was left (0, q or b gave None)."""
+    if answer is None:
+        raise SystemExit(f"No {what} selected; aborting.")
+    return answer
 
 
 def prompt_for_photometric_system(provided: str | None) -> str:
     if provided:
         return {"ab": "AB", "vega": "Vega"}[provided.strip().lower()]
-    answers = {"": "AB", "ab": "AB", "a": "AB", "vega": "Vega", "v": "Vega"}
-    return answers[_ask("Compute magnitudes in the AB or Vega system? [AB/Vega]: ").strip().lower()]
+    if _unattended():
+        return "AB"
+    print("Compute magnitudes in which system?")
+    return ("AB", "Vega")[_or_stop(ask_choice(["AB", "Vega"], default=0, words=("AB", "Vega"), leave=_QUIT),
+                                   "photometric system")]
 
 
 def discover_vega_candidates(search_roots: Sequence[Path]) -> List[Path]:
@@ -305,8 +323,7 @@ def resolve_vega_spectrum_path(
     for idx, path in enumerate(candidates, start=1):
         print(f"  {idx}) {path}")
 
-    choice = input("Select Vega spectrum by number: ").strip()
-    return {str(idx): path for idx, path in enumerate(candidates, start=1)}[choice]  # any other answer: KeyError
+    return _or_stop(menu_choice(candidates, leave=_QUIT), "Vega spectrum")
 
 
 def discover_flux_cube_files(hints: Sequence[str | os.PathLike[str]] | None = None) -> List[Path]:
@@ -341,10 +358,7 @@ def discover_flux_cube_files(hints: Sequence[str | os.PathLike[str]] | None = No
 
     for directory in search_dirs:
         directory = directory.expanduser().resolve()
-        if not directory.exists():
-            continue
-        if directory.is_file():
-            found.add(directory)
+        if not directory.is_dir():  # a hint naming a file was taken above; any other file is no folder to search
             continue
         try:
             for match in directory.rglob("flux_cube.bin"):
@@ -384,27 +398,35 @@ def resolve_flux_cube_path(path: str) -> Path:
 
 
 def prompt_for_flux_cube_path(hints: Sequence[str | os.PathLike[str]] | None = None) -> Path:
-    """Interactively determine which flux cube file to use, asking once.
+    """Interactively determine which flux cube file to use.
 
-    A listed number or a path (resolve_flux_cube_path) picks the cube; a blank answer or q stops with
-    SystemExit; an unlisted number raises KeyError, and a path with no cube FileNotFoundError.
+    A listed number or a path (resolve_flux_cube_path) picks the cube; 0, q or b stops with SystemExit, as it
+    leaves any numbered list; an unlisted number asks again, and so do Enter and a path with no cube, after saying
+    what was found there. With no cube to list, the question is a path: a blank answer or q stops.
     """
     candidates = discover_flux_cube_files(hints)
     if len(candidates) == 1:
         print(f"Using flux cube: {candidates[0]}")
         return candidates[0]
-    if candidates:
-        print("Discovered flux cube files:")
-        for idx, candidate in enumerate(candidates, start=1):
-            print(f"  {idx}. {candidate}")
-        response = input("Select a flux cube by number or enter a path (or 'q' to quit): ").strip()
-    else:
-        response = input("Enter path to flux_cube.bin (or 'q' to quit): ").strip()
-    if response.lower() in {"", "q", "quit", "exit"}:
-        raise SystemExit("No flux cube selected; aborting.")
-    if candidates and response.isdigit():
-        return {str(idx): path for idx, path in enumerate(candidates, start=1)}[response]
-    return resolve_flux_cube_path(response)
+
+    def path(raw):
+        if raw.lower() in {"", "q", "quit", "exit"}:
+            raise SystemExit("No flux cube selected; aborting.")
+        try:
+            return resolve_flux_cube_path(raw)
+        except FileNotFoundError as exc:
+            print(exc)
+            raise ValueError(raw) from exc
+
+    if not candidates:
+        return ask("Enter path to flux_cube.bin (or 'q' to quit): ", path,
+                   "Enter the path of a flux_cube.bin, or of the folder that holds one, or q to quit.")
+    print("Discovered flux cube files:")
+    for idx, candidate in enumerate(candidates, start=1):
+        print(f"  {idx}. {candidate}")
+    return _or_stop(menu_choice(candidates, also="a path", leave=_QUIT,
+                                read=lambda raw: numbered(raw, candidates) if raw.isdigit() else path(raw)),
+                    "flux cube")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -432,8 +454,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Run the tool; an error ends it as it ends a sed-tools command: one line, exit status 1 (run_command)."""
     args = _build_parser().parse_args(argv)
+    return run_command(lambda: _run(args))
 
+
+def _run(args: argparse.Namespace) -> int:
     if args.flux_cube or args.model_dir:
         flux_cube_path = resolve_flux_cube_path(args.flux_cube or args.model_dir)
         print(f"Using flux cube: {flux_cube_path.resolve()}")
@@ -514,9 +540,7 @@ def _print_filter_photometry(
             vega_spec = load_spectrum(str(spectrum_path))
         return vega_spec
 
-    source_msg = ", ".join(str(path) for path in filter_roots)
-    if not source_msg:
-        source_msg = "provided paths" if args.filters else "inferred filter directories"
+    source_msg = ", ".join(str(path) for path in filter_roots)  # never empty: a filter found has its search root
     if system_name:
         source_msg = f"{source_msg} (system: {system_name})"
 
@@ -527,7 +551,8 @@ def _print_filter_photometry(
 
     filters: Dict[str, FilterCurve] = {}
     failures: List[str] = []
-    for name, fpath in selected_entries:
+    names = _model.distinct_filter_names(selected_entries)
+    for name, (_, fpath) in zip(names, selected_entries):
         curve = load_filter_curve(str(fpath), name)
         filters[name] = curve
         try:

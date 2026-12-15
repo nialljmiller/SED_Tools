@@ -19,6 +19,7 @@ from .api import (
     SpectralGridInfo,
     fetch,
     local,
+    photometry_table,
     query,
 )
 from .cli import menu
@@ -46,7 +47,7 @@ from .grids.lookup import regenerate_lookup_table
 from .grids.svo import SVOSpectraGrabber
 from .mesa_inlist import mesa_inlist_lines
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 
 def list_txt_spectra(model_dir: str) -> list[str]:
@@ -111,6 +112,7 @@ __all__ = [
     "local",
     "menu",
     "mesa_inlist_lines",
+    "photometry_table",
     "precompute_flux_cube",
     "query",
     "regenerate_lookup_table",
