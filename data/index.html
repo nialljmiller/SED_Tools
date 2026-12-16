@@ -515,18 +515,23 @@
     <div class="section">
         <div class="section-title">&#128214; HOW TO USE</div>
         <font face="Arial" size="2">
-        <b>For MESA Users:</b><br>
+        <b>With SED_Tools (<code>pip install sed-tools</code>):</b><br>
         <ol>
-            <li>Download desired model folder (includes flux_cube.bin + lookup_table.csv)</li>
-            <li>Copy to <code>$MESA_DIR/colors/data/stellar_models/</code></li>
-            <li>Set in your inlist: <code>stellar_atm = 'ModelName/'</code></li>
+            <li>Filters: <code>sed-tools filters Generic/Johnson</code> (any Facility/Instrument listed above)</li>
+            <li>Stellar grids: <code>sed-tools grids --grids Kurucz2003all --teff 4000 8000 --logg 3 5</code> (the Teff and log g ranges are optional)</li>
+            <li>Vega spectrum: <code>sed-tools vega</code></li>
+            <li>Each download prints the lines for MESA's <code>&amp;colors</code> inlist (<code>instrument = '...'</code>,
+                <code>stellar_atm = '...'</code>, <code>vega_sed = '...'</code>), with absolute paths. Paste them in; nothing needs
+                to be copied into <code>$MESA_DIR</code>. <code>sed-tools mesa-path FOLDER</code> prints them again.</li>
         </ol>
-        <b>For Filter Profiles:</b><br>
-        <ol>
-            <li>Download Facility/Instrument folder</li>
-            <li>Copy to <code>$MESA_DIR/colors/data/filters/</code></li>
-            <li>Set in your inlist: <code>instrument = 'Facility/Instrument'</code></li>
-        </ol>
+        <b>Grids split into variants</b> (Kurucz2003all, Husfeld; their folder holds <code>variants_index.csv</code>):
+        point <code>stellar_atm</code> at one variant folder, never at the grid's top folder, and do not copy a split grid into
+        <code>$MESA_DIR/data/colors_data/stellar_models/</code> (it mixes with MESA's own Kurucz2003all). To keep one variant as a
+        self-contained folder, use <code>sed-tools mesa_prepare</code>.<br>
+        <b>Downloading by hand:</b> keep the folder anywhere and give MESA its full path:
+        <code>instrument = '/path/to/Facility/Instrument'</code> for a filter set,
+        <code>stellar_atm = '/path/to/Grid'</code> for a grid folder that holds <code>flux_cube.bin</code> and <code>lookup_table.csv</code>.<br>
+        Details: <a href="https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md" target="_blank">SED_Tools and MESA</a>.
         </font>
     </div>
 
