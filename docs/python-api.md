@@ -1,245 +1,139 @@
 # Python API
 
-The API does what the command line does, and also gives you the building
-blocks for your own pipelines:
-
-```python
-from sed_tools.api import SED, Filters
-```
-
-`SED`, `Filters` and their methods have docstrings (`help(SED.fetch)`), and the
+The Python application programming interface (API),
+`from sed_tools.api import SED, Filters`, does what the command line does and
+gives the parts for other pipelines. Every class and method has a docstring
+(`help(SED.fetch)`), and the
 [Sphinx sources](https://github.com/nialljmiller/SED_Tools/tree/main/docs/source)
-build a reference from them.
+build a reference from them. `model_root` and `filter_root` default to the
+data directory's `stellar_models/` and `filters/`.
 
 ## `SED`: spectral grids
 
 ### Discovery
 
-```python
-from sed_tools.api import SED
-
-grids = SED.query()                                       # every source; SpectralGridInfo objects
-grids = SED.query(source="svo")
-grids = SED.query(teff_min=5000, teff_max=7000, logg_min=3.5, metallicity_min=-1.0)
-local = SED.query(include_remote=False)                   # installed grids and variants only
-print([g.name for g in local])
+```text
+SED.query(source=None, teff_min=None, teff_max=None, logg_min=None, logg_max=None, metallicity_min=None,
+          metallicity_max=None, include_local=True, include_remote=True) -> list of SpectralGridInfo
 ```
 
-`SED.query(include_remote=False)` lists a split grid's variants
-(`Husfeld/Husfeld_yhe_0p10`) rather than its top folder.
+Lists the grids of every source, or of one (`source="svo"`), that meet the
+bounds. With `include_remote=False` it lists the installed grids and a split
+grid's variants (`Husfeld/Husfeld_yhe_0p10`) rather than its top folder.
+
+`SpectralGridInfo` describes a grid without loading it: `name`, `source`,
+`teff_range`, `logg_range`, `metallicity_range`, `n_spectra`,
+`wavelength_range`, `description`, `url`, `is_local`,
+`covers(teff=, logg=, metallicity=)` and `covers_range(teff_min=, ...)`.
 
 ### Downloading
 
-```python
-from sed_tools.api import SED
-
-sed = SED.fetch("bbody")                                   # NJM first, then the other sources
-sed = SED.fetch("Husfeld", source="njm", workers=8)
-sed = SED.fetch("Kurucz2003all", teff_min=4000, teff_max=8000, logg_min=3.0, logg_max=5.0,
-                metallicity_min=-1.0, metallicity_max=0.5)
+```text
+SED.fetch(catalog, source=None, teff_min=None, teff_max=None, logg_min=None, logg_max=None, metallicity_min=None,
+          metallicity_max=None, workers=5, clean=True, model_root=None, flux_unit=None) -> SED
 ```
 
-`fetch(catalog, source=None, teff_min=None, ..., metallicity_max=None,
-workers=5, clean=True, model_root=None, flux_unit=None)` downloads the grid,
-converts and builds it, prints the MESA lines and returns a `SED`. The
-grid's folder is left the same whichever source supplied it, so `SED.local`
-works after a fetch from the Spanish Virtual Observatory (SVO) or
-Multidimensional Spectral Grids (MSG) as after one from NJM.
-
-[Spectral grids](grids.md) gives the rules for partial downloads. After
-fetching a split grid, load a variant or the all-axes cube with `SED.local`.
-`flux_unit` gives the unit of spectra that do not declare one (the
-`--flux-unit` choices).
+Downloads the grid (NJM first, then the other sources), converts and builds
+it, prints the MESA lines and returns a `SED`; `flux_unit` takes the
+`--flux-unit` choices. The folder is the same whichever source supplied it
+([partial downloads](grids.md#partial-downloads)); a split grid is then loaded
+by variant or by its all-axes cube with `SED.local`.
 
 ### Loading and interpolating
 
-```python
-from sed_tools.api import SED
-
-sed = SED.local("Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s")
-print(sed.parameter_ranges())                    # {'teff': (min, max), 'logg': ..., 'metallicity': ...}
-spectrum = sed(teff=5777, logg=4.44, metallicity=0.0)
-spectrum = sed(5777, 4.44, 0.0)                  # the same, positional
-print(spectrum.wavelength)                       # Å
-print(spectrum.flux)                             # erg/s/cm²/Å at the stellar surface
-
-nd = SED.local("Kurucz2003all")                  # the all-axes cube of the split grid
-spectrum = nd(5777, 4.44, 0.0, alpha=0.2)
+```text
+SED.local(catalog, model_root=None, filter_root=None, fill_gaps=True) -> SED
+sed(teff, logg, metallicity, **extra_axes) -> EvaluatedSED
 ```
 
-`local(catalog, model_root=None, filter_root=None, fill_gaps=True)` needs the
-grid's flux cube. With `fill_gaps=True` a value outside the grid is clamped to
-its edge, and with `False` it raises ValueError. Interpolation is cubic Hermite
-in every numeric axis, and a text axis (such as a variant label) is matched
-exactly. Neither setting changes what happens at a point inside the ranges
-that the grid has no spectrum for: a spectrum whose interpolation would use
-such a point is the linear interpolation over the filled corners of its
-cell, and is NaN at every wavelength where those corners carry less than
-half of the cell's linear weight, as on the empty point itself
-([Pipelines](pipelines.md)).
-
-The returned `EvaluatedSED` has `wavelength`, `flux`, `teff`, `logg`,
-`metallicity` and `photometry(*filters, system="AB", vega_spectrum=None)`
-([Photometry and zero points](photometry.md)). For a table of stars,
-`sed_tools.photometry_table` does the same in one call.
-
-Its `save(path)` writes the spectrum in the text format a grid's spectra are
-stored in. It starts with `# key = value` lines for Teff, log g, [M/H], the
-units and any extra axis (alpha...), then gives a wavelength (Å) and a flux
-(erg/s/cm²/Å) on each line.
-
-`sed.available_grids()` lists the installed grids, `sed.grid` is the loaded
-grid's `SpectralGrid` and `sed.model()` is the underlying `SEDModel`.
+- `local` needs the grid's flux cube. `sed.parameter_ranges()` returns
+  `{'teff': (min, max), 'logg': ..., 'metallicity': ...}`.
+- Interpolation is cubic Hermite in every numeric axis; a text axis (such as a
+  variant label) is matched exactly. A split grid's top folder takes each
+  extra axis by keyword ([split grids](grids.md#split-grids-and-the-all-axes-cube)).
+- A point outside the grid is clamped to its edge with `fill_gaps=True` and
+  raises ValueError with `False`.
+- Inside its ranges a grid can lack spectra at some points (43 % of
+  Kurucz2003all's Teff, log g and [M/H] combinations, mostly low log g at high
+  Teff). A point whose cubic interpolation would use such an empty point gets
+  instead the linear interpolation inside its own cell over the corners that
+  have a spectrum, and NaN at every wavelength where those corners carry less
+  than half of the cell's linear weight, as on an empty point itself. For
+  example, Kurucz2003all at 20,000 K, where log g 2.5 is empty, gives the
+  log g 3.0 spectrum from log g 2.75 up and NaN below. Every other point keeps
+  the cubic interpolation, and `fill_gaps` does not change this.
+- The returned `EvaluatedSED` has `wavelength` (Å), `flux` (erg/s/cm²/Å at
+  the stellar surface), `teff`, `logg`, `metallicity`,
+  [`photometry(...)`](photometry.md#magnitudes-from-a-spectrum) and
+  `save(path)`. `save` writes the format of
+  a grid's spectra: `# key = value` lines for Teff, log g, [M/H], the units and
+  any extra axis, then a wavelength (Å) and a flux (erg/s/cm²/Å) per line.
+- `sed.available_grids()` lists the installed grids, `sed.grid` is the loaded
+  `SpectralGrid` and `sed.model()` the underlying `SEDModel`.
 
 ### Coverage, import and combining
 
-```python
-from sed_tools.api import SED
-
-report = SED.coverage("bbody", plot=False)      # keys: n_spectra, n_distinct_nodes, fill_fraction, axes
-report = SED.coverage("Husfeld/Husfeld_yhe_0p10", out_path="coverage.png")
-result = SED.import_grid("~/my_spectra", name="MyGridApi", dry_run=True)
-combined = SED.combine(["bbody", "Husfeld"], output="bb_husfeld_api")
+```text
+SED.coverage(catalog, model_root=None, plot=True, out_path=None, filters=None) -> dict
+SED.import_grid(src, name=None, model_root=None, move=False, build_cube=True, build_h5=True, dry_run=False, flux_unit=None) -> dict
+SED.combine(catalogs, output="combined_models", model_root=None, visualization=True) -> SED
 ```
 
-`import_grid(src, name=None, model_root=None, move=False, build_cube=True,
-build_h5=True, dry_run=False, flux_unit=None)` and `combine(catalogs,
-output="combined_models", model_root=None, visualization=True)` do what
-`sed-tools import` and `sed-tools combine` do ([Spectral grids](grids.md)).
-`SED.ml_completer()` and `SED.ml_generator()` return the machine-learning
-tools ([Machine learning](ml.md)).
+These do what `sed-tools coverage`, `import` and `combine` do
+([Spectral grids](grids.md)); the coverage dict has `n_spectra`,
+`n_distinct_nodes`, `fill_fraction` and `axes`. `SED.ml_completer()` and
+`SED.ml_generator()` return the [machine-learning tools](ml.md).
 
 ## `SpectralGrid` and `Spectrum`
 
-`sed.grid` holds the grid's spectra, read from its folder:
+`sed.grid` holds the grid's spectra, read from its folder.
 
-```python
-from sed_tools.api import SED
-
-grid = SED.local("Husfeld/Husfeld_yhe_0p10").grid
-print(len(grid), grid.teff_grid, grid.logg_grid)
-print(grid.parameters.head())                    # DataFrame: file_name, teff, logg, metallicity, ...
-hot = grid.filter(teff_min=50000)                # a new SpectralGrid
-for spec in hot:
-    print(spec.filename, spec.teff, spec.logg)
-spec = grid[0]
-print(spec.wavelength[:3], spec.flux[:3], spec.metallicity)
-spec.save("one_spectrum.txt")                    # header lines, then wavelength and flux
-```
-
-`grid.write(path)` writes the spectra, a lookup table, an HDF5 bundle and a
-flux cube to another folder. Each spectrum keeps the other columns of its
-lookup row (alpha, yhe...), so a selection from a split grid is written split,
-with its variant folders and all-axes cube, as the cube builder would split
-it. An axis that no spectrum has (e.g. log g of bbody) is left out of the
-table.
-
-```python
-from pathlib import Path
-from sed_tools.api import SED
-
-grid = SED.local("Husfeld").grid.filter(teff_max=40000)
-grid.write(Path.home() / "husfeld_cool")
-```
-
-Without a path, `write` writes into the grid's own folder and replaces its
-spectra and lookup table with the selection. Give a path to keep a split grid
-as it was. A selection of one variant written into the split grid's folder
-turns it into one grid with the selection's lookup table and `flux_cube.bin`,
-and removes `variants_index.csv`. The variant folders, `flux_cube_nd.bin` and
-the other spectra stay beside it.
-
-`SpectralGridInfo` (the rows of `SED.query()`) describes a grid without
-loading it:
-
-```python
-from sed_tools.api import SED
-
-info = SED.query(include_remote=False)[0]
-print(info.name, info.source, info.teff_range, info.logg_range, info.metallicity_range,
-      info.n_spectra, info.is_local)
-print(info.covers(teff=5777, logg=4.44), info.covers_range(teff_min=5000, teff_max=6000))
-```
+- `len(grid)`, `grid.teff_grid`, `grid.logg_grid`, `grid.metallicity_grid`,
+  `grid.parameters` (a DataFrame: `file_name`, `teff`, `logg`,
+  `metallicity`, ...); iteration and `grid[i]` give `Spectrum` objects.
+- `grid.filter(teff_min=None, teff_max=None, logg_min=None, logg_max=None,
+  metallicity_min=None, metallicity_max=None)` returns a new `SpectralGrid`.
+- `Spectrum` has `wavelength`, `flux`, `teff`, `logg`, `metallicity`,
+  `filename`, `source_catalog`, `extra`, `to_dict()` and `save(path)` (the
+  format above).
+- `grid.write(path=None, build_flux_cube=True, build_h5=True)` writes the
+  spectra, a lookup table, an HDF5 bundle and a flux cube to `path`. Each
+  spectrum keeps the other columns of its lookup row (alpha, yhe...), so a
+  selection from a split grid is written split, with its variant folders and
+  all-axes cube. An axis that no spectrum has (e.g. log g of bbody) is left out
+  of the table.
+- Without a path, `write` writes into the grid's own folder and replaces its
+  spectra and lookup table with the selection. A selection of one variant
+  written there turns a split grid into one grid with the selection's lookup
+  table and `flux_cube.bin`, and removes `variants_index.csv`; the variant
+  folders, `flux_cube_nd.bin` and the other spectra stay beside it.
 
 ## `Filters`: filter sets
 
 All methods are class methods. Every method except `query` and
-`tag_detector_types` takes `filter_root=` to use a folder other than
-`~/.sed_tools/data/filters`. Arguments after `*` must be given by name.
+`tag_detector_types` takes `filter_root=`. Arguments after `*` must be given
+by name.
 
 | Method | What it does |
 |---|---|
-| `query(facility=None, include_local=True, include_remote=True)` | Installed and remote filter sets |
-| `fetch(facility, instrument, filter_root=None, components=None, atmosphere=None, *, bands=None, detector_type=None, ...)` | Install a set or compose a product, and return its folder |
-| `available(facility, instrument, filter_root=None, *, include_remote=True)` | What the set provides (components, recipes per band and missing files) |
-| `inventory(*, facility=None, include_remote=True)` | Every SVO, NJM, local and registered instrument, and the discovery errors |
+| `query(facility=None, include_local=True, include_remote=True)` | Installed and remote filter sets, as dicts |
+| `fetch(facility, instrument, filter_root=None, components=None, atmosphere=None, *, bands=None, detector_type=None, allow_heavy=False, allow_partial=False, variants=None)` | Install a set or compose a product, and return its folder |
+| `available(facility, instrument, filter_root=None, *, include_remote=True)` | What the set provides (components, recipes per band, missing files, `curve_detector_types`, `bands`, `expected_bands`) |
+| `inventory(*, facility=None, include_remote=True)` | Every Spanish Virtual Observatory (SVO), NJM, local and registered instrument, and the discovery errors |
 | `atmospheres(filter_root=None, *, include_remote=True)` | The atmosphere sites and their conditions |
-| `compose(instrument, components, *, atmosphere=None, bands=None, detector_type=None, ...)` | Compose components of an installed set |
+| `compose(instrument, components, *, atmosphere=None, bands=None, detector_type=None, allow_partial=False, allow_heavy=False, variants=None)` | Compose components of an installed set |
 | `combine(output, *inputs, facility=None, instrument=None, on_conflict="rename")` | Combine sets into one MESA instrument folder |
-| `tag_detector_types(path=None, *, force=False, dry_run=False)` | Tag `DetectorType` in place |
+| `tag_detector_types(path=None, *, facility=None, force=False, dry_run=False, verbose=True)` | Tag `DetectorType` in place; one row per file |
 | `correct_detector_type(path, detector_type, *, bands=None)` | Relabel curves |
 | `convert_detector_type(path, detector_type, *, bands=None)` | Relabel and convert curves |
-| `properties(facility, instrument)`, `info(facility, instrument)` | NJM's `properties.json` and `info.json` for the set. Without NJM's file, `properties` computes the same quantities from the installed curves |
-| `search(...)`, `cite(...)`, `citations(...)`, `plot(...)` | Search the catalogue, cite and plot |
-| `fetch_vega()` | Download the Vega spectrum NJM serves (from NJM, else its identical copy on GitHub) and return its path |
+| `properties(facility, instrument, *, refresh=False, offline=False)`, `info(...)` | NJM's `properties.json` and `info.json` for the set; without NJM's file, `properties` computes the same quantities from the installed curves |
+| `search(text=None, *, facility=None, instrument=None, band=None, wavelength=None, pivot=None, fwhm=None, detector_type=None, where=None, properties=True, refresh=False, offline=False)` | Bands matching the criteria, as a pandas DataFrame ([Filters](filters.md#search-citation-and-plots)) |
+| `cite(*targets, format="text", refresh=False, offline=False)`, `citations(...)` | References and acknowledgements as text (`format="bibtex"`: a `.bib` file), or as a dict |
+| `plot(*targets, normalize=None, vega=False, ax=None, legend=True, log_wavelength=None, fetch=True)` | Plot curves; returns the matplotlib Axes |
+| `fetch_vega(out_dir=None, *, refresh=False)` | Download the Vega spectrum NJM serves (from NJM, else its identical copy on GitHub) and return its path |
 
-[Filters](filters.md) and [Photometry and zero points](photometry.md) show
-them in use.
-
-```python
-from sed_tools.api import Filters
-
-path = Filters.fetch("Generic", "Johnson")
-bands = Filters.search(wavelength=5500, fwhm=(500, 1500))
-props = Filters.properties("Generic", "Johnson")
-info = Filters.info("Generic", "Johnson")
-print(Filters.cite("Generic/Johnson"))
-ax = Filters.plot("Generic/Johnson", normalize="peak", vega=True)
-```
-
-## MESA lines
-
-```python
-from pathlib import Path
-from sed_tools import mesa_inlist_lines
-
-print(mesa_inlist_lines(Path.home() / ".sed_tools/data/filters/Generic/Johnson"))
-```
-
-## Examples
-
-### Spectra for a list of stars
-
-```python
-from pathlib import Path
-from sed_tools.api import SED
-
-sed = SED.local("Kurucz2003all/Kurucz2003all_alpha_0p00_lh_1p25_vtur_2_km_s")
-out = Path("output")
-out.mkdir(exist_ok=True)
-stars = [
-    {"name": "Sun",         "teff": 5777, "logg": 4.44, "met":  0.0},
-    {"name": "Procyon",     "teff": 6530, "logg": 4.00, "met":  0.0},
-    {"name": "Alpha_Cen_B", "teff": 5260, "logg": 4.37, "met":  0.2},
-]
-for star in stars:
-    spectrum = sed(star["teff"], star["logg"], star["met"])
-    spectrum.save(out / f"{star['name']}.txt")
-```
-
-### A grid made of two selections
-
-```python
-from pathlib import Path
-from sed_tools.api import SED
-
-models = Path.home() / ".sed_tools/data/stellar_models"
-hot = SED.local("Husfeld/Husfeld_yhe_0p10").grid.filter(teff_min=50000)
-hot.write(models / "Husfeld_hot")
-cool = SED.local("bbody").grid.filter(teff_min=20000, teff_max=50000)
-cool.write(models / "bbody_warm")
-combined = SED.combine(["Husfeld_hot", "bbody_warm"], output="bb_husfeld_hot")
-```
+`refresh=True` asks NJM again however recent the cached catalogue, and
+`offline=True` never contacts it ([NJM mirror](njm.md#the-catalogue-cache)).
 
 ## Command line and Python
 

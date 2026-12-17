@@ -17,18 +17,14 @@ Conventions that hold everywhere in SED_Tools:
 - Each filter curve records whether it is energy-counting (weight T) or photon-counting (weight T·λ) in `DetectorType`, and every band integral uses it.
 - `sed_tools.photometry_table` and `sed-tools photometry` compute a table of magnitudes in one call.
 
-## Guides
+## Reference
 
-- [Quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md): a filter set, part of a grid, a spectrum and its magnitudes, the MESA lines
 - [Synthetic photometry in pipelines](https://github.com/nialljmiller/SED_Tools/blob/main/docs/pipelines.md): `photometry_table`, `sed-tools photometry`, `--json` output and exit codes
 - [Using SED_Tools with AI assistants](https://github.com/nialljmiller/SED_Tools/blob/main/docs/ai-assistants.md): the Claude skill, `AGENTS.md`, `CLAUDE.md` and this file
 - [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md): AB, ST and Vega magnitudes, how a band is integrated, filter properties, zero points
 - [Filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md): fetching, storage, search, citation, photon- and energy-counting curves, components and atmospheres
 - [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md): sources, partial downloads, split grids, rebuilding, combining, densifying, importing, coverage
 - [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md): the `&colors` inlist lines, `mesa-path`, `mesa_prepare`, the Vega spectrum
-
-## Reference
-
 - [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): `SED`, `SpectralGrid`, `Spectrum`, `Filters` and the table of commands and calls
 - [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md): every `sed-tools` command, the menu, exit codes, environment variables
 - [Install](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md): extras, installing from source, the data directory
@@ -40,5 +36,6 @@ Conventions that hold everywhere in SED_Tools:
 
 ## Examples
 
+- [Notebooks](https://github.com/nialljmiller/SED_Tools/tree/main/jupyter_notebooks): the worked examples, from discovery and download to MESA, machine learning and pipelines
 - [Pipeline photometry notebook](https://github.com/nialljmiller/SED_Tools/blob/main/jupyter_notebooks/08_pipeline_photometry.ipynb): a table of stars to magnitudes, in Python and on the command line
 - [Photometry and zero points notebook](https://github.com/nialljmiller/SED_Tools/blob/main/jupyter_notebooks/03_photometry_and_zero_points.ipynb): AB, ST and Vega; photon- versus energy-counting
