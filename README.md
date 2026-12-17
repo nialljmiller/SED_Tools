@@ -122,7 +122,7 @@ gives the details.
 
 ## Documentation
 
-- [Quick start](https://github.com/nialljmiller/SED_Tools/blob/main/docs/quickstart.md) and [install guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md)
+- [Quick start](https://github.com/nialljmiller/SED_Tools#getting-started) and [install guide](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md)
 - [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md): sources, partial downloads, split grids, rebuilding, combining and importing
 - [Filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md): fetching, detector types, components and atmospheres
 - [Photometry and zero points](https://github.com/nialljmiller/SED_Tools/blob/main/docs/photometry.md)
