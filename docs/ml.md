@@ -70,8 +70,9 @@ sed-tools ml_generator [--base DIR] [--models-dir DIR] [--auto --library PATH [-
   tasks: `SED.ml_completer()` with `train`, `load` and `extend`;
   `SED.ml_generator()` with `train`, `load`, `generate` and
   `generate_with_outputs`; `MLGenerator.list_models()`.
-- `ml_generator --auto` searches hyperparameters with optuna (the `ml-tune`
-  extra), then trains the best model: `--trials` (default 20), `--epochs`
-  (default 100). Without `--output` it saves `sed_generator_<library folder>`
-  in the models folder. Python:
+- `ml_generator --auto --library PATH` (a grid folder) searches
+  hyperparameters with optuna (the `ml-tune` extra), then trains the best
+  model: `--trials` (default 20), `--epochs` (default 100). Without
+  `--output` it saves `sed_generator_<library folder>` in the models folder.
+  Python:
   `sed_tools.ml.tuning.AutoTrainer().train_best(library, output, n_trials=20, epochs=100)`.

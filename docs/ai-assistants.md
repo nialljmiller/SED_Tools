@@ -3,10 +3,9 @@
 Files that point artificial-intelligence (AI) assistants at SED_Tools:
 
 - [`skills/sed-tools/SKILL.md`](https://github.com/nialljmiller/SED_Tools/blob/main/skills/sed-tools/SKILL.md):
-  the Claude skill (when to use SED_Tools, the call for each task, the
-  conventions);
+  the Claude skill;
 - [`AGENTS.md`](https://github.com/nialljmiller/SED_Tools/blob/main/AGENTS.md):
-  for coding agents in this repository (Codex, Cursor, Copilot and others);
+  for coding agents in this repository;
 - [`CLAUDE.md`](https://github.com/nialljmiller/SED_Tools/blob/main/CLAUDE.md):
   imports `AGENTS.md` for Claude Code;
 - [`docs/llms.txt`](https://github.com/nialljmiller/SED_Tools/blob/main/docs/llms.txt):

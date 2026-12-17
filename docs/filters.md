@@ -14,8 +14,7 @@ sed-tools filters [Facility/Instrument] [--components ROLES] [--bands B ...] [--
 
 - The first source that has the set complete is used
   ([order of sources](njm.md#order-of-sources)).
-- No argument, in a terminal: numbered pickers. One facility number browses
-  its instruments; several numbers or ranges (`1,3,5-7`) download them all.
+- No argument, in a terminal: numbered pickers.
 - Names follow NJM's spelling; old spellings (`PLANCK/HFI`) still work.
 - The other options compose a product ([Composing](#composing)).
 
@@ -28,7 +27,8 @@ sed-tools filters-inventory [--facility F] [--offline] [--json] [--base DIR]
 
 - `filters-info`: contents, components, sources, atmosphere sites, detector
   type, licence, references and bands.
-- `filters-inventory`: every instrument of every source, and source errors.
+- `filters-inventory`: every instrument of every source, and source errors;
+  `--facility`: one facility.
 - `--offline`: local data and the cached catalogue only.
 
 ## Search, citation and plots
@@ -56,7 +56,8 @@ sed-tools filters-combine OUTPUT INPUT ... [--facility F] [--instrument I] [--on
 - Copies curves (sets, product folders or `.dat` files) into a new instrument
   folder with its index file. Run again, it adds nothing already there.
 - Output: `filters/Combined/<OUTPUT>/` for a name, `filters/<OUTPUT>/` for
-  `Facility/Instrument`, `OUTPUT` for an absolute path.
+  `Facility/Instrument`, `OUTPUT` for an absolute path; `--facility` and
+  `--instrument` replace the two levels except for an absolute path.
 - `--on-conflict`, for two bands of one file name: `rename` (default,
   `SLOAN_SDSS_i.dat`), `overwrite` or `error`.
 
@@ -134,7 +135,8 @@ sed-tools filters-detector PATH {--correct,--convert} {energy,photon} [--bands B
 - `--convert` also converts, T_E = T_P·λ or T_P = T_E/λ, at the same peak;
   MESA photometry is unchanged. The header records `DetectorTypeConversion`
   (`lambda`, `1/lambda`).
-- Both update `info.json` and `properties.json` beside the curves.
+- Both update `info.json` and `properties.json` beside the curves;
+  `--bands`: only these bands.
 
 ## Components and atmospheres
 
@@ -153,7 +155,8 @@ sed-tools filters-compose TARGET [--components ROLES] [--bands B ...] [--detecto
 ```
 
 - `--components`: `filter`, `optics`, `qe`, `published`, joined by `,` or
-  `+`. `--airmass` adds the own-site atmosphere. `--allow-partial` takes zero
+  `+`. `--bands`: only these bands. `--airmass` adds the own-site atmosphere,
+  `--pwv` its precipitable water vapour (PWV) in mm. `--allow-partial` takes zero
   outside a component's coverage. The product goes in `products/<recipe>/`.
 - Python: `components=["filter", "qe"]` or `"filter+qe"`;
   `atmosphere={"airmass": 1.2, "pwv": 2.5, "site": ...}`.
@@ -167,7 +170,7 @@ sed-tools filters-compose TARGET [--components ROLES] [--bands B ...] [--detecto
 
 ### Atmospheres
 
-- Only airmass and precipitable water vapour (PWV) are chosen. The site is
+- Only airmass and PWV are chosen. The site is
   the instrument's own (`default_site`; others with `--atmosphere-site`).
   `sed-tools filters-info` lists an instrument's sites;
   `Filters.atmospheres()` lists all.

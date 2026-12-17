@@ -22,8 +22,8 @@ case-sensitive.
 - A Vega file starting `WAVELENGTH,FLUX` is in Å; other files state
   `# WavelengthUnit: Angstrom` (or nm, um, mm, m), else the unit is inferred
   with a warning.
-- Magnitudes are of the surface flux (the Sun's G ≈ −38.5 AB). For radius R
-  at distance d, add −5 log₁₀(R/d), R and d in one unit.
+- Magnitudes are of the surface flux. For radius R at distance d, add
+  −5 log₁₀(R/d), R and d in one unit.
 - Zero band flux gives an infinite magnitude, negative flux NaN. Where a band
   reaches beyond the spectrum the flux counts as zero, with a warning.
 

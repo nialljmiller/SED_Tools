@@ -53,8 +53,7 @@ path.
 - `stellar_atm` names one variant folder of a
   [split grid](grids.md#split-grids-and-the-all-axes-cube), never its top
   folder (the one with `variants_index.csv`).
-- Do not copy a split grid into `$MESA_DIR/data/colors_data/stellar_models/`:
-  it would mix with MESA's own Kurucz2003all and replace its lookup table.
+- Do not copy a split grid into `$MESA_DIR/data/colors_data/stellar_models/`.
 
 ## `mesa_prepare`
 
@@ -65,8 +64,9 @@ sed-tools mesa_prepare [--grid NAME] [--variant FOLDER] [--output DIR] [--base D
 - Exports one variant as a self-contained folder (`flux_cube.bin`,
   `lookup_table.csv`, real copies of the spectra) and prints its
   `stellar_atm` line. An unsplit grid is not exported.
-- Asks for what is not given. Stops before writing if a file is missing or
-  the cube is short or not 3-axis. Replaces files of the same name.
+- `--grid` (also `--model`), `--variant` (a folder in `variants_index.csv`),
+  `--output`: asked for if not given. Stops before writing if a file is
+  missing or the cube is short or not 3-axis. Replaces files of the same name.
 
 ## Filter sets
 

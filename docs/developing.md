@@ -33,7 +33,7 @@ coverage run -m pytest tests/ && coverage combine && coverage report -m --skip-c
 ## Documentation and releases
 
 - `docs/` holds Markdown reference pages with relative links; the README uses
-  absolute URLs for PyPI. The notebooks are the walkthroughs.
+  absolute URLs for PyPI.
 - `docs/source/`: Sphinx (docstrings and changelog),
   `sphinx-build -b html docs/source docs/build/html`.
 - `scripts/bump_version.py major|minor|patch` sets the version in
