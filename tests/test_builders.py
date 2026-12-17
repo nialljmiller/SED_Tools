@@ -493,20 +493,35 @@ def argus_url(name):
     return argus.ARGUS_SIM_RAW.format(commit=argus.ARGUS_SIM_COMMIT, file=name)
 
 
+def lot_curve(index, band):
+    """A made-up production-lot curve (the real ones are not public): the design curve scaled by 1 - index/100."""
+    wavelength, transmission = nm_table(f"argus_{band}_ct{ {'beta': 446, 'rho': 699}[band]}.csv")
+    return wavelength / 10.0, transmission * (1 - index / 100)
+
+
 def argus_inputs(t):
     """tests/fixtures/argus holds excerpts of the inputs pinned in argus (every 5th data row of each 1 nm table,
-    the whole IMX455 QE, every 100th row of the System curves): every pin is pointed at its excerpt's SHA-256.
+    the whole IMX455 QE, every 100th row of the System curves), and made-up lot curves (lot_curve) go in raw:
+    every pin is pointed at its file's SHA-256.
     Returns the raw inputs' folder and a session serving the public ones at their pinned URLs."""
-    def repinned(inputs):
-        return {key: dataclasses.replace(spec, sha256=hashlib.sha256((ARGUS / spec.file).read_bytes()).hexdigest())
-                for key, spec in inputs.items()}
-
-    t.mp.setattr(argus, "DR280_INPUTS", repinned(argus.DR280_INPUTS))
-    t.mp.setattr(argus, "SYSTEM_INPUTS", repinned(argus.SYSTEM_INPUTS))
     raw = t.tmp / "raw"
     raw.mkdir()
     for name in PRIVATE + SYSTEM_RAW:
         shutil.copyfile(ARGUS / name, raw / name)
+    for band, (_, lots) in argus.SO448371_LOTS.items():
+        for index, lot in enumerate(lots):
+            spec = argus.DR280_INPUTS[f"{band}_lot{lot}"]
+            wavelength, transmission = lot_curve(index, band)
+            np.savetxt(raw / spec.file, np.column_stack([wavelength, transmission, transmission]), delimiter=",",
+                       header="wav_nm,T,T_collimated", comments="", fmt="%.6f")
+
+    def repinned(inputs):
+        return {key: dataclasses.replace(spec, sha256=hashlib.sha256(
+                    ((raw if (raw / spec.file).is_file() else ARGUS) / spec.file).read_bytes()).hexdigest())
+                for key, spec in inputs.items()}
+
+    t.mp.setattr(argus, "DR280_INPUTS", repinned(argus.DR280_INPUTS))
+    t.mp.setattr(argus, "SYSTEM_INPUTS", repinned(argus.SYSTEM_INPUTS))
     return raw, Session({argus_url(name): (ARGUS / name).read_bytes() for name in PUBLIC})
 
 
@@ -562,6 +577,11 @@ def dr280_components_are_the_inputs_in_angstrom(t):
         "optics/dr280.dat": nm_table("addem_optics.csv"),
         "qe/imx455.dat": nm_table("imx455_qe.csv", skip=0),
     }
+    for band, lots in argus.SO448371_LOTS.items():  # 'measured': the plain mean of the lot files, to 1e-7
+        tables = [np.loadtxt(t.tmp / "raw" / argus.DR280_INPUTS[f"{band}_lot{lot}"].file, delimiter=",", skiprows=1)
+                  for lot in lots[1]]
+        expected[f"filter/{band}_so448371_mean.dat"] = (
+            tables[0][:, 0] * 10.0, np.round(np.mean([table[:, 1] for table in tables], axis=0), 7))
     for rel, (wavelength, transmission) in expected.items():
         curve = read_curve(dr280 / "components" / rel)
         np.testing.assert_array_equal(curve.wavelength, wavelength)
@@ -572,7 +592,7 @@ def dr280_components_are_the_inputs_in_angstrom(t):
 @row
 def filters_compose_builds_an_energy_labelled_mesa_product_for_each_filter_variant(t):
     dr280 = build_dr280(t)
-    for filt in ("production", "addem"):
+    for filt in ("production", "addem", "measured"):
         out = Filters.compose(dr280, "filter+optics+qe", variants={"filter": filt})
         assert out.name == f"filter+optics+qe+filter_{filt}"
         assert (out / out.name).read_text() == "beta.dat\nrho.dat\n"

@@ -11,7 +11,9 @@ Argus/DR280
                 averaged over the DR280 beam.  ``addem``: the ADDem
                 demonstrator, which flew the same CT446 beta filter and the
                 earlier CT692-276bp red filter (``rho0``); its rho is
-                synthref's beam-averaged rho0 curve.
+                synthref's beam-averaged rho0 curve.  ``measured``: the
+                mean of the measured Chroma production-lot curves (order
+                SO448371), each averaged over the DR280 beam.
     ``optics``  the DR280 vendor-coating model ``dr280_vendor_s2s2`` (hdps
                 ``addem_optics.csv``), which ADDem and production share.
     ``qe``      ``imx455_qe.csv``.  The IMX455 stands in for the deployed
@@ -22,8 +24,8 @@ Argus/DR280
     so composing the defaults reproduces them exactly.  No atmosphere.
 
     Only the production filters and the QE are public (argus-hdps/argus_sim,
-    MIT); they are downloaded at a pinned commit.  The optics curve and the
-    rho0 curve are not public: they are read from ``raw``, and without them
+    MIT); they are downloaded at a pinned commit.  The optics curve, the
+    rho0 curve and the lot curves are not public: they are read from ``raw``, and without them
     the build stops and says to install Argus/DR280 from the NJM mirror,
     which serves them.
 
@@ -47,6 +49,8 @@ type is never replaced by an SVO resolution, and products composed from the
 components keep it.
 
 Every input is pinned by SHA-256, and a different file stops the build.
+A filter curve listed in :data:`MEANS` is the plain mean of its inputs on
+their common grid, rounded to 1e-7.
 """
 
 from __future__ import annotations
@@ -132,7 +136,50 @@ DR280_INPUTS: Dict[str, Input] = {
         "the optics column of synthref's passbands"),
 }
 
-#: filter variant -> (band -> DR280_INPUTS key, description)
+#: Chroma production lots of order SO448371, each averaged over the DR280 beam (synthref export_lot_curves.py):
+#: band -> (part, {lot: SHA-256 of passbands/lots_SO448371/<band>_<part>_lot<lot>_DR280beam.csv, column T}).
+SO448371_LOTS: Dict[str, Tuple[str, Dict[str, str]]] = {
+    "beta": ("CT446-162bp", {
+        "454784": "80f82bb2ba3eab67a8eb0094c337b2260e13c98c1c82dde487909ca79d938954",
+        "454817": "9cfd22a672f5a61bafe39800cfac54fad5365a923da225b43c651b85b0f32a49",
+        "454914": "7919e7734b0483835d03d33125e80c0ad58cb1f65734357973fe009ed566b073",
+        "454945": "54b37c9bb61861e1c85ab59a73f36a63779a213ed103aada0c011c8aa8d7bccc",
+        "454950": "595b0b9777570b3dc35966035f5ba4089677b58e71857ff905169b4dc6bef0c3",
+        "455111": "034890467d366cc375932861576f3bb3f01eeb48e6cecd1fc8f8d8b926b57cf0",
+        "455132": "6acfd00cc24f1d8c7e76e9ef27abd9af8fa02873ced243e3b7008d0a5a4996f0",
+        "455157": "f7a0f15f00090a639dd46c3bb4db31d8a7cc876d5ebcb398217ccda87baf93d1"}),
+    "rho": ("CT699-259bp", {
+        "454930": "2f74407f16073c2b33150ca01d9e9a5170e277f73b964e2355f6f1a23395e145",
+        "454931": "68f96378dc830f0e3c4603f1c624776978c8c5152638c5a5a0bc7d1f3426c028",
+        "454983": "74a149ec99754d0c56d87dbbbc3ddebc10c5a5decf886e8b3dc74923f7bbd537",
+        "455077": "6231f6dcdf381fbe68e88bdbdda00a8c80d6f9d08bbd07cba25e2b50975c05de",
+        "455124": "3692b285e11827abedade174fb7df773e5f5bbbd3525c0eb45cbf483fc3ca809",
+        "455126": "6e2487b6f0c41325021ba28395c2f066fa94750a98103e78ea416ff1ec4c11f4",
+        "455127": "3e3ecb1f1673abc0fd7b329bd6c8e90323aa3c4504e13dba1a8d2f044714eb36",
+        "455150": "21192dff14a5eaa24926c3ff40ab529f840462fd5f119993b188bf25766235d0",
+        "455162": "bd82cd6c5046714936bce8fa01f565e21220ddc9fc86f64c915b051dd6de59c8",
+        "455166": "836d735f0bd27ab38fc63181d332a17b4058d38b3045339b26f9b0a3bc217caf",
+        "455176": "3b5d222dc3abd83d80a038aa11cfbad9899e9852cb223326e39f5aa0be39669f",
+        "455184": "9f92cdfef7a226597ce3a63508613c4f0e849d97f54347cd05983446ab599976",
+        "455197": "b6496bbe0eb4aab55aec94a677d410d061e54315522d80bba78947e2fe23c517",
+        "455212": "bce7f97803c3e6fb5df56679d482e0e759a24ef02e5401fee7be60d54b9d60e5"}),
+}
+DR280_INPUTS.update({
+    f"{band}_lot{lot}": Input(f"{band}_{part}_lot{lot}_DR280beam.csv", sha256,
+                              f"{SYNTHREF} passbands/lots_SO448371/{band}_{part}_lot{lot}_DR280beam.csv @2c22a49, "
+                              "column T")
+    for band, (part, lots) in SO448371_LOTS.items() for lot, sha256 in lots.items()})
+
+#: component curve -> (the DR280_INPUTS it is the mean of, source)
+MEANS: Dict[str, Tuple[Tuple[str, ...], str]] = {
+    f"{band}_so448371_mean": (
+        tuple(f"{band}_lot{lot}" for lot in lots),
+        f"Chroma production lot measurements (Argus team), {part}, order SO448371: mean of {len(lots)} lots, each "
+        f"averaged over the DR280 beam ({SYNTHREF} passbands/lots_SO448371/{band}_{part}_lot*_DR280beam.csv "
+        "@2c22a49, column T)")
+    for band, (part, lots) in SO448371_LOTS.items()}
+
+#: filter variant -> (band -> DR280_INPUTS or MEANS key, description)
 FILTER_VARIANTS: Dict[str, Tuple[Dict[str, str], str]] = {
     "production": ({"beta": "beta_ct446", "rho": "rho_ct699"},
                    "Production filters: Chroma CT446-162bp (beta) and CT699-259bp (rho), vendor design curves "
@@ -140,6 +187,9 @@ FILTER_VARIANTS: Dict[str, Tuple[Dict[str, str], str]] = {
     "addem": ({"beta": "beta_ct446", "rho": "rho0_ct692"},
               "ADDem demonstrator: the same CT446-162bp beta filter (production curve) and the CT692-276bp red "
               "filter rho0 in the rho band (synthref's beam-averaged rho0 curve)"),
+    "measured": ({"beta": "beta_so448371_mean", "rho": "rho_so448371_mean"},
+                 "Production filters as built: mean of the measured Chroma production-lot curves, order SO448371 "
+                 "(8 beta, 14 rho lots), each averaged over the DR280 beam"),
 }
 DEFAULT_FILTER = "production"
 OPTICS_KEY = "dr280"  # the only DR280 optics: ADDem and production share it
@@ -184,8 +234,11 @@ DR280_NOTES = (
     "Argus site. "
     "Not public: the optics curve (hdps unmerged branches) and the rho0 curve (synthref, removed from GitHub); "
     "NJM is their source. "
-    "Archive-only, available on request: the 22 measured Chroma production-lot curves (order SO448371; 8 beta, "
-    "14 rho), the legacy design-study bands (r, i, A, r+i, i+z, r+i+z and the 560-825 nm rho box) and the "
+    "'measured': the plain mean of the 22 measured Chroma production-lot curves (order SO448371; 8 beta, 14 rho), "
+    "column T of synthref's passbands/lots_SO448371 (@2c22a49), each Chroma's normal-incidence measurement "
+    "averaged over the DR280 beam, on the vendor's 0.5 nm grid, rounded to 1e-7; these curves are not public "
+    "(synthref, removed from GitHub) and NJM serves the mean. "
+    "Archive-only, available on request: the legacy design-study bands (r, i, A, r+i, i+z, r+i+z and the 560-825 nm rho box) and the "
     "provisional red-edge beta curve. Nill's earlier curves, which his MESA projects use, are Argus/System; "
     "their PlaneWave CDK optics curve is Argus/System's optics component."
 )
@@ -251,6 +304,21 @@ def _read_inputs(inputs: Mapping[str, Input], raw: Optional[Path], instrument: s
     return curves
 
 
+def _with_means(curves: Mapping[str, Curve]) -> Dict[str, Curve]:
+    """``curves`` plus every :data:`MEANS` curve: the plain mean of its inputs, rounded to 1e-7.
+
+    The pinned inputs of one mean share one wavelength grid.
+    """
+    out = dict(curves)
+    for key, (parts, _) in MEANS.items():
+        out[key] = curves[parts[0]][0], np.round(np.mean([curves[p][1] for p in parts], axis=0), 7)
+    return out
+
+
+def _source(key: str) -> str:
+    return MEANS[key][1] if key in MEANS else DR280_INPUTS[key].source
+
+
 # ---------------------------------------------------------------- Argus/DR280
 def _label_detector(manifest: InstrumentManifest) -> None:
     """Record the Argus team's detector convention (both instruments) in ``manifest``."""
@@ -265,15 +333,15 @@ def _add_dr280_components(inst_dir: Path, manifest: InstrumentManifest, curves: 
     filter_files = {}
     for band, key in FILTER_VARIANTS[DEFAULT_FILTER][0].items():
         filter_files[key] = add_component(inst_dir, FILTER, *curves[key], band=band, name=key,
-                                          source=DR280_INPUTS[key].source, manifest=manifest)
+                                          source=_source(key), manifest=manifest)
     for bands, _ in FILTER_VARIANTS.values():
         for band, key in bands.items():
             if key not in filter_files:  # a variant's own curve, not a default component
                 filter_files[key] = add_component(inst_dir, FILTER, *curves[key], band=band, name=key,
-                                                  source=DR280_INPUTS[key].source)
+                                                  source=_source(key))
     for name, (bands, description) in FILTER_VARIANTS.items():
         register_variant(manifest, FILTER, name, {b: filter_files[k] for b, k in bands.items()},
-                         description=description, sources={b: DR280_INPUTS[k].source for b, k in bands.items()},
+                         description=description, sources={b: _source(k) for b, k in bands.items()},
                          **({"default": True} if name == DEFAULT_FILTER else {}))
     add_component(inst_dir, OPTICS, *curves[OPTICS_KEY], band=SHARED, name=OPTICS_KEY,
                   source=DR280_INPUTS[OPTICS_KEY].source, manifest=manifest)
@@ -289,7 +357,7 @@ def _write_dr280(inst_dir: Path, curves: Mapping[str, Curve]) -> None:
     _add_dr280_components(inst_dir, manifest, curves)
     for band, filter_key in FILTER_VARIANTS[DEFAULT_FILTER][0].items():
         total = compose_band(inst_dir, band, (FILTER, OPTICS, QE), manifest=manifest)
-        sources = " | ".join(DR280_INPUTS[k].source for k in (filter_key, OPTICS_KEY, "imx455"))
+        sources = " | ".join(_source(k) for k in (filter_key, OPTICS_KEY, "imx455"))
         write_filter_file(inst_dir / f"{band}.dat", total.wavelength, total.transmission,
                           detector_type=DETECTOR_TYPE, source=DETECTOR_SOURCE, filter_id=f"{FACILITY}/DR280.{band}",
                           wavelength_unit="Angstrom",
@@ -315,7 +383,7 @@ def build_dr280(filter_root: Union[str, Path], raw: Union[str, Path, None] = Non
     keeps every download with its URL, retrieval time (UTC) and SHA-256.
     """
     raw = Path(raw) if raw else None
-    curves = _read_inputs(DR280_INPUTS, raw, "DR280", CachingSession(session, archive_dir))
+    curves = _with_means(_read_inputs(DR280_INPUTS, raw, "DR280", CachingSession(session, archive_dir)))
     inst_dir = Path(filter_root) / FACILITY / "DR280"
     with tempfile.TemporaryDirectory(prefix="argus-dr280-") as tmp:
         staged = Path(tmp) / "DR280"

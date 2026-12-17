@@ -7,6 +7,11 @@ Unreleased
 
 - The pages in ``docs/`` are reference pages; the walkthroughs are the
   notebooks in ``jupyter_notebooks/``.
+- Argus/DR280 has a second filter variant, ``measured``: the mean of the
+  measured Chroma production-lot curves (order SO448371; 8 beta and 14 rho
+  lots), each averaged over the DR280 beam. It reproduces the curves NJM
+  serves. The lot curves are not public and are read from ``raw``. The
+  default stays ``production``, the vendor design curves.
 
 Version 0.7.0 (December 2026)
 -----------------------------
