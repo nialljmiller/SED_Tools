@@ -1,8 +1,7 @@
 # The NJM mirror
 
 [data.nialljmiller.com/sed_tools](https://data.nialljmiller.com/sed_tools/)
-serves prepared data. It is optional and a single server, so avoid large
-repeated scripted downloads. It serves:
+serves prepared data. It is optional. It serves:
 
 - spectral grids, built and cut on the server;
 - filter sets with their components, atmosphere sites and JSON files;
@@ -18,6 +17,7 @@ repeated scripted downloads. It serves:
 - **Spectral grids:** NJM, then SVO, Multidimensional Spectral Grids (MSG)
   and the Mikulski Archive for Space Telescopes (MAST).
 - **Atmospheres:** installed, NJM, then the team's files or SkyCalc.
+- **Components:** installed, NJM, then the instrument's builder.
 - Instrument names and descriptions:
   [`sed_tools/instrument_catalogue.json`](https://github.com/nialljmiller/SED_Tools/blob/main/sed_tools/instrument_catalogue.json),
   extended by NJM.

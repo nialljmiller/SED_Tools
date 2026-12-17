@@ -5,8 +5,6 @@ options; with no command, `sed-tools` opens a menu.
 
 ## Commands
 
-Synopses are on each page:
-
 - [Spectral grids](grids.md): `grids` (alias `spectra`), `rebuild`,
   `combine`, `densify`, `import`, `coverage`;
 - [Filters](filters.md): `filters`, `filters-info`, `filters-inventory`,
@@ -28,6 +26,8 @@ Synopses are on each page:
 
 - `--base DIR`: this folder instead of the data directory's `stellar_models/`
   or `filters/`.
+- `--grids NAME ...` (also `--models`): grids by folder name. `--no-cube`,
+  `--no-h5`: no flux cubes, no HDF5 bundle.
 - `--json`: stdout holds only the result, one JSON document; everything else
   goes to stderr. NaN and infinities are `null`.
 - An option given as 0 or empty takes its default; stderr names it

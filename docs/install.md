@@ -35,5 +35,4 @@ or `pip install -e .`. Tests: [Developing](developing.md).
 ## Network access
 
 Installed data need no network. [NJM mirror](njm.md) gives the order of
-sources. Failing downloads can be retried with fewer `--workers` or one
-`--source`.
+sources.
