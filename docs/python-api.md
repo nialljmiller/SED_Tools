@@ -113,4 +113,4 @@ arguments after `*` are keywords.
   `sed_tools.mesa_inlist_lines(path)` ([MESA](mesa.md#mesa-path)).
 - `sed_tools.precompute_flux_cube(folder, folder + "/flux_cube.bin")`: as
   `rebuild`.
-- `sed_tools.cube.densify.densify_grid(flux_cube, output)`: as `densify`.
+- `sed_tools.cube.densify.densify_grid(src, dst)`: as `densify`.
