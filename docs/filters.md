@@ -155,6 +155,8 @@ sed-tools filters-compose TARGET [--components ROLES] [--bands B ...] [--detecto
 - `--components`: `filter`, `optics`, `qe`, `published`, joined by `,` or
   `+`. `--airmass` adds the own-site atmosphere. `--allow-partial` takes zero
   outside a component's coverage. The product goes in `products/<recipe>/`.
+- Python: `components=["filter", "qe"]` or `"filter+qe"`;
+  `atmosphere={"airmass": 1.2, "pwv": 2.5, "site": ...}`.
 - Refused: unpublished components, another site's atmosphere, a second
   atmosphere, an atmosphere on a space or airborne instrument.
 - Products with QE are photon-counting, others inherit the type; a manifest

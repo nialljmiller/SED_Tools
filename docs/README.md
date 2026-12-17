@@ -16,7 +16,7 @@ are the worked examples. `~/.sed_tools/data` stands for the data directory
 - [Pipelines](pipelines.md): `photometry_table` and `sed-tools photometry`
 - [Python API](python-api.md): `SED`, `SpectralGrid`, `Spectrum`, `Filters`
 - [NJM mirror](njm.md): what it serves, the order of sources, the cache, outages, the builders
-- [AI assistants](ai-assistants.md): the Claude skill, `AGENTS.md`, `CLAUDE.md`, `llms.txt`
+- [Artificial-intelligence (AI) assistants](ai-assistants.md): the Claude skill, `AGENTS.md`, `CLAUDE.md`, `llms.txt`
 - [Developing](developing.md): tests, golden tests, documentation, releases
 - [Citing](citing.md): SED_Tools and the data providers
 - [Changelog](https://github.com/nialljmiller/SED_Tools/blob/main/docs/source/changelog.rst)

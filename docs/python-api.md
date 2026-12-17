@@ -95,7 +95,7 @@ arguments after `*` are keywords.
 - `tag_detector_types(path=None, *, facility=None, force=False, dry_run=False, verbose=True)`:
   one row per file.
 - `correct_detector_type(path, detector_type, *, bands=None)`,
-  `convert_detector_type(...)`.
+  `convert_detector_type(path, detector_type, *, bands=None)`.
 - `properties(facility, instrument, *, refresh=False, offline=False)`,
   `info(...)`.
 - `search(text=None, *, facility=None, instrument=None, band=None, wavelength=None, pivot=None, fwhm=None, detector_type=None, where=None, properties=True, refresh=False, offline=False)`:

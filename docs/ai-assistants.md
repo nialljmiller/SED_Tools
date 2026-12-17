@@ -20,4 +20,5 @@ Files that point artificial-intelligence (AI) assistants at SED_Tools:
 - claude.ai: upload `zip -r sed-tools.zip sed-tools` where custom skills are
   added in settings, with code execution enabled.
 - The skill installs SED_Tools 0.7.0 or newer, so it needs package installs
-  and network access: not available to skills run through the Claude API.
+  and network access: not available to skills run through the Claude
+  application programming interface (API).

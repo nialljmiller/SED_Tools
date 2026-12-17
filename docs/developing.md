@@ -24,8 +24,9 @@ coverage run -m pytest tests/ && coverage combine && coverage report -m --skip-c
 - `tests/test_golden.py` reruns `tests/golden/cases.py` and compares with
   `tests/golden/expected/`.
 - On the recorded environment (`expected/environment.json`) every file
-  matches byte for byte; elsewhere `TOLERANT` files match to a relative 1e-9
-  (`RTOL`) in numbers. `public_interface` runs only on Python 3.14.
+  matches byte for byte; elsewhere too, except `TOLERANT` files, whose numbers
+  match to a relative 1e-9 (`RTOL`). `public_interface` runs only on Python
+  3.14.
 - A failure is a changed answer: find the cause; do not edit `expected/`
   ([tests/golden/README.md](https://github.com/nialljmiller/SED_Tools/blob/main/tests/golden/README.md)).
 
