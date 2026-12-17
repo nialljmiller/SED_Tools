@@ -25,7 +25,7 @@ Conventions that hold everywhere in SED_Tools:
 - [Filters](https://github.com/nialljmiller/SED_Tools/blob/main/docs/filters.md): fetching, storage, search, citation, photon- and energy-counting curves, components and atmospheres
 - [Spectral grids](https://github.com/nialljmiller/SED_Tools/blob/main/docs/grids.md): sources, partial downloads, split grids, rebuilding, combining, densifying, importing, coverage
 - [MESA](https://github.com/nialljmiller/SED_Tools/blob/main/docs/mesa.md): the `&colors` inlist lines, `mesa-path`, `mesa_prepare`, the Vega spectrum
-- [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): `SED`, `SpectralGrid`, `Spectrum`, `Filters` and the table of commands and calls
+- [Python API](https://github.com/nialljmiller/SED_Tools/blob/main/docs/python-api.md): `SED`, `SpectralGrid`, `Spectrum` and `Filters`, with their arguments
 - [Command line](https://github.com/nialljmiller/SED_Tools/blob/main/docs/cli.md): every `sed-tools` command, the menu, exit codes, environment variables
 - [Install](https://github.com/nialljmiller/SED_Tools/blob/main/docs/install.md): extras, installing from source, the data directory
 - [NJM mirror](https://github.com/nialljmiller/SED_Tools/blob/main/docs/njm.md): what the mirror serves, its catalogue and cache, working without it
