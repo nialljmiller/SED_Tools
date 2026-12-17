@@ -6,14 +6,15 @@ Argus/DR280
     IMX461 sensors.  Each factor is a separate component, and filter
     variants select alternative filter curves:
 
-    ``filter``  ``production`` (default): argus_sim's ``argus_beta_ct446.csv``
-                and ``argus_rho_ct699.csv``, the vendor design curves
-                averaged over the DR280 beam.  ``addem``: the ADDem
-                demonstrator, which flew the same CT446 beta filter and the
-                earlier CT692-276bp red filter (``rho0``); its rho is
-                synthref's beam-averaged rho0 curve.  ``measured``: the
-                mean of the measured Chroma production-lot curves (order
-                SO448371), each averaged over the DR280 beam.
+    ``filter``  ``production`` (default): the mean of the measured Chroma
+                production-lot curves (order SO448371), each averaged over
+                the DR280 beam.  ``design``: argus_sim's
+                ``argus_beta_ct446.csv`` and ``argus_rho_ct699.csv``, the
+                vendor design curves averaged over the DR280 beam.
+                ``addem``: the ADDem demonstrator, which flew the same CT446
+                beta filter (design curve) and the earlier CT692-276bp red
+                filter (``rho0``); its rho is synthref's beam-averaged rho0
+                curve.
     ``optics``  the DR280 vendor-coating model ``dr280_vendor_s2s2`` (hdps
                 ``addem_optics.csv``), which ADDem and production share.
     ``qe``      ``imx455_qe.csv``.  The IMX455 stands in for the deployed
@@ -23,7 +24,7 @@ Argus/DR280
     optics x qe, composed from the component files by :func:`compose_band`,
     so composing the defaults reproduces them exactly.  No atmosphere.
 
-    Only the production filters and the QE are public (argus-hdps/argus_sim,
+    Only the design filters and the QE are public (argus-hdps/argus_sim,
     MIT); they are downloaded at a pinned commit.  The optics curve, the
     rho0 curve and the lot curves are not public: they are read from ``raw``, and without them
     the build stops and says to install Argus/DR280 from the NJM mirror,
@@ -176,20 +177,21 @@ MEANS: Dict[str, Tuple[Tuple[str, ...], str]] = {
         tuple(f"{band}_lot{lot}" for lot in lots),
         f"Chroma production lot measurements (Argus team), {part}, order SO448371: mean of {len(lots)} lots, each "
         f"averaged over the DR280 beam ({SYNTHREF} passbands/lots_SO448371/{band}_{part}_lot*_DR280beam.csv "
-        "@2c22a49, column T)")
+        "@2c22a49, column T); derived by NJM, 2026-10-30")
     for band, (part, lots) in SO448371_LOTS.items()}
 
 #: filter variant -> (band -> DR280_INPUTS or MEANS key, description)
 FILTER_VARIANTS: Dict[str, Tuple[Dict[str, str], str]] = {
-    "production": ({"beta": "beta_ct446", "rho": "rho_ct699"},
-                   "Production filters: Chroma CT446-162bp (beta) and CT699-259bp (rho), vendor design curves "
-                   "averaged over the DR280 beam (argus_sim argus_beta_ct446.csv, argus_rho_ct699.csv)"),
+    "production": ({"beta": "beta_so448371_mean", "rho": "rho_so448371_mean"},
+                   "Production filters as measured: the mean of the Chroma production lot measurements (Argus team; "
+                   "order SO448371, 8 CT446-162bp and 14 CT699-259bp lots), each averaged over the DR280 beam "
+                   "(synthref export_lot_curves.py)"),
+    "design": ({"beta": "beta_ct446", "rho": "rho_ct699"},
+               "Production filters as designed: Chroma CT446-162bp and CT699-259bp design curves averaged over the "
+               "DR280 beam (argus_sim argus_beta_ct446.csv, argus_rho_ct699.csv)"),
     "addem": ({"beta": "beta_ct446", "rho": "rho0_ct692"},
-              "ADDem demonstrator: the same CT446-162bp beta filter (production curve) and the CT692-276bp red "
-              "filter rho0 in the rho band (synthref's beam-averaged rho0 curve)"),
-    "measured": ({"beta": "beta_so448371_mean", "rho": "rho_so448371_mean"},
-                 "Production filters as built: mean of the measured Chroma production-lot curves, order SO448371 "
-                 "(8 beta, 14 rho lots), each averaged over the DR280 beam"),
+              "ADDem demonstrator: the CT446-162bp design beta curve and the CT692-276bp red filter rho0 in the rho "
+              "band (synthref's beam-averaged rho0 curve)"),
 }
 DEFAULT_FILTER = "production"
 OPTICS_KEY = "dr280"  # the only DR280 optics: ADDem and production share it
@@ -208,18 +210,24 @@ DETECTOR_NOTE = (
 DR280_NOTES = (
     "Argus Array survey bands beta (Chroma CT446-162bp) and rho (Chroma CT699-259bp) on PlaneWave DeltaRho 280 "
     "(DR280) telescopes with Sony IMX461 sensors. The published curves are filter x optics x qe with the default "
-    "filter variant ('production'), composed by SED_Tools from the component files (linear "
-    "interpolation on the merged grid; zero outside a component's tabulated range), so composing the defaults "
-    "reproduces them exactly. "
-    "Filter variants: 'production' (default), argus_sim's argus_beta_ct446.csv and argus_rho_ct699.csv, the "
-    "vendor design curves averaged over the DR280 beam; 'addem', the ADDem (Argus Deep-field Demonstrator) "
-    "filters: the same CT446-162bp beta filter, with the production curve, and the earlier CT692-276bp red "
-    "filter rho0 in the rho band, from the filter_beam column of synthref's synthref_response_rho.csv. "
-    "synthref's README calls that column 'rho0 CT692-276 theory, AOI n_eff 1.6', while its code defaults say "
-    "the measured lot 452749; which it is is unresolved. ADDem's own calibration curves (synthref, hdps) used "
-    "a beta curve with a provisional +5 nm red edge; that curve is archive-only, so 'addem' beta equals "
-    "'production' beta. Caveat: argus_rho_ct699.csv (2026-09-25) may use synthref's earlier single-field-angle "
-    "beam model rather than the field average used for argus_beta_ct446.csv (2026-10-21). "
+    "filter variant ('production'), composed by SED_Tools from the component files (linear interpolation on the "
+    "merged grid; zero outside a component's tabulated range), so composing the defaults reproduces them exactly. "
+    "Filter variants: 'production' (default): the mean of the Chroma production lot measurements (Argus team; "
+    "order SO448371, 8 CT446-162bp beta lots and 14 CT699-259bp rho lots), each Chroma's normal-incidence "
+    "measurement averaged over the DR280 beam by synthref's export_lot_curves.py (column T of "
+    "passbands/lots_SO448371/*_DR280beam.csv, synthref @2c22a49); the mean is derived by NJM (arithmetic mean on "
+    "the vendor's 0.5 nm grid, rounded to 1e-7). Individual telescopes differ from the mean by up to about 7 mmag "
+    "in beta (lots 454945, 454950 and 455111 have red edges 2 nm bluer) and 2 mmag in rho, except rho lot 455077 "
+    "(red edge sags to about 55% from 818 nm; about +4 mmag at BP-RP 1 and +10 to +13 mmag/mag). 'design': "
+    "argus_sim's argus_beta_ct446.csv and argus_rho_ct699.csv (commit 37a25ebb), Chroma's design curves averaged "
+    "over the DR280 beam; every measured lot is 1.4-4.2 nm bluer at the beta red edge and 1-6 nm bluer at the rho "
+    "red edge than these. Caveat: argus_rho_ct699.csv (2026-09-25) may use synthref's earlier single-field-angle "
+    "beam model rather than the field average used for argus_beta_ct446.csv (2026-10-21). 'addem': the ADDem "
+    "(Argus Deep-field Demonstrator) filters: the CT446-162bp design beta curve and the earlier CT692-276bp red "
+    "filter rho0 in the rho band, from the filter_beam column of synthref's synthref_response_rho.csv (synthref's "
+    "README calls it 'rho0 CT692-276 theory, AOI n_eff 1.6', its code defaults the measured lot 452749; "
+    "unresolved). ADDem's own calibration curves (synthref, hdps) used a beta curve with a provisional +5 nm red "
+    "edge; that curve is archive-only. "
     "Optics: the DR280 vendor-coating model dr280_vendor_s2s2, which ADDem and production share (two "
     "'supplier 2' enhanced-aluminium mirrors digitised by eye from the vendor coating sheet, three CDGM corrector "
     "lenses, six AR surfaces at 0.5%; no window, since the filter substrate is in the filter curve and the "
@@ -232,15 +240,11 @@ DR280_NOTES = (
     "(pachon_modtran_atm_aerosols.txt) is LSST's Cerro Pachon MODTRAN model at airmass 1.2 "
     "(syseng_throughputs siteProperties/pachonModtranAtm_12_aerosol.dat), labelled airmass 1.0, and not the "
     "Argus site. "
-    "Not public: the optics curve (hdps unmerged branches) and the rho0 curve (synthref, removed from GitHub); "
-    "NJM is their source. "
-    "'measured': the plain mean of the 22 measured Chroma production-lot curves (order SO448371; 8 beta, 14 rho), "
-    "column T of synthref's passbands/lots_SO448371 (@2c22a49), each Chroma's normal-incidence measurement "
-    "averaged over the DR280 beam, on the vendor's 0.5 nm grid, rounded to 1e-7; these curves are not public "
-    "(synthref, removed from GitHub) and NJM serves the mean. "
-    "Archive-only, available on request: the legacy design-study bands (r, i, A, r+i, i+z, r+i+z and the 560-825 nm rho box) and the "
-    "provisional red-edge beta curve. Nill's earlier curves, which his MESA projects use, are Argus/System; "
-    "their PlaneWave CDK optics curve is Argus/System's optics component."
+    "Not public: the optics curve (hdps unmerged branches), the rho0 curve and the lot curves (synthref, removed "
+    "from GitHub); NJM is their source. "
+    "Archive-only, available on request: the legacy design-study bands (r, i, A, r+i, i+z, r+i+z and the "
+    "560-825 nm rho box) and the provisional red-edge beta curve. Nill's earlier curves, which his MESA projects "
+    "use, are Argus/System; their PlaneWave CDK optics curve is Argus/System's optics component."
 )
 
 #: Argus/System inputs, read from ``raw``: role or band -> input.
@@ -316,6 +320,8 @@ def _with_means(curves: Mapping[str, Curve]) -> Dict[str, Curve]:
 
 
 def _source(key: str) -> str:
+    if key == "imx455":
+        return f"{DR280_INPUTS[key].source} (Sony IMX455, digitised; stands in for the deployed IMX461)"
     return MEANS[key][1] if key in MEANS else DR280_INPUTS[key].source
 
 
@@ -340,14 +346,17 @@ def _add_dr280_components(inst_dir: Path, manifest: InstrumentManifest, curves: 
                 filter_files[key] = add_component(inst_dir, FILTER, *curves[key], band=band, name=key,
                                                   source=_source(key))
     for name, (bands, description) in FILTER_VARIANTS.items():
+        info = {"default": True} if name == DEFAULT_FILTER else {}
+        if all(k in MEANS for k in bands.values()):  # derived curves list their inputs
+            info.update(derived=True, lots={b: [{"file": f"passbands/lots_SO448371/{DR280_INPUTS[p].file}",
+                                                 "sha256": DR280_INPUTS[p].sha256} for p in MEANS[k][0]]
+                                            for b, k in bands.items()})
         register_variant(manifest, FILTER, name, {b: filter_files[k] for b, k in bands.items()},
-                         description=description, sources={b: _source(k) for b, k in bands.items()},
-                         **({"default": True} if name == DEFAULT_FILTER else {}))
+                         description=description, sources={b: _source(k) for b, k in bands.items()}, **info)
     add_component(inst_dir, OPTICS, *curves[OPTICS_KEY], band=SHARED, name=OPTICS_KEY,
                   source=DR280_INPUTS[OPTICS_KEY].source, manifest=manifest)
-    qe = DR280_INPUTS["imx455"]
     add_component(inst_dir, QE, *curves["imx455"], band=SHARED, name="imx455", manifest=manifest,
-                  source=f"{qe.source} (Sony IMX455, digitised; stands in for the deployed IMX461)")
+                  source=_source("imx455"))
 
 
 def _write_dr280(inst_dir: Path, curves: Mapping[str, Curve]) -> None:
@@ -369,6 +378,9 @@ def _write_dr280(inst_dir: Path, curves: Mapping[str, Curve]) -> None:
     manifest.published_bands = {band: "filter+optics+qe" for band in BANDS}
     manifest.sources["argus_sim"] = (f"{ARGUS_SIM_REPO}/tree/{ARGUS_SIM_COMMIT} (MIT, Copyright (c) 2026 "
                                      "The University of North Carolina at Chapel Hill)")
+    manifest.sources["synthref"] = (f"{SYNTHREF} @2c22a4954326f4ba9c8373c8d9c49dc89a0ff869 (2026-10-16, Hank Corbett): "
+                                    "passbands/lots_SO448371 (Chroma production lot measurements (Argus team), order "
+                                    "SO448371, averaged over the DR280 beam) and passbands/synthref_response_rho.csv")
     manifest.notes = DR280_NOTES
     manifest.save(inst_dir)
 

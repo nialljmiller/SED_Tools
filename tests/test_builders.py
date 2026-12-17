@@ -577,7 +577,7 @@ def dr280_components_are_the_inputs_in_angstrom(t):
         "optics/dr280.dat": nm_table("addem_optics.csv"),
         "qe/imx455.dat": nm_table("imx455_qe.csv", skip=0),
     }
-    for band, lots in argus.SO448371_LOTS.items():  # 'measured': the plain mean of the lot files, to 1e-7
+    for band, lots in argus.SO448371_LOTS.items():  # 'production': the plain mean of the lot files, to 1e-7
         tables = [np.loadtxt(t.tmp / "raw" / argus.DR280_INPUTS[f"{band}_lot{lot}"].file, delimiter=",", skiprows=1)
                   for lot in lots[1]]
         expected[f"filter/{band}_so448371_mean.dat"] = (
@@ -592,7 +592,7 @@ def dr280_components_are_the_inputs_in_angstrom(t):
 @row
 def filters_compose_builds_an_energy_labelled_mesa_product_for_each_filter_variant(t):
     dr280 = build_dr280(t)
-    for filt in ("production", "addem", "measured"):
+    for filt in ("production", "design", "addem"):
         out = Filters.compose(dr280, "filter+optics+qe", variants={"filter": filt})
         assert out.name == f"filter+optics+qe+filter_{filt}"
         assert (out / out.name).read_text() == "beta.dat\nrho.dat\n"

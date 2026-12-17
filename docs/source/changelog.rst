@@ -7,11 +7,14 @@ Unreleased
 
 - The pages in ``docs/`` are reference pages; the walkthroughs are the
   notebooks in ``jupyter_notebooks/``.
-- Argus/DR280 has a second filter variant, ``measured``: the mean of the
-  measured Chroma production-lot curves (order SO448371; 8 beta and 14 rho
-  lots), each averaged over the DR280 beam. It reproduces the curves NJM
-  serves. The lot curves are not public and are read from ``raw``. The
-  default stays ``production``, the vendor design curves.
+- Argus/DR280's default filter curves (variant ``production``) are now the
+  mean of the measured Chroma production-lot curves (order SO448371; 8 beta
+  and 14 rho lots, each averaged over the DR280 beam), as NJM serves them.
+  The vendor design curves, the old default, are the variant ``design``. The
+  lot curves are not public and are read from ``raw``.
+- Changed behaviour: Argus/DR280 curves built by SED_Tools change, so
+  magnitudes change by up to 0.031 mag in beta and 0.009 mag in rho
+  (3000 K blackbody; less for hotter stars).
 
 Version 0.7.0 (December 2026)
 -----------------------------
