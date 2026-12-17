@@ -1,9 +1,7 @@
 # Python API
 
 `from sed_tools.api import SED, Filters`. Every call has a docstring
-(`help(SED.fetch)`); the
-[Sphinx sources](https://github.com/nialljmiller/SED_Tools/tree/main/docs/source)
-build a reference from them. `model_root` and `filter_root` default to the
+(`help(SED.fetch)`). `model_root` and `filter_root` default to the
 data directory's `stellar_models/` and `filters/`.
 
 ## `SED`: spectral grids

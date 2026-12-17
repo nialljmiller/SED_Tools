@@ -24,8 +24,8 @@ sed-tools grids [--source {njm,svo,msg,mast,all}] [--grids NAME ...] [--teff LOW
 - Without a terminal it needs `--grids`; in one, with no options, it asks.
 - Writes `stellar_models/<grid>/` ([Rebuilding](#rebuilding)), the same
   whatever the source, and prints the MESA `stellar_atm` line(s).
-- Cuts: Teff in K, wavelength in Å; one bound leaves the other side open.
-  `--workers N`: parallel downloads.
+- `--teff`, `--logg`, `--meta`, `--wavelength`: cuts in K, dex, dex and Å;
+  one bound leaves the other side open. `--workers N`: parallel downloads.
 - Fetched again, a complete folder is used as it is; wider bounds download
   the rest. Separate selections in one folder leave empty nodes (flux 0).
 
@@ -42,9 +42,8 @@ sed-tools grids [--source {njm,svo,msg,mast,all}] [--grids NAME ...] [--teff LOW
 ## Split grids and the all-axes cube
 
 An ‘extra axis’ is a lookup column that distinguishes spectra at one (Teff,
-log g, [M/H]) node: [alpha/M] in Kurucz2003all (0, 0.4), `yhe` in Husfeld (7
-values), [alpha/Fe] in some MSG grids. A grid with extra axes is split into
-one folder per combination, a ‘variant’:
+log g, [M/H]) node ([alpha/M] in Kurucz2003all). A grid with extra axes is
+split into one folder per combination, a ‘variant’:
 
 ```text
 stellar_models/Kurucz2003all/
@@ -81,8 +80,8 @@ sed-tools rebuild [--grids NAME ...] [--no-h5] [--no-cube] [--flux-unit UNIT] [-
 
 Builds `lookup_table.csv` (file name and parameters per spectrum),
 `<grid>.h5` (HDF5 bundle) and the cubes from a grid folder's `.txt` spectra.
-Without `--grids` it asks. `flux_cube.bin` (Teff × log g × [M/H]) is read by MESA,
-[SED_Model](https://github.com/nialljmiller/SED_Model) and `SED.local`.
+Without `--grids` it asks. `flux_cube.bin` (Teff × log g × [M/H]) is read by
+MESA and `SED.local`.
 
 ## Combining grids
 
@@ -95,7 +94,8 @@ sed-tools combine [--grids NAME ...] [--output NAME] [--non-interactive] [--base
   and unfilled nodes are 0 in the cubes.
 - A grid lacking an axis is used at every value of it. Varying extra axes
   split the result. The output may not be an input.
-- `--non-interactive` without `--grids` combines every local grid except
+- `--output NAME`: the new grid (default `combined_models`).
+  `--non-interactive` without `--grids` combines every local grid except
   earlier combined ones.
 
 ## Densifying a flux cube
@@ -104,8 +104,9 @@ sed-tools combine [--grids NAME ...] [--output NAME] [--non-interactive] [--base
 sed-tools densify --flux-cube PATH --output PATH [--teff-spacing K] [--ml-model PATH]
 ```
 
-- Adds Teff planes to a 3-axis `flux_cube.bin`, writing a new cube with the
-  source's `lookup_table.csv`.
+- Adds Teff planes at multiples of `--teff-spacing` K (default 1000) to the
+  3-axis cube `--flux-cube`, writing `--output` with the source's
+  `lookup_table.csv`.
 - New nodes: a blackbody scaled to the nearest spectrum's bolometric flux.
   `--ml-model`: a trained [generator](ml.md) fills points inside its
   training range.
@@ -118,8 +119,9 @@ sed-tools densify --flux-cube PATH --output PATH [--teff-spacing K] [--ml-model 
 sed-tools import --path DIR [--name NAME] [--move] [--no-h5] [--no-cube] [--dry-run] [--flux-unit UNIT] [--base DIR]
 ```
 
-Copies (`--move`: moves) `.txt` spectra, a folder or one file, into the grid
-folder and builds them as a download does. `--dry-run` reports what parses and
+Copies (`--move`: moves) the `.txt` spectra at `--path` (a folder or one file)
+into the grid `--name` (default: the folder's name) and builds them as a
+download does. `--dry-run` reports what parses and
 which files declare a flux unit. Each file needs a header:
 
 ```text
@@ -147,7 +149,8 @@ sed-tools coverage [--grids NAME ...] [--no-plot] [--out PNG] [--filters CURVE .
 ```
 
 - Prints each axis's range, the numbers of spectra and nodes and the ‘fill
-  fraction’ of the full axis product; plots unless `--no-plot`.
+  fraction’ of the full axis product; plots unless `--no-plot`
+  (`--out`: the PNG, for one grid).
 - `--filters`: exits 1 if the wavelengths do not sample a band.
 - `SED.coverage(...)` returns `n_spectra`, `n_distinct_nodes`,
   `fill_fraction` and `axes`.

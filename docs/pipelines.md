@@ -18,7 +18,8 @@ sed_tools.photometry_table(stars, grid, filters, systems=("AB",), *, model_root=
 - `grid`: a local grid's name, `<grid>/<variant>` or folder.
 - `filters`: as for [`photometry`](photometry.md#naming-the-filters).
 - `systems`: `"AB"`, `"ST"`, `"Vega"`
-  ([zero points](photometry.md#magnitudes-from-a-spectrum)).
+  ([zero points](photometry.md#magnitudes-from-a-spectrum));
+  `vega_spectrum` comes before the curves' Vega zero points.
 - Result: the input columns, then `<band>_<system>` (`G_AB`); a band name two
   sets share is prefixed (`Johnson/J_AB`).
 - `radius` (R☉) and `distance` (pc) columns give apparent magnitudes;
@@ -34,7 +35,10 @@ sed-tools photometry STARS --grid GRID --filters F [F ...] [--system {AB,ST,Vega
 ```
 
 Runs `photometry_table` on the CSV file `STARS` and writes CSV to stdout, or
-with `--json` one record per star. `--system` defaults to AB.
+with `--json` one record per star. `--grid`, `--filters`, `--system` (default
+AB), `--vega-sed`, `--base`, `--filter-base`: the arguments `grid`, `filters`,
+`systems`, `vega_spectrum`, `model_root`, `filter_root`. `--no-fill-gaps`:
+`fill_gaps=False`.
 
 ## Running unattended
 
