@@ -1,7 +1,8 @@
 # The NJM mirror
 
 [data.nialljmiller.com/sed_tools](https://data.nialljmiller.com/sed_tools/)
-serves prepared data. It is optional. It serves:
+serves prepared data. It is optional and a single server, so avoid large
+repeated scripted downloads. It serves:
 
 - spectral grids, built and cut on the server;
 - filter sets with their components, atmosphere sites and JSON files;
