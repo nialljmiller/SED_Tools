@@ -17,10 +17,38 @@ options; with no command, `sed-tools` opens a menu.
 - [Install](install.md#the-data-directory): `config [--set PATH] [--move] [--json]`;
 - [Filters](filters.md#checking-a-filter-tree-label_check):
   `python -m sed_tools.filters.label_check`;
-- `python -m sed_tools.cube.tool --flux-cube PATH [--vega-sed PATH]`:
-  a spectrum from a flux cube, its bolometric magnitude and magnitudes in the
-  installed filters, plotted to `plots/`. Distances in pc (default), kpc, Mpc,
-  ly, AU, km, m or cm; radii in Rsun (default), Rjup, Rearth, km, m or cm.
+- [The flux-cube tool](#the-flux-cube-tool):
+  `python -m sed_tools.cube.tool`.
+
+## The flux-cube tool
+
+```text
+python -m sed_tools.cube.tool [--flux-cube PATH] [--model-dir DIR] [--teff K] [--logg DEX] [--metallicity DEX]
+                              [--bolometric-reference-flux F] [--bolometric-reference-mag M] [--filters PATH ...]
+                              [--filter-system NAME] [--photometric-system {AB,Vega}] [--vega-sed PATH]
+                              [--plot PNG] [--save-sed PATH]
+```
+
+A spectrum from a 3-axis flux cube, its bolometric magnitude and its
+magnitude in each filter, plotted. It asks for what is not given, and whether
+to scale to a distance and radius: distances in pc (default), kpc, Mpc, ly,
+AU, km, m or cm; radii in Rsun (default), Rjup, Rearth, km, m or cm. It exits
+1 if a filter fails.
+
+- `--flux-cube PATH`, `--model-dir DIR`: the cube, or a folder holding
+  exactly one.
+- `--teff`, `--logg`, `--metallicity`: K, dex, dex.
+- `--bolometric-reference-flux F`, `--bolometric-reference-mag M` (defaults
+  1 and 0): m_bol = M − 2.5 log₁₀(F_bol/F).
+- `--filters PATH ...`: curve files or folders; default: each `filters/`
+  folder beside the cube or above it.
+- `--filter-system NAME`: only the filters in this first folder (`all`: every
+  one).
+- `--photometric-system`: `AB` or `Vega`, any case.
+- `--vega-sed PATH`: the Vega spectrum; it wins over a curve's zero point.
+  Without either, a `*vega*` file near the cube is used.
+- `--plot PNG`: default `plots/sed_T<Teff>_g<log g>_M<[M/H]>.png`.
+- `--save-sed PATH`: also writes wavelength and flux as text.
 
 ## Shared options
 
