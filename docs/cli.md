@@ -42,9 +42,9 @@ AU, km, m or cm; radii in Rsun (default), Rjup, Rearth, km, m or cm. It exits
   1 and 0): m_bol = M − 2.5 log₁₀(F_bol/F).
 - `--filters PATH ...`: curve files or folders; default: each `filters/`
   folder beside the cube or above it.
-- `--filter-system NAME`: only the filters in this first folder (`all`: every
-  one).
-- `--photometric-system`: `AB` or `Vega`, any case.
+- `--filter-system NAME`: only the filters in the folder NAME directly
+  below a searched folder (`all` or `*`: every one).
+- `--photometric-system`: `AB` or `Vega` (also `ab`, `vega`).
 - `--vega-sed PATH`: the Vega spectrum; it wins over a curve's zero point.
   Without either, a `*vega*` file near the cube is used.
 - `--plot PNG`: default `plots/sed_T<Teff>_g<log g>_M<[M/H]>.png`.
