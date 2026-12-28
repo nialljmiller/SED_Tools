@@ -421,3 +421,52 @@ def test_claims_never_take_a_copy_as_evidence_that_it_belongs(tmp_path):
     curve(alfosc, "V", "NOT/NOT.075", "https://www.not.iac.es/instruments/filters/")  # the publisher's own scans
     curve(alfosc, "U", "NOT/NOT.074", "https://www.not.iac.es/instruments/filters/")
     assert claims(filters, groups, votables)["NOT/ALFOSC"] == ["NOT/ALFOSC", "NOT/NOT"]
+
+
+def test_labels_follow_the_type_svo_states_where_their_own_is_only_assumed(tmp_path, monkeypatch, capsys):
+    """filter_info.svo_detector_types (Niall, 21 Dec 2026): a served label SED_Tools would replace with SVO's stated
+    type fails check_manifests, archived bands included, and apply relabels it with its manifest entry; an
+    original-source curve's assumption and an owner's type stand, and an SVO label SVO has since changed is reported."""
+    from filter_info import svo_detector_types
+    from filter_info.check_manifests import main
+    from sed_tools.filters.curve_metadata import read_filter_header
+    store = tmp_path / "svo_detector_types.json"
+    store.write_text(json.dumps({"retrieved": "2026-12-21T00:00:00+00:00", "source": "test", "filters": {
+        f"Test/Cam.{band}": ["energy", "Angstrom"] for band in ("R", "G", "B", "V", "I")}}))
+    monkeypatch.setattr(svo_detector_types, "STORE", store)
+    monkeypatch.setattr(svo_detector_types, "PROVENANCE", tmp_path / "provenance")
+    (tmp_path / "provenance").mkdir()
+    inst = tmp_path / "data" / "filters" / "Test" / "Cam"
+    inst.mkdir(parents=True)
+    labels = {"R": ("photon", "assumed", "svo"), "G": ("photon", "assumed", "original"),
+              "B": ("photon", "original", "original"), "V": ("photon", "svo", "svo"), "I_old": ("energy", "assumed", "svo")}
+    for peak, (band, (detector, source, components)) in enumerate(labels.items()):
+        (inst / f"{band}.dat").write_text(
+            f"Wavelength,Transmission,FilterID=Test/Cam.{band.removesuffix('_old')};DetectorType={detector};"
+            f"DetectorTypeSource={source};WavelengthUnit=Angstrom;Components=filter;ComponentsSource={components};"
+            f"Sources=https://example.org/cam\n"
+            f"5000,0\n{6000 + 100 * peak},1\n8000,0\n")
+    bands = ["B", "G", "R", "V"]
+    (inst / "Cam").write_text("".join(f"{band}.dat\n" for band in bands))
+    (inst / "manifest.json").write_text(json.dumps({
+        "bands": bands, "detector_type": "photon", "detector_types": {b: "photon" for b in bands},
+        "detector_type_sources": {b: labels[b][1] for b in bands}, "facility": "Test", "instrument": "Cam",
+        "published_bands": {b: "filter" for b in bands},
+        "archived_bands": {"I_old": {"detector_type": "energy", "detector_type_source": "assumed", "published": "filter"}},
+    }, indent=2) + "\n")
+    assert main(["check_manifests", str(tmp_path / "data")]) == 1
+    err = capsys.readouterr().err
+    assert "Cam/R.dat: DetectorType photon (assumed) but SED_Tools labels it energy (svo)" in err
+    assert "Cam/I_old.dat: DetectorType energy (assumed) but SED_Tools labels it energy (svo)" in err
+    assert "WARNING " in err and "Cam/V.dat: DetectorType photon (svo), but SVO's list now states energy" in err
+    assert "Cam/G.dat: DetectorType" not in err and "Cam/B.dat: DetectorType" not in err
+    assert svo_detector_types.apply(tmp_path / "data", tmp_path / "backup") == 0
+    assert {b: read_filter_header(inst / f"{b}.dat")["DetectorType"] for b in labels} == {
+        "R": "energy", "G": "photon", "B": "photon", "V": "photon", "I_old": "energy"}
+    manifest = json.loads((inst / "manifest.json").read_text())
+    assert (manifest["detector_types"]["R"], manifest["detector_type_sources"]["R"]) == ("energy", "svo")
+    assert manifest["archived_bands"]["I_old"]["detector_type_source"] == "svo"
+    assert "DetectorTypeSource=assumed" in (tmp_path / "backup" / "data/filters/Test/Cam/R.dat").read_text()
+    note = json.loads((tmp_path / "provenance" / "Test__Cam.json").read_text())["bands"]["R"]["cleaning"]
+    assert note.startswith("DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21")
+    assert main(["check_manifests", str(tmp_path / "data")]) == 0

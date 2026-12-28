@@ -12,7 +12,8 @@ Inputs, lowest to highest precedence:
 References are keys into ``filter_info/references.json`` (see references.py);
 each info.json carries the resolved entries it uses as its ``bibliography``.
 The curve header row stays authoritative for DetectorType: SVO's value is only
-reported, under ``svo``.
+reported, under ``svo``. The header follows SVO's stated type where its own is only
+assumed (filter_info.svo_detector_types).
 """
 
 import csv

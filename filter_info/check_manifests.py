@@ -23,6 +23,10 @@ What a manifest says a curve contains must not contradict its evidence (filter_i
 Nill's Q33 of 25 Nov 2026): an assumed published_bands entry against a header naming the components, SVO components
 against SVO's own Description.
 
+No served curve's DetectorType may be behind the type SVO states (filter_info.svo_detector_types.problems, Niall's B of
+21 Dec 2026): a curve that SED_Tools would relabel from SVO's stored list when it installs the set. Curves labelled from
+SVO whose type SVO now states differently are reported as warnings.
+
 Usage: python3 -m filter_info.check_manifests [DATA_DIR]   (default: data)
 Prints every offending set and exits 1; prints a one-line summary and exits 0 otherwise.
 """
@@ -38,6 +42,7 @@ from .line1_fill import problems as line1_problems
 from .negative_transmissions import problems as negative_problems
 from .numeric_duplicates import problems as duplicate_problems
 from .set_manifests import problems as manifest_missing
+from .svo_detector_types import problems as detector_problems, reclassified
 
 CLAIMS = Path(__file__).with_name("svo_instruments.json")
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +86,8 @@ def problems(filters_dir, claims=None):
         yield Path(message.split(":")[0]), message
     for message in negative_problems(filters_dir):  # a filter cannot transmit less than 0 (Nill, 30 Nov 2026)
         yield Path(message.split(":")[0]).parent, message
+    for message in detector_problems(filters_dir):  # no label behind SVO's stated type (Niall, 21 Dec 2026)
+        yield Path(message.split(":")[0]).parent, message
 
 
 def main(argv):
@@ -100,14 +107,16 @@ def main(argv):
         doc = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
         for message in duplicate_problems(set_dir, doc):
             print(f"WARNING {message}", file=sys.stderr)
+    for message in reclassified(filters_dir):  # SVO changed its mind: reported while the cases are with Niall
+        print(f"WARNING {message}", file=sys.stderr)
     for _, message in found:
         print(f"ERROR {message}", file=sys.stderr)
     checked = sum(1 for p in filters_dir.glob("*/*") if p.is_dir())
     if found:
         print(f"check_manifests: {len({where for where, _ in found})} of {checked} sets fail. A manifest band "
               "outside the index file makes SED_Tools 0.4.1 replace that set's curves with SVO's; a curve of "
-              "another set's instrument mixes two releases in one set; a band without a provider cannot be composed. "
-              "Fix them before refreshing.",
+              "another set's instrument mixes two releases in one set; a band without a provider cannot be composed; "
+              "a label behind SVO's stated type is replaced on every user's copy. Fix them before refreshing.",
               file=sys.stderr)
         return 1
     print(f"check_manifests: all {checked} sets agree with their index files, manifests and claims")

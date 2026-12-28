@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Rebuild every info.json from the archived SVO harvests and the committed inputs,
 # then the SVO-compatible service catalogue.
-# Run on NJM from the server checkout. The network is used only when new references turn up.
+# Run on NJM from the server checkout. The network is used for SVO's filter lists and when new references turn up.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# SVO's stated detector types (filter_info/svo_detector_types.json), which check_manifests holds every served curve's
+# label to (Niall, 21 Dec 2026): read again from SVO's list queries; if SVO cannot be asked, the stored copy is kept.
+python3 -m filter_info.svo_detector_types update
 # Every set's records must agree (sed_tools.filters.manifest.set_problems): its MESA index lists its
 # curves, its manifest names it and declares no band outside the index (or SED_Tools 0.4.1 replaces
 # its curves with SVO's), and no curve is of another set's instrument. Archive copies go under

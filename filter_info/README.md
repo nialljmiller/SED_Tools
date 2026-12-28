@@ -57,7 +57,8 @@ Each key is looked up once. `--retry` tries the unresolved ones again.
      (`{redistribution: public|attribution|permission|restricted|unknown, terms, url}`);
    - `curated/references.json` holds entries no service resolves.
 
-The curve header row stays authoritative for `DetectorType`. SVO's value is only reported, under `svo`, with a note when it disagrees.
+The curve header row stays authoritative for `DetectorType` in `info.json`: SVO's value is only reported, under `svo`, with a note when it disagrees.
+The header itself follows SED_Tools' order (the team's type, then SVO's, then an assumption): `python -m filter_info.svo_detector_types` keeps SVO's stated types in `svo_detector_types.json` (refresh.sh reads them again from SVO's list queries), and `check_manifests` fails on any served curve SED_Tools would relabel from them (Niall, 21 Dec 2026). `svo_detector_types apply DATA_DIR BACKUP_DIR` relabels such curves and their manifest entries; refresh.sh then regenerates the rest.
 
 ## Picker keys in `index.json`
 
