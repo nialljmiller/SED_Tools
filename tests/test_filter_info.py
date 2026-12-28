@@ -434,8 +434,11 @@ def test_labels_follow_the_type_svo_states_where_their_own_is_only_assumed(tmp_p
     store.write_text(json.dumps({"retrieved": "2026-12-21T00:00:00+00:00", "source": "test", "filters": {
         f"Test/Cam.{band}": ["energy", "Angstrom"] for band in ("R", "G", "B", "V", "I")}}))
     monkeypatch.setattr(svo_detector_types, "STORE", store)
-    monkeypatch.setattr(svo_detector_types, "PROVENANCE", tmp_path / "provenance")
-    (tmp_path / "provenance").mkdir()
+    monkeypatch.setattr(svo_detector_types, "PROVENANCE", tmp_path / "filter_expansion" / "provenance")
+    (tmp_path / "filter_expansion" / "provenance").mkdir(parents=True)
+    prov = tmp_path / "filter_expansion" / "provenance" / "Test__Cam.json"  # keeps its layout and its notes
+    prov.write_text(json.dumps({"facility": "Test", "bands": {"R": {"cleaning": "2 negative samples set to 0"}}},
+                               indent=2) + "\n")
     inst = tmp_path / "data" / "filters" / "Test" / "Cam"
     inst.mkdir(parents=True)
     labels = {"R": ("photon", "assumed", "svo"), "G": ("photon", "assumed", "original"),
@@ -467,6 +470,9 @@ def test_labels_follow_the_type_svo_states_where_their_own_is_only_assumed(tmp_p
     assert (manifest["detector_types"]["R"], manifest["detector_type_sources"]["R"]) == ("energy", "svo")
     assert manifest["archived_bands"]["I_old"]["detector_type_source"] == "svo"
     assert "DetectorTypeSource=assumed" in (tmp_path / "backup" / "data/filters/Test/Cam/R.dat").read_text()
-    note = json.loads((tmp_path / "provenance" / "Test__Cam.json").read_text())["bands"]["R"]["cleaning"]
-    assert note.startswith("DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21")
+    assert "became" not in (tmp_path / "backup" / "filter_expansion" / "provenance" / "Test__Cam.json").read_text()
+    record = json.loads(prov.read_text())
+    assert prov.read_text() == json.dumps(record, indent=2) + "\n"
+    assert record["bands"]["R"]["cleaning"].startswith(
+        "2 negative samples set to 0 DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21")
     assert main(["check_manifests", str(tmp_path / "data")]) == 0

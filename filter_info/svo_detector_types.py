@@ -161,6 +161,7 @@ def _write_like(path, text, doc):
                 shutil.copymode(path, tmp)
                 os.replace(tmp, path)
                 return
+    raise ValueError(f"{path}: not in a JSON layout this tool writes back unchanged")
     raise ValueError(f"{path} is not in an indent-2 or indent-1 JSON layout; not rewritten")
 
 
@@ -205,14 +206,18 @@ def apply(data_dir, backup_dir, store=None):
         _write_like(manifest, text, doc)
         prov = PROVENANCE / f"{set_dir.parent.name}__{set_dir.name}.json"
         if prov.is_file():
-            _backup(prov, backup_dir, ROOT)
-        record = (json.loads(prov.read_text()) if prov.is_file()
+            _backup(prov, backup_dir, PROVENANCE.parent.parent)  # backup_dir/filter_expansion/provenance/
+        prov_text = prov.read_text(encoding="utf-8") if prov.is_file() else None
+        record = (json.loads(prov_text) if prov_text
                   else {"facility": set_dir.parent.name, "instrument": set_dir.name, "bands": {}})
         for band, note in notes.items():
             entry = record.setdefault("bands", {}).setdefault(band, {})
             old = entry.get("cleaning")
             entry["cleaning"] = note if not old else (old if note in old else f"{old} {note}")
-        prov.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+        if prov_text:  # an existing record keeps its layout
+            _write_like(prov, prov_text, record)
+        else:  # the layout of most provenance records
+            prov.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(rows)} curves in {len(by_set)} sets relabelled; now run filter_info/refresh.sh")
     return 0
 
