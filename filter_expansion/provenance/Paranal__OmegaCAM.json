@@ -68,7 +68,7 @@
   },
   "B_JOHN": {
    "sources": "https://www.eso.org/sci/facilities/paranal/instruments/omegacam/tools/OmegaCAM_transmission.tar.gz#B-partA_modified_transmission_data_with_ccd + B-partB_modified_transmission_data_with_ccd + B-partC_modified_transmission_data_with_ccd + B-partD_modified_transmission_data_with_ccd (mean of the 4 segment-centre scans) | https://www.eso.org/sci/facilities/paranal/instruments/omegacam/inst.html",
-   "svo_id": "Paranal/OmegaCAM.B_JOHN",
+   "svo_id": null,
    "detector_type": "photon",
    "detector_source": "original",
    "components": "filter+qe",
@@ -83,7 +83,7 @@
   },
   "V_JOHN": {
    "sources": "https://www.eso.org/sci/facilities/paranal/instruments/omegacam/tools/OmegaCAM_transmission.tar.gz#V-partA_modified_transmission_data_with_ccd + V-partB_modified_transmission_data_with_ccd + V-partC_modified_transmission_data_with_ccd + V-partD_modified_transmission_data_with_ccd (mean of the 4 segment-centre scans) | https://www.eso.org/sci/facilities/paranal/instruments/omegacam/inst.html",
-   "svo_id": "Paranal/OmegaCAM.V_JOHN",
+   "svo_id": null,
    "detector_type": "photon",
    "detector_source": "original",
    "components": "filter+qe",

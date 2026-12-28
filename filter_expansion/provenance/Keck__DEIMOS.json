@@ -5,7 +5,7 @@
   "bands": {
     "B": {
       "sources": "http://www2.keck.hawaii.edu/inst/deimos/Bfaber13norm.txt#col2 THROUGHPUT | http://www2.keck.hawaii.edu/inst/deimos/filter_list.html",
-      "svo_id": "Keck/DEIMOS.B",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -20,7 +20,7 @@
     },
     "R": {
       "sources": "http://www2.keck.hawaii.edu/inst/deimos/RlrisDredonorm.txt#col2 THROUGHPUT | http://www2.keck.hawaii.edu/inst/deimos/filter_list.html",
-      "svo_id": "Keck/DEIMOS.R",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -35,7 +35,7 @@
     },
     "I": {
       "sources": "http://www2.keck.hawaii.edu/inst/deimos/Ibess2norm.txt#col2 THROUGHPUT | http://www2.keck.hawaii.edu/inst/deimos/filter_list.html",
-      "svo_id": "Keck/DEIMOS.I",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -50,7 +50,7 @@
     },
     "Z": {
       "sources": "http://www2.keck.hawaii.edu/inst/deimos/Zsdssredonorm.txt#col2 THROUGHPUT | http://www2.keck.hawaii.edu/inst/deimos/filter_list.html",
-      "svo_id": "Keck/DEIMOS.Z",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe",

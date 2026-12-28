@@ -5,7 +5,7 @@
   "bands": {
     "B": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/B.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.B",
+      "svo_id": "Subaru/Suprime.B_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -17,7 +17,7 @@
     },
     "V": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/V.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.V",
+      "svo_id": "Subaru/Suprime.V_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -29,7 +29,7 @@
     },
     "Rc": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/R.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.Rc",
+      "svo_id": "Subaru/Suprime.Rc_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -41,7 +41,7 @@
     },
     "Ic": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/I.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.Ic",
+      "svo_id": "Subaru/Suprime.Ic_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -53,7 +53,7 @@
     },
     "g": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/g.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.g",
+      "svo_id": "Subaru/Suprime.g_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -65,7 +65,7 @@
     },
     "r": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/r.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.r",
+      "svo_id": "Subaru/Suprime.r_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -77,7 +77,7 @@
     },
     "i": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/i.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.i",
+      "svo_id": "Subaru/Suprime.i_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -89,7 +89,7 @@
     },
     "z": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/z.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.z",
+      "svo_id": "Subaru/Suprime.z_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -101,7 +101,7 @@
     },
     "Y": {
       "sources": "https://subarutelescope.org/Archive/Instruments/SCam/txt/Y.txt | https://subarutelescope.org/Archive/Instruments/SCam/sensitivity.html",
-      "svo_id": "Subaru/Suprime.Y",
+      "svo_id": "Subaru/Suprime.Y_filter",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

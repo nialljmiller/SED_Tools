@@ -5,7 +5,7 @@
   "bands": {
     "V": {
       "sources": "https://www.astrouw.edu.pl/~jskowron/pub/ogle/OGLE-IV/OGLE-IV-V-filter-transmission.dat | https://www.astrouw.edu.pl/~jskowron/pub/ogle/OGLE-IV/OGLE-IV-QE-curve-from-specification.dat",
-      "svo_id": "OGLE/OGLE-IV.V",
+      "svo_id": "LCO/OGLE-IV.V",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+qe",
@@ -17,7 +17,7 @@
     },
     "I": {
       "sources": "https://www.astrouw.edu.pl/~jskowron/pub/ogle/OGLE-IV/OGLE-IV-I-filter-transmission.dat | https://www.astrouw.edu.pl/~jskowron/pub/ogle/OGLE-IV/OGLE-IV-QE-curve-from-specification.dat",
-      "svo_id": "OGLE/OGLE-IV.I",
+      "svo_id": "LCO/OGLE-IV.I",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+qe",

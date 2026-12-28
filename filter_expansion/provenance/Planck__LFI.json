@@ -5,7 +5,7 @@
  "bands": {
   "30": {
    "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/LFI_RIMO_R2.50.fits | https://arxiv.org/abs/1001.3321",
-   "svo_id": "Planck/LFI.30",
+   "svo_id": null,
    "detector_type": "energy",
    "detector_source": "original",
    "components": "filter+optics+qe",
@@ -17,7 +17,7 @@
   },
   "44": {
    "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/LFI_RIMO_R2.50.fits | https://arxiv.org/abs/1001.3321",
-   "svo_id": "Planck/LFI.44",
+   "svo_id": null,
    "detector_type": "energy",
    "detector_source": "original",
    "components": "filter+optics+qe",
@@ -29,7 +29,7 @@
   },
   "70": {
    "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/LFI_RIMO_R2.50.fits | https://arxiv.org/abs/1001.3321",
-   "svo_id": "Planck/LFI.70",
+   "svo_id": null,
    "detector_type": "energy",
    "detector_source": "original",
    "components": "filter+optics+qe",

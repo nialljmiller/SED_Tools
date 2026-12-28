@@ -5,7 +5,7 @@
   "bands": {
     "J": {
       "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_jmk_trans.dat | https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html | https://ui.adsabs.harvard.edu/abs/2002PASP..114..180T",
-      "svo_id": null,
+      "svo_id": "MKO/NSFCam.J",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -20,7 +20,7 @@
     },
     "H": {
       "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_hmk_trans.dat | https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html | https://ui.adsabs.harvard.edu/abs/2002PASP..114..180T",
-      "svo_id": null,
+      "svo_id": "MKO/NSFCam.H",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -35,7 +35,7 @@
     },
     "K": {
       "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_kmk_trans.dat | https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html | https://ui.adsabs.harvard.edu/abs/2002PASP..114..180T",
-      "svo_id": null,
+      "svo_id": "MKO/NSFCam.K",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -50,7 +50,7 @@
     },
     "Lp": {
       "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_lpmk_trans.dat | https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html | https://ui.adsabs.harvard.edu/abs/2002PASP..114..180T",
-      "svo_id": null,
+      "svo_id": "MKO/NSFCam.Lp",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -65,7 +65,7 @@
     },
     "Mp": {
       "sources": "https://irtfweb.ifa.hawaii.edu/~nsfcam/filters/nsfcam_mpmk_trans.dat | https://irtfweb.ifa.hawaii.edu/~nsfcam2/Filter_Profiles.html | https://ui.adsabs.harvard.edu/abs/2002PASP..114..180T",
-      "svo_id": null,
+      "svo_id": "MKO/NSFCam.Mp",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

@@ -5,7 +5,7 @@
   "bands": {
     "u": {
       "sources": "https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/filterthroughput.magu | https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/",
-      "svo_id": null,
+      "svo_id": "MMT/MegaCam.u_Mag",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe+atmosphere",
@@ -17,7 +17,7 @@
     },
     "g": {
       "sources": "https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/filterthroughput.magg | https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/",
-      "svo_id": null,
+      "svo_id": "MMT/MegaCam.g_Mag",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe+atmosphere",
@@ -29,7 +29,7 @@
     },
     "r": {
       "sources": "https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/filterthroughput.magr | https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/",
-      "svo_id": null,
+      "svo_id": "MMT/MegaCam.r_Mag",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe+atmosphere",
@@ -41,7 +41,7 @@
     },
     "i": {
       "sources": "https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/filterthroughput.magi | https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/",
-      "svo_id": null,
+      "svo_id": "MMT/MegaCam.i_Mag",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe+atmosphere",
@@ -53,7 +53,7 @@
     },
     "z": {
       "sources": "https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/filterthroughput.magz | https://lweb.cfa.harvard.edu/~bmcleod/Megacam/Filters/",
-      "svo_id": null,
+      "svo_id": "MMT/MegaCam.z_Mag",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter+optics+qe+atmosphere",

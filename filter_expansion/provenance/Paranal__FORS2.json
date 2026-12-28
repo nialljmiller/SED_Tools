@@ -5,7 +5,7 @@
   "bands": {
     "u_HIGH": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/u_HIGH.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.u_HIGH",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -20,7 +20,7 @@
     },
     "b_HIGH": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/b_HIGH+113COLL_SR.ascii | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.b_HIGH",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -35,7 +35,7 @@
     },
     "v_HIGH": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/v_HIGH+114COLL_SR.ascii | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.v_HIGH",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -50,7 +50,7 @@
     },
     "g_HIGH": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/g_HIGH.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.g_HIGH",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -65,7 +65,7 @@
     },
     "R_SPECIAL": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/R_SPECIAL+76COLL_SR.ascii | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.R_SPECIAL",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -80,7 +80,7 @@
     },
     "I_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/I_BESS+77COLL_SR.ascii | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS2.I_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

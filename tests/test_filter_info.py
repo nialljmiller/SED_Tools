@@ -279,7 +279,7 @@ def test_manifest_sources_apply_only_to_the_bands_they_cover():
     assert _manifest_sources(manifest, "Red") == ["ESA QE", "red only", "site"]
 
 
-def test_check_manifests_names_bands_outside_the_index_file(tmp_path, capsys):
+def test_check_manifests_names_bands_outside_the_index_file(tmp_path, capsys, monkeypatch):
     from filter_info.check_manifests import main
     inst = tmp_path / "filters" / "Test" / "Cam"
     inst.mkdir(parents=True)
@@ -297,6 +297,17 @@ def test_check_manifests_names_bands_outside_the_index_file(tmp_path, capsys):
     (inst / "manifest.json").write_text(json.dumps({"facility": "Test", "instrument": "Cam", "bands": ["R", "V"],
                                                     "archived_bands": {"R_old": {}}}))
     assert main(["check_manifests", str(tmp_path)]) == 0
+    # A provenance svo_id with no archived SVO record, which compose.py ignores, is reported (C, 28 Dec 2026)
+    from filter_info import check_manifests
+    monkeypatch.setattr(check_manifests, "ROOT", tmp_path)
+    monkeypatch.setenv("SED_SVO_RECORDS", str(_archive(tmp_path)))
+    (tmp_path / "filter_expansion" / "provenance").mkdir(parents=True)
+    (tmp_path / "filter_expansion" / "provenance" / "Test__Cam.json").write_text(json.dumps(
+        {"bands": {"R": {"svo_id": "Test/Cam.R"}, "V": {"svo_id": "Test/Cam.V"}}}))
+    assert main(["check_manifests", str(tmp_path)]) == 0
+    err = capsys.readouterr().err
+    assert "WARNING " in err and "Test__Cam.json: V svo_id Test/Cam.V has no record in NJM's SVO archive" in err
+    assert "R svo_id" not in err
     # One release in another's folder: GAIA/GAIA held GAIA/Gaia2m's Gbp_bright (svo_instruments.json claims)
     gaia2m = tmp_path / "filters" / "GAIA" / "Gaia2m"
     gaia2m.mkdir(parents=True)

@@ -17,7 +17,7 @@
     },
     "B": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-bx-004.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.Bessel_B",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -29,7 +29,7 @@
     },
     "V": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-vx-022.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.Bessel_V",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -41,7 +41,7 @@
     },
     "R": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-rx-007.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.Bessel_R",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -53,7 +53,7 @@
     },
     "I": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#bssl-ix-023.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.Bessel_I",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -77,7 +77,7 @@
     },
     "gp": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.gp.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.SDSS_gp",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -89,7 +89,7 @@
     },
     "rp": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.rp.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.SDSS_rp",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -101,7 +101,7 @@
     },
     "ip": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#SDSS.ip.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.SDSS_ip",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -113,7 +113,7 @@
     },
     "zs": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#PSTR-ZS-avg.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.PS_z",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -125,7 +125,7 @@
     },
     "Y": {
       "sources": "https://lco.global/documents/2/lco_filter_curves.zip#PSTR-YX-avg.txt | https://lco.global/observatory/instruments/filters/",
-      "svo_id": null,
+      "svo_id": "LasCumbres/LasCumbres.PS_y",
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

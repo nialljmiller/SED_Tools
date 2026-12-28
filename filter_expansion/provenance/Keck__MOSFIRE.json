@@ -5,7 +5,7 @@
   "bands": {
     "Y": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/mosfire_Y.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.Y",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -20,7 +20,7 @@
     },
     "J": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/mosfire_J.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.J",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -35,7 +35,7 @@
     },
     "H": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/mosfire_H.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.H",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -50,7 +50,7 @@
     },
     "K": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/mosfire_K.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.K",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -65,7 +65,7 @@
     },
     "Ks": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/mosfire_Ks.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.Ks",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -80,7 +80,7 @@
     },
     "J2": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/J2_center_corr.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.J2",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -95,7 +95,7 @@
     },
     "J3": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/J3_center_corr.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.J3",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -110,7 +110,7 @@
     },
     "H1": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/H1_center_corr.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.H1",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -125,7 +125,7 @@
     },
     "H2": {
       "sources": "http://www2.keck.hawaii.edu/inst/mosfire/data/filter/H2_center_corr.txt | http://www2.keck.hawaii.edu/inst/mosfire/filters.html",
-      "svo_id": "Keck/MOSFIRE.H2",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

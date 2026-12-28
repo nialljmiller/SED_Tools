@@ -5,7 +5,7 @@
   "bands": {
     "U_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_BESS_U.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.U_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -17,7 +17,7 @@
     },
     "B_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_BESS_B.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.B_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -32,7 +32,7 @@
     },
     "V_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_BESS_V.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.V_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -47,7 +47,7 @@
     },
     "R_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_BESS_R.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.R_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -62,7 +62,7 @@
     },
     "I_BESS": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_BESS_I.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.I_BESS",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -74,7 +74,7 @@
     },
     "u_GUNN": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_GUNN_U.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.u_GUNN",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -86,7 +86,7 @@
     },
     "v_GUNN": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_GUNN_V.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.v_GUNN",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -101,7 +101,7 @@
     },
     "g_GUNN": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_GUNN_G.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.g_GUNN",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",
@@ -116,7 +116,7 @@
     },
     "r_GUNN": {
       "sources": "https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/M_GUNN_R.txt | https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html",
-      "svo_id": "Paranal/FORS1.r_GUNN",
+      "svo_id": null,
       "detector_type": "photon",
       "detector_source": "original",
       "components": "filter",

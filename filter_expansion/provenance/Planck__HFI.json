@@ -5,7 +5,7 @@
   "bands": {
     "100": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.100",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -17,7 +17,7 @@
     },
     "143": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.143",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -29,7 +29,7 @@
     },
     "217": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.217",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -41,7 +41,7 @@
     },
     "353": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.353",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -53,7 +53,7 @@
     },
     "545": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.545",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",
@@ -65,7 +65,7 @@
     },
     "857": {
       "sources": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/HFI_RIMO_R2.00.fits | https://arxiv.org/abs/1101.2039",
-      "svo_id": "Planck/HFI.857",
+      "svo_id": null,
       "detector_type": "energy",
       "detector_source": "original",
       "components": "filter+optics+qe",

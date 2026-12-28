@@ -27,6 +27,11 @@ No served curve's DetectorType may be behind the type SVO states (filter_info.sv
 21 Dec 2026): a curve that SED_Tools would relabel from SVO's stored list when it installs the set. Curves labelled from
 SVO whose type SVO now states differently are reported as warnings.
 
+A provenance ``svo_id`` with no record in NJM's SVO archive is reported as a warning (C, Niall, 28 Dec 2026):
+compose.py ignores it, so the band loses its SVO match. 44 such IDs, guessed from folder names at ingest, left
+SED_Tools without SVO's copies of builder sets while NJM was down. A warning, not an error: SVO also serves a few
+filters that neither its list queries nor NJM's archive hold (KPNO/Mosaic.r).
+
 Usage: python3 -m filter_info.check_manifests [DATA_DIR]   (default: data)
 Prints every offending set and exits 1; prints a one-line summary and exits 0 otherwise.
 """
@@ -36,6 +41,7 @@ from pathlib import Path
 
 from sed_tools.filters.manifest import set_problems
 
+from .compose import InfoSources
 from .components_corrections import problems as components_problems
 from .manifest_providers import problems as provider_problems
 from .line1_fill import problems as line1_problems
@@ -60,6 +66,20 @@ def served_claims(filters_dir):
         return recorded["instruments"]
     from .svo_instruments import claims, newest_votables, read_svo_lists
     return claims(Path(filters_dir), read_svo_lists(lists), newest_votables(archive))
+
+
+def unarchived_svo_ids():
+    """Each provenance ``svo_id`` that names no record in NJM's SVO archive (none outside NJM's checkout)."""
+    sources = InfoSources(ROOT, references={})
+    if not sources.svo_ids:
+        return
+    for path in sorted(sources.provenance_dir.glob("*.json")):
+        bands = json.loads(path.read_text(encoding="utf-8")).get("bands") or {}
+        for band, entry in sorted(bands.items()):
+            svo_id = entry.get("svo_id") if isinstance(entry, dict) else None
+            if svo_id and not sources.svo(svo_id):
+                yield (f"{path}: {band} svo_id {svo_id} has no record in NJM's SVO archive, so compose.py ignores it; "
+                       "correct it, set it to null, or archive SVO's record")
 
 
 def problems(filters_dir, claims=None):
@@ -108,6 +128,8 @@ def main(argv):
         for message in duplicate_problems(set_dir, doc):
             print(f"WARNING {message}", file=sys.stderr)
     for message in reclassified(filters_dir):  # SVO changed its mind: reported while the cases are with Niall
+        print(f"WARNING {message}", file=sys.stderr)
+    for message in unarchived_svo_ids():  # an SVO match lost to a wrong ID (C, Niall, 28 Dec 2026)
         print(f"WARNING {message}", file=sys.stderr)
     for _, message in found:
         print(f"ERROR {message}", file=sys.stderr)
