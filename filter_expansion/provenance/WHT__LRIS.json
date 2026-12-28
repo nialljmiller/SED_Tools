@@ -1,0 +1,24 @@
+{
+ "facility": "WHT",
+ "instrument": "LRIS",
+ "bands": {
+  "CH4": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.CH4, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "H2p21": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.H2p21, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "Hc": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.Hc, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "J": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.J, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "Jc": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.Jc, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "Kc": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for WHT/LRIS.Kc, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  }
+ }
+}

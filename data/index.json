@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-16T01:32:17.138676",
+  "generated": "2026-12-28T16:20:37.719347",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -12215,8 +12215,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 63475,
-            "size_human": "61.99 KB",
+            "size_bytes": 64333,
+            "size_human": "62.83 KB",
             "description": "Michelle mid-infrared imager/spectrometer filters (ex-UKIRT)",
             "svo_instruments": [
               "Gemini/Michelle"
@@ -15020,8 +15020,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 572749,
-            "size_human": "559.33 KB",
+            "size_bytes": 574479,
+            "size_human": "561.01 KB",
             "description": "CAMELOT CCD imager filters, IAC80 telescope, Teide Observatory",
             "svo_instruments": [
               "IAC80/CAMELOT"
@@ -15049,8 +15049,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 79234,
-            "size_human": "77.38 KB",
+            "size_bytes": 79441,
+            "size_human": "77.58 KB",
             "description": "Tromsoe CCD Photometer (TCP) I filter, IAC80 telescope",
             "svo_instruments": [
               "IAC80/TCP"
@@ -15714,8 +15714,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 21374,
-            "size_human": "20.87 KB",
+            "size_bytes": 21588,
+            "size_human": "21.08 KB",
             "description": "MAMBO2 (Max-Planck-Millimeter-Bolometer) 250 GHz band, IRAM",
             "svo_instruments": [
               "IRAM/MAMBO2"
@@ -17768,8 +17768,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 117330,
-            "size_human": "114.58 KB",
+            "size_bytes": 117542,
+            "size_human": "114.79 KB",
             "description": "FLAMINGOS (Florida IR Imaging Multi-object Spectrograph) H filter",
             "svo_instruments": [
               "KPNO/Flamingos"
@@ -18525,8 +18525,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 203049,
-            "size_human": "198.29 KB",
+            "size_bytes": 203260,
+            "size_human": "198.50 KB",
             "description": "LBT LBC Red camera filters: Bessel R and I, SDSS i, narrow bands",
             "svo_instruments": [
               "LBT/LBCR"
@@ -19951,14 +19951,14 @@
               "filter": 7
             },
             "detector_types": {
-              "photon": 7
+              "energy": 7
             },
             "separate_components": {},
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 224907,
-            "size_human": "219.64 KB",
+            "size_bytes": 225479,
+            "size_human": "220.19 KB",
             "description": "GROND 7-channel simultaneous imager (g'r'i'z'JHK), MPG 2.2 m",
             "svo_instruments": [
               "LaSilla/GROND"
@@ -20768,8 +20768,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 49782,
-            "size_human": "48.62 KB",
+            "size_bytes": 50877,
+            "size_human": "49.68 KB",
             "description": "Liverpool Telescope RATCam optical CCD camera filters",
             "svo_instruments": [
               "Liverpool/RATCam"
@@ -21657,8 +21657,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 190102,
-            "size_human": "185.65 KB",
+            "size_bytes": 191181,
+            "size_human": "186.70 KB",
             "description": "Megacam CCD mosaic camera filters (at MMT and Magellan)",
             "svo_instruments": [
               "MMT/MegaCam"
@@ -25015,8 +25015,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 34530,
-            "size_human": "33.72 KB",
+            "size_bytes": 34746,
+            "size_human": "33.93 KB",
             "description": "Observatorio de Sierra Nevada Comet25 continuum filter (d25)",
             "svo_instruments": [
               "OSN/Comet25"
@@ -25785,8 +25785,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 217406,
-            "size_human": "212.31 KB",
+            "size_bytes": 217942,
+            "size_human": "212.83 KB",
             "description": "VLT FORS2 Bessell I, R_SPECIAL and high-throughput u/b/v/g filters",
             "svo_instruments": [
               "Paranal/FORS2"
@@ -28722,8 +28722,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 34598,
-            "size_human": "33.79 KB",
+            "size_bytes": 34811,
+            "size_human": "34.00 KB",
             "description": "SCORPIO camera Johnson V filter",
             "svo_instruments": [
               "Scorpio/Johnson"
@@ -29675,8 +29675,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 119030,
-            "size_human": "116.24 KB",
+            "size_bytes": 119874,
+            "size_human": "117.06 KB",
             "description": "Spitzer IRAC mid-infrared camera, channels I1-I4 spectral response",
             "svo_instruments": [
               "Spitzer/IRAC"
@@ -29985,8 +29985,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 141289,
-            "size_human": "137.98 KB",
+            "size_bytes": 141500,
+            "size_human": "138.18 KB",
             "description": "Subaru Multi-Object InfraRed Camera and Spectrograph (MOIRCS) K",
             "svo_instruments": [
               "Subaru/MOIRCS"
@@ -30834,8 +30834,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 128090,
-            "size_human": "125.09 KB",
+            "size_bytes": 128296,
+            "size_human": "125.29 KB",
             "description": "TNG NICS infrared camera/spectrometer K filter",
             "svo_instruments": [
               "TNG/NICS"
@@ -32503,8 +32503,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 130839,
-            "size_human": "127.77 KB",
+            "size_bytes": 132084,
+            "size_human": "128.99 KB",
             "description": "WHT LIRIS near-infrared imager/spectrograph filters",
             "svo_instruments": [
               "WHT/LRIS"
@@ -32602,8 +32602,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 77973,
-            "size_human": "76.15 KB",
+            "size_bytes": 79025,
+            "size_human": "77.17 KB",
             "description": "WHT Prime Focus Imaging Platform (PFIP) Harris and RGO filters",
             "svo_instruments": [
               "WHT/PFIP"
@@ -33543,7 +33543,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-12-16T01:30:38Z",
+        "generated": "2026-12-28T16:19:10Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

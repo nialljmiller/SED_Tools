@@ -1,0 +1,30 @@
+{
+ "facility": "IAC80",
+ "instrument": "CAMELOT",
+ "bands": {
+  "IZ2": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.IZ2, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "R": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.R, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "V": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.V, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "sdss_i": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.sdss_i, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "sdss_u": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.sdss_u, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "stromgren_u": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.stromgren_u, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "stromgren_v": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.stromgren_v, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "stromgren_y": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for IAC80/CAMELOT.stromgren_y, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  }
+ }
+}

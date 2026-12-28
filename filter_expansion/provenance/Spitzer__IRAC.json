@@ -50,6 +50,18 @@
       "ref_pivot": null,
       "n": 311,
       "pivot_A": 78853.05
+    },
+    "I1_2010": {
+      "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for Spitzer/IRAC.I1, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+    },
+    "I2_2010": {
+      "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for Spitzer/IRAC.I2, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+    },
+    "I3_2010": {
+      "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for Spitzer/IRAC.I3, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+    },
+    "I4_2010": {
+      "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for Spitzer/IRAC.I4, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
     }
   },
   "raw_files": {

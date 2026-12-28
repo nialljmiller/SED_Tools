@@ -1,0 +1,27 @@
+{
+ "facility": "LaSilla",
+ "instrument": "GROND",
+ "bands": {
+  "H": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.H, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "J": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.J, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "K": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.K, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "g": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.g, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "i": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.i, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "r": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.r, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  },
+  "z": {
+   "cleaning": "DetectorType photon (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for LaSilla/GROND.z, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  }
+ }
+}

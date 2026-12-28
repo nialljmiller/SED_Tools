@@ -5,7 +5,7 @@
   "partial": 24,
   "split": 11
  },
- "generated": "2026-12-16T01:30:38Z",
+ "generated": "2026-12-28T16:19:10Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -99955,7 +99955,6 @@
      "njm": {
       "LaSilla/GROND/H": {
        "compared": "as published",
-       "detector": "NJM photon, SVO energy",
        "how": "info.json",
        "overlap": 0.9963,
        "pivot_diff_pct": 0.069,
@@ -99967,11 +99966,10 @@
      "capture": "20261028003300",
      "njm": {
       "LaSilla/GROND/J": {
-       "compared": "as published",
-       "detector": "NJM photon, SVO energy",
+       "compared": "as photon response",
        "how": "info.json",
-       "overlap": 0.9913,
-       "pivot_diff_pct": 1.015,
+       "overlap": 0.995,
+       "pivot_diff_pct": 0.583,
        "same": false
       }
      }
@@ -99981,7 +99979,6 @@
      "njm": {
       "LaSilla/GROND/K": {
        "compared": "as published",
-       "detector": "NJM photon, SVO energy",
        "how": "info.json",
        "overlap": 0.9903,
        "pivot_diff_pct": 1.296,
@@ -99993,11 +99990,10 @@
      "capture": "20261028003305",
      "njm": {
       "LaSilla/GROND/g": {
-       "compared": "as published",
-       "detector": "NJM photon, SVO energy",
+       "compared": "as photon response",
        "how": "info.json",
-       "overlap": 0.9997,
-       "pivot_diff_pct": 0.048,
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.024,
        "same": true
       }
      }
@@ -100007,7 +100003,6 @@
      "njm": {
       "LaSilla/GROND/i": {
        "compared": "as published",
-       "detector": "NJM photon, SVO energy",
        "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.012,
@@ -100020,7 +100015,6 @@
      "njm": {
       "LaSilla/GROND/r": {
        "compared": "as published",
-       "detector": "NJM photon, SVO energy",
        "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.01,
@@ -100033,7 +100027,6 @@
      "njm": {
       "LaSilla/GROND/z": {
        "compared": "as published",
-       "detector": "NJM photon, SVO energy",
        "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.004,

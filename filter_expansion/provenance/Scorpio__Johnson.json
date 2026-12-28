@@ -1,0 +1,9 @@
+{
+ "facility": "Scorpio",
+ "instrument": "Johnson",
+ "bands": {
+  "V": {
+   "cleaning": "DetectorType energy (assumed) became energy (svo): SVO's list of 2026-12-21 states energy for Scorpio/Johnson.V, and SED_Tools labels a curve with SVO's type where its own is only assumed (Niall, 21 Dec 2026)."
+  }
+ }
+}
