@@ -2642,6 +2642,10 @@ def svo_instruments_are_found_by_label_and_the_ones_svo_lacks_are_named(t):
     with pytest.raises(ComponentError, match="^No source can provide Fac/New: .*SVO: SVO Filter Profile Service "
                                              "unreachable$"):
         library.published("Fac", "New")  # SVO holds New's curves under Fac/Cam2, but cannot be reached
+    t.mp.setitem(catalog.NO_SVO_COPY, ("Fac", "Lost"), "SVO lists no Lost filters")
+    with pytest.raises(ComponentError, match="^No source can provide fac/lost: .*SVO: SVO holds no copy of fac/lost: "
+                                             "SVO lists no Lost filters$"):
+        library.published("fac", "lost")  # not asked for under its own name either
 
 
 @default_svo_row
@@ -2889,6 +2893,17 @@ def an_svo_curve_that_differs_from_njms_is_used_with_a_warning(t):
         directory = library.published("Roman", "WFI")
     assert sorted(p.name for p in directory.glob("*.dat")) == ["F062.dat", "F087.dat"]
     assert "SVO's F062 of Roman/WFI differ from NJM's current curves" in t.caplog.text
+    # SVO holds a product's bands in other SVO instruments: the same curve, and SVO's record of a band that differs
+    bundled(t, {"Fac": {"Cam": {"bands": ["B", "V", "R"], "svo_bands": {"Big/Big": ["B_filter=B"]},
+                                "svo_differs": {"Other/Other": ["Vj=V"]}}}})
+    library = library_with(root, NJM_DOWN, svo_browser(root, {("Big", "Big"): ["B_filter", "R"],
+                                                             ("Other", "Other"): ["Vj"]}))
+    with t.caplog.at_level(logging.WARNING):
+        directory = library.published("Fac", "Cam")
+    assert sorted(p.name for p in directory.glob("*.dat")) == ["B.dat", "V.dat"]  # R: a Big filter, not NJM's R
+    assert ("Fac/Cam is incomplete: 2 of NJM's 3 bands were installed from SVO's Big/Big, Other/Other; missing R, "
+            "which SVO does not have. SVO's V of Fac/Cam differ from NJM's current curves") in " ".join(
+        t.caplog.text.split())
 
 
 @row
@@ -3234,7 +3249,8 @@ def _outage_announced_once(t, up, listed, warned):
     library = library_with(root, SimpleNamespace(is_available=lambda: up,
                                                  _download_set=lambda f, i: SetDownload(listed=[])),
                            svo_browser(root, {("Fac", "Cam"): ["g", "r"]}))
-    library._bundled = {"Fac": {"instruments": {"Cam": {"bands": ["g", "r"], "svo_bands": {}}}}} if listed else {}
+    library._bundled = {"Fac": {"instruments": {"Cam": {"bands": ["g", "r"], "svo_bands": {}, "svo_differs": {}}}}} \
+        if listed else {}
     with t.caplog.at_level(logging.WARNING, logger="sed_tools.filters.library"):
         assert library.published("Fac", "Cam") == root / "Fac" / "Cam"
     # Down: the NJM client said so once for the process.  Up: only an instrument of NJM's is news when it comes
@@ -3646,11 +3662,24 @@ def the_shipped_catalogue_names_each_instrument_as_njm_does(t):
         assert inst in shipped[fac]["instruments"], f"{fac}/{inst}"
     with pytest.raises(ValueError, match="expected a mapping of facilities"):
         instrument_catalogue(["GAIA"])
-    # SVO bands are kept only for an SVO instrument the record claims.
-    record = {"svo_instruments": ["GAIA/GAIA3"], "bands": ["G", "BP"],
-              "svo_bands": {"GAIA/GAIA3": ["G"], "GAIA/GAIA2": ["Gbp=BP"]}}
-    assert instrument_catalogue({"GAIA": {"instruments": {"GAIA": record}}})["GAIA"]["instruments"]["GAIA"][
-        "svo_bands"] == {"GAIA/GAIA3.G": "G"}
+    # SVO bands are kept for the bands the record lists, from whichever SVO instrument holds them.
+    record = {"svo_instruments": ["GAIA/GAIA3"], "bands": ["G", "BP"], "svo_differs": {"GAIA": ["G"]},
+              "svo_bands": {"GAIA/GAIA3": ["G", "Grvs"], "GAIA/GAIA2": ["Gbp=BP"]}}
+    meta = instrument_catalogue({"GAIA": {"instruments": {"GAIA": record}}})["GAIA"]["instruments"]["GAIA"]
+    assert (meta["svo_bands"], meta["svo_differs"], meta["svo_from"]) == (
+        {"GAIA/GAIA3.G": "G", "GAIA/GAIA2.Gbp": "BP"}, {}, ["GAIA/GAIA2", "GAIA/GAIA3"])
+
+
+@row
+def every_registered_instrument_has_its_svo_names_or_is_recorded_as_having_no_svo_copy(t):
+    library = FilterLibrary(t.tmp)  # the bundled catalogue: what SED_Tools knows while NJM is down
+    for fac, inst in catalog.BUILDERS_FOR:
+        meta = library._bundled_record(fac, inst) or {}
+        named = bool(meta.get("svo_bands") or meta.get("svo_differs") or any(
+            name_key(claim) == name_key(f"{fac}/{inst}") for claim in meta.get("svo_instruments", [])))
+        assert named != (catalog.no_svo_copy(fac, inst) is not None), (
+            f"{fac}/{inst}: " + ("has SVO names and is in NO_SVO_COPY" if named else
+                                 "has no SVO names in the bundled catalogue and is not in NO_SVO_COPY"))
 
 
 FETCH_INFO_AND_COMPOSE = {f"fetch_info_and_compose_take_the_old_spelling_{name}": spellings

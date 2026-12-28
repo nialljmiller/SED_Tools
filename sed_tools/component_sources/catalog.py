@@ -121,6 +121,18 @@ STATUS: Dict[Tuple[str, str], Tuple[str, str]] = {
 }
 
 
+#: Registered instruments of which SVO holds no copy, with why (checked 28 Dec 2026). Every other registered
+#: instrument has its SVO names in the bundled catalogue (``svo_bands``, ``svo_differs``, or an ``svo_instruments``
+#: entry of its own name), so that it can come from SVO while NJM and its original source cannot provide it.
+NO_SVO_COPY: Dict[Tuple[str, str], str] = {
+    ("Argus", "DR280"): "SVO lists no Argus filters",
+    ("Generic", "USNO"): "SVO's SLOAN/SDSS *prime_filter curves are the filters alone, not Gunn's USNO 40-inch system "
+                         "at 1.3 airmasses",
+    ("Keck", "DEIMOS"): "SVO lists no DEIMOS filters",
+    ("Keck", "MOSFIRE"): "SVO lists no MOSFIRE filters",
+}
+
+
 def name_key(name: str) -> str:
     """A name compared without case or punctuation: ``S-PLUS``, ``S_PLUS`` and ``s plus`` match."""
     return re.sub(r"[^a-z0-9]", "", name.casefold())
@@ -164,6 +176,13 @@ def team_detector_type(facility: str, instrument: str) -> Optional[str]:
     its registered builder records one; None for an instrument without a builder or whose builder records none."""
     ref = builder_for(facility, instrument)
     return ref.detector_type if ref else None
+
+
+def no_svo_copy(facility: str, instrument: str) -> Optional[str]:
+    """Why SVO holds no copy of a registered instrument (:data:`NO_SVO_COPY`, names matched as :func:`match_name`
+    does), or None."""
+    fac, inst = _match_pair(NO_SVO_COPY, facility, instrument)
+    return None if inst is None else NO_SVO_COPY[(fac, inst)]
 
 
 def status_for(facility: str, instrument: str) -> Optional[Tuple[str, str]]:

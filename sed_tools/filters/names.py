@@ -36,9 +36,11 @@ def instrument_catalogue(facilities):
     """Normalise ``filters.facilities_detailed`` of NJM's ``index.json`` (or a saved catalogue).
 
     Only ``description``, ``svo_instruments``, and the bundled catalogue's
-    ``bands`` (NJM's served bands) and ``svo_bands`` (SVO filter ID -> one of
-    those bands) are kept; a field in another form than the contract's is left
-    empty rather than guessed at.
+    ``bands`` (NJM's served bands), ``svo_bands`` (SVO filter ID -> one of
+    those bands, the same curve) and ``svo_differs`` (SVO filter ID -> one of
+    those bands, SVO's record of the band, whose curve differs) are kept, with
+    ``svo_from``, the SVO instruments those two name; a field in another form
+    than the contract's is left empty rather than guessed at.
     """
     if not isinstance(facilities, dict):
         raise ValueError("expected a mapping of facilities")
@@ -59,22 +61,29 @@ def _instrument_metadata(record):
     claims = [c for c in claims if isinstance(c, str) and "/" in c] if isinstance(claims, list) else []
     bands = record.get("bands")
     bands = [b for b in bands if _band_name(b)] if isinstance(bands, list) else []
+    same, from_same = _svo_bands(record.get("svo_bands"), bands)
+    differs, from_differs = _svo_bands(record.get("svo_differs"), bands)
     return {"description": _plain_text(record.get("description")), "svo_instruments": claims,
-            "bands": bands, "svo_bands": _svo_bands(record.get("svo_bands"), claims, bands)}
+            "bands": bands, "svo_bands": same, "svo_differs": differs, "svo_from": sorted(from_same | from_differs)}
 
 
-def _svo_bands(stored, claims, bands):
-    """``{SVO filter ID: NJM band}`` from the stored ``{SVO instrument: ["G", "Gbp=BP", ...]}`` (``claims`` only)."""
-    held = {}
-    for claim, entries in (stored.items() if isinstance(stored, dict) else ()):
-        if claim not in claims or not isinstance(entries, list):
+def _svo_bands(stored, bands):
+    """``({SVO filter ID: NJM band}, the SVO instruments named)`` from the stored ``{SVO instrument: ["G", "Gbp=BP"]}``.
+
+    The SVO instrument need not be one of ``svo_instruments``: SVO may hold some of a product's bands in a larger
+    instrument (NJM's ``Subaru/SuprimeCam`` filters are among SVO's ``Subaru/Suprime``) or under another facility.
+    """
+    held, instruments = {}, set()
+    for instrument, entries in (stored.items() if isinstance(stored, dict) else ()):
+        if not (isinstance(instrument, str) and "/" in instrument and isinstance(entries, list)):
             continue
         for entry in entries:
             svo_band, _, band = entry.partition("=") if isinstance(entry, str) else ("", "", "")
             band = band or svo_band
             if svo_band and band in bands:
-                held[f"{claim}.{svo_band}"] = band
-    return held
+                held[f"{instrument}.{svo_band}"] = band
+                instruments.add(instrument)
+    return held, instruments
 
 
 def _band_name(value):
