@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-28T16:20:37.719347",
+  "generated": "2026-12-28T17:09:33.784029",
   "statistics": {
     "total_models": 8,
     "complete_models": 7,
@@ -12735,8 +12735,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 198167,
-            "size_human": "193.52 KB",
+            "size_bytes": 207556,
+            "size_human": "202.69 KB",
             "description": "Mauna Kea Observatories near-infrared (MKO-NIR) J H K L' M' filters",
             "svo_instruments": []
           },
@@ -20620,8 +20620,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 982962,
-            "size_human": "959.92 KB",
+            "size_bytes": 994597,
+            "size_human": "971.29 KB",
             "description": "Las Cumbres 1-m network Sinistro imager: Bessell and SDSS filters",
             "svo_instruments": []
           },
@@ -20652,8 +20652,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 884531,
-            "size_human": "863.80 KB",
+            "size_bytes": 896508,
+            "size_human": "875.50 KB",
             "description": "Spectral cameras on the Las Cumbres 2-m Faulkes Telescopes",
             "svo_instruments": []
           }
@@ -22001,8 +22001,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 462789,
-            "size_human": "451.94 KB",
+            "size_bytes": 473568,
+            "size_human": "462.47 KB",
             "description": "Magellan MegaCam Sloan u'g'r'i'z' filters (not MMT or CFHT MegaCam)",
             "svo_instruments": []
           }
@@ -24685,8 +24685,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 73224,
-            "size_human": "71.51 KB",
+            "size_bytes": 78999,
+            "size_human": "77.15 KB",
             "description": "OGLE-IV mosaic camera I and V interference filters (Asahi Spectra)",
             "svo_instruments": []
           }
@@ -30112,8 +30112,8 @@
             "has_component_manifest": true,
             "properties": "properties.json",
             "info": "info.json",
-            "size_bytes": 75038,
-            "size_human": "73.28 KB",
+            "size_bytes": 80828,
+            "size_human": "78.93 KB",
             "description": "Subaru Suprime-Cam prime-focus camera filters (broad, IB and NB)",
             "svo_instruments": []
           },
@@ -33543,7 +33543,7 @@
         }
       },
       "svo_instruments": {
-        "generated": "2026-12-28T16:19:10Z",
+        "generated": "2026-12-28T17:08:13Z",
         "svo_list": "source_evidence/svo-archive/svo-live-2026-10-27-b00-lists",
         "thresholds": {
           "overlap": 0.995,

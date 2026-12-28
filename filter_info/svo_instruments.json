@@ -5,7 +5,7 @@
   "partial": 24,
   "split": 11
  },
- "generated": "2026-12-28T16:19:10Z",
+ "generated": "2026-12-28T17:08:13Z",
  "instruments": {
   "2MASS/2MASS": [
    "2MASS/2MASS"
@@ -94840,6 +94840,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "OGLE/OGLE-IV/I": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.993,
+       "pivot_diff_pct": 1.033,
+       "same": false
       }
      }
     },
@@ -94864,6 +94871,13 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "OGLE/OGLE-IV/V": {
+       "compared": "as published",
+       "how": "info.json",
+       "overlap": 0.9947,
+       "pivot_diff_pct": 0.214,
+       "same": false
       }
      }
     },
@@ -102395,10 +102409,18 @@
        "pivot_diff_pct": 0.006,
        "same": true
       },
+      "LasCumbres/Sinistro/B": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.006,
+       "same": true
+      },
       "LasCumbres/Spectral/B": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.006,
        "same": true
@@ -102416,10 +102438,18 @@
        "pivot_diff_pct": 0.001,
        "same": true
       },
+      "LasCumbres/Sinistro/I": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "LasCumbres/Spectral/I": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.001,
        "same": true
@@ -102436,6 +102466,22 @@
        "overlap": 0.9999,
        "pivot_diff_pct": 0.002,
        "same": true
+      },
+      "LasCumbres/Sinistro/R": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
+      "LasCumbres/Spectral/R": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.002,
+       "same": true
       }
      }
     },
@@ -102443,6 +102489,22 @@
      "capture": "20261027192043",
      "njm": {
       "LasCumbres/LasCumbres/Bessel_V": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.003,
+       "same": true
+      },
+      "LasCumbres/Sinistro/V": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.003,
+       "same": true
+      },
+      "LasCumbres/Spectral/V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "info.json",
@@ -102522,6 +102584,22 @@
        "overlap": 0.9998,
        "pivot_diff_pct": 0.006,
        "same": true
+      },
+      "LasCumbres/Sinistro/Y": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.006,
+       "same": true
+      },
+      "LasCumbres/Spectral/Y": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.006,
+       "same": true
       }
      }
     },
@@ -102529,6 +102607,22 @@
      "capture": "20261027192050",
      "njm": {
       "LasCumbres/LasCumbres/PS_z": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.013,
+       "same": true
+      },
+      "LasCumbres/Sinistro/zs": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9995,
+       "pivot_diff_pct": 0.013,
+       "same": true
+      },
+      "LasCumbres/Spectral/zs": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
        "how": "info.json",
@@ -102549,10 +102643,18 @@
        "pivot_diff_pct": 0.148,
        "same": true
       },
+      "LasCumbres/Sinistro/gp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.999,
+       "pivot_diff_pct": 0.148,
+       "same": true
+      },
       "LasCumbres/Spectral/gp": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.999,
        "pivot_diff_pct": 0.148,
        "same": true
@@ -102570,10 +102672,18 @@
        "pivot_diff_pct": 0.044,
        "same": true
       },
+      "LasCumbres/Sinistro/ip": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9992,
+       "pivot_diff_pct": 0.044,
+       "same": true
+      },
       "LasCumbres/Spectral/ip": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9992,
        "pivot_diff_pct": 0.044,
        "same": true
@@ -102591,10 +102701,18 @@
        "pivot_diff_pct": 0.146,
        "same": true
       },
+      "LasCumbres/Sinistro/rp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9985,
+       "pivot_diff_pct": 0.146,
+       "same": true
+      },
       "LasCumbres/Spectral/rp": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9985,
        "pivot_diff_pct": 0.146,
        "same": true
@@ -104568,6 +104686,14 @@
     "MKO/NSFCam.H": {
      "capture": "20261027192147",
      "njm": {
+      "Generic/MKO/H": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 1.0,
+       "pivot_diff_pct": 0.001,
+       "same": true
+      },
       "MKO/NSFCam/H": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -104654,6 +104780,14 @@
     "MKO/NSFCam.J": {
      "capture": "20261027192152",
      "njm": {
+      "Generic/MKO/J": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9997,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
       "MKO/NSFCam/J": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -104667,6 +104801,14 @@
     "MKO/NSFCam.K": {
      "capture": "20261027192154",
      "njm": {
+      "Generic/MKO/K": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.004,
+       "same": true
+      },
       "MKO/NSFCam/K": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -104726,6 +104868,14 @@
     "MKO/NSFCam.Lp": {
      "capture": "20261028004313",
      "njm": {
+      "Generic/MKO/Lp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9996,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
       "IRTF/NSFCam/LPMK": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -104759,6 +104909,14 @@
     "MKO/NSFCam.Mp": {
      "capture": "20261028004315",
      "njm": {
+      "Generic/MKO/Mp": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9967,
+       "pivot_diff_pct": 0.002,
+       "same": true
+      },
       "IRTF/NSFCam/MPMK": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
@@ -105496,6 +105654,14 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Magellan/MegaCam/g": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
       }
      }
     },
@@ -105542,6 +105708,14 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Magellan/MegaCam/i": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
       }
@@ -105592,6 +105766,14 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Magellan/MegaCam/r": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9999,
+       "pivot_diff_pct": 0.001,
+       "same": true
       }
      }
     },
@@ -105640,6 +105822,14 @@
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
+      },
+      "Magellan/MegaCam/u": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9998,
+       "pivot_diff_pct": 0.0,
+       "same": true
       }
      }
     },
@@ -105686,6 +105876,14 @@
        "compared": "as published",
        "how": "info.json",
        "overlap": 1.0,
+       "pivot_diff_pct": 0.0,
+       "same": true
+      },
+      "Magellan/MegaCam/z": {
+       "compared": "as published",
+       "detector": "NJM photon, SVO energy",
+       "how": "info.json",
+       "overlap": 0.9998,
        "pivot_diff_pct": 0.0,
        "same": true
       }
@@ -133676,7 +133874,7 @@
       },
       "Subaru/SuprimeCam/B": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.882,
        "pivot_diff_pct": 1.997,
        "same": false
@@ -133697,7 +133895,7 @@
       "Subaru/SuprimeCam/B": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.005,
        "same": true
@@ -133862,7 +134060,7 @@
       "Subaru/SuprimeCam/Ic": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.002,
        "same": true
@@ -133955,7 +134153,7 @@
       "Subaru/SuprimeCam/Rc": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.004,
        "same": true
@@ -133974,7 +134172,7 @@
       },
       "Subaru/SuprimeCam/V": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.9601,
        "pivot_diff_pct": 0.549,
        "same": false
@@ -133995,7 +134193,7 @@
       "Subaru/SuprimeCam/V": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9998,
        "pivot_diff_pct": 0.006,
        "same": true
@@ -134016,7 +134214,7 @@
       "Subaru/SuprimeCam/Y": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -134035,7 +134233,7 @@
       },
       "Subaru/SuprimeCam/g": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.9197,
        "pivot_diff_pct": 1.562,
        "same": false
@@ -134056,7 +134254,7 @@
       "Subaru/SuprimeCam/g": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -134075,7 +134273,7 @@
       },
       "Subaru/SuprimeCam/i": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.9612,
        "pivot_diff_pct": 0.114,
        "same": false
@@ -134096,7 +134294,7 @@
       "Subaru/SuprimeCam/i": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9997,
        "pivot_diff_pct": 0.008,
        "same": true
@@ -134115,7 +134313,7 @@
       },
       "Subaru/SuprimeCam/r": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.9634,
        "pivot_diff_pct": 0.575,
        "same": false
@@ -134136,7 +134334,7 @@
       "Subaru/SuprimeCam/r": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 1.0,
        "pivot_diff_pct": 0.0,
        "same": true
@@ -134155,7 +134353,7 @@
       },
       "Subaru/SuprimeCam/z": {
        "compared": "as published",
-       "how": "info.json",
+       "how": "svo_aliases.json (info)",
        "overlap": 0.8118,
        "pivot_diff_pct": 1.702,
        "same": false
@@ -134188,7 +134386,7 @@
       "Subaru/SuprimeCam/z": {
        "compared": "as published",
        "detector": "NJM photon, SVO energy",
-       "how": "svo_aliases.json (curve)",
+       "how": "info.json",
        "overlap": 0.9999,
        "pivot_diff_pct": 0.001,
        "same": true
