@@ -14,12 +14,19 @@ read from the mirror: archived copies such as ``H_svo`` are not in it), so that
 they are known while NJM is down.
 
 ``--svo-evidence`` is NJM's ``filter_info/svo_instruments.json`` (in the server
-checkout).  With it, each instrument that has ``svo_instruments`` also gets
-``svo_bands``: for each of those SVO instruments, its bands whose curve is one of
-NJM's served bands, written ``"Gbp=BP"`` where NJM names the band differently.
-An instrument can then be filled from SVO under NJM's band names while NJM is
-down.  An SVO band whose curve is only an archived copy, or more than one served
-band, is left out.  Review the diff, then commit the file.
+checkout).  With it, each instrument gets ``svo_bands``: per SVO instrument, the
+SVO bands whose curve is one of NJM's served bands, written ``"Gbp=BP"`` where
+NJM names the band differently.  The SVO instruments are first those of
+``svo_instruments`` (every same band), then any other (a served band not yet
+mapped, from the first SVO instrument by name): SVO may hold a product's bands
+inside a larger instrument or under another facility.  A served band still
+unmapped whose SVO record NJM links to it (``info.json``, from its FilterID or
+provenance ``svo_id``) with a curve that differs goes in ``svo_differs``, in the
+same form, unless the name rule already finds it (a band of one of
+``svo_instruments`` named as NJM's).  An instrument can then be filled from SVO
+under NJM's band names while NJM is down, with a warning for the bands that
+differ.  An SVO band whose curve is only an archived copy, or more than one
+served band, is left out.  Review the diff, then commit the file.
 
 The file has one line per instrument, to keep it small and its diffs readable.
 """
@@ -64,47 +71,88 @@ def served_bands(mirror, facility, instrument):
     return [name[:-len(".dat")] for name in names if name.endswith(".dat")]
 
 
+LINKS = ("info.json", "FilterID")  # NJM's own record of a band's SVO filter (filter_info/compose.py match_svo)
+
+
+def by_njm_band(groups):
+    """``{"Fac/Inst": {band: [(SVO instrument, SVO filter ID, match)]}}`` from the evidence's ``svo_groups``."""
+    found = {}
+    for group, record in sorted(groups.items()):
+        for filter_id, entry in sorted((record.get("bands") or {}).items()):
+            if not filter_id.startswith(group + "."):
+                continue
+            for key, match in sorted(entry.get("njm", {}).items()):
+                njm, _, band = key.rpartition("/")
+                found.setdefault(njm, {}).setdefault(band, []).append((group, filter_id, match))
+    return found
+
+
 def svo_bands(evidence, facility, instrument, claims, bands):
-    """``{SVO filter ID: NJM band}`` for each ID of the claimed SVO instruments held as one served band."""
-    mapping, skipped = {}, []
-    for claim in claims:
-        for filter_id, record in sorted(((evidence.get(claim) or {}).get("bands") or {}).items()):
-            same = [key.rsplit("/", 1)[1] for key, match in record.get("njm", {}).items()
-                    if match.get("same") and key.rsplit("/", 1)[0] == f"{facility}/{instrument}"]
-            served = [band for band in same if band in bands]
-            if len(served) == 1 and filter_id.startswith(claim + "."):
-                mapping[filter_id] = served[0]
+    """``(same, differs, skipped)``: ``{SVO filter ID: NJM band}`` of the same curve, and of SVO's record NJM links to
+    a band whose curve differs; ``evidence`` is :func:`by_njm_band`'s, ``bands`` the served bands."""
+    held = evidence.get(f"{facility}/{instrument}", {})
+    group_of, same_as, linked_to = {}, {}, {}  # SVO filter ID -> its SVO instrument / bands of the same curve / linked
+    for band, matches in held.items():
+        for group, filter_id, match in matches:
+            group_of[filter_id] = group
+            if match.get("same"):
+                same_as.setdefault(filter_id, set()).add(band)
+            elif match.get("how") in LINKS:
+                linked_to.setdefault(filter_id, set()).add(band)
+    same, skipped = {}, []
+    for filter_id, alike in sorted(same_as.items()):  # svo_instruments: every SVO band held as one served band
+        served = alike & set(bands)
+        if group_of[filter_id] in claims:
+            if len(served) == 1:
+                same[filter_id] = served.pop()
             else:
-                skipped.append(f"{filter_id} -> {', '.join(same) or 'nothing'}")
-    return mapping, skipped
+                skipped.append(f"{filter_id} -> {', '.join(sorted(alike)) or 'nothing'}")
+    for filter_id, alike in sorted(same_as.items()):  # other SVO instruments: a served band not yet mapped
+        served = alike & set(bands)
+        if group_of[filter_id] not in claims and len(served) == 1 and not served & set(same.values()):
+            same[filter_id] = served.pop()
+    differs = {}
+    for band in bands:
+        ids = [filter_id for filter_id, linked in sorted(linked_to.items()) if band in linked]
+        if band in same.values() or len(ids) != 1 or len(linked_to[ids[0]]) != 1 or ids[0] in same:
+            continue
+        svo_band = ids[0][len(group_of[ids[0]]) + 1:]
+        if not (group_of[ids[0]] in claims and svo_band.casefold() == band.casefold()):  # else the name rule finds it
+            differs[ids[0]] = band
+    return same, differs, skipped
 
 
 def add_bands(catalogue, evidence, mirror):
-    """Give every instrument its served ``bands``, and with ``evidence`` its ``svo_bands``."""
-    groups = None
+    """Give every instrument its served ``bands``, and with ``evidence`` its ``svo_bands`` and ``svo_differs``."""
+    held = None
     if evidence is not None:
         groups = evidence.get("svo_groups")
         if not isinstance(groups, dict):
             raise SystemExit("the SVO evidence file has no svo_groups; not NJM's svo_instruments.json")
+        held = by_njm_band(groups)
     for facility, record in catalogue.items():
         for instrument, meta in record["instruments"].items():
             time.sleep(PAUSE)
             meta["bands"] = served_bands(mirror, facility, instrument)
-            if groups is None or not meta["svo_instruments"]:
+            if held is None:
                 continue
-            meta["svo_bands"], skipped = svo_bands(groups, facility, instrument, meta["svo_instruments"],
-                                                   meta["bands"])
+            meta["svo_bands"], meta["svo_differs"], skipped = svo_bands(
+                held, facility, instrument, meta["svo_instruments"], meta["bands"])
+            groups = {group for found in held.get(f"{facility}/{instrument}", {}).values() for group, _, _ in found}
+            meta["svo_from"] = sorted(group for group in groups if any(
+                fid.startswith(group + ".") for fid in [*meta["svo_bands"], *meta["svo_differs"]]))
             for line in skipped:
                 print(f"  {facility}/{instrument}: not mapped (archived copy or ambiguous): {line}")
 
 
-def stored_svo_bands(mapping, claims):
-    """``{SVO filter ID: NJM band}`` as stored: ``{SVO instrument: ["G", "Gbp=BP", ...]}``."""
+def stored_svo_bands(mapping, groups):
+    """``{SVO filter ID: NJM band}`` as stored: ``{SVO instrument: ["G", "Gbp=BP", ...]}`` (``groups``: the SVO
+    instruments)."""
     stored = {}
     for filter_id, band in sorted(mapping.items()):
-        claim = next(c for c in claims if filter_id.startswith(c + "."))
-        svo_band = filter_id[len(claim) + 1:]
-        stored.setdefault(claim, []).append(svo_band if svo_band == band else f"{svo_band}={band}")
+        group = next(g for g in groups if filter_id.startswith(g + "."))
+        svo_band = filter_id[len(group) + 1:]
+        stored.setdefault(group, []).append(svo_band if svo_band == band else f"{svo_band}={band}")
     return stored
 
 
@@ -114,7 +162,9 @@ def compact(catalogue):
     for facility, record in catalogue.items():
         instruments = {}
         for name, meta in record["instruments"].items():
-            meta = dict(meta, svo_bands=stored_svo_bands(meta["svo_bands"], meta["svo_instruments"]))
+            meta = dict(meta, svo_bands=stored_svo_bands(meta["svo_bands"], meta["svo_from"]),
+                        svo_differs=stored_svo_bands(meta["svo_differs"], meta["svo_from"]))
+            del meta["svo_from"]  # read back from svo_bands and svo_differs
             instruments[name] = {key: value for key, value in meta.items() if value}
         entry = {"instruments": instruments}
         if record["description"]:
@@ -167,7 +217,8 @@ def main():
     print(f"{args.output}: {len(catalogue)} facilities, {len(instruments)} instruments; "
           f"{sum(bool(m['description']) for m in instruments)} with a description, "
           f"{sum(bool(m['svo_instruments']) for m in instruments)} with svo_instruments, "
-          f"{sum(bool(m['svo_bands']) for m in instruments)} with svo_bands "
+          f"{sum(bool(m['svo_bands']) for m in instruments)} with svo_bands, "
+          f"{sum(bool(m['svo_differs']) for m in instruments)} with svo_differs "
           f"(index generated {index.get('generated')})")
 
 

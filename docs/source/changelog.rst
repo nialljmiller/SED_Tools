@@ -15,6 +15,17 @@ Unreleased
 - Changed behaviour: Argus/DR280 curves built by SED_Tools change, so
   magnitudes change by up to 0.031 mag in beta and 0.009 mag in rho
   (3000 K blackbody; less for hotter stars).
+- While NJM is down and a set's original source fails too, SED_Tools now
+  finds SVO's copy of 8 more of the 53 sets a builder can make: those whose
+  bands SVO holds in a larger instrument or under another name
+  (Generic/MKO, Magellan/MegaCam, LasCumbres/Sinistro and Spectral,
+  Subaru/SuprimeCam) and, with a warning that the curves differ, those for
+  which SVO has its own record of the same bands (ATLAS/ATLAS,
+  Hipparcos/Tycho, OGLE/OGLE-IV). The bundled catalogue gives these SVO
+  names (``svo_bands``, new ``svo_differs``) for any SVO instrument, not
+  only the ones that are the whole product. For the 4 sets of which SVO has
+  no copy (Argus/DR280, Generic/USNO, Keck/DEIMOS, Keck/MOSFIRE) the error
+  says so.
 
 Version 0.7.0 (December 2026)
 -----------------------------

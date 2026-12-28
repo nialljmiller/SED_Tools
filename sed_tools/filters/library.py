@@ -20,7 +20,8 @@ from requests import RequestException
 
 from ..component_sources import get_builder
 from ..component_sources.catalog import (
-    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, registered_name, team_detector_type,
+    BUILDERS_FOR, builder_for, component_availability, match_name, name_key, no_svo_copy, registered_name,
+    team_detector_type,
 )
 from .compose import atmosphere_file, build_product, find_atmosphere, resolve_atmosphere
 from .manifest import (
@@ -55,7 +56,7 @@ class _SVOPlan:
     bands: List[str]  # every band NJM serves
     rows: Dict[str, FilterRow]  # NJM band -> the SVO filter installed as it
     differs: List[str]  # bands taken from SVO although NJM's current curve differs
-    svo_instruments: List[str]  # the SVO instruments NJM names as the same product
+    svo_instruments: List[str]  # the SVO instruments the curves are taken from
 
 
 class FilterLibrary:
@@ -309,6 +310,9 @@ class FilterLibrary:
         plan = self._svo_plan(facility, instrument)
         if plan is not None:
             return self._njm_product_from_svo(plan, installed)
+        why = no_svo_copy(facility, instrument)
+        if why is not None:
+            raise ComponentError(f"SVO holds no copy of {facility}/{instrument}: {why}")
         rows = self._svo_own_filters(facility, instrument)
         if not rows:
             raise ComponentError(f"SVO returned no filters for {facility}/{instrument}")
@@ -334,37 +338,38 @@ class FilterLibrary:
     def _svo_plan(self, facility, instrument):
         """How SVO can fill a product of NJM's that it holds under other names (bundled ``svo_bands``), or None.
 
-        A filter named as one of NJM's bands that no ``svo_bands`` entry holds is that band as SVO publishes it.
+        ``svo_bands`` are SVO's filters with NJM's curve, ``svo_differs`` SVO's records of NJM's bands whose curves
+        differ; they may name SVO instruments besides ``svo_instruments``. A filter of one of the
+        ``svo_instruments`` named as one of NJM's bands that neither holds is that band as SVO publishes it.
         """
         names = self._njm_spelling(facility, instrument)
         meta = self._bundled_record(facility, instrument)
-        if meta is None or not meta["svo_bands"]:
+        if meta is None or not (meta["svo_bands"] or meta["svo_differs"]):
             return None
-        rows, others, unlisted = {}, [], []
-        for claim in meta["svo_instruments"]:
+        sources = list(dict.fromkeys([*meta["svo_instruments"], *meta["svo_from"]]))
+        listed, unlisted = [], []
+        for source in sources:
             try:
-                listed = self._svo_own_filters(*claim.split("/", 1))
+                listed += [(source, row) for row in self._svo_own_filters(*source.split("/", 1))]
             except ComponentError as exc:
-                unlisted.append(f"{claim}: {exc}")
-                continue
-            for row in listed:
-                band = meta["svo_bands"].get(row.filter_id)
-                if band is None:
-                    others.append(row)
-                else:
-                    rows.setdefault(band, replace(row, facility=names[0], instrument=names[1], band=band))
+                unlisted.append(f"{source}: {exc}")
+        rows, differs = {}, []
+        for _, row in listed:
+            band = meta["svo_bands"].get(row.filter_id)
+            if band is not None:
+                rows.setdefault(band, replace(row, facility=names[0], instrument=names[1], band=band))
         by_name = {band.casefold(): band for band in meta["bands"]}
-        differs = []
-        for row in others:
-            band = by_name.get(row.band.casefold())
+        for source, row in listed:
+            band = meta["svo_differs"].get(row.filter_id)
+            if band is None and row.filter_id not in meta["svo_bands"] and source in meta["svo_instruments"]:
+                band = by_name.get(row.band.casefold())
             if band is not None and band not in rows:
                 rows[band] = replace(row, facility=names[0], instrument=names[1], band=band)
                 differs.append(band)
         if not rows:
             raise ComponentError(f"SVO lists none of the filters of {names[0]}/{names[1]}'s SVO equivalents "
-                                 f"({', '.join(meta['svo_instruments'])})" + (f": {'; '.join(unlisted)}" if unlisted
-                                                                              else ""))
-        return _SVOPlan(names[0], names[1], list(meta["bands"]), rows, differs, list(meta["svo_instruments"]))
+                                 f"({', '.join(sources)})" + (f": {'; '.join(unlisted)}" if unlisted else ""))
+        return _SVOPlan(names[0], names[1], list(meta["bands"]), rows, differs, sources)
 
     def _njm_product_from_svo(self, plan, installed):
         """Install a product of NJM's from SVO under NJM's names: ``(directory, None or what is missing)``.
@@ -460,7 +465,8 @@ class FilterLibrary:
             return None
         info = _availability(InstrumentManifest.from_headers(facility, instrument, headers).describe(), "svo", failed)
         meta = self._bundled_record(facility, instrument)
-        absent = [band for band in meta["bands"] if band not in headers] if meta and meta["svo_bands"] else []
+        absent = ([band for band in meta["bands"] if band not in headers]
+                  if meta and (meta["svo_bands"] or meta["svo_differs"]) else [])
         if absent:
             info["notes"] = [f"SVO has no curve that is NJM's {', '.join(absent)}"]
         return info
