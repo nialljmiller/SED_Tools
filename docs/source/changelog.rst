@@ -2,8 +2,8 @@
 Changelog
 =========
 
-Unreleased
-----------
+Version 0.7.1 (December 2026)
+-----------------------------
 
 - The pages in ``docs/`` are reference pages; the walkthroughs are the
   notebooks in ``jupyter_notebooks/``.
